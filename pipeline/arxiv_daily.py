@@ -2473,42 +2473,27 @@ def front_matter_date(listing_date: str | None, now: datetime) -> datetime:
     return datetime(day.year, day.month, day.day, CATCHUP_POST_HOUR, tzinfo=OUTPUT_TZ)
 
 
-def generate_markdown(data: dict, results_by_id: dict, output_dir: Path, date_str: str) -> Path:
-    """Phase 3: Generate markdown file. Pure deterministic logic, no LLM."""
-    field = data["field"]
+def tag_overview(sections: list[dict]) -> tuple[list[tuple[str, int, str]], str]:
+    """The post header's per-section top tags and its trend line.
 
-    try:
-        listing_date = datetime.strptime(date_str, "%Y-%m-%d")
-    except (ValueError, TypeError):
-        listing_date = datetime.now()
-
-    date_display = f"{listing_date.year}年{listing_date.month}月{listing_date.day}日"
-
-    # Assign global numbering
-    global_num = 0
-    for section in data["sections"]:
-        for paper in section["papers"]:
-            global_num += 1
-            paper["_num"] = global_num
-    total = global_num
-
+    sections: [{"name", "count", "papers": [{"_num", "title", "tags"}]}]; returns
+    ([(section name in Chinese, count, tag description)], trend line text).
+    """
     # Collect global tag frequencies
     global_tag_freq: dict[str, int] = {}
-    for section in data["sections"]:
+    for section in sections:
         for paper in section["papers"]:
-            r = results_by_id.get(paper["id"], {})
-            for tag in r.get("tags", []):
+            for tag in paper["tags"]:
                 global_tag_freq[tag] = global_tag_freq.get(tag, 0) + 1
 
     # Per-section summary: top-5 tags with representative papers
     section_summaries = []
-    for section in data["sections"]:
+    for section in sections:
         if not section["papers"]:
             continue
         sec_tag_papers: dict[str, list[dict]] = {}
         for paper in section["papers"]:
-            r = results_by_id.get(paper["id"], {})
-            for tag in r.get("tags", []):
+            for tag in paper["tags"]:
                 sec_tag_papers.setdefault(tag, []).append(paper)
         top_tags = sorted(sec_tag_papers.items(), key=lambda x: -len(x[1]))[:5]
         cn_name = SECTION_NAME_CN.get(section["name"], section["name"])
@@ -2536,6 +2521,77 @@ def generate_markdown(data: dict, results_by_id: dict, output_dir: Path, date_st
     top3 = sorted(global_tag_freq.items(), key=lambda x: -x[1])[:3]
     trend_tags = "、".join(t[0] for t in top3) if top3 else "多方向"
     trend_line = f"今日论文主要聚焦于{trend_tags}等方向。"
+    return section_summaries, trend_line
+
+
+_OVERVIEW_SECTION_RE = re.compile(r"^## (.+) \((\d+)\)$", re.MULTILINE)
+_OVERVIEW_PAPER_RE = re.compile(r'^<h3 id="(\d+)">\[\d+\] (.*)</h3>$', re.MULTILINE)
+_OVERVIEW_TAGS_RE = re.compile(r"^- \*\*Tags\*\*: (.*)$", re.MULTILINE)
+
+
+def rebuild_tag_overview(text: str) -> str:
+    """Recompute a generated post's per-section tag lines and trend line from its body.
+
+    Used after editing Tags lines, so the header matches the papers again.
+    """
+    sections = []
+    heads = list(_OVERVIEW_SECTION_RE.finditer(text))
+    for i, head in enumerate(heads):
+        body = text[head.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        papers = []
+        entries = list(_OVERVIEW_PAPER_RE.finditer(body))
+        for j, entry in enumerate(entries):
+            block = body[entry.end(): entries[j + 1].start() if j + 1 < len(entries) else len(body)]
+            tags_line = _OVERVIEW_TAGS_RE.search(block)
+            tags = [t.strip() for t in tags_line.group(1).split(",") if t.strip()] if tags_line else []
+            papers.append({"_num": int(entry.group(1)), "title": entry.group(2), "tags": tags})
+        sections.append({"name": head.group(1), "count": int(head.group(2)), "papers": papers})
+    if not sections:
+        return text
+    section_summaries, trend_line = tag_overview(sections)
+    bullets = [f"- **{count} 篇{cn_name}**：{desc}" for cn_name, count, desc in section_summaries]
+    header_end = text.index(f"\n## {heads[0].group(1)}")
+    header = text[:header_end]
+    header, n_bullets = re.subn(
+        r"(?:^- \*\*\d+ 篇[^*\n]+\*\*：.*\n)+", "\n".join(bullets) + "\n", header, count=1, flags=re.MULTILINE,
+    )
+    header, n_trend = re.subn(r"^\*\*整体趋势\*\*：.*$", f"**整体趋势**：{trend_line}", header, count=1, flags=re.MULTILINE)
+    if not (n_bullets and n_trend):
+        raise ValueError("post header has no tag overview to rebuild")
+    return header + text[header_end:]
+
+
+def generate_markdown(data: dict, results_by_id: dict, output_dir: Path, date_str: str) -> Path:
+    """Phase 3: Generate markdown file. Pure deterministic logic, no LLM."""
+    field = data["field"]
+
+    try:
+        listing_date = datetime.strptime(date_str, "%Y-%m-%d")
+    except (ValueError, TypeError):
+        listing_date = datetime.now()
+
+    date_display = f"{listing_date.year}年{listing_date.month}月{listing_date.day}日"
+
+    # Assign global numbering
+    global_num = 0
+    for section in data["sections"]:
+        for paper in section["papers"]:
+            global_num += 1
+            paper["_num"] = global_num
+    total = global_num
+
+    overview_sections = [
+        {
+            "name": section["name"],
+            "count": section["count"],
+            "papers": [
+                {"_num": p["_num"], "title": p.get("title", ""), "tags": results_by_id.get(p["id"], {}).get("tags", [])}
+                for p in section["papers"]
+            ],
+        }
+        for section in data["sections"]
+    ]
+    section_summaries, trend_line = tag_overview(overview_sections)
 
     # Accepted papers (venue non-null)
     accepted = []

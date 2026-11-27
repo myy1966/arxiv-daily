@@ -1,4 +1,5 @@
 """Tests for arxiv_daily.py."""
+import copy
 import json
 import os
 import sys
@@ -3066,6 +3067,50 @@ class TestGenerateMarkdown:
         output = arxiv_daily.generate_markdown(sample_data, results_by_id, tmp_path, "2025-04-11")
         content = output.read_text(encoding="utf-8")
         assert "## 替换投稿 (1)" in content
+
+
+# ===========================================================================
+# TestRebuildTagOverview
+# ===========================================================================
+
+def _overview_results(tags_by_id):
+    return {
+        pid: {"summary": "这是一篇用于测试的摘要，长度足够覆盖检查。", "tags": tags, "venue": None}
+        for pid, tags in tags_by_id.items()
+    }
+
+
+class TestRebuildTagOverview:
+    TAGS = {
+        "2604.06189": ["LLM Reasoning", "Benchmark"],
+        "2604.07001": ["Diffusion Models", "LLM Reasoning"],
+        "2604.08123": ["Robotics", "Transfer Learning"],
+        "2603.01234": ["Vision Transformer", "Benchmark"],
+    }
+
+    def test_reproduces_a_generated_post(self, sample_data, tmp_path):
+        text = arxiv_daily.generate_markdown(
+            sample_data, _overview_results(self.TAGS), tmp_path, "2025-04-11",
+        ).read_text(encoding="utf-8")
+
+        assert arxiv_daily.rebuild_tag_overview(text) == text
+
+    def test_header_follows_edited_tags(self, sample_data, tmp_path):
+        text = arxiv_daily.generate_markdown(
+            sample_data, _overview_results(self.TAGS), tmp_path / "old", "2025-04-11",
+        ).read_text(encoding="utf-8")
+        edited_tags = {**self.TAGS, "2604.06189": ["Robotics", "Benchmark"]}
+        expected = arxiv_daily.generate_markdown(
+            copy.deepcopy(sample_data), _overview_results(edited_tags), tmp_path / "new", "2025-04-11",
+        ).read_text(encoding="utf-8")
+        edited = text.replace("- **Tags**: LLM Reasoning, Benchmark", "- **Tags**: Robotics, Benchmark", 1)
+        assert edited != text
+
+        rebuilt = arxiv_daily.rebuild_tag_overview(edited)
+
+        header = lambda t: t.split("\n## ")[0].split("\n", 6)[-1]  # skip front matter (dates differ)
+        assert header(rebuilt) == header(expected)
+        assert "**整体趋势**：今日论文主要聚焦于Robotics、Benchmark、Diffusion Models等方向。" in rebuilt
 
 
 # ===========================================================================
