@@ -2702,6 +2702,59 @@ class TestCallLlmErrorModes:
 
 
 # ===========================================================================
+# TestTagDedupe
+# ===========================================================================
+
+class TestTagDedupe:
+    @pytest.mark.parametrize("a,b", [
+        ("Code Agents", "Code Agent"),
+        ("CyberSecurity", "Cybersecurity"),
+        ("Computer-Use Agent", "Computer Use Agent"),
+        ("LLM-as-a-judge", "LLM-as-a-Judge"),
+        ("Datasets & Benchmarks", "Datasets and Benchmarks"),
+        ("Requirement Engineering", "Requirements Engineering"),
+    ])
+    def test_key_matches_spelling_variants(self, a, b):
+        assert arxiv_daily.tag_dedupe_key(a) == arxiv_daily.tag_dedupe_key(b)
+
+    @pytest.mark.parametrize("a,b", [
+        ("Process Mining", "Proces Mining"),  # -ss is not a plural
+        ("LLM Agent", "LLM Agent Memory"),
+        ("Graph Learning", "Graph Reasoning"),
+    ])
+    def test_key_keeps_different_tags_apart(self, a, b):
+        assert arxiv_daily.tag_dedupe_key(a) != arxiv_daily.tag_dedupe_key(b)
+
+    def test_batch_variants_take_the_list_spelling(self, logger):
+        matched = {
+            "1": {"summary": "s", "tags": ["Code Agents", "Rough Sets"]},
+            "2": {"summary": "s", "tags": ["Rough Set", "llm reasoning"]},
+        }
+        matched, new_tags = arxiv_daily._dedupe_new_tags(
+            matched, ["Code Agents", "Rough Sets", "Rough Set"], ["Code Agent", "LLM Reasoning"], logger, "b",
+        )
+        assert matched["1"]["tags"] == ["Code Agent", "Rough Sets"]
+        assert matched["2"]["tags"] == ["Rough Sets", "LLM Reasoning"]
+        assert new_tags == ["Rough Sets"]
+
+    def test_run_phase2_does_not_append_a_variant(self, fake_llm_server, logger, tmp_path, sample_data):
+        # The fake model tags every paper "LLM Reasoning", "AI Evaluation" and reports
+        # "AI Evaluation" as new; the list already spells it "AI Evaluations".
+        api_url, _ = fake_llm_server
+        tags_path = tmp_path / "tags.json"
+        tags_path.write_text(json.dumps({"tags": ["LLM Reasoning", "AI Evaluations"]}), encoding="utf-8")
+
+        results, failed = arxiv_daily.run_phase2(
+            sample_data, tags_path, tmp_path / "cache", no_cache=True,
+            api_endpoint=api_url, api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        assert {tuple(r["tags"]) for r in results.values()} == {("LLM Reasoning", "AI Evaluations")}
+        assert json.loads(tags_path.read_text(encoding="utf-8"))["tags"] == ["LLM Reasoning", "AI Evaluations"]
+
+
+# ===========================================================================
 # TestRunPhase2ErrorModes
 # ===========================================================================
 
@@ -3634,6 +3687,22 @@ class TestSummaryReuse:
             "2604.00001": {"summary": REUSE_SUMMARY, "tags": ["LLM Reasoning"], "venue": None},
             "2604.00005": {"summary": REUSE_SUMMARY, "tags": ["New Name"], "venue": None},
         }
+
+    def test_reused_tags_take_the_list_spelling(self, tmp_path):
+        posts = tmp_path / "posts"
+        earlier = _listing([_paper("2604.00001")])
+        md = _write_post(posts, "2026-04-10", earlier, {
+            "2604.00001": {"summary": REUSE_SUMMARY, "tags": ["Code Agents", "LLM Reasoning"], "venue": None},
+        })
+        index = {}
+        arxiv_daily.record_post_abstracts(index, earlier, md.name)
+
+        reused = arxiv_daily.find_reusable_results(
+            _listing([_paper("2604.00001")]), index, posts, "2026-04-20-cs.AI.md",
+            tag_vocab=["Code Agent", "LLM Reasoning"], tag_mapping={},
+        )
+
+        assert reused["2604.00001"]["tags"] == ["Code Agent", "LLM Reasoning"]
 
     def test_never_reuses_the_post_being_written_or_a_later_one(self, tmp_path):
         posts, index = self._setup_earlier_post(tmp_path)

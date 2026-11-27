@@ -1371,6 +1371,53 @@ def _apply_tag_mapping(
     return matched, resolved
 
 
+def tag_dedupe_key(tag: str) -> str:
+    """Key under which two tag spellings are the same tag.
+
+    Case, punctuation, "&" versus "and" and a plural -s are ignored, so
+    "Code Agents", "Computer-Use Agent" and "Datasets & Benchmarks" match
+    "Code Agent", "Computer Use Agent" and "Datasets and Benchmarks".
+    """
+    tokens = re.findall(r"[a-z0-9]+", tag.lower().replace("&", " and "))
+    return " ".join(t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t for t in tokens)
+
+
+def build_tag_index(tags) -> dict[str, str]:
+    """Dedupe key -> the first spelling of that tag in `tags`."""
+    index: dict[str, str] = {}
+    for tag in tags:
+        index.setdefault(tag_dedupe_key(tag), tag)
+    return index
+
+
+def dedupe_tags(tags: list[str], index: dict[str, str]) -> list[str]:
+    """Replace each tag by its known spelling, adding unknown ones to `index`."""
+    out: list[str] = []
+    for tag in tags:
+        tag = index.setdefault(tag_dedupe_key(tag), tag)
+        if tag not in out:
+            out.append(tag)
+    return out
+
+
+def _dedupe_new_tags(
+    matched: dict[str, dict],
+    new_tags: list[str],
+    current_tags: list[str],
+    logger: logging.Logger | None = None,
+    label: str = "",
+) -> tuple[dict[str, dict], list[str]]:
+    """Map tag spellings of a batch onto the tag list, so variants are not appended to it."""
+    index = build_tag_index(current_tags)
+    deduped_new = dedupe_tags(new_tags, index)
+    for pid, rec in matched.items():
+        before = list(rec.get("tags") or [])
+        rec["tags"] = dedupe_tags(before, index)
+        if logger is not None and rec["tags"] != before:
+            logger.info(f"[Phase2] {label}: {pid} tags {before} -> {rec['tags']} (existing spelling)")
+    return matched, [tag for tag in deduped_new if tag not in current_tags]
+
+
 def _process_batch(
     batch: list[dict],
     idx: int,
@@ -1408,6 +1455,7 @@ def _process_batch(
 
         new_tags = result.get("new_tags", [])
         matched, new_tags = _apply_tag_mapping(matched, new_tags, tag_mapping or {})
+        matched, new_tags = _dedupe_new_tags(matched, new_tags, current_tags, logger, blabel)
         for tag in new_tags:
             if tag not in current_tags:
                 current_tags.append(tag)
@@ -1588,10 +1636,10 @@ def run_phase2(
                 print(f"[{batch_num}/{total}] {blabel} cached (incomplete, queued)", file=sys.stderr)
                 continue
             matched, _ = _apply_tag_mapping(matched, cached.get("new_tags") or [], tag_mapping)
+            cached_tags = canonicalize_tag_list(cached.get("current_tags") or [], tag_mapping)
+            matched, added = _dedupe_new_tags(matched, cached_tags, current_tags, logger, blabel)
             results_by_id.update(matched)
-            for tag in canonicalize_tag_list(cached.get("current_tags") or [], tag_mapping):
-                if tag not in current_tags:
-                    current_tags.append(tag)
+            current_tags.extend(added)
             print(f"[{batch_num}/{total}] {blabel} cached", file=sys.stderr)
             continue
 
@@ -2695,17 +2743,20 @@ def find_reusable_results(
     index: dict[str, list[str]],
     posts_dir: Path,
     post_name: str,
-    tag_vocab: set[str],
+    tag_vocab: list[str],
     tag_mapping: dict[str, str],
 ) -> dict[str, dict]:
     """Summaries and tags of earlier posts whose paper still has the same abstract.
 
     Only posts dated on or before this one count (same date means the other field),
-    never the post being written. A summary is skipped when it is a failure
+    never the post being written. Tags take the tag list's spelling ("Code Agents"
+    -> "Code Agent"). A summary is skipped when it is a failure
     placeholder, would fail today's quality checks, or has a tag that is no
     longer in the tag list.
     """
     post_date = post_name[:10]
+    vocab = set(tag_vocab)
+    vocab_index = build_tag_index(tag_vocab)
     wanted: dict[str, list[str]] = defaultdict(list)
     for section in data["sections"]:
         for paper in section["papers"]:
@@ -2729,13 +2780,13 @@ def find_reusable_results(
             if not r:
                 continue
             summary = r["summary"]
-            tags = canonicalize_tag_list(r["tags"], tag_mapping)
+            tags = dedupe_tags(canonicalize_tag_list(r["tags"], tag_mapping), dict(vocab_index))
             if (
                 summary == SUMMARY_FAILURE_PLACEHOLDER
                 or len(summary) < MIN_SUMMARY_LEN
                 or normalize_summary_ending(summary) != summary
                 or not tags
-                or any(tag not in tag_vocab for tag in tags)
+                or any(tag not in vocab for tag in tags)
             ):
                 continue
             reused[pid] = {"summary": summary, "tags": tags, "venue": None}
@@ -2967,7 +3018,7 @@ def run_normal_mode(args, logger: logging.Logger, cache_base: Path, llm_config: 
         abstract_index = load_abstract_index(index_path, cache_base / "pages", output_dir, logger)
         reused = find_reusable_results(
             data, abstract_index, output_dir, expected_output.name,
-            set(load_tags(tags_path)), load_tag_mapping(tags_path),
+            load_tags(tags_path), load_tag_mapping(tags_path),
         )
         if reused:
             logger.info(f"[Reuse] {len(reused)} paper(s) keep the summary of an earlier post")
