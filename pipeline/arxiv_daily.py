@@ -550,6 +550,7 @@ def build_prompt(batch_papers: list[dict], current_tags: list[str]) -> list[dict
    - Do not stretch a weakly related existing tag onto the paper. If none of the listed tags adequately capture the topic — including a genuinely new research area — create a new tag.
    - Put every newly created tag both in that paper's "tags" and in top-level "new_tags". If nothing was created, return "new_tags": [].
    - New tags must be in English, concise (1-3 words), at the same granularity as existing tags: a recurring research topic, not a paper, method, dataset, or model name.
+   - Write new tags in title case, capitalizing each part of a hyphenated word ("Multi-Hop Reasoning", "Pre-Training") but not short function words after the first ("LLM-as-a-Judge", "Mixture-of-Experts"); keep acronyms as they are.
    - BAD: "LLM", "NLP", "Computer Vision" (too broad); "JEPA", "RAPID", "OpenDiscoveryTrace" (too specific)
    - GOOD existing: "LLM Agent", "LLM Evaluation", "Object Detection", "Code Generation"
    - GOOD new: a missing topic at that same grain, e.g. a distinct subfield that is not in the list
@@ -1386,6 +1387,29 @@ def tag_dedupe_key(tag: str) -> str:
     return " ".join(t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t for t in tokens)
 
 
+# Short words that stay lowercase inside a tag ("LLM-as-a-Judge", "AI for Science").
+_TAG_FUNCTION_WORDS = frozenset(
+    "a an the of in on to for as and or vs via by at with from into over".split()
+)
+
+
+def style_tag(tag: str) -> str:
+    """Title-case a tag: every word, and every part of a hyphenated word, starts with
+    a capital ("Multi-Hop Reasoning"), except function words after the first
+    ("Mixture-of-Experts"). Parts that already contain a capital or a digit, and
+    single letters ("t-SNE", "mRNA", "3D"), are left alone."""
+    words = []
+    for wi, word in enumerate(tag.split(" ")):
+        parts = []
+        for pi, part in enumerate(word.split("-")):
+            first = wi == 0 and pi == 0
+            if len(part) >= 2 and part.isalpha() and part.islower() and (first or part not in _TAG_FUNCTION_WORDS):
+                part = part[0].upper() + part[1:]
+            parts.append(part)
+        words.append("-".join(parts))
+    return " ".join(words)
+
+
 def build_tag_index(tags) -> dict[str, str]:
     """Dedupe key -> the first spelling of that tag in `tags`."""
     index: dict[str, str] = {}
@@ -1395,10 +1419,10 @@ def build_tag_index(tags) -> dict[str, str]:
 
 
 def dedupe_tags(tags: list[str], index: dict[str, str]) -> list[str]:
-    """Replace each tag by its known spelling, adding unknown ones to `index`."""
+    """Replace each tag by its known spelling, adding unknown ones (title-cased) to `index`."""
     out: list[str] = []
     for tag in tags:
-        tag = index.setdefault(tag_dedupe_key(tag), tag)
+        tag = index.setdefault(tag_dedupe_key(tag), style_tag(tag))
         if tag not in out:
             out.append(tag)
     return out

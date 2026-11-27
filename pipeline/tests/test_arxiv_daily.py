@@ -411,6 +411,7 @@ class TestBuildPrompt:
         assert "exactly 2 paper objects" in content
         assert '"id": "2604.00001"' in content
         assert "Copy these IDs verbatim" in content
+        assert '"Multi-Hop Reasoning", "Pre-Training"' in content
 
     def test_batches_share_prefix_through_tag_list(self):
         # The API's prefix cache only hits when batches start with identical text.
@@ -2725,6 +2726,25 @@ class TestTagDedupe:
     ])
     def test_key_keeps_different_tags_apart(self, a, b):
         assert arxiv_daily.tag_dedupe_key(a) != arxiv_daily.tag_dedupe_key(b)
+
+    @pytest.mark.parametrize("raw,styled", [
+        ("multi-hop reasoning", "Multi-Hop Reasoning"),
+        ("Pre-training", "Pre-Training"),
+        ("LLM-as-a-judge", "LLM-as-a-Judge"),
+        ("Text-to-speech", "Text-to-Speech"),
+        ("AI for Science", "AI for Science"),
+        ("t-SNE", "t-SNE"),
+        ("mRNA Design", "mRNA Design"),
+        ("3D Gaussian Splatting", "3D Gaussian Splatting"),
+    ])
+    def test_style_tag_title_cases_each_hyphenated_part(self, raw, styled):
+        assert arxiv_daily.style_tag(raw) == styled
+
+    def test_new_tags_enter_the_list_title_cased(self, logger):
+        matched = {"1": {"summary": "s", "tags": ["graph rewiring", "Code Agent"]}}
+        matched, new_tags = arxiv_daily._dedupe_new_tags(matched, ["graph rewiring"], ["Code Agent"], logger, "b")
+        assert new_tags == ["Graph Rewiring"]
+        assert matched["1"]["tags"] == ["Graph Rewiring", "Code Agent"]
 
     def test_batch_variants_take_the_list_spelling(self, logger):
         matched = {
