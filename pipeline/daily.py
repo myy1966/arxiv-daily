@@ -103,10 +103,15 @@ def describe(repo: Path, summaries: list[dict]) -> list[str]:
             lines.append(f"{s['field']}: {s['total']} papers (post from an earlier run)")
         else:
             lines.append(f"{s['field']}: {s['total']} papers, {s.get('reused_summaries', 0)} summaries reused")
-    old_tags = set(json_at_head(repo, TAGS_FILE).get("tags", []))
-    new_tags = [t for t in read_json(repo / TAGS_FILE).get("tags", []) if t not in old_tags]
+    old_tag_list = json_at_head(repo, TAGS_FILE).get("tags", [])
+    current = read_json(repo / TAGS_FILE).get("tags", [])
+    old_tags, current_set = set(old_tag_list), set(current)
+    new_tags = [t for t in current if t not in old_tags]
     if new_tags:
         lines.append(f"New tags: {', '.join(new_tags)}")
+    dropped = [t for t in old_tag_list if t not in current_set]
+    if dropped:
+        lines.append(f"Tags dropped after probation: {', '.join(dropped)}")
     old_venues = json_at_head(repo, VENUES_FILE).get("full_names", {})
     added = {
         k: v for k, v in read_json(repo / VENUES_FILE).get("full_names", {}).items() if k not in old_venues

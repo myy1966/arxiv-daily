@@ -36,7 +36,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from dataclasses import dataclass, field
-from datetime import datetime, timezone, timedelta
+from datetime import date, datetime, timezone, timedelta
 from html import unescape
 from pathlib import Path
 
@@ -94,6 +94,10 @@ RETRY_BATCH_SIZE = BATCH_SIZE // 2
 MAX_RETRIES = 3
 RETRY_DELAYS = [2, 4, 8]
 MIN_SUMMARY_LEN = 30
+# A tag the model creates joins the prompt's tag list on probation and stays only if
+# posts use it at least TAG_PROBATION_MIN_USES times in its first TAG_PROBATION_DAYS.
+TAG_PROBATION_DAYS = 30
+TAG_PROBATION_MIN_USES = 3
 # Content check: the LLM sometimes writes a batch neighbour's summary under a
 # paper's id. A summary fails when none of its rare English terms (appearing in
 # at most CONTENT_RARE_MAX_DF abstracts of the listing) are in its own abstract,
@@ -1546,8 +1550,12 @@ def load_cached_batches(field_cache: Path, hash_file: Path, current_hash: str, n
     return cached_batches
 
 
-def save_tags(tags_path: Path, current_tags: list) -> None:
-    """Persist the current tag list, keeping extra metadata fields."""
+def save_tags(tags_path: Path, current_tags: list, added=(), added_on: str | None = None) -> None:
+    """Persist the current tag list, keeping extra metadata fields.
+
+    Tags in `added` start their probation on `added_on` (default today); probation
+    entries of tags no longer in the list are dropped.
+    """
     existing: dict = {}
     if tags_path.exists():
         try:
@@ -1557,12 +1565,74 @@ def save_tags(tags_path: Path, current_tags: list) -> None:
                 existing = loaded
         except (OSError, json.JSONDecodeError):
             existing = {}
+    probation = dict(existing.get("probation") or {})
+    start = added_on or datetime.now(OUTPUT_TZ).date().isoformat()
+    for tag in added:
+        probation.setdefault(tag, start)
+    listed = set(current_tags)
+    probation = {tag: day for tag, day in probation.items() if tag in listed}
     tags_out = {
-        **{k: v for k, v in existing.items() if k not in {"updated_at", "tags"}},
+        **{k: v for k, v in existing.items() if k not in {"updated_at", "tags", "probation"}},
         "updated_at": datetime.now(OUTPUT_TZ).isoformat(),
         "tags": current_tags,
     }
+    if probation:
+        tags_out["probation"] = probation
     _atomic_write_json(tags_path, tags_out)
+
+
+def _post_tag_uses(posts_dir: Path, start: str, end: str) -> Counter:
+    """Papers per tag (by dedupe key) in the posts listed on start <= date < end."""
+    uses: Counter = Counter()
+    for md_path in posts_dir.glob("*.md"):
+        m = _POST_NAME_RE.match(md_path.name)
+        if not m or not (start <= m.group(1) < end):
+            continue
+        for line in re.findall(r"^- \*\*Tags\*\*: (.+)$", md_path.read_text(encoding="utf-8"), re.MULTILINE):
+            uses.update({tag_dedupe_key(t) for t in line.split(",") if t.strip()})
+    return uses
+
+
+def review_tag_probation(
+    tags_path: Path, posts_dir: Path, today: str, logger: logging.Logger,
+) -> tuple[list[str], list[str]]:
+    """Settle the probation of tags added TAG_PROBATION_DAYS or more before `today`.
+
+    A tag used by at least TAG_PROBATION_MIN_USES papers in its probation window stays
+    in the list; any other leaves it (posts keep it). Returns (kept, dropped).
+    """
+    if not tags_path.exists():
+        return [], []
+    with open(tags_path, encoding="utf-8") as f:
+        payload = json.load(f)
+    probation = payload.get("probation") or {}
+    today_date = date.fromisoformat(today)
+    kept: list[str] = []
+    dropped: list[str] = []
+    uses_by_window: dict[tuple[str, str], Counter] = {}
+    for tag, start in probation.items():
+        try:
+            end = (date.fromisoformat(start) + timedelta(days=TAG_PROBATION_DAYS)).isoformat()
+        except (TypeError, ValueError):
+            continue
+        if end > today_date.isoformat():
+            continue
+        window = (start, end)
+        if window not in uses_by_window:
+            uses_by_window[window] = _post_tag_uses(posts_dir, start, end)
+        uses = uses_by_window[window][tag_dedupe_key(tag)]
+        (kept if uses >= TAG_PROBATION_MIN_USES else dropped).append(tag)
+        logger.info(f"[Tags] probation of {tag!r} ({start} to {end}): {uses} paper(s), {'kept' if uses >= TAG_PROBATION_MIN_USES else 'dropped'}")
+    if not kept and not dropped:
+        return [], []
+    settled = set(kept) | set(dropped)
+    payload["tags"] = [t for t in payload.get("tags", []) if t not in set(dropped)]
+    payload["updated_at"] = datetime.now(OUTPUT_TZ).isoformat()
+    payload["probation"] = {t: d for t, d in probation.items() if t not in settled}
+    if not payload["probation"]:
+        del payload["probation"]
+    _atomic_write_json(tags_path, payload)
+    return kept, dropped
 
 
 def run_phase2(
@@ -1588,6 +1658,7 @@ def run_phase2(
         results_by_id: {paper_id: {"summary": ..., "tags": [...], "venue": ...}}
     """
     current_tags = load_tags(tags_path)
+    initial_tags = set(current_tags)
     tag_mapping = load_tag_mapping(tags_path)
     batches = collect_batches(data, BATCH_SIZE)
 
@@ -1713,7 +1784,11 @@ def run_phase2(
 
         _add_summary_failure_placeholders(results_by_id, still_failed_papers, logger, "retry")
 
-    save_tags(tags_path, current_tags)
+    save_tags(
+        tags_path, current_tags,
+        added=[tag for tag in current_tags if tag not in initial_tags],
+        added_on=data.get("listing_date"),
+    )
 
     return results_by_id, len(still_failed_papers)
 
@@ -3012,6 +3087,13 @@ def run_normal_mode(args, logger: logging.Logger, cache_base: Path, llm_config: 
 
     # Phase 2: LLM summarization, except for papers whose earlier summary still fits
     tags_path = Path(args.tags)
+    probation_kept, probation_dropped = review_tag_probation(tags_path, output_dir, date_str, logger)
+    if probation_kept or probation_dropped:
+        print(
+            f"Tag probation: kept {len(probation_kept)}, dropped {len(probation_dropped)}"
+            + (f" ({', '.join(probation_dropped)})" if probation_dropped else ""),
+            file=sys.stderr,
+        )
     index_path = cache_base / ABSTRACT_INDEX_NAME
     reused: dict[str, dict] = {}
     if not getattr(args, "no_reuse", False):
@@ -3078,6 +3160,8 @@ def run_normal_mode(args, logger: logging.Logger, cache_base: Path, llm_config: 
         "failed_batches": 0,
         "failed_papers": 0,
         "reused_summaries": len(reused),
+        "tags_kept_after_probation": probation_kept,
+        "tags_dropped_after_probation": probation_dropped,
     }
     logger.info(f"[Phase3] Run completed successfully. Output: {output_file}")
     return RunResult(summary)

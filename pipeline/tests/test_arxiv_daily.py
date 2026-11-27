@@ -2755,6 +2755,78 @@ class TestTagDedupe:
 
 
 # ===========================================================================
+# TestTagProbation
+# ===========================================================================
+
+def _tag_post(posts_dir, date, tag_lines):
+    posts_dir.mkdir(parents=True, exist_ok=True)
+    body = "".join(f"- **Tags**: {line}\n- **Summary**: s\n" for line in tag_lines)
+    (posts_dir / f"{date}-cs.AI.md").write_text(body, encoding="utf-8")
+
+
+class TestTagProbation:
+    def test_save_tags_starts_probation_and_forgets_removed_tags(self, tmp_path):
+        path = tmp_path / "tags.json"
+        path.write_text(json.dumps({"tags": ["A"], "probation": {"Gone": "2026-10-01"}}), encoding="utf-8")
+
+        arxiv_daily.save_tags(path, ["A", "B"], added=["B"], added_on="2026-11-20")
+
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        assert saved["tags"] == ["A", "B"]
+        assert saved["probation"] == {"B": "2026-11-20"}
+
+    def test_run_phase2_puts_new_tags_on_probation(self, fake_llm_server, logger, tmp_path, sample_data):
+        api_url, _ = fake_llm_server
+        tags_path = tmp_path / "tags.json"
+        tags_path.write_text(json.dumps({"tags": ["LLM Reasoning"]}), encoding="utf-8")
+
+        arxiv_daily.run_phase2(
+            sample_data, tags_path, tmp_path / "cache", no_cache=True,
+            api_endpoint=api_url, api_key="test-key", model="test-model", logger=logger,
+        )
+
+        saved = json.loads(tags_path.read_text(encoding="utf-8"))
+        assert saved["tags"] == ["LLM Reasoning", "AI Evaluation"]
+        assert saved["probation"] == {"AI Evaluation": sample_data["listing_date"]}
+
+    def test_review_keeps_used_tags_and_drops_the_rest(self, tmp_path, logger):
+        posts = tmp_path / "posts"
+        _tag_post(posts, "2026-10-01", ["Kept, X", "Dropped, X"])
+        _tag_post(posts, "2026-10-05", ["kept, Y"])           # another spelling still counts
+        _tag_post(posts, "2026-10-20", ["Kept, Dropped"])
+        _tag_post(posts, "2026-11-05", ["Dropped", "Dropped"])  # after its 30 days
+        path = tmp_path / "tags.json"
+        path.write_text(json.dumps({
+            "tags": ["X", "Kept", "Dropped", "Recent"],
+            "probation": {"Kept": "2026-10-01", "Dropped": "2026-10-01", "Recent": "2026-11-10"},
+        }), encoding="utf-8")
+
+        kept, dropped = arxiv_daily.review_tag_probation(path, posts, "2026-11-27", logger)
+
+        assert (kept, dropped) == (["Kept"], ["Dropped"])
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        assert saved["tags"] == ["X", "Kept", "Recent"]
+        assert saved["probation"] == {"Recent": "2026-11-10"}
+
+    def test_probation_ends_on_its_thirtieth_day(self, tmp_path, logger):
+        posts = tmp_path / "posts"
+        _tag_post(posts, "2026-10-28", ["New"])
+        path = tmp_path / "tags.json"
+        path.write_text(json.dumps({"tags": ["New"], "probation": {"New": "2026-10-28"}}), encoding="utf-8")
+
+        assert arxiv_daily.review_tag_probation(path, posts, "2026-11-26", logger) == ([], [])
+        assert arxiv_daily.review_tag_probation(path, posts, "2026-11-27", logger) == ([], ["New"])
+
+    def test_review_without_settled_tags_leaves_the_file_alone(self, tmp_path, logger):
+        path = tmp_path / "tags.json"
+        original = json.dumps({"tags": ["A"], "probation": {"A": "2026-11-20"}})
+        path.write_text(original, encoding="utf-8")
+
+        assert arxiv_daily.review_tag_probation(path, tmp_path / "posts", "2026-11-27", logger) == ([], [])
+        assert path.read_text(encoding="utf-8") == original
+
+
+# ===========================================================================
 # TestRunPhase2ErrorModes
 # ===========================================================================
 

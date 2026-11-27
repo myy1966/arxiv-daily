@@ -125,6 +125,13 @@ def test_posts_left_uncommitted_by_an_earlier_run_are_committed(site):
     assert POSTS <= set(_git(repo, "show", "--name-only", "--format=", "HEAD").split())
 
 
+def test_description_lists_tags_dropped_since_head(site):
+    repo, _ = site
+    (repo / daily.TAGS_FILE).write_text('{"tags": []}\n', encoding="utf-8")
+
+    assert "Tags dropped after probation: LLM Reasoning" in daily.describe(repo, [])
+
+
 def test_nothing_is_committed_when_the_posts_are_already_committed(site):
     repo, _ = site
     assert _run(site) == 0
