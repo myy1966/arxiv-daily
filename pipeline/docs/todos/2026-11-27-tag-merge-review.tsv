@@ -1,0 +1,118 @@
+old	merged_into	reason	post_uses	model_uses_since_0910	suggestion	readd	note	decision
+LLM-as-a-Judge	LLM Evaluation	family	184	5	revert	yes	established topic; LLM Evaluation also covers 1,300+ other papers	
+Neural Architecture Search	Neural Architecture	prefix	74	0	revert	yes	only 21 of 58 'Neural Architecture' uses since 09-10 are NAS	
+Vision-Language-Action Model	Vision-Language-Action	prefix	65	2	keep			
+Knowledge Graph Completion	Knowledge Graph	prefix	33	0	keep			
+Code Translation	Code Generation	family	18	0	keep			
+Code Understanding	Code Generation	family	18	0	revert	yes	not code generation	
+KV Cache Management	KV Cache	prefix	18	0	keep			
+Knowledge Graph Construction	Knowledge Graph	prefix	18	2	keep			
+LLM Forecasting	LLM Application	family	18	0	keep			
+Code Optimization	Code Generation	family	17	0	keep			
+Code Quality Assessment	Code Generation	family	16	0	revert	yes	not code generation	
+Code Search	Code Generation	family	15	0	revert	yes	not code generation (retrieval)	
+LLM Recommendation	LLM Application	family	15	2	retarget:Recommender System		existing tag for the same topic	
+Membership Inference Attack	Membership Inference	prefix	15	0	keep			
+LLM Ensemble	LLM Evaluation	family	14	0	retarget:Ensemble Learning		an ensemble is not an evaluation	
+Code Review	Code Generation	family	13	0	revert	yes	not code generation	
+LLM Interoperability	LLM Application	family	13	0	keep			
+LLM Unlearning	LLM Alignment	family	11	0	retarget:Machine Unlearning		unlearning is not alignment; Machine Unlearning has 112 uses since 09-10	
+Agent Traceability	LLM Agent	family	10	0	keep			
+LLM Calibration	LLM Evaluation	family	10	0	retarget:Confidence Calibration		existing tag for the same topic	
+LLM Persona	LLM Personalization	family	10	0	retarget:Role-Playing		persona simulation, not personalization	
+LLM Robustness	LLM Evaluation	family	10	0	keep			
+Generative Model Evaluation	Generative Model	prefix	9	0	keep			
+Agent Harness	LLM Agent	family	8	1	keep			
+Code Execution	Code Generation	family	8	0	revert		not code generation	
+Code Reasoning	Code Generation	family	8	2	revert		not code generation	
+LLM Factuality	LLM Hallucination	family	8	1	keep			
+Agent Governance	Agent Security	family	7	0	retarget:AI Governance		governance is not security	
+Agent Self-Evolution	LLM Agent	family	7	0	keep			
+Knowledge Graph Embedding	Knowledge Graph	prefix	7	0	keep			
+LLM Pruning	LLM Inference	family	7	1	retarget:Model Compression		pruning is compression, not inference	
+Agent Communication	LLM Agent	family	6	0	keep			
+Agent Evolution	LLM Agent	family	6	0	keep			
+Agent Skill	LLM Agent	family	6	0	keep			
+Agent Trajectory	LLM Agent	family	6	0	keep			
+Code Refactoring	Code Generation	family	6	0	keep			
+LLM Representation	LLM Application	family	6	0	retarget:Representation Learning		not an application	
+Mental Health AI	Mental Health	prefix	6	0	keep			
+Agent Communication Protocol	LLM Agent	family	5	0	keep			
+Agent Optimization	LLM Agent	family	5	0	keep			
+Agent Trust	Agent Security	family	5	0	keep			
+Long-Context Modeling	Long Context	prefix	5	0	keep			
+Code Embedding	Code Generation	family	4	0	revert		not code generation (representation)	
+Data Quality Assessment	Data Quality	prefix	4	0	keep			
+Generative Model Alignment	Generative Model	prefix	4	0	keep			
+Knowledge Graph QA	Knowledge Graph	prefix	4	0	keep			
+LLM Fingerprinting	LLM Security	family	4	0	keep			
+LLM Interpretability	Interpretability	family	4	0	keep			
+Scene Graph Generation	Scene Graph	prefix	4	0	keep			
+Agent Interoperability	LLM Agent	family	3	0	keep			
+Agent Operating System	LLM Agent	family	3	0	keep			
+Agent Platform	LLM Agent	family	3	0	keep			
+Agent Reliability	LLM Agent	family	3	1	keep			
+Agent Training	LLM Agent	family	3	0	keep			
+Code Deobfuscation	Code Generation	family	3	0	revert		not code generation (reverse engineering)	
+Intrusion Detection System	Intrusion Detection	prefix	3	0	keep			
+Knowledge Conflict Resolution	Knowledge Conflict	prefix	3	0	keep			
+LLM Deception	LLM Security	family	3	0	keep			
+LLM Personality	LLM Personalization	family	3	0	revert		personality traits of LLMs, not personalization	
+LLM Self-Correction	Self-Correction	family	3	0	keep			
+LLM for Systems	LLM Application	family	3	0	keep			
+Mental Health Assessment	Mental Health	prefix	3	0	keep			
+Agent Detection	LLM Agent	family	2	0	keep			
+Agent Identity	LLM Agent	family	2	0	keep			
+Agent Memory Security	Agent Security	family	2	0	keep			
+Agent-Tool Interface	LLM Agent	family	2	0	keep			
+Code Evolution	Code Generation	family	2	0	keep			
+Code Localization	Code Generation	family	2	0	retarget:Program Repair		fault localization	
+Code Summarization	Code Generation	family	2	0	revert		code to text, not code generation	
+Code World Model	Code Generation	family	2	0	revert		not code generation	
+LLM Bias	LLM Safety	family	2	0	retarget:Fairness		existing tag for the same topic	
+LLM Debate	LLM Agent	family	2	0	keep			
+LLM Governance	LLM Application	family	2	0	retarget:AI Governance		existing tag for the same topic	
+LLM Provenance	LLM Security	family	2	0	keep			
+LLM-as-Judge	LLM Evaluation	family	2	0	retarget:LLM-as-a-Judge		spelling of LLM-as-a-Judge	
+VLM-as-a-Judge	LLM Evaluation	family	2	0	retarget:LLM-as-a-Judge		follows the LLM-as-a-Judge decision	
+AI Agent Economics	AI Agent	prefix	1	0	keep			
+Agent Architecture Search	Agent Architecture	family	1	0	keep			
+Agent Certification	Agent Security	family	1	0	keep			
+Agent Deception	LLM Agent	family	1	0	keep			
+Agent Distillation	LLM Agent	family	1	0	keep			
+Agent Generation	LLM Agent	family	1	0	keep			
+Agent Theory	LLM Agent	family	1	0	keep			
+Agent-Assisted Causal Discovery	LLM Agent	family	1	0	keep			
+Agent-Based	LLM Agent	family	1	0	keep			
+Agent-as-a-Service	LLM Agent	family	1	0	keep			
+Automated Research System	Automated Research	prefix	1	0	keep			
+Code Clone Detection	Code Generation	family	1	0	revert		not code generation	
+Code Completion	Code Generation	family	1	0	keep			
+Code Obfuscation	Code Generation	family	1	0	revert		not code generation	
+Code Property Graph	Code Generation	family	1	0	revert		not code generation	
+Code Provenance	Code Generation	family	1	0	revert		not code generation	
+Code Stylometry	Code Generation	family	1	0	revert		not code generation	
+Code Transformation	Code Generation	family	1	0	keep			
+Code-Driven Evaluation	Code Generation	family	1	0	revert		not code generation	
+Code-as-Policy	Code Generation	family	1	0	revert		robot control, not code generation	
+Cross-Lingual Idiom	Cross-Lingual	prefix	1	0	keep			
+LLM Clustering	LLM Application	family	1	0	keep			
+LLM Communication	LLM Application	family	1	0	keep			
+LLM Context Management	LLM Application	family	1	0	retarget:Long Context		not an application	
+LLM Deception Detection	LLM Security	family	1	0	keep			
+LLM Finetuning	LLM Alignment	family	1	0	retarget:LLM Training		fine-tuning is training, not alignment	
+LLM Persona Modeling	LLM Personalization	family	1	0	retarget:Role-Playing		persona simulation, not personalization	
+LLM Planning	LLM Agent	family	1	0	keep			
+LLM Self-Modeling	LLM Application	family	1	0	keep			
+LLM as Estimator	LLM Application	family	1	0	keep			
+LLM for Healthcare	LLM Application	family	1	0	keep			
+Long-Context Aggregation	Long Context	prefix	1	0	keep			
+Medical Imaging AI	Medical Imaging	prefix	1	0	keep			
+Neural ODE Verification	Neural ODE	prefix	1	0	keep			
+Point Cloud Compression	Point Cloud	prefix	1	0	keep			
+Scientific Publishing Framework	Scientific Publishing	prefix	1	0	keep			
+World Model Planning	World Model	prefix	1	0	keep			
+Code Agents	Code Agent	family	0	0	keep			
+Code Merging	Code Generation	family	0	0	revert		not code generation	
+Code-Mixed Text	Code Generation	family	0	0	revert		multilingual text, not code at all	
+LLM-as-a-judge	LLM Evaluation	family	0	0	retarget:LLM-as-a-Judge		spelling of LLM-as-a-Judge	
