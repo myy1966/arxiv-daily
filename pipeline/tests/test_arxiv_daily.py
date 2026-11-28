@@ -2759,6 +2759,20 @@ class TestTagDedupe:
         assert matched["2"]["tags"] == ["Rough Sets", "LLM Reasoning"]
         assert new_tags == ["Rough Sets"]
 
+    def test_undeclared_tags_are_added_as_new_tags(self, logger, tmp_path):
+        # The model put tags of its own on papers without listing them in new_tags.
+        matched = {
+            "1": {"summary": "s", "tags": ["stochastic optimization", "Code Agent"]},
+            "2": {"summary": "s", "tags": ["Stochastic Optimizations", "graph rewiring"]},
+        }
+        matched, new_tags = arxiv_daily._dedupe_new_tags(matched, ["Graph Rewiring"], ["Code Agent"], logger, "b")
+        assert new_tags == ["Graph Rewiring", "Stochastic Optimization"]
+        assert matched["1"]["tags"] == ["Stochastic Optimization", "Code Agent"]
+        assert matched["2"]["tags"] == ["Stochastic Optimization", "Graph Rewiring"]
+        log = (tmp_path / "test.log").read_text(encoding="utf-8")
+        assert log.count("is not in new_tags") == 1
+        assert "1 tag 'Stochastic Optimization' is not in new_tags" in log
+
     def test_run_phase2_does_not_append_a_variant(self, fake_llm_server, logger, tmp_path, sample_data):
         # The fake model tags every paper "LLM Reasoning", "AI Evaluation" and reports
         # "AI Evaluation" as new; the list already spells it "AI Evaluations".
@@ -2835,6 +2849,87 @@ class TestTagProbation:
         saved = json.loads(tags_path.read_text(encoding="utf-8"))
         assert saved["tags"] == ["LLM Reasoning", "AI Evaluation"]
         assert saved["probation"] == {"AI Evaluation": sample_data["listing_date"]}
+
+    @staticmethod
+    def _undeclared_tag_data(sample_data):
+        papers = [
+            {"id": f"2604.{i:05d}", "title": f"Paper {i}", "abstract": f"Abstract {i}", "comments": ""}
+            for i in range(2)
+        ]
+        return {
+            "field": sample_data["field"],
+            "listing_date": sample_data["listing_date"],
+            "page_type": "new",
+            "sections": [{"name": "New submissions", "papers": papers}],
+        }
+
+    _LONG_SUMMARY = (
+        "这是一篇用于回归测试的研究论文摘要，内容足够长，可以通过质量检查，"
+        "并且不会因为摘要长度阈值导致结果被判为失败。"
+    )
+
+    def test_run_phase2_puts_undeclared_tags_on_probation(
+        self, monkeypatch, logger, tags_file, tmp_path, sample_data
+    ):
+        data = self._undeclared_tag_data(sample_data)
+
+        def fake_call_llm(messages, api_endpoint, api_key, model, logger, batch_num=0, debug_dir=None,
+                          batch_label=None, expected_ids=None):
+            return {
+                "papers": [
+                    {"id": pid, "summary": self._LONG_SUMMARY,
+                     "tags": ["LLM Reasoning", "Stochastic Optimization"], "venue": None}
+                    for pid in expected_ids
+                ],
+                "new_tags": [],
+            }, {}
+
+        monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+        results, failed = arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        assert {tuple(r["tags"]) for r in results.values()} == {("LLM Reasoning", "Stochastic Optimization")}
+        saved = json.loads(tags_file.read_text(encoding="utf-8"))
+        assert saved["tags"][-1] == "Stochastic Optimization"
+        assert saved["probation"] == {"Stochastic Optimization": data["listing_date"]}
+        cached = json.loads((tmp_path / "cache" / data["field"] / "batch_001.json").read_text(encoding="utf-8"))
+        assert "Stochastic Optimization" in cached["new_tags"]
+
+    def test_cache_replay_puts_undeclared_tags_on_probation(
+        self, monkeypatch, logger, tags_file, tmp_path, sample_data
+    ):
+        # A cache written before undeclared tags were caught: the tag is on a paper
+        # but in neither new_tags nor current_tags.
+        data = self._undeclared_tag_data(sample_data)
+        field_cache = tmp_path / "cache" / data["field"]
+        field_cache.mkdir(parents=True)
+        (field_cache / "metadata_hash").write_text(arxiv_daily.compute_metadata_hash(data), encoding="utf-8")
+        papers = data["sections"][0]["papers"]
+        (field_cache / "batch_001.json").write_text(json.dumps({
+            "papers": [
+                {"id": p["id"], "summary": self._LONG_SUMMARY, "tags": ["Robotics", "Machine Learning"], "venue": None}
+                for p in papers
+            ],
+            "new_tags": [],
+            "current_tags": ["LLM Reasoning", "Diffusion Models", "Transfer Learning", "Robotics"],
+        }, ensure_ascii=False), encoding="utf-8")
+
+        def fail_call_llm(*args, **kwargs):
+            raise AssertionError("cached batch must not call the model")
+
+        monkeypatch.setattr(arxiv_daily, "call_llm", fail_call_llm)
+        results, failed = arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        assert {tuple(r["tags"]) for r in results.values()} == {("Robotics", "Machine Learning")}
+        saved = json.loads(tags_file.read_text(encoding="utf-8"))
+        assert saved["probation"] == {"Machine Learning": data["listing_date"]}
 
     def test_review_keeps_used_tags_and_drops_the_rest(self, tmp_path, logger):
         posts, days = tmp_path / "posts", _update_days(30)

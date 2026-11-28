@@ -1440,15 +1440,29 @@ def _dedupe_new_tags(
     logger: logging.Logger | None = None,
     label: str = "",
 ) -> tuple[dict[str, dict], list[str]]:
-    """Map tag spellings of a batch onto the tag list, so variants are not appended to it."""
+    """Map tag spellings of a batch onto the tag list, so variants are not appended to it.
+
+    Returns the tags to append to the list: the new ones in `new_tags`, then any paper
+    tag that is neither listed nor reported there. The model sometimes puts a tag of
+    its own on a paper without listing it in "new_tags" (2026-09-22 "Efficiency",
+    2026-11-25 "Stochastic Optimization"); such a tag still goes on probation instead
+    of reaching the post without ever entering the list.
+    """
     index = build_tag_index(current_tags)
     deduped_new = dedupe_tags(new_tags, index)
+    listed = set(current_tags)
+    added = [tag for tag in deduped_new if tag not in listed]
     for pid, rec in matched.items():
         before = list(rec.get("tags") or [])
         rec["tags"] = dedupe_tags(before, index)
         if logger is not None and rec["tags"] != before:
             logger.info(f"[Phase2] {label}: {pid} tags {before} -> {rec['tags']} (existing spelling)")
-    return matched, [tag for tag in deduped_new if tag not in current_tags]
+        for tag in rec["tags"]:
+            if tag not in listed and tag not in added:
+                added.append(tag)
+                if logger is not None:
+                    logger.warning(f"[Phase2] {label}: {pid} tag {tag!r} is not in new_tags, added as a new tag")
+    return matched, added
 
 
 def _process_batch(
