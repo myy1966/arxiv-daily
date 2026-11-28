@@ -1,7 +1,7 @@
 ---
 title: "tag 语义合并复核"
 date: "2026-11-27"
-status: "PARTIALLY APPLIED"
+status: "APPLIED"
 ---
 
 ## 1. 背景
@@ -47,11 +47,18 @@ status: "PARTIALLY APPLIED"
 - `data/tag_mapping.json`：revert 的条目改回自身映射，retarget 的指向新目标（`reason` 记为 `review`），并在 `review` 字段记录这次执行。
 - 09-10 之后模型自己输出过这些旧名 10 次，都在 09-10 当天的调试记录里，对应论文不在那天的 post 中，没有需要补改的新 post。
 
-**待定的 65 条（212 处使用）保持原样**：历史 post 保留旧名，mapping 仍把模型输出的旧名改成合并后的名字。其中 LLM-as-Judge 只是 LLM-as-a-Judge 的另一种写法，可以考虑标成 `retarget:LLM-as-a-Judge`。
+2026-11-28 第二次执行了剩下的 65 条：keep 13 条、revert 14 条、retarget 38 条，其中 45 条和建议不同，主要是把并进 LLM Agent、LLM Application 的细分方向改到更具体的已有 tag（例如 Agent Communication Protocol → Agent Protocol、LLM Forecasting → Forecasting、LLM Debate → Multi-Agent System）。
+
+- 历史 post：64 个 post 里 157 处 tag 改写，17 行因此少了一个重复 tag；改动 post 的开头汇总已重建。
+- `data/tags.json`：加回 Agent Harness、Agent Skill（revert 且 `readd`），并加入 Model Fingerprinting（LLM Fingerprinting、LLM Provenance 改并到它，历史上共 21 次），都不进试用期。
+- Agent Theory 改成 Agency Theory，只留在那一篇论文上，不进列表。
+- `tag_mapping.json` 的 `review.runs` 记录了两次执行。
+
+117 条全部处理完：两次合计 keep 37 条、revert 27 条、retarget 53 条；mapping 里还剩 98 条改名（含 8 条写法统一）。
 
 **注意**：重新运行 `consolidate_tags.py` 会按它自己的规则重算 `tag_mapping.json`，覆盖这次复核的结果。以后要重跑整理，先把这张表的决定合并进它的规则。
 
-## 4. 执行步骤（剩余条目定下来之后）
+## 4. 执行步骤（以后复核新条目时参照）
 
 1. 按 `decision` 改 `data/tag_mapping.json` 的 `mapping`、`aliases`、`reason` 和计数。
 2. 用新的 mapping 改写历史 post 的 Tags 行，并用 `rebuild_tag_overview` 重建每个改动 post 开头的分段 tag 汇总和「整体趋势」。

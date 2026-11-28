@@ -981,7 +981,10 @@
     "Code Optimization",
     "Code Quality Assessment",
     "Code Search",
-    "Code Review"
+    "Code Review",
+    "Agent Harness",
+    "Agent Skill",
+    "Model Fingerprinting"
   ],
   "probation": {
     "History of Computing": "2026-10-28",
