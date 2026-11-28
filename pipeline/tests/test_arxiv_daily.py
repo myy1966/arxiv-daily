@@ -1,5 +1,6 @@
 """Tests for arxiv_daily.py."""
 import copy
+import datetime
 import json
 import os
 import sys
@@ -2779,10 +2780,35 @@ class TestTagDedupe:
 # TestTagProbation
 # ===========================================================================
 
-def _tag_post(posts_dir, date, tag_lines):
+def _tag_post(posts_dir, day, tag_lines, field="cs.AI"):
     posts_dir.mkdir(parents=True, exist_ok=True)
     body = "".join(f"- **Tags**: {line}\n- **Summary**: s\n" for line in tag_lines)
-    (posts_dir / f"{date}-cs.AI.md").write_text(body, encoding="utf-8")
+    (posts_dir / f"{day}-{field}.md").write_text(body, encoding="utf-8")
+
+
+def _update_days(n, start="2026-10-01"):
+    """n weekday listing dates from start on."""
+    day, out = datetime.date.fromisoformat(start), []
+    while len(out) < n:
+        if day.weekday() < 5:
+            out.append(day.isoformat())
+        day += datetime.timedelta(days=1)
+    return out
+
+
+def _probation_posts(posts, days, uses):
+    """One post per update day; uses maps a day index to (field, [tag lines])."""
+    for i, day in enumerate(days):
+        field, lines = uses.get(i, ("cs.AI", ["Filler"]))
+        _tag_post(posts, day, lines, field)
+        if field != "cs.AI":
+            _tag_post(posts, day, ["Filler"])
+
+
+def _probation_file(tmp_path, tags, probation):
+    path = tmp_path / "tags.json"
+    path.write_text(json.dumps({"tags": tags, "probation": probation}), encoding="utf-8")
+    return path
 
 
 class TestTagProbation:
@@ -2811,32 +2837,52 @@ class TestTagProbation:
         assert saved["probation"] == {"AI Evaluation": sample_data["listing_date"]}
 
     def test_review_keeps_used_tags_and_drops_the_rest(self, tmp_path, logger):
-        posts = tmp_path / "posts"
-        _tag_post(posts, "2026-10-01", ["Kept, X", "Dropped, X"])
-        _tag_post(posts, "2026-10-05", ["kept, Y"])           # another spelling still counts
-        _tag_post(posts, "2026-10-20", ["Kept, Dropped"])
-        _tag_post(posts, "2026-11-05", ["Dropped", "Dropped"])  # after its 30 days
-        path = tmp_path / "tags.json"
-        path.write_text(json.dumps({
-            "tags": ["X", "Kept", "Dropped", "Recent"],
-            "probation": {"Kept": "2026-10-01", "Dropped": "2026-10-01", "Recent": "2026-11-10"},
-        }), encoding="utf-8")
+        posts, days = tmp_path / "posts", _update_days(30)
+        _probation_posts(posts, days, {
+            0: ("cs.AI", ["Kept, X", "Dropped, X"]),
+            3: ("cs.AI", ["kept, Y"]),                 # another spelling still counts
+            15: ("cs.AI", ["Kept, Dropped"]),
+            25: ("cs.AI", ["Dropped", "Dropped"]),    # after its 21 update days
+        })
+        path = _probation_file(
+            tmp_path, ["X", "Kept", "Dropped", "Recent"],
+            {"Kept": days[0], "Dropped": days[0], "Recent": days[20]},
+        )
 
-        kept, dropped = arxiv_daily.review_tag_probation(path, posts, "2026-11-27", logger)
+        kept, dropped = arxiv_daily.review_tag_probation(path, posts, "2026-12-31", logger)
 
         assert (kept, dropped) == (["Kept"], ["Dropped"])
         saved = json.loads(path.read_text(encoding="utf-8"))
         assert saved["tags"] == ["X", "Kept", "Recent"]
-        assert saved["probation"] == {"Recent": "2026-11-10"}
+        assert saved["probation"] == {"Recent": days[20]}
 
-    def test_probation_ends_on_its_thirtieth_day(self, tmp_path, logger):
+    def test_probation_counts_update_days_not_calendar_days(self, tmp_path, logger):
+        # A long break with no listings does not use up the probation.
         posts = tmp_path / "posts"
-        _tag_post(posts, "2026-10-28", ["New"])
-        path = tmp_path / "tags.json"
-        path.write_text(json.dumps({"tags": ["New"], "probation": {"New": "2026-10-28"}}), encoding="utf-8")
+        days = _update_days(10) + _update_days(12, start="2026-12-01")
+        _probation_posts(posts, days, {0: ("cs.AI", ["New"])})
+        path = _probation_file(tmp_path, ["New"], {"New": days[0]})
 
-        assert arxiv_daily.review_tag_probation(path, posts, "2026-11-26", logger) == ([], [])
-        assert arxiv_daily.review_tag_probation(path, posts, "2026-11-27", logger) == ([], ["New"])
+        assert arxiv_daily.review_tag_probation(path, posts, days[20], logger) == ([], [])
+        assert arxiv_daily.review_tag_probation(path, posts, days[21], logger) == ([], ["New"])
+
+    def test_tag_used_in_cs_ar_gets_a_longer_window(self, tmp_path, logger):
+        posts, days = tmp_path / "posts", _update_days(43)
+        _probation_posts(posts, days, {
+            0: ("cs.AR", ["Chip", "Rare"]),
+            1: ("cs.AI", ["AI Only", "AI Only"]),
+            30: ("cs.AR", ["Chip"]),
+        })
+        path = _probation_file(
+            tmp_path, ["Chip", "Rare", "AI Only"], {"Chip": days[0], "Rare": days[0], "AI Only": days[0]},
+        )
+
+        # After 21 update days: AI Only (2 uses, none in cs.AR) leaves; the others wait.
+        assert arxiv_daily.review_tag_probation(path, posts, days[21], logger) == ([], ["AI Only"])
+        assert arxiv_daily.review_tag_probation(path, posts, days[41], logger) == ([], [])
+        # After 42: Chip has 2 cs.AR uses and stays; Rare has 1 and leaves.
+        assert arxiv_daily.review_tag_probation(path, posts, days[42], logger) == (["Chip"], ["Rare"])
+        assert json.loads(path.read_text(encoding="utf-8"))["tags"] == ["Chip"]
 
     def test_review_without_settled_tags_leaves_the_file_alone(self, tmp_path, logger):
         path = tmp_path / "tags.json"

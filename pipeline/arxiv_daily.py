@@ -94,10 +94,15 @@ RETRY_BATCH_SIZE = BATCH_SIZE // 2
 MAX_RETRIES = 3
 RETRY_DELAYS = [2, 4, 8]
 MIN_SUMMARY_LEN = 30
-# A tag the model creates joins the prompt's tag list on probation and stays only if
-# posts use it at least TAG_PROBATION_MIN_USES times in its first TAG_PROBATION_DAYS.
-TAG_PROBATION_DAYS = 30
+# A tag the model creates joins the prompt's tag list on probation, counted in update
+# days (listing dates with a post): it stays if papers use it TAG_PROBATION_MIN_USES
+# times in its first TAG_PROBATION_DAYS. cs.AR lists about 1/25 of cs.AI's papers, so a
+# tag that falls short but has a cs.AR use gets TAG_PROBATION_CS_AR_DAYS and stays with
+# TAG_PROBATION_MIN_USES uses in all or TAG_PROBATION_CS_AR_MIN_USES in cs.AR.
+TAG_PROBATION_DAYS = 21
 TAG_PROBATION_MIN_USES = 3
+TAG_PROBATION_CS_AR_DAYS = 42
+TAG_PROBATION_CS_AR_MIN_USES = 2
 # Content check: the LLM sometimes writes a batch neighbour's summary under a
 # paper's id. A summary fails when none of its rare English terms (appearing in
 # at most CONTENT_RARE_MAX_DF abstracts of the listing) are in its own abstract,
@@ -1605,48 +1610,69 @@ def save_tags(tags_path: Path, current_tags: list, added=(), added_on: str | Non
     _atomic_write_json(tags_path, tags_out)
 
 
-def _post_tag_uses(posts_dir: Path, start: str, end: str) -> Counter:
-    """Papers per tag (by dedupe key) in the posts listed on start <= date < end."""
-    uses: Counter = Counter()
+def _post_tag_uses(posts_dir: Path, dates: set[str]) -> dict[str, Counter]:
+    """Papers per tag (by dedupe key) and field in the posts listed on `dates`."""
+    uses: dict[str, Counter] = defaultdict(Counter)
     for md_path in posts_dir.glob("*.md"):
         m = _POST_NAME_RE.match(md_path.name)
-        if not m or not (start <= m.group(1) < end):
+        if not m or m.group(1) not in dates:
             continue
         for line in re.findall(r"^- \*\*Tags\*\*: (.+)$", md_path.read_text(encoding="utf-8"), re.MULTILINE):
-            uses.update({tag_dedupe_key(t) for t in line.split(",") if t.strip()})
+            uses[m.group(2)].update({tag_dedupe_key(t) for t in line.split(",") if t.strip()})
     return uses
 
 
 def review_tag_probation(
     tags_path: Path, posts_dir: Path, today: str, logger: logging.Logger,
 ) -> tuple[list[str], list[str]]:
-    """Settle the probation of tags added TAG_PROBATION_DAYS or more before `today`.
+    """Settle the probation of tags whose window of update days has passed by `today`.
 
-    A tag used by at least TAG_PROBATION_MIN_USES papers in its probation window stays
-    in the list; any other leaves it (posts keep it). Returns (kept, dropped).
+    Update days are the listing dates of the posts in `posts_dir`, from the tag's start
+    date on and before `today`. After TAG_PROBATION_DAYS of them a tag with
+    TAG_PROBATION_MIN_USES uses stays; one without a cs.AR use leaves; one with a cs.AR
+    use waits for TAG_PROBATION_CS_AR_DAYS and then stays with TAG_PROBATION_MIN_USES
+    uses in all or TAG_PROBATION_CS_AR_MIN_USES in cs.AR. Leaving only removes the tag
+    from the list; posts keep it. Returns (kept, dropped).
     """
     if not tags_path.exists():
         return [], []
     with open(tags_path, encoding="utf-8") as f:
         payload = json.load(f)
     probation = payload.get("probation") or {}
-    today_date = date.fromisoformat(today)
+    update_days = sorted({
+        m.group(1) for m in (_POST_NAME_RE.match(p.name) for p in posts_dir.glob("*.md"))
+        if m and m.group(1) < today
+    })
     kept: list[str] = []
     dropped: list[str] = []
-    uses_by_window: dict[tuple[str, str], Counter] = {}
+    uses_by_window: dict[tuple[str, int], dict[str, Counter]] = {}
+
+    def window_uses(start: str, length: int, key: str) -> tuple[int, int, str]:
+        days = [d for d in update_days if d >= start][:length]
+        if (start, length) not in uses_by_window:
+            uses_by_window[(start, length)] = _post_tag_uses(posts_dir, set(days))
+        by_field = uses_by_window[(start, length)]
+        return sum(c[key] for c in by_field.values()), by_field.get("cs.AR", Counter())[key], days[-1]
+
     for tag, start in probation.items():
-        try:
-            end = (date.fromisoformat(start) + timedelta(days=TAG_PROBATION_DAYS)).isoformat()
-        except (TypeError, ValueError):
+        if not isinstance(start, str) or not _DATE_DIR_RE.match(start):
             continue
-        if end > today_date.isoformat():
+        passed = sum(1 for d in update_days if d >= start)
+        if passed < TAG_PROBATION_DAYS:
             continue
-        window = (start, end)
-        if window not in uses_by_window:
-            uses_by_window[window] = _post_tag_uses(posts_dir, start, end)
-        uses = uses_by_window[window][tag_dedupe_key(tag)]
-        (kept if uses >= TAG_PROBATION_MIN_USES else dropped).append(tag)
-        logger.info(f"[Tags] probation of {tag!r} ({start} to {end}): {uses} paper(s), {'kept' if uses >= TAG_PROBATION_MIN_USES else 'dropped'}")
+        key = tag_dedupe_key(tag)
+        total, cs_ar, last = window_uses(start, TAG_PROBATION_DAYS, key)
+        if total >= TAG_PROBATION_MIN_USES:
+            verdict = "kept"
+        elif not cs_ar:
+            verdict = "dropped"
+        elif passed < TAG_PROBATION_CS_AR_DAYS:
+            continue
+        else:
+            total, cs_ar, last = window_uses(start, TAG_PROBATION_CS_AR_DAYS, key)
+            verdict = "kept" if total >= TAG_PROBATION_MIN_USES or cs_ar >= TAG_PROBATION_CS_AR_MIN_USES else "dropped"
+        (kept if verdict == "kept" else dropped).append(tag)
+        logger.info(f"[Tags] probation of {tag!r} ({start} to {last}): {total} paper(s), {cs_ar} in cs.AR, {verdict}")
     if not kept and not dropped:
         return [], []
     settled = set(kept) | set(dropped)
