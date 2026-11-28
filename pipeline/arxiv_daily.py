@@ -1503,16 +1503,16 @@ def _process_batch(
         new_tags = result.get("new_tags", [])
         matched, new_tags = _apply_tag_mapping(matched, new_tags, tag_mapping or {})
         matched, new_tags = _dedupe_new_tags(matched, new_tags, current_tags, logger, blabel)
-        for tag in new_tags:
-            if tag not in current_tags:
-                current_tags.append(tag)
 
         elapsed = time.monotonic() - t0
         usage_str = _format_usage(usage)
         if diagnostics.total_failed > 0:
+            # The batch's results are dropped and its papers retried, so its new tags
+            # stay off the list (and out of the retry's prompt).
             failure_summary = _format_match_failures(diagnostics)
             logger.error(
                 f"[Phase2] {blabel}: rejecting whole batch ({failure_summary})"
+                + (f", new tags not added: {new_tags}" if new_tags else "")
             )
             print(
                 f"[{batch_num}/{total}] {blabel} FAILED ({failure_summary}) ({elapsed:.1f}s{usage_str}), see log",
@@ -1522,9 +1522,19 @@ def _process_batch(
                 {},
                 list(batch),
                 True,
-                new_tags=list(new_tags),
                 current_tags_snapshot=list(current_tags),
             )
+
+        # A tag reported in new_tags but put on no paper would enter the list unused
+        # (2026-10-14 "Connectome Generation"); it gets created again once a paper needs it.
+        used = {tag for rec in matched.values() for tag in rec.get("tags") or []}
+        unused = [tag for tag in new_tags if tag not in used]
+        if unused:
+            logger.warning(f"[Phase2] {blabel}: new tags on no paper, not added: {unused}")
+            new_tags = [tag for tag in new_tags if tag in used]
+        for tag in new_tags:
+            if tag not in current_tags:
+                current_tags.append(tag)
 
         if save_cache and cache_allowed and matched:
             _write_batch_cache(field_cache, batch_num, matched, new_tags, current_tags)

@@ -2898,6 +2898,77 @@ class TestTagProbation:
         cached = json.loads((tmp_path / "cache" / data["field"] / "batch_001.json").read_text(encoding="utf-8"))
         assert "Stochastic Optimization" in cached["new_tags"]
 
+    def test_rejected_batch_does_not_add_its_new_tags(
+        self, monkeypatch, logger, tags_file, tmp_path, sample_data
+    ):
+        # The first answer leaves out a paper, so the whole batch is rejected and
+        # retried; the retry does not use the tag the rejected answer created.
+        data = self._undeclared_tag_data(sample_data)
+        prompts = []
+
+        def fake_build_prompt(batch, current_tags):
+            prompts.append(list(current_tags))
+            return [{"role": "user", "content": "fake prompt"}]
+
+        def fake_call_llm(messages, api_endpoint, api_key, model, logger, batch_num=0, debug_dir=None,
+                          batch_label=None, expected_ids=None):
+            if len(prompts) == 1:
+                return {
+                    "papers": [{"id": expected_ids[0], "summary": self._LONG_SUMMARY,
+                                "tags": ["LLM Reasoning", "Rejected Tag"], "venue": None}],
+                    "new_tags": ["Rejected Tag"],
+                }, {}
+            return {
+                "papers": [{"id": pid, "summary": self._LONG_SUMMARY, "tags": ["LLM Reasoning"], "venue": None}
+                           for pid in expected_ids],
+                "new_tags": [],
+            }, {}
+
+        monkeypatch.setattr(arxiv_daily, "build_prompt", fake_build_prompt)
+        monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+        results, failed = arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        assert len(prompts) == 2
+        assert {tuple(r["tags"]) for r in results.values()} == {("LLM Reasoning",)}
+        assert "Rejected Tag" not in prompts[1]
+        saved = json.loads(tags_file.read_text(encoding="utf-8"))
+        assert "Rejected Tag" not in saved["tags"]
+        assert "probation" not in saved
+        assert "new tags not added: ['Rejected Tag']" in (tmp_path / "test.log").read_text(encoding="utf-8")
+
+    def test_new_tags_on_no_paper_are_not_added(
+        self, monkeypatch, logger, tags_file, tmp_path, sample_data
+    ):
+        data = self._undeclared_tag_data(sample_data)
+
+        def fake_call_llm(messages, api_endpoint, api_key, model, logger, batch_num=0, debug_dir=None,
+                          batch_label=None, expected_ids=None):
+            return {
+                "papers": [{"id": pid, "summary": self._LONG_SUMMARY, "tags": ["LLM Reasoning", "used tag"],
+                            "venue": None} for pid in expected_ids],
+                "new_tags": ["Unused Tag", "Used Tag"],
+            }, {}
+
+        monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+        _, failed = arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        saved = json.loads(tags_file.read_text(encoding="utf-8"))
+        assert saved["tags"][-1] == "Used Tag"
+        assert "Unused Tag" not in saved["tags"]
+        assert saved["probation"] == {"Used Tag": data["listing_date"]}
+        cached = json.loads((tmp_path / "cache" / data["field"] / "batch_001.json").read_text(encoding="utf-8"))
+        assert cached["new_tags"] == ["Used Tag"]
+        assert "Unused Tag" not in cached["current_tags"]
+        assert "new tags on no paper, not added: ['Unused Tag']" in (tmp_path / "test.log").read_text(encoding="utf-8")
+
     def test_cache_replay_puts_undeclared_tags_on_probation(
         self, monkeypatch, logger, tags_file, tmp_path, sample_data
     ):
