@@ -8,8 +8,8 @@
     "union_count": 4209,
     "post_assignments": 125096
   },
-  "canonical_count": 703,
-  "alias_count": 98,
+  "canonical_count": 702,
+  "alias_count": 99,
   "identity_count": 3408,
   "canonical": [
     "LLM Agent",
@@ -581,7 +581,6 @@
     "Sampling",
     "LLM Routing",
     "Reservoir Computing",
-    "Confidence Calibration",
     "AI Audit",
     "Power Management",
     "Intent Recognition",
@@ -814,7 +813,8 @@
     "LLM-as-a-judge": "LLM-as-a-Judge",
     "Multi-hop Reasoning": "Multi-Hop Reasoning",
     "LLM Context Management": "Context Management",
-    "Processing-In-Memory": "Processing-in-Memory"
+    "Processing-In-Memory": "Processing-in-Memory",
+    "Confidence Calibration": "Model Calibration"
   },
   "mapping": {
     "LLM Reasoning": "LLM Reasoning",
@@ -2284,7 +2284,7 @@
     "Neuroimaging Analysis": "Neuroimaging Analysis",
     "Data Curation": "Data Curation",
     "Zero Trust": "Zero Trust",
-    "Confidence Calibration": "Confidence Calibration",
+    "Confidence Calibration": "Model Calibration",
     "Tree-structured Parzen Estimator": "Tree-structured Parzen Estimator",
     "Decision-Focused Learning": "Decision-Focused Learning",
     "Score Function": "Score Function",
@@ -11943,7 +11943,8 @@
     "Neural Network Accelerator": "identity",
     "MoE": "identity",
     "Synchronization": "identity",
-    "Memory System": "identity"
+    "Memory System": "identity",
+    "Confidence Calibration": "review"
   },
   "notes": "mapping[old] = new. Identity entries are omitted from aliases; rewrite of historical posts should use mapping and only change `- **Tags**:` lines (section headers are left unchanged).",
   "review": {
@@ -11968,6 +11969,16 @@
         "also_listed": [
           "Model Fingerprinting"
         ]
+      },
+      {
+        "applied_at": "2026-11-28T22:14:05.814710+08:00",
+        "counts": {
+          "retarget": 1
+        },
+        "source": "pipeline/docs/todos/2026-11-28-tag-prune-review.tsv",
+        "retargets": {
+          "Confidence Calibration": "Model Calibration"
+        }
       }
     ]
   }

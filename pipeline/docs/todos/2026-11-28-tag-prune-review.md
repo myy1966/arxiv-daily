@@ -1,7 +1,7 @@
 ---
 title: "tag 列表清理复核"
 date: "2026-11-28"
-status: "WAITING FOR DECISIONS"
+status: "APPLIED"
 ---
 
 ## 1. 背景
@@ -37,13 +37,23 @@ status: "WAITING FOR DECISIONS"
 | `latest_paper` | 最近一篇用到它的论文 |
 | `suggestion` | 都是 `remove` |
 | `decision` | 填 `remove` 或 `keep`；**留空表示待定，执行时跳过** |
+| `notes` | 复核时写的理由，`remove` 的行写了模型可以改用的 tag |
 
 值得留意的两类：
 
 - `similar_in_list` 为空的 37 个：列表里没有相近的 tag，移出后这个方向在新论文上可能只剩更宽泛的 tag。
 - 09-10 之前用过 20 次以上的 36 个：曾经常用，现在模型多半已经改用别的 tag（比如 Personalized Federated Learning → Federated Learning）。
 
-## 4. 执行（决定填好之后）
+## 4. 执行记录
+
+2026-11-28 按复核结果执行：移出 122 个，保留 16 个（例如 GAN、Answer Set Programming、Fuzzing、Entity Resolution、Virtual Try-On，理由见 `notes`）。
+
+- `data/tags.json`：982 → 860 个 tag，其余 tag 顺序不变，试用期记录不受影响。prompt 里的 tag 列表短了 13%（18,948 → 16,495 字符）。
+- 每个移出 tag 的 `notes` 里至少有一个替代 tag 仍在列表中。
+- 按 Confidence Calibration 一行的备注，`tag_mapping.json` 把它改并到 Model Calibration（`reason` 为 `review`，记在 `review.runs`），历史 post 里 24 个 post 的 30 处改写，开头汇总已重建。
+- 验证：改动 post 的 `validate_md` 结果与改写前一致（35 条警告，0 错误）。
+
+## 5. 执行步骤（以后清理时参照）
 
 1. 从 `data/tags.json` 的 `tags` 里删掉 `decision` 为 `remove` 的 tag。被删的 tag 若有试用期记录也一起删（这次的清单里没有）。
 2. 删除的位置分散在列表中间，下一次运行第一个 batch 的 prompt 缓存命中会变低，之后恢复。
