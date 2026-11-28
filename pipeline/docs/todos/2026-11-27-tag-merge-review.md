@@ -1,7 +1,7 @@
 ---
 title: "tag 语义合并复核"
 date: "2026-11-27"
-status: "WAITING FOR DECISIONS"
+status: "PARTIALLY APPLIED"
 ---
 
 ## 1. 背景
@@ -26,7 +26,7 @@ status: "WAITING FOR DECISIONS"
 | `suggestion` | 我的建议，见下 |
 | `readd` | 建议撤销且历史用了 10 次以上的，是否加回 prompt 词表 |
 | `note` | 建议的理由 |
-| `decision` | **请填写**，留空表示采纳 `suggestion` |
+| `decision` | 复核结论；**留空表示待定，执行时跳过** |
 
 `suggestion` / `decision` 的取值：
 
@@ -38,7 +38,20 @@ status: "WAITING FOR DECISIONS"
 
 判断依据：合并后的名字仍然准确描述原论文就 keep；名字不对，或明显比原名宽泛很多，就 revert；词表里已有更合适的 tag 就 retarget。只用了 1–2 次的细分名，除非合并明显错了，一律建议 keep。
 
-## 3. 执行（决定填好之后）
+## 3. 执行记录
+
+2026-11-28 执行了已填 `decision` 的 52 条：keep 24 条、revert 13 条、retarget 15 条。复核时有 9 条改动了建议，例如 LLM Calibration → Model Calibration、LLM Pruning → Pruning、LLM Persona → Persona、Agent Trust → Agent Safety、Code Deobfuscation → Reverse Engineering，Code Optimization 改为 revert 并加回列表。
+
+- 历史 post：81 个 post 里 302 处 tag 改成 keep / retarget 的目标，35 行因此少了一个重复 tag；每个改动 post 的开头汇总已重建。revert 的旧名留在原处（364 处）。
+- `data/tags.json`：加回 7 个 tag，不进试用期：LLM-as-a-Judge、Neural Architecture Search、Code Understanding、Code Optimization、Code Quality Assessment、Code Search、Code Review。
+- `data/tag_mapping.json`：revert 的条目改回自身映射，retarget 的指向新目标（`reason` 记为 `review`），并在 `review` 字段记录这次执行。
+- 09-10 之后模型自己输出过这些旧名 10 次，都在 09-10 当天的调试记录里，对应论文不在那天的 post 中，没有需要补改的新 post。
+
+**待定的 65 条（212 处使用）保持原样**：历史 post 保留旧名，mapping 仍把模型输出的旧名改成合并后的名字。其中 LLM-as-Judge 只是 LLM-as-a-Judge 的另一种写法，可以考虑标成 `retarget:LLM-as-a-Judge`。
+
+**注意**：重新运行 `consolidate_tags.py` 会按它自己的规则重算 `tag_mapping.json`，覆盖这次复核的结果。以后要重跑整理，先把这张表的决定合并进它的规则。
+
+## 4. 执行步骤（剩余条目定下来之后）
 
 1. 按 `decision` 改 `data/tag_mapping.json` 的 `mapping`、`aliases`、`reason` 和计数。
 2. 用新的 mapping 改写历史 post 的 Tags 行，并用 `rebuild_tag_overview` 重建每个改动 post 开头的分段 tag 汇总和「整体趋势」。

@@ -974,7 +974,14 @@
     "Differentiable Physics",
     "Bilevel Optimization",
     "Numerical Reasoning",
-    "Submodular Optimization"
+    "Submodular Optimization",
+    "LLM-as-a-Judge",
+    "Neural Architecture Search",
+    "Code Understanding",
+    "Code Optimization",
+    "Code Quality Assessment",
+    "Code Search",
+    "Code Review"
   ],
   "probation": {
     "History of Computing": "2026-10-28",
