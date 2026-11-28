@@ -1,41 +1,138 @@
 ---
-title: "09-10 之前 post 的 tag 清理"
+title: "post 里列表外 tag 的清理"
 date: "2026-11-28"
 status: "BACKLOG"
 ---
 
 ## 1. 背景
 
-2026-09-10 的 tag 整理把 prompt 的 tag 列表从 3,903 个缩到 693 个。之后的 post 用的基本都是列表里的 tag，但 09-10 之前的 post 还留着大量细分 tag。2026-11-27 ~ 28 的清理只统一了写法、处理了 117 条语义合并，没有动这些"列表外"的 tag。
+2026-09-10 的 tag 整理把 prompt 的 tag 列表从 3,903 个缩到 693 个。之后的 post 用的基本都是列表里的 tag，但 09-10 之前的 post 还留着大量细分 tag。2026-11-27 ~ 28 的清理只统一了写法、处理了 117 条语义合并，没有动这些"列表外"的 tag，即出现在 post 的 `- **Tags**:` 行里、但不在 `data/tags.json` 里的名字（按 `tag_dedupe_key` 比较）。
 
-以后给网站加 tag 筛选时，这些旧 tag 会让筛选列表变长，跨日期按 tag 找论文也不完整，所以记在这里，等筛选的形式定下来再做。
+2026-11-28 决定做全站 tag 页（点一个 tag 看所有日期的论文），并且彻底清理列表外的 tag：不只是 09-10 之前的，也包括之后的和以后试用期淘汰的。
 
 ## 2. 现状（2026-11-28，tag 列表 860 个）
 
 | | 论文 | 不同 tag | 不在列表里的 tag | 占全部使用 | 带列表外 tag 的论文 | 只有列表外 tag 的论文 |
 |---|---:|---:|---:|---:|---:|---:|
 | 09-10 之前 | 44,634 | 4,025 | 3,236 | 10%（12,679 / 124,767） | 25%（11,030） | 1%（371） |
-| 09-10 之后 | 27,157 | 974 | 124 | 1%（281 / 54,353） | 1% | 0% |
+| 09-10 之后 | 27,157 | 974 | 124 | 1%（281 / 54,353） | 1% | 6 篇 |
 
-09-10 之前的 3,236 个列表外 tag，按使用次数分：1 次 1,388 个，2–4 次 995 个，5–19 次 818 个，20 次以上 35 个。用得最多的：Computer Vision（104）、Image Synthesis（55）、Social Network Analysis（51）、Jailbreak Detection（50）、Deep Learning（40）、Variational Inference（39）、Temporal Learning（37）。
+两个时期合计 3,288 个列表外的名字（72 个两边都有），12,960 次使用。
 
-要点：只有 1% 的旧论文完全没有列表内的 tag。大多数旧论文的两个 tag 里至少有一个在列表里，列表外的通常是第二个、更细的那个。
+09-10 之前的 3,236 个按使用次数分：
 
-## 3. 三种做法
+| 使用次数 | tag 数 | 占列表外使用 |
+|---|---:|---:|
+| 20 次以上 | 35 | 8% |
+| 5–19 次 | 818 | 60% |
+| 2–4 次 | 995 | 21% |
+| 1 次 | 1,388 | 11% |
 
-1. **按 tag 名映射（倾向这个）**：对每个列表外的 tag，让模型从现在的列表里选一个最接近的，没有合适的就保持原样。输入是 tag 名和 1–2 篇例子论文的标题，每次调用处理几十个名字，约一百次调用。用过 5 次以上的 853 个出复核表（格式同 `2026-11-27-tag-merge-review.tsv`），其余采用模型的选择。确定后写进 `data/tag_mapping.json` 并改写历史 post。
-2. **用现在的 prompt 重新打 tag**：只对 11,030 篇带列表外 tag 的论文，只改 tag，不改摘要。结果最接近现在的标准，但要另写一个只输出 tag 的 prompt，约 1,400 次 LLM 调用；列表内的那个 tag 也可能被换掉。
-3. **只在界面处理**：筛选只显示列表内的 tag，post 不改，没有成本。因为 99% 的旧论文都有列表内的 tag，按列表 tag 筛选基本不会漏，缺的只是更细的那层。
+用得最多的：Computer Vision（104）、Image Synthesis（55）、Social Network Analysis（51）、Jailbreak Detection（50）、Deep Learning（40）、Variational Inference（39）、Temporal Learning（37）。
 
-**先定筛选的形式**：
+要点：
 
-- 只在单个 post 内筛选：旧 tag 只是让那一天的 tag 列表长一些，做法 3 基本够用。
-- 全站 tag 页（点一个 tag 看所有日期的论文）：跨时期的一致性很重要，做法 1 的价值大得多。
+- 旧论文大多有 3 个 tag（34,641 篇），2 个的 9,009 篇。列表外的通常是更细的那个，同一篇论文的其他 tag 多半在列表里。
+- 只有列表外 tag 的 371 篇旧论文里，279 篇至少有一个用过 5 次以上的列表外 tag，92 篇只有长尾 tag（如 Sheaf Cohomology、Online Fair Division、ML Competition）。
+- 09-10 之后的 124 个：115 个是 11-28 剪枝删掉的；9 个各用过 1 次，是模型打在论文上却没写进 `new_tags` 的（如 2026-10-26 的 Machine Learning），已在 5dd459d 修复。67858ae 又修了被拒绝批次的新 tag、声明了却没打在论文上的新 tag 进列表的问题。所以以后列表外 tag 只有两个来源：试用期没通过的和手动删掉的。
+- 有 138 个名字之前已经有过决定：121 个是 11-28 剪枝从列表删掉的（1,371 次使用，`2026-11-28-tag-prune-review.tsv` 的 notes 里写了替代 tag）；17 个是 11-27 合并复核里 revert 的（68 次使用，当时决定历史 post 保留原名）。
+- `data/tag_mapping.json` 的 `mapping` 有 4,209 条，真正改名的只有 99 条：3,408 条 identity 和 702 条 canonical 都指向自己；8 条写法统一里 7 条已由 `tag_dedupe_key` 覆盖（如 CyberSecurity → Cybersecurity），只有 BIM → Building Information Modeling 不是；91 条语义合并。09-10 以来 53 个更新日里，模型只输出过其中 90 条的旧名 9 次（从 debug 记录还原，另一条 Confidence Calibration 11-28 才并入）。
 
-## 4. 执行时的注意事项
+## 3. 决定（2026-11-28）
+
+- **全站 tag 页，论文级**：每个 tag 一页，列出所有日期带这个 tag 的论文，只收 `data/tags.json` 里的 tag。Chirpy 和 jekyll-archives 自带的 `/tags/:name/` 是 post 级的，而一个 cs.AI post 有三四百个不同的 tag，常见 tag 的页面会列出几乎所有日期，所以不用它。tag 页本身的实现另外做。
+- **3,288 个名字都复核**，长尾也不例外。只隐藏长尾的话，92 篇旧论文不会出现在任何 tag 页上，3,764 篇带长尾 tag 的论文少一个入口。
+- **不整批重新打 tag**：它会连列表里的 tag 一起换掉。只对清理完仍没有列表内 tag 的论文重新打 tag（第 5 节第 5 步）。
+- **三轮复核，每轮用不同的工具**：pipeline 的模型给建议；前期复核由你用另一个 agent 工具来做；最后由你决定。写脚本、跑第 1 轮、合并结果和执行改写的那个 agent 工具不参与复核，也不用它的子 agent 复核，免得同一个工具自产自审，留下同样的盲区。
+- **改写历史和运行时的 mapping 分开**：`map` 只改写历史，只有同义词（`alias`）写进 `mapping`。09-10 之后模型重新造出了 163 个当时被排除在列表外的旧名字（865 次使用），其中 120 个（771 次）已经回到列表，如 Steganography、Homomorphic Encryption、Quantum Chemistry、Voice Agent。把这些名字写进 `mapping` 会悄悄挡住这类回归。
+- **通过试用期的 tag 做重复检查**（第 7 节）。
+- **mapping 先保留**，只留同义词；按运行情况再决定是否整个删掉（第 8 节）。
+- **tag 数据按读写方分成 4 个文件**（第 4 节末）。每天的运行不写 `tag_mapping.json`；试用期结果和 mapping 命中明确记进仓库，不靠本机日志和 debug 记录。
+
+## 4. 每个名字的决定
+
+| 取值 | post | `tag_mapping.json` | `tags.json` |
+|---|---|---|---|
+| `map:<tag>` | 改成 `<tag>` | 不写 | 不变 |
+| `alias:<tag>` | 改成 `<tag>` | 加一条 `old → <tag>` | 不变 |
+| `add` | 不变 | 不写 | 加入，进入试用期 |
+| `drop` | 从这篇论文删掉 | 不写 | 不变 |
+| `keep` | 不变，没有 tag 页 | 不写 | 不变 |
+
+- `map`：细分方向并到列表里相近或更大的 tag。按 tag 名映射，同一个名字在所有论文里改成同一个目标，目标必须在 `data/tags.json` 里。模型以后再造出这个名字，照常进试用期；它回到列表时，第 7 节的恢复检查会建议把改写过的论文改回来。
+- `alias`：只用于同义词和缩写，如 BIM → Building Information Modeling、Confidence Calibration → Model Calibration。这种名字再造出来只会和列表里的 tag 重复，所以日常运行时直接改成目标。
+- `add`：列表里确实缺这个方向，例如用得多、又没有合适的列表 tag 可以并过去。
+- `drop`：名字太宽泛或没有信息量，硬并到一个具体 tag 会不对（如 Computer Vision、Deep Learning），而论文的其他 tag 已经覆盖了。只在论文还剩列表内 tag 时生效；否则这篇论文进第 5 节第 5 步重新打 tag。不写进 `mapping`：写成空字符串会让日常运行时把模型输出的同名 tag 静默删掉。
+- `keep`：尽量少用，完成时单独列出数量。
+
+### 数据文件
+
+清理后 `data/` 下和 tag 相关的文件是 4 个，每个只管一件事：
+
+| 文件 | 作用 | 谁写 | 谁读 |
+|---|---|---|---|
+| `tags.json` | tag 列表、试用期 | 每天的运行、复核 | 每天的运行 |
+| `tag_mapping.json` | 同义词 → 列表里的 tag | 复核 | 每天的运行 |
+| `tag_decisions.json` | 列表外名字的决定、复核批次 | 复核 | 复核脚本 |
+| `tag_log.jsonl` | 改写、试用期结果、mapping 命中 | 复核、每天的运行 | 复核脚本 |
+
+- `tags.json`：不变。
+- `tag_mapping.json`：只有 `mapping`，放决定为 `alias` 的名字和 BIM，几十条。执行复核时由 `tag_decisions.json` 里的 `alias` 决定生成，脚本检查两边一致。每天的运行只读它、不写它，它的每次修改都对应一次复核。原来的 `canonical`、`aliases`、`identity`、`reason` 删掉，`review` 移到 `tag_decisions.json`。
+- `tag_decisions.json`：每个列表外名字的决定、日期和来源表格，以及每次复核的记录（原来的 `review.runs`）。定期复核据此跳过已经决定的名字，模型和复核 agent 也拿它作参考。
+- `tag_log.jsonl`：只追加，每行一条，用 `event` 区分：
+  - `rewrite`：执行复核时每处改写一行，记 post、论文 id、旧 tag、新 tag、批次。恢复历史要靠它：只看名字，分不出目标 tag 下哪些论文原来是旧名。
+  - `probation`：`review_tag_probation` 每结束一个 tag 记一行：tag、开始日期、窗口最后一个更新日、窗口长度、使用次数、cs.AR 次数、结果、判定日期。现在结果只写进本机日志，`tags.json` 里的试用期记录一结束就删掉，通过的 tag 在仓库里查不到。结果取决于当时的规则（已经改过两次），以后按新规则重算不一定一样；调整试用期参数也要看这些记录。
+  - `mapped`：`mapping` 改写模型输出时记一行：日期、领域、论文 id、原名、目标。只在模型新输出时记，缓存回放和摘要复用不记，免得重跑时重复。改写前的原名只在模型的原始输出里有，post 里已经是目标，所以要明确记下来，不靠 debug 记录：它在缓存目录里，格式是流式响应的分片，混着重试和重跑，也没有保留的约定。
+
+  `daily.py` 把 `tag_log.jsonl` 加进每天提交的文件；提交信息在已有的 `New tags`、`Tags dropped after probation` 之外，再加 `Tags kept after probation`、`Tags mapped` 两行。
+- `tags_full.json`（09-10 整理前的 3,903 个 tag）：每天的运行不用它。清理完成后删除，`consolidate_tags.py` 和它的测试一起退役，这一步可以晚点再定。
+
+## 5. 一次性清理的流程
+
+1. **模型建议**：脚本收集所有还没有决定的列表外 tag，每个名字附上使用次数、cs.AI / cs.AR 次数、最近使用日期、2–3 篇例子论文（标题和这篇论文的其他 tag）。用 pipeline 的模型（`call_llm`，`ARXIV_UPDATE_MODEL`）每次处理几十个名字，prompt 带完整的 tag 列表，输出决定和理由，共约 100 次调用。剪枝删掉的 121 个附上当时 notes 里的替代 tag，revert 的 17 个附上当时的决定。
+2. **另一个 agent 工具做前期复核**：脚本为每批导出一张给复核 agent 的表 `YYYY-MM-DD-offlist-tag-review-NN.agent.tsv`，只有第 1 步的输入，不含第 1 轮的结果；最后两列 `agent_decision`、`agent_reason` 留空。你用另一个 agent 工具，按复核说明 `pipeline/docs/tag-review-guide.md` 填这两列。说明里写清楚：
+   - 决定的取值和用法（第 4 节）；
+   - 先读之前两张复核表（`2026-11-27-tag-merge-review.tsv`、`2026-11-28-tag-prune-review.tsv`）的决定和 notes，按你的习惯判断：列表里有更具体的 tag 就不并到大类；合并后的名字不能准确描述论文就不并；cs.AR 的 tag 从宽；
+   - 看标题拿不准时，读 post 里的摘要；
+   - 只改这两列，不改其他列和别的文件。
+
+   脚本读回这张表后先检查：取值合法，`map` / `alias` 的目标在 `data/tags.json` 里，没有漏填的行；不合格的行标出来，退回重填。再和第 1 轮比较：一致的标 `agree`，不一致的标 `conflict`。不再加一轮仲裁：由哪一方仲裁，都会偏向自己那一边。
+3. **人工复核**：每批出一张 TSV，格式和之前两次一样，`conflict` 的行排在前面，两边的决定和理由并排列出，其余按使用次数从多到少。填 `decision`，**留空表示待定，执行时跳过**。
+4. **执行**：每批复核完单独执行、单独提交。决定和这次复核（`source` 指向这批的 TSV）记进 `tag_decisions.json`，改写记进 `tag_log.jsonl`，`alias` 生成 `tag_mapping.json`。
+5. **兜底**：全部批次执行完后，仍然没有列表内 tag 的论文（原来只有长尾 tag 且没被映射的、`drop` 后没有列表 tag 的、09-10 之后的 6 篇）用现在的 prompt 只重新打 tag，不改摘要。结果也出表复核。
+
+**批次**：按使用次数从多到少切，每批约 200 个名字，约 17 批。第 1 批包含全部 20 次以上的 35 个，先做约 100 个试点：对比两轮建议和你的决定差在哪，修改第 1 轮的 prompt 和复核说明后再继续。前 4–5 批就覆盖约 70% 的使用。
+
+**mapping 的整理**放在第 1 批：`tag_mapping.json` 按第 4 节拆分，`mapping` 里删掉 identity 和 canonical 条目以及已由 `tag_dedupe_key` 覆盖的 7 条写法统一，保留 BIM；91 条语义合并逐条定为 `alias`（留在 `mapping`）或 `map`（从 `mapping` 删掉）。它们的历史已经在 11-27 ~ 28 改写过了，这一步只决定运行时还要不要改写这个名字。
+
+复核表放在 `pipeline/docs/todos/`，命名为 `YYYY-MM-DD-offlist-tag-review-NN.tsv`。
+
+## 6. 执行时的注意事项
 
 1. 改写历史 post 时，用和 11-27 ~ 28 相同的流程：按 `tag_dedupe_key` 匹配，新名字过一遍 `style_tag`，改完用 `rebuild_tag_overview` 重建每个改动 post 的开头汇总；验证 diff 里只有 Tags 行、分段汇总行和「整体趋势」行，`validate_md` 结果和改写前一致。
-2. 映射的目标必须在 `data/tags.json` 里；同一篇论文映射后出现重复 tag 要合并。
-3. **不要重新运行 `consolidate_tags.py`**：它会按自己的规则重算 `tag_mapping.json`，覆盖 11-28 两次复核的结果（记在 `review.runs`）。新的映射直接加进现有的 `mapping` / `aliases`，`reason` 记为 `review`。
-4. 摘要复用读的是旧 post 的 tag：改写后，复用到新 post 的 tag 也会是新名字。
-5. 只是改 post，不会改 tag 列表，所以不影响试用期和 prompt 缓存。
+2. 同一篇论文映射后出现重复 tag 要合并；任何一步都不能让论文没有 tag。
+3. **不要重新运行 `consolidate_tags.py`**：它会按自己的规则重算 `tag_mapping.json`，覆盖复核的结果。
+4. 摘要复用读的是旧 post 的 tag，而且只复用 tag 都在列表里的论文：改写后，复用到新 post 的 tag 也会是新名字，原来因为带列表外 tag 不能复用的旧论文也能复用了。
+5. `add` 会改 tag 列表，影响 prompt 缓存；其余决定只改 post 和记录，`alias` 还改 `tag_mapping.json`。
+
+## 7. 以后：定期复核
+
+- **手动删除的 tag**：以后的剪枝复核表加一列，删的时候同时决定历史 post 里怎么处理（取值同第 4 节），删和改写一次完成，不进定期复核。
+- **试用期的结果**：定期复核（例如每月一次）读 `tag_log.jsonl` 里上次复核之后的 `probation` 记录：
+  - **没通过、被用过的**：按第 4 节决定，一般是 `map`、`alias`、`drop` 或 `keep`。没被用过的不用看，post 里没有它。
+  - **通过的，做重复检查**：判断它和列表里已有的 tag 是不是同一个概念（同义词、换了个说法，或者完全包含在另一个 tag 里），参考 `data/tag_decisions.json` 里过去的决定。判断为重复的出表给你确认；确认后，post 里的使用改成已有的 tag（记进 `tag_log.jsonl`），这个 tag 从列表删掉，是同义词的同时加 `alias`。
+  - **通过的，做恢复检查**：`tag_log.jsonl` 里有旧 tag 就是它的 `rewrite` 时，建议把这些论文改回来。`add` 加进列表的 tag 也做这项检查。
+- 定期复核和一次性清理用同一套三轮流程：模型给建议，另一个 agent 工具按复核说明独立复核，最后由你决定，重复检查也一样。每次一张表，量不大：09-10 以来每个更新日约 3.5 个新 tag，约四分之三留下，现在试用期中有 90 个。
+- tag 页可以在清理完成前上线：还没有决定的列表外 tag 暂时不进 tag 页。
+
+## 8. mapping 的去留
+
+先保留，只放 `alias` 和 BIM。命中记在 `tag_log.jsonl` 的 `mapped` 里（第 4 节）。运行 2–3 个月后看命中次数：如果很少，而且重复检查能接住这些同义词，就删掉 `tag_mapping.json` 和读取它的代码，只靠重复检查，`tag_decisions.json` 里的 `alias` 决定留作历史；代价是已知的同义词每次回来都要在列表里待满试用期，才会被检查发现。
+
+## 9. 完成标准
+
+- 每篇论文至少有一个列表内 tag。
+- post 里每个列表外 tag 都在 `data/tag_decisions.json` 里有决定；`keep` 的单独列出名字和数量。
+- 每批的 `validate_md` 结果和改写前一致。
+- `tag_mapping.json` 只剩 `alias` 和 BIM，并且和 `tag_decisions.json` 一致；`data/` 下的 tag 文件是第 4 节的 4 个（`tags_full.json` 的去留另定）。
+- `tag_log.jsonl` 里有 `probation` 和 `mapped` 记录，并随每天的提交进仓库。
