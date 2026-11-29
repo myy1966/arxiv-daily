@@ -509,20 +509,19 @@
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv"
     },
     "Attribution": {
-      "decision": "split:Authorship Attribution | Credit Assignment | Data Attribution | Feature Attribution",
+      "decision": "split:Authorship Attribution | Credit Assignment | Data Attribution | Data Provenance | Feature Attribution",
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending",
+      "status": "split done",
       "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv",
-      "pending_papers": [
-        "2606.23989",
-        "2606.26449",
-        "2607.01420",
-        "2607.23804",
-        "2608.16775",
-        "2608.21376",
-        "2609.14245"
+      "history": [
+        {
+          "date": "2026-11-29",
+          "from": "split:Authorship Attribution | Credit Assignment | Data Attribution | Feature Attribution",
+          "to": "split:Authorship Attribution | Credit Assignment | Data Attribution | Data Provenance | Feature Attribution",
+          "note": "补候选 Data Provenance：7 篇讲生成答案的出处归因（RAG、长文档），原候选都不合适；复核 agent 建议，站长同意"
+        }
       ]
     },
     "Spatiotemporal Reasoning": {
@@ -833,6 +832,21 @@
         "2609.14245|Attribution",
         "2608.21376|Attribution"
       ]
+    },
+    {
+      "batch": 1,
+      "kind": "split",
+      "applied_at": "2026-11-29T22:57:34+08:00",
+      "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv",
+      "counts": {
+        "one": 6,
+        "drop": 1
+      },
+      "rewrites": 8,
+      "posts": 8,
+      "drop_blocked": [],
+      "pending": [],
+      "pending_only": true
     }
   ]
 }
