@@ -1,7 +1,7 @@
 {
   "kind": "mapping",
   "created": "2026-11-29",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "old": "Knowledge Graph Completion",
@@ -1100,5 +1100,9 @@
       }
     },
     "at": "2026-11-29T23:37:06+08:00"
+  },
+  "applied": {
+    "at": "2026-11-29T23:53:44+08:00",
+    "mapping_entries": 17
   }
 }

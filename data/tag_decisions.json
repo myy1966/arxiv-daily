@@ -693,6 +693,559 @@
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv"
+    },
+    "Knowledge Graph Completion": {
+      "decision": "map:Knowledge Graph",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Deobfuscation": {
+      "decision": "map:Reverse Engineering",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Translation": {
+      "decision": "map:Code Generation",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Forecasting": {
+      "decision": "map:Forecasting",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Ensemble": {
+      "decision": "map:Ensemble Learning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Data Quality Assessment": {
+      "decision": "map:Data Quality",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "数据质量评估是数据质量下的具体子任务（区别于清洗与筛选），类似 Code Quality Assessment，保守选 map。"
+    },
+    "Code Transformation": {
+      "decision": "map:Code Generation",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Platform": {
+      "decision": "map:Agent Architecture",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Distillation": {
+      "decision": "map:LLM Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Robustness": {
+      "decision": "map:Robustness",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Scene Graph Generation": {
+      "decision": "map:Scene Graph",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Generative Model Evaluation": {
+      "decision": "map:Model Evaluation",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Membership Inference Attack": {
+      "decision": "alias:Membership Inference",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "与 Membership Inference 指同一隐私攻击概念（MIA），去掉 Attack 范围不变，留 alias 防重复。"
+    },
+    "Agent Operating System": {
+      "decision": "map:Agent Architecture",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Deception": {
+      "decision": "map:LLM Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Confidence Calibration": {
+      "decision": "alias:Model Calibration",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Clustering": {
+      "decision": "map:Clustering",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Trust": {
+      "decision": "map:Agent Safety",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Communication Protocol": {
+      "decision": "map:Agent Protocol",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "采纳模型：Agent Protocol 还涵盖 MCP 等工具协议，Communication Protocol 略偏智能体间通信细分，按拿不准选 map。"
+    },
+    "LLM Self-Correction": {
+      "decision": "map:Self-Correction",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Unlearning": {
+      "decision": "map:Machine Unlearning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Localization": {
+      "decision": "map:Program Repair",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Governance": {
+      "decision": "map:AI Governance",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Governance": {
+      "decision": "map:AI Governance",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Interoperability": {
+      "decision": "map:Agent Protocol",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Generation": {
+      "decision": "map:LLM Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Scientific Publishing Framework": {
+      "decision": "alias:Scientific Publishing",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "Framework 为冗余后缀，与 Scientific Publishing 范围一致，留 alias 防重复建页。"
+    },
+    "Agent-Tool Interface": {
+      "decision": "map:Tool Learning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Knowledge Graph Construction": {
+      "decision": "map:Knowledge Graph",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Recommendation": {
+      "decision": "map:Recommender System",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Provenance": {
+      "decision": "map:Data Provenance",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Provenance": {
+      "decision": "map:Model Fingerprinting",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Mental Health Assessment": {
+      "decision": "map:Mental Health",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Medical Imaging AI": {
+      "decision": "alias:Medical Imaging",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "在本站 AI 论文语境下与 Medical Imaging 完全等价，留 alias 防重复建页。"
+    },
+    "VLM-as-a-Judge": {
+      "decision": "map:LLM-as-a-Judge",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Neural ODE Verification": {
+      "decision": "map:Neural ODE",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Evolution": {
+      "decision": "map:Self-Evolving Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Mental Health AI": {
+      "decision": "alias:Mental Health",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "在本站 AI 论文语境下与 Mental Health 完全等价，留 alias 防重复建页。"
+    },
+    "Cross-Lingual Idiom": {
+      "decision": "map:Cross-Lingual",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Knowledge Conflict Resolution": {
+      "decision": "map:Knowledge Conflict",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Vision-Language-Action Model": {
+      "decision": "alias:Vision-Language-Action",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "去掉 Model 范围不变（09-10 后模型已复输出 2 次），与 Vision-Language-Action 完全等价，留 alias。"
+    },
+    "Agent Theory": {
+      "decision": "map:Agency Theory",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code-Driven Evaluation": {
+      "decision": "map:Evaluation Methodology",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent-Assisted Causal Discovery": {
+      "decision": "map:LLM Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Stylometry": {
+      "decision": "map:Authorship Attribution",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Factuality": {
+      "decision": "map:LLM Hallucination",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Certification": {
+      "decision": "map:Formal Methods",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Evolution": {
+      "decision": "map:Code Generation",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Communication": {
+      "decision": "map:Multi-Agent Coordination",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Point Cloud Compression": {
+      "decision": "map:Point Cloud",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Self-Evolution": {
+      "decision": "alias:Self-Evolving Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "与 Self-Evolving Agent 为不同词性表述的完全同一概念，留 alias 防重复。"
+    },
+    "Code Refactoring": {
+      "decision": "map:Software Engineering",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Knowledge Graph Embedding": {
+      "decision": "map:Knowledge Graph",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Fingerprinting": {
+      "decision": "map:Model Fingerprinting",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Intrusion Detection System": {
+      "decision": "alias:Intrusion Detection",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "与 Intrusion Detection（IDS）在安全领域完全等价，留 alias 防重复建页。"
+    },
+    "LLM Persona": {
+      "decision": "map:Persona",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "KV Cache Management": {
+      "decision": "map:KV Cache",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Architecture Search": {
+      "decision": "map:Agent Architecture",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Long-Context Modeling": {
+      "decision": "alias:Long Context",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "去掉 Modeling 范围不变，与 Long Context 指同一研究方向，留 alias 防重复建页。"
+    },
+    "LLM Persona Modeling": {
+      "decision": "map:Persona",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Optimization": {
+      "decision": "map:Agent Harness",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Debate": {
+      "decision": "map:Multi-Agent System",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code-Mixed Text": {
+      "decision": "alias:Code-Switching",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "在 NLP 中与 Code-Switching 指同一跨语言混码主题，无需分设两个 tag，留 alias。"
+    },
+    "World Model Planning": {
+      "decision": "map:World Model",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Pruning": {
+      "decision": "map:Pruning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code World Model": {
+      "decision": "map:World Model",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Representation": {
+      "decision": "map:Representation Learning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Deception Detection": {
+      "decision": "map:LLM Safety",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Calibration": {
+      "decision": "map:Model Calibration",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Deception": {
+      "decision": "map:LLM Safety",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Automated Research System": {
+      "decision": "alias:Automated Research",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "notes": "去掉 System 后与 Automated Research 范围一致，留 alias 防重复建页。"
+    },
+    "Agent Training": {
+      "decision": "map:LLM Training",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Personality": {
+      "decision": "map:Persona",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Long-Context Aggregation": {
+      "decision": "map:Long Context",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Memory Security": {
+      "decision": "map:Agent Security",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent-as-a-Service": {
+      "decision": "map:Agentic AI",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "AI Agent Economics": {
+      "decision": "map:AI Economics",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Knowledge Graph QA": {
+      "decision": "map:Knowledge Graph",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent Reliability": {
+      "decision": "map:Agent Safety",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Self-Modeling": {
+      "decision": "map:Metacognition",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Code Completion": {
+      "decision": "map:Code Generation",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Interpretability": {
+      "decision": "map:Interpretability",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "Agent-Based": {
+      "decision": "map:LLM Agent",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Bias": {
+      "decision": "map:Fairness",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Finetuning": {
+      "decision": "map:Fine-Tuning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM for Healthcare": {
+      "decision": "map:Medical AI",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM-as-Judge": {
+      "decision": "alias:LLM-as-a-Judge",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Planning": {
+      "decision": "map:Automated Planning",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "LLM Context Management": {
+      "decision": "map:Context Management",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv"
+    },
+    "BIM": {
+      "decision": "alias:Building Information Modeling",
+      "batch": "mapping",
+      "date": "2026-11-29",
+      "source": "2026-11-24 fix(tags): drop Position Paper and spell out BIM (76439ee)",
+      "notes": "缩写；整理 mapping 时照旧保留"
     }
   },
   "reviews": [
@@ -847,6 +1400,78 @@
       "drop_blocked": [],
       "pending": [],
       "pending_only": true
+    },
+    {
+      "kind": "mapping",
+      "applied_at": "2026-11-29T23:53:44+08:00",
+      "source": "pipeline/docs/todos/2026-11-29-mapping-review.tsv",
+      "counts": {
+        "alias": 12,
+        "map": 77
+      },
+      "removed": {
+        "identity": 4106,
+        "spelling": 9,
+        "map": 77,
+        "spelling_names": [
+          "Agent-based Model",
+          "Code Agents",
+          "Computer-Use Agent",
+          "CyberSecurity",
+          "Energy-based Model",
+          "LLM-as-a-judge",
+          "Multi-hop Reasoning",
+          "Neuro-symbolic AI",
+          "Processing-In-Memory"
+        ]
+      },
+      "mapping_entries": 17
     }
-  ]
+  ],
+  "earlier_reviews": {
+    "moved_from": "data/tag_mapping.json review",
+    "decisions": "pipeline/docs/todos/2026-11-27-tag-merge-review.tsv",
+    "note": "keep: history rewritten to the merge target; revert: mapping back to identity, re-added tags joined tags.json; retarget: mapping and history point at the reviewed tag (reason 'review'). Rows without a decision are unchanged.",
+    "runs": [
+      {
+        "applied_at": "2026-11-28T19:48:33.118481+08:00",
+        "counts": {
+          "revert": 13,
+          "keep": 24,
+          "retarget": 15
+        }
+      },
+      {
+        "applied_at": "2026-11-28T21:34:15.220603+08:00",
+        "counts": {
+          "retarget": 38,
+          "keep": 13,
+          "revert": 14
+        },
+        "also_listed": [
+          "Model Fingerprinting"
+        ]
+      },
+      {
+        "applied_at": "2026-11-28T22:14:05.814710+08:00",
+        "counts": {
+          "retarget": 1
+        },
+        "source": "pipeline/docs/todos/2026-11-28-tag-prune-review.tsv",
+        "retargets": {
+          "Confidence Calibration": "Model Calibration"
+        }
+      },
+      {
+        "applied_at": "2026-11-29T21:50:10+08:00",
+        "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
+        "aliases": {
+          "Image Synthesis": "Image Generation",
+          "Diffusion LLM": "Diffusion Language Model",
+          "PDE Solving": "PDE Solver",
+          "Low-Rank Adaptation": "LoRA"
+        }
+      }
+    ]
+  }
 }
