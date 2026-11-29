@@ -322,15 +322,17 @@ def _load_state(state_path: Path, expected: str) -> dict:
     return state
 
 
-def _check_agent_tsv(state: dict, agent_path: Path) -> list[dict[str, str]]:
+def _check_agent_tsv(
+    state: dict, agent_path: Path, columns: list[str] = INPUT_COLUMNS, key=lambda r: r.get("tag"),
+) -> list[dict[str, str]]:
     """The reviewer's rows, after checking that only the agent columns changed."""
     rows = _read_tsv(agent_path)
-    if [r.get("tag") for r in rows] != [r["tag"] for r in state["rows"]]:
+    if [key(r) for r in rows] != [key(r) for r in state["rows"]]:
         raise ReviewError(f"{agent_path.name}: rows were added, removed or reordered")
     for got, want in zip(rows, state["rows"]):
-        changed = [c for c in INPUT_COLUMNS if got.get(c, "") != clean_cell(want.get(c, ""))]
+        changed = [c for c in columns if got.get(c, "") != clean_cell(want.get(c, ""))]
         if changed:
-            raise ReviewError(f"{agent_path.name}: {want['tag']!r} has changed input columns: {', '.join(changed)}")
+            raise ReviewError(f"{agent_path.name}: {key(want)!r} has changed input columns: {', '.join(changed)}")
     return rows
 
 
@@ -421,89 +423,109 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str], required
     return check
 
 
-def _repair_messages(messages: list[dict], invalid: dict[str, dict]) -> list[dict]:
-    """The same request again, for the names whose decision was invalid, with the errors."""
+def _repair_messages(messages: list[dict], invalid: dict[str, dict], describe, hint: str) -> list[dict]:
+    """The same request again, for the items whose answer was invalid, with the errors."""
     lines = [
-        f"- {name}: you answered {entry['decision']!r}, which is invalid: {entry['invalid']}"
-        for name, entry in invalid.items()
+        f"- {describe(key)}: you answered {entry['decision']!r}, which is invalid: {entry['invalid']}"
+        for key, entry in invalid.items()
     ]
     note = (
         "Your previous answer had invalid decisions:\n" + "\n".join(lines) + "\n"
-        "Every target must be in the tag list above; a name of this batch that is not listed yet "
-        "cannot be a target, even if it should be added. Decide these names again, in the same JSON format."
+        + hint + " Decide these again, in the same JSON format."
     )
     return [*messages, {"role": "user", "content": note}]
 
 
-def propose(
-    batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
-) -> Path:
-    """Ask the pipeline's model for its own decisions, once the reviewer agent is done.
-
-    Decisions are saved after every call, so a rerun asks only for the names still missing.
-    Names with an invalid decision are asked again up to REPAIR_ROUNDS times; one still
-    invalid then is kept as it is, marked invalid, for the review table.
-    """
-    state_path, agent_path, _ = batch_paths(todos_dir, batch)
-    state = _load_state(state_path, "exported")
-    if not agent_path.exists():
-        raise ReviewError(f"{agent_path.name} is missing")
-    rows = _check_agent_tsv(state, agent_path)
-    blank = [r["tag"] for r in rows if not r.get("agent_decision", "").strip()]
-    if blank:
-        raise ReviewError(
-            f"the reviewer agent has not decided {len(blank)} name(s) yet (e.g. {blank[0]!r}); "
-            "the model runs only after it is done"
-        )
+def _model_env() -> dict[str, str]:
     env = {k: os.environ.get(k) for k in ("ARXIV_UPDATE_KEY", "ARXIV_UPDATE_API", "ARXIV_UPDATE_MODEL")}
     missing = [k for k, v in env.items() if not v]
     if missing:
         raise ReviewError(f"set {', '.join(missing)} first")
-    tags, listed_index = _tag_list(tags_path)
-    rules = guide_rules(guide_path)
-    examples = _merge_examples(todos_dir)
-    debug_dir = cache_dir / "debug" / "tag-review" / f"{batch:02d}"
+    return env  # type: ignore[return-value]
+
+
+def _model_round(
+    state_path: Path, state: dict, key, chunk_size: int, label: str, build_messages, make_validator,
+    describe, hint: str, debug_dir: Path, env: dict[str, str],
+) -> None:
+    """Ask the model about the state's rows in chunks; its answers go to state["model"].
+
+    Answers are saved after every call, so a rerun asks only for rows without a valid
+    answer. Rows with an invalid answer are asked again up to REPAIR_ROUNDS times; one
+    still invalid then is kept as it is, marked invalid, for the review table.
+    """
+    rows = state["rows"]
     model = state.setdefault("model", {"name": env["ARXIV_UPDATE_MODEL"], "decisions": {}})
     decisions: dict[str, dict] = model["decisions"]
-    # A rerun asks again for names without a decision and for those still invalid.
-    todo = [r for r in state["rows"] if "invalid" in decisions.get(r["tag"], {"invalid": ""})]
-    chunks = [todo[i : i + PROPOSE_CHUNK] for i in range(0, len(todo), PROPOSE_CHUNK)]
+    todo = [r for r in rows if "invalid" in decisions.get(key(r), {"invalid": ""})]
+    chunks = [todo[i : i + chunk_size] for i in range(0, len(todo), chunk_size)]
 
     def save() -> None:
         model["at"] = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds")
         state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    def ask(messages: list[dict], chunk: list[dict], label: str, required: list[dict] | None = None) -> dict:
+    def ask(messages: list[dict], chunk: list[dict], call: str, required: list[dict] | None = None) -> dict:
         try:
             result, _ = arxiv_daily.call_llm(
                 messages, env["ARXIV_UPDATE_API"], env["ARXIV_UPDATE_KEY"], env["ARXIV_UPDATE_MODEL"],
-                logger, debug_dir=debug_dir, batch_label=label,
-                validate=_decision_validator(chunk, listed_index, required),
+                logger, debug_dir=debug_dir, batch_label=call, validate=make_validator(chunk, required),
             )
         except Exception as e:
             raise ReviewError(
-                f"the model failed on {label} ({e}); {len(decisions)} decisions are saved, run propose again"
+                f"the model failed on {call} ({e}); {len(decisions)} answers are saved, run it again"
             ) from e
         return result
 
     for n, chunk in enumerate(chunks, start=1):
-        print(f"[{n}/{len(chunks)}] {len(chunk)} names", file=sys.stderr, flush=True)
-        # Named after the batch row of the chunk's first name, so a rerun does not reuse names.
-        label = f"tag_review_{batch:02d}_row{state['rows'].index(chunk[0]) + 1:03d}"
-        messages = _model_messages(chunk, tags, rules, examples)
-        decisions.update(ask(messages, chunk, label))
+        print(f"[{n}/{len(chunks)}] {len(chunk)} rows", file=sys.stderr, flush=True)
+        # Named after the row of the chunk's first item, so a rerun does not reuse names.
+        call = f"{label}_row{rows.index(chunk[0]) + 1:03d}"
+        messages = build_messages(chunk)
+        decisions.update(ask(messages, chunk, call))
         save()
         for round_ in range(1, REPAIR_ROUNDS + 1):
-            invalid = {r["tag"]: decisions[r["tag"]] for r in chunk if "invalid" in decisions[r["tag"]]}
+            invalid = {key(r): decisions[key(r)] for r in chunk if "invalid" in decisions[key(r)]}
             if not invalid:
                 break
-            print(f"  asking again for {len(invalid)} invalid decision(s)", file=sys.stderr, flush=True)
-            again = [r for r in chunk if r["tag"] in invalid]
-            answer = ask(_repair_messages(messages, invalid), chunk, f"{label}_repair{round_}", required=again)
-            decisions.update({name: answer[name] for name in invalid})
+            print(f"  asking again for {len(invalid)} invalid answer(s)", file=sys.stderr, flush=True)
+            again = [r for r in chunk if key(r) in invalid]
+            answer = ask(_repair_messages(messages, invalid, describe, hint), chunk, f"{call}_repair{round_}", again)
+            decisions.update({k: answer[k] for k in invalid})
             save()
     state["status"] = "proposed"
     save()
+
+
+def _reviewer_done(rows: list[dict], column: str, key) -> None:
+    blank = [key(r) for r in rows if not r.get(column, "").strip()]
+    if blank:
+        raise ReviewError(
+            f"the reviewer agent has not filled {len(blank)} row(s) yet (e.g. {blank[0]!r}); "
+            "the model runs only after it is done"
+        )
+
+
+def propose(
+    batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
+) -> Path:
+    """Ask the pipeline's model for its own decisions, once the reviewer agent is done."""
+    state_path, agent_path, _ = batch_paths(todos_dir, batch)
+    state = _load_state(state_path, "exported")
+    if not agent_path.exists():
+        raise ReviewError(f"{agent_path.name} is missing")
+    _reviewer_done(_check_agent_tsv(state, agent_path), "agent_decision", lambda r: r["tag"])
+    env = _model_env()
+    tags, listed_index = _tag_list(tags_path)
+    rules, examples = guide_rules(guide_path), _merge_examples(todos_dir)
+    _model_round(
+        state_path, state, key=lambda r: r["tag"], chunk_size=PROPOSE_CHUNK, label=f"tag_review_{batch:02d}",
+        build_messages=lambda chunk: _model_messages(chunk, tags, rules, examples),
+        make_validator=lambda chunk, required: _decision_validator(chunk, listed_index, required),
+        describe=lambda name: name,
+        hint="Every target must be in the tag list above; a name of this batch that is not listed yet "
+             "cannot be a target, even if it should be added.",
+        debug_dir=cache_dir / "debug" / "tag-review" / f"{batch:02d}", env=env,
+    )
     return state_path
 
 
@@ -762,6 +784,241 @@ def apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: s
     return result
 
 
+# ---------------------------------------------------------------------------
+# Step 7: split names, decided paper by paper
+# ---------------------------------------------------------------------------
+
+SPLIT_GLOB = "*-offlist-tag-review-{n:02d}-split.json"
+# Papers per model call; each comes with its summary.
+SPLIT_CHUNK = 20
+SPLIT_INPUT_COLUMNS = ["tag", "candidates", "paper", "posts", "title", "other_tags", "summary"]
+SPLIT_AGENT_COLUMNS = [*SPLIT_INPUT_COLUMNS, "agent_choice", "agent_reason"]
+SPLIT_REVIEW_COLUMNS = [
+    "tag", "paper", "status", "model_choice", "agent_choice", "suggestion", "decision", "notes",
+    "model_reason", "agent_reason", "candidates", "title", "other_tags", "posts", "summary",
+]
+_SUMMARY_PREFIX = "- **Summary**: "
+
+
+def split_key(row: dict) -> str:
+    return f"{row['paper']}|{row['tag']}"
+
+
+def guide_split_rules(guide_path: Path) -> str:
+    """Section 8 of the reviewer guide: the per-paper choices and how to judge."""
+    text = guide_path.read_text(encoding="utf-8")
+    m = re.search(r"^## 8\. .*?(?=^## 9\. )", text, re.MULTILINE | re.DOTALL)
+    if not m:
+        raise ReviewError(f"{guide_path} has no section 8 followed by a section 9")
+    return m.group(0).strip()
+
+
+def parse_choice(value: str, candidates: list[str]) -> str:
+    """Normalize a per-paper choice: "drop", or candidates joined by " + ", sorted."""
+    v = value.strip()
+    if v.lower() == "drop":
+        return "drop"
+    if OR_SEP in v:
+        raise ValueError(f"{value!r}: choose one or more candidates joined by {AND_SEP}, or drop")
+    index = {tag_dedupe_key(c): c for c in candidates}
+    chosen: list[str] = []
+    for part in v.split(AND_SEP):
+        if not part.strip():
+            raise ValueError(f"{value!r} has an empty choice")
+        tag = index.get(tag_dedupe_key(part))
+        if tag is None:
+            raise ValueError(f"{part.strip()!r} is not a candidate ({f' {OR_SEP} '.join(candidates)})")
+        if tag not in chosen:
+            chosen.append(tag)
+    return f" {AND_SEP} ".join(sorted(chosen, key=str.casefold))
+
+
+def split_paths(todos_dir: Path, batch: int) -> tuple[Path, Path, Path]:
+    found = sorted(todos_dir.glob(SPLIT_GLOB.format(n=batch)))
+    if not found:
+        raise ReviewError(f"no per-paper table for batch {batch:02d} in {todos_dir}; run split-export first")
+    state = found[0]
+    stem = state.name[: -len(".json")]
+    return state, state.with_name(stem + ".agent.tsv"), state.with_name(stem + ".tsv")
+
+
+def _scan_papers(posts_dir: Path):
+    """(post, arXiv id, title, tags, summary) for every paper in the posts."""
+    for path in sorted(posts_dir.glob("*.md")):
+        if not arxiv_daily._POST_NAME_RE.match(path.name):
+            continue
+        title = paper = summary = ""
+        tags: list[str] | None = None
+        for line in path.read_text(encoding="utf-8").splitlines() + [""]:
+            if (h3 := _H3_RE.match(line)) or not line:
+                if tags is not None:
+                    yield path.name, paper, title, tags, summary
+                tags, summary = None, ""
+                if h3:
+                    title, paper = clean_cell(html.unescape(h3.group(1))), ""
+            elif a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX):
+                tags = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+            elif line.startswith(_SUMMARY_PREFIX):
+                summary = clean_cell(arxiv_daily._unescape_md_inline(line[len(_SUMMARY_PREFIX):]))
+
+
+def split_export(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str) -> tuple[Path, Path]:
+    """One row per paper carrying a split name of an applied batch, for the per-paper choice."""
+    if sorted(todos_dir.glob(SPLIT_GLOB.format(n=batch))):
+        raise ReviewError(f"the per-paper table of batch {batch:02d} already exists")
+    _load_state(batch_paths(todos_dir, batch)[0], "applied")
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    decided = json.loads(decisions_path.read_text(encoding="utf-8")).get("decisions", {}) if decisions_path.exists() else {}
+    names = {
+        tag_dedupe_key(name): (name, [t.strip() for t in d["decision"].split(":", 1)[1].split(OR_SEP)])
+        for name, d in decided.items()
+        if d.get("batch") == batch and d.get("status") == "split pending"
+    }
+    if not names:
+        raise ReviewError(f"batch {batch:02d} has no split names waiting for the per-paper step")
+    found: dict[tuple[str, str], dict] = {}
+    for post, paper, title, tags, summary in _scan_papers(posts_dir):
+        for tag in tags:
+            key = tag_dedupe_key(tag)
+            if key not in names:
+                continue
+            name, candidates = names[key]
+            row = found.setdefault((paper, name), {"tag": name, "candidates": f" {OR_SEP} ".join(candidates),
+                                                   "paper": paper, "posts": []})
+            row["posts"].append(post)
+            # The latest post's title, tags and summary.
+            row.update(title=title, summary=summary,
+                       other_tags=", ".join(t for t in tags if tag_dedupe_key(t) != key) or "无")
+    order = list(n for n, _ in names.values())
+    rows = sorted(found.values(), key=lambda r: (order.index(r["tag"]), r["posts"][0], r["paper"]))
+    for row in rows:
+        row["posts"] = ", ".join(row["posts"])
+    stem = f"{date}-offlist-tag-review-{batch:02d}-split"
+    state_path, agent_path = todos_dir / f"{stem}.json", todos_dir / f"{stem}.agent.tsv"
+    state = {"batch": batch, "kind": "split", "created": date, "status": "exported", "rows": rows}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_tsv(agent_path, SPLIT_AGENT_COLUMNS, rows)
+    return state_path, agent_path
+
+
+def _split_messages(rows: list[dict], rules: str) -> list[dict]:
+    blocks = [
+        f"[{i}] name: {r['tag']}\ncandidates: {r['candidates']}\npaper: {r['paper']} (posts: {r['posts']})\n"
+        f"title: {r['title']}\nother tags: {r['other_tags']}\nsummary: {r['summary']}"
+        for i, r in enumerate(rows, start=1)
+    ]
+    content = f"""A daily arXiv digest gives each paper 1-3 tags from a tag list. Each paper below carries an old tag ("name") that is not in the list and covers several distinct topics; reviewers chose the candidate tags it splits into. For each paper, choose what the name becomes on that paper.
+
+Decide with the rules of the reviewer guide below (section 8, in Chinese). Another reviewer decides the same papers independently with the same rules.
+
+{rules}
+
+Papers:
+
+{chr(10).join(blocks)}
+
+Return strict JSON with exactly one object per paper, "row" being its number above, "choice" one of that paper's candidates, several of them joined by " + ", or "drop":
+{{"choices": [{{"row": 1, "choice": "<choice>", "reason": "<one sentence in Chinese: what the paper is about and why this choice>"}}]}}"""
+    return [
+        {"role": "system", "content": "You review the tags of a research paper digest. Output valid JSON only, no markdown fences."},
+        {"role": "user", "content": content},
+    ]
+
+
+def _choice_validator(rows: list[dict], required: list[dict] | None = None):
+    """Like _decision_validator, for per-paper choices numbered by their row in the call."""
+    needed = [split_key(r) for r in (rows if required is None else required)]
+
+    def check(result: object) -> dict:
+        items = result.get("choices") if isinstance(result, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("response has no 'choices' list")
+        out: dict[str, dict] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError("a choice is not an object")
+            try:
+                row = rows[int(item.get("row")) - 1]
+            except (TypeError, ValueError, IndexError):
+                raise ValueError(f"unknown row {item.get('row')!r}") from None
+            key = split_key(row)
+            if key in out:
+                raise ValueError(f"row {item.get('row')} answered twice")
+            raw = clean_cell(item.get("choice", ""))
+            entry = {"decision": raw, "reason": clean_cell(item.get("reason", ""))}
+            try:
+                entry["decision"] = parse_choice(raw, row["candidates"].split(f" {OR_SEP} "))
+            except ValueError as e:
+                entry["invalid"] = str(e)
+            out[key] = entry
+        missing = [k for k in needed if k not in out]
+        if missing:
+            raise ValueError(f"no choice for {missing}")
+        return out
+
+    return check
+
+
+def split_propose(
+    batch: int, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
+) -> Path:
+    """The pipeline model's per-paper choices, once the reviewer agent is done."""
+    state_path, agent_path, _ = split_paths(todos_dir, batch)
+    state = _load_state(state_path, "exported")
+    if not agent_path.exists():
+        raise ReviewError(f"{agent_path.name} is missing")
+    rows = _check_agent_tsv(state, agent_path, SPLIT_INPUT_COLUMNS, split_key)
+    _reviewer_done(rows, "agent_choice", split_key)
+    rules = guide_split_rules(guide_path)
+    _model_round(
+        state_path, state, key=split_key, chunk_size=SPLIT_CHUNK, label=f"tag_review_{batch:02d}_split",
+        build_messages=lambda chunk: _split_messages(chunk, rules),
+        make_validator=_choice_validator,
+        describe=lambda key: "paper {} ({})".format(*key.split("|", 1)),
+        hint="Every choice must be one or more of that paper's candidates joined by \" + \", or drop.",
+        debug_dir=cache_dir / "debug" / "tag-review" / f"{batch:02d}-split", env=_model_env(),
+    )
+    return state_path
+
+
+def split_merge(batch: int, todos_dir: Path) -> tuple[Path, Counter]:
+    """Compare both rounds' per-paper choices and write the review table, conflicts first."""
+    state_path, agent_path, review_path = split_paths(todos_dir, batch)
+    state = _load_state(state_path, "proposed")
+    rows = _check_agent_tsv(state, agent_path, SPLIT_INPUT_COLUMNS, split_key)
+    errors, merged = [], []
+    for row, inputs in zip(rows, state["rows"]):
+        key = split_key(inputs)
+        try:
+            agent = parse_choice(row.get("agent_choice", ""), inputs["candidates"].split(f" {OR_SEP} "))
+        except ValueError as e:
+            errors.append(f"{inputs['paper']} ({inputs['tag']}): {e}")
+            continue
+        model = state["model"]["decisions"][key]
+        agree = "invalid" not in model and agent == model["decision"]
+        model_choice, model_reason = model["decision"], model["reason"]
+        if "invalid" in model:
+            model_choice, model_reason = f"(invalid) {model_choice}", f"{model_reason}（无效：{model['invalid']}）"
+        merged.append({
+            **inputs, "status": "agree" if agree else "conflict",
+            "model_choice": model_choice, "model_reason": model_reason,
+            "agent_choice": agent, "agent_reason": row.get("agent_reason", ""),
+            "suggestion": agent if agree else "",
+        })
+    if errors:
+        raise ReviewError(
+            f"{agent_path.name} has {len(errors)} invalid choice(s); send them back to the reviewer agent:\n"
+            + "\n".join(f"  {e}" for e in errors)
+        )
+    merged.sort(key=lambda r: r["status"] != "conflict")
+    _write_tsv(review_path, SPLIT_REVIEW_COLUMNS, merged)
+    state["status"] = "merged"
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return review_path, Counter(r["status"] for r in merged)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Review the off-list tags in posts, batch by batch")
     parser.add_argument("--posts", default=str(DEFAULT_POSTS_DIR), help="Posts directory (default: %(default)s)")
@@ -777,6 +1034,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
     p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
     p = sub.add_parser("merge", help="Compare both rounds and write the review table")
+    p.add_argument("batch", type=int)
+    p = sub.add_parser("split-export", help="Write the per-paper table of an applied batch's split names")
+    p.add_argument("batch", type=int)
+    p.add_argument("--date", help="Date in the file names (default: today)")
+    p = sub.add_parser("split-propose", help="Ask the pipeline's model per paper, after the reviewer agent")
+    p.add_argument("batch", type=int)
+    p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
+    p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
+    p = sub.add_parser("split-merge", help="Compare both rounds per paper and write the review table")
     p.add_argument("batch", type=int)
     p = sub.add_parser("apply", help="Add the tags and rewrite the posts of a reviewed batch")
     p.add_argument("batch", type=int)
@@ -796,6 +1062,18 @@ def main(argv: list[str] | None = None) -> int:
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
             state_path = propose(args.batch, tags_path, todos_dir, cache_dir, Path(args.guide))
             print(f"Model decisions saved in {state_path}")
+        elif args.command == "split-export":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            state_path, agent_path = split_export(args.batch, Path(args.posts), tags_path, todos_dir, date)
+            rows = json.loads(state_path.read_text(encoding="utf-8"))["rows"]
+            print(f"{len(rows)} papers of {len({r['tag'] for r in rows})} split names")
+            print(f"For the reviewer agent: {agent_path}")
+        elif args.command == "split-propose":
+            cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
+            print(f"Model choices saved in {split_propose(args.batch, todos_dir, cache_dir, Path(args.guide))}")
+        elif args.command == "split-merge":
+            review_path, counts = split_merge(args.batch, todos_dir)
+            print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
         elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")

@@ -173,7 +173,7 @@ def test_model_runs_only_after_the_reviewer_agent(site, monkeypatch):
     monkeypatch.setenv("ARXIV_UPDATE_MODEL", "m")
     monkeypatch.setattr(arxiv_daily, "call_llm", lambda *a, **k: pytest.fail("model must wait"))
 
-    with pytest.raises(tag_review.ReviewError, match="has not decided 3 name"):
+    with pytest.raises(tag_review.ReviewError, match="has not filled 3 row"):
         tag_review.propose(1, tags, todos, todos)
 
 
@@ -345,7 +345,7 @@ def test_a_crash_while_asking_again_keeps_the_first_answer(site, monkeypatch):
         return {**ALL_VALID, "Image Synthesis": "map:Nope"}
 
     _scripted_model(monkeypatch, crash_on_repair)
-    with pytest.raises(tag_review.ReviewError, match="3 decisions are saved"):
+    with pytest.raises(tag_review.ReviewError, match="3 answers are saved"):
         tag_review.propose(1, tags, todos, todos)
 
     calls = _scripted_model(monkeypatch, lambda call, content: {"Image Synthesis": "map:Image Generation"})
@@ -388,7 +388,7 @@ def test_a_failed_run_keeps_its_decisions_and_resumes(site, monkeypatch):
         return {t: ALL_VALID[t] for t in ALL_VALID if f"] {t}" in content}
 
     _scripted_model(monkeypatch, first_run)
-    with pytest.raises(tag_review.ReviewError, match="2 decisions are saved, run propose again"):
+    with pytest.raises(tag_review.ReviewError, match="2 answers are saved, run it again"):
         tag_review.propose(1, tags, todos, todos)
     assert json.loads(state_path.read_text(encoding="utf-8"))["status"] == "exported"
 
@@ -564,3 +564,137 @@ def test_only_tags_and_overview_lines_may_change():
         tag_review._check_changed_lines("p", "- **Summary**: a", "- **Summary**: b")
     with pytest.raises(tag_review.ReviewError, match="number of lines"):
         tag_review._check_changed_lines("p", "a", "a\nb")
+
+
+# ---------------------------------------------------------------------------
+# step 7: split names, paper by paper
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def splitting(reviewed):
+    posts, tags, todos = reviewed
+    _apply(reviewed)
+    # The same paper again in a later post, and another paper with the split name.
+    _post(posts, "2026-06-02-cs.AI.md", [
+        ("2605.00004", "D &amp; more", "Attribution, Data Attribution"),
+        ("2606.00002", "F", "attribution"),
+    ])
+    return posts, tags, todos
+
+
+def _split_export(splitting):
+    posts, tags, todos = splitting
+    return tag_review.split_export(1, posts, tags, todos, "2026-12-02")
+
+
+def test_split_export_has_one_row_per_paper(splitting):
+    state_path, agent_path = _split_export(splitting)
+
+    rows = _rows(agent_path)
+    assert list(rows[0]) == tag_review.SPLIT_AGENT_COLUMNS
+    assert [(r["paper"], r["posts"]) for r in rows] == [
+        ("2605.00004", "2026-05-01-cs.AI.md, 2026-06-02-cs.AI.md"),
+        ("2606.00002", "2026-06-02-cs.AI.md"),
+    ]
+    first = rows[0]
+    assert first["candidates"] == "Data Attribution | Feature Attribution"
+    # Title, tags and summary of the latest post.
+    assert (first["title"], first["other_tags"], first["summary"]) == ("D & more", "Data Attribution", "s")
+    assert rows[1]["other_tags"] == "无"
+    assert json.loads(state_path.read_text(encoding="utf-8"))["kind"] == "split"
+    with pytest.raises(tag_review.ReviewError, match="already exists"):
+        _split_export(splitting)
+
+
+def test_split_export_needs_an_applied_batch(reviewed):
+    posts, tags, todos = reviewed
+    with pytest.raises(tag_review.ReviewError, match="'merged', expected 'applied'"):
+        tag_review.split_export(1, posts, tags, todos, "2026-12-02")
+
+
+@pytest.mark.parametrize("raw,normalized", [
+    ("feature attributions", "Feature Attribution"),
+    ("Feature Attribution + data attribution", "Data Attribution + Feature Attribution"),
+    ("DROP", "drop"),
+])
+def test_choices_are_normalized(raw, normalized):
+    assert tag_review.parse_choice(raw, ["Data Attribution", "Feature Attribution"]) == normalized
+
+
+@pytest.mark.parametrize("raw,error", [
+    ("Credit Assignment", "'Credit Assignment' is not a candidate \\(Data Attribution \\| Feature Attribution\\)"),
+    ("Data Attribution | Feature Attribution", "joined by \\+"),
+    ("Data Attribution + ", "empty choice"),
+])
+def test_invalid_choices_are_rejected(raw, error):
+    with pytest.raises(ValueError, match=error):
+        tag_review.parse_choice(raw, ["Data Attribution", "Feature Attribution"])
+
+
+def _fill_split(agent_path, choices):
+    lines = agent_path.read_text(encoding="utf-8").splitlines()
+    out = [lines[0]]
+    for line in lines[1:]:
+        cells = line.split("\t")
+        cells[-2], cells[-1] = choices[cells[2]], "理由"
+        out.append("\t".join(cells))
+    agent_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def _split_model(monkeypatch, answers):
+    """answers(call number, prompt) -> {row number: choice}."""
+    monkeypatch.setenv("ARXIV_UPDATE_KEY", "k")
+    monkeypatch.setenv("ARXIV_UPDATE_API", "http://unused")
+    monkeypatch.setenv("ARXIV_UPDATE_MODEL", "test-model")
+    calls = []
+
+    def fake_call_llm(messages, api, key, model, logger, batch_num=0, debug_dir=None, batch_label=None,
+                      expected_ids=None, validate=None):
+        calls.append((batch_label, messages[-1]["content"]))
+        chosen = answers(len(calls), messages[-1]["content"])
+        return validate({"choices": [{"row": r, "choice": c, "reason": "r"} for r, c in chosen.items()]}), {}
+
+    monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+    return calls
+
+
+def test_split_rounds_are_compared(splitting, monkeypatch):
+    _, _, todos = splitting
+    _, agent_path = _split_export(splitting)
+    with pytest.raises(tag_review.ReviewError, match="has not filled 2 row"):
+        tag_review.split_propose(1, todos, todos)
+    _fill_split(agent_path, {"2605.00004": "feature attribution", "2606.00002": "drop"})
+    calls = _split_model(monkeypatch, lambda call, prompt: (
+        {1: "Feature Attribution", 2: "Credit Assignment"} if call == 1 else {2: "Data Attribution"}
+    ))
+
+    tag_review.split_propose(1, todos, todos)
+    review_path, counts = tag_review.split_merge(1, todos)
+
+    prompt = calls[0][1]
+    assert tag_review.guide_split_rules(tag_review.DEFAULT_GUIDE) in prompt
+    assert "candidates: Data Attribution | Feature Attribution" in prompt and "summary: s" in prompt
+    assert "paper 2606.00002 (Attribution): you answered 'Credit Assignment'" in calls[1][1]
+    assert counts == {"agree": 1, "conflict": 1}
+    rows = _rows(review_path)
+    assert list(rows[0]) == tag_review.SPLIT_REVIEW_COLUMNS
+    assert [(r["paper"], r["status"], r["model_choice"], r["agent_choice"], r["suggestion"]) for r in rows] == [
+        ("2606.00002", "conflict", "Data Attribution", "drop", ""),
+        ("2605.00004", "agree", "Feature Attribution", "Feature Attribution", "Feature Attribution"),
+    ]
+
+
+def test_split_merge_sends_invalid_choices_back(splitting, monkeypatch):
+    _, _, todos = splitting
+    _, agent_path = _split_export(splitting)
+    _fill_split(agent_path, {"2605.00004": "Credit Assignment", "2606.00002": "drop"})
+    _split_model(monkeypatch, lambda call, prompt: {1: "drop", 2: "drop"})
+    tag_review.split_propose(1, todos, todos)
+
+    with pytest.raises(tag_review.ReviewError, match="2605.00004 \\(Attribution\\): 'Credit Assignment' is not a candidate"):
+        tag_review.split_merge(1, todos)
+
+
+def test_the_model_gets_the_per_paper_rules_only():
+    rules = tag_review.guide_split_rules(tag_review.DEFAULT_GUIDE)
+    assert rules.startswith("## 8. ") and "drop" in rules and "## 9. " not in rules
