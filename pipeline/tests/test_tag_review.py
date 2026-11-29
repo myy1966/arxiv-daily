@@ -79,6 +79,28 @@ def test_export_lists_unlisted_names_by_use(site):
     assert json.loads(state_path.read_text(encoding="utf-8"))["status"] == "exported"
 
 
+def test_the_model_sees_more_papers_than_the_examples(site, monkeypatch):
+    posts, tags, todos = site
+    for day in range(1, 7):
+        _post(posts, f"2026-08-0{day}-cs.AI.md", [(f"2608.0000{day}", f"Paper {day}", "Image Synthesis")])
+    monkeypatch.setattr(tag_review, "MODEL_PAPERS", 4)
+    state_path, agent_path = _export(site, size=1)
+
+    row = json.loads(state_path.read_text(encoding="utf-8"))["rows"][0]
+    assert row["uses"] == "10" and len(row["papers"]) == 4
+    # Spread over all its uses, first and last included.
+    assert row["papers"][0].startswith("2026-05-01 cs.AI 2605.00001") and row["papers"][-1].startswith("2026-08-06")
+    assert "papers" not in _rows(agent_path)[0]
+    prompt = tag_review._model_messages([row], ["LLM Agent"], "rules", "examples")[1]["content"]
+    assert "papers using it (4 spread over all dates):" in prompt
+    assert all(f"- {p}" in prompt for p in row["papers"])
+
+
+def test_spread_keeps_the_ends():
+    assert tag_review._spread(3, 40) == [0, 1, 2]
+    assert tag_review._spread(10, 4) == [0, 3, 6, 9]
+
+
 def test_export_skips_names_in_open_batches_and_decided_names(site):
     _, tags, _ = site
     _export(site, size=1)

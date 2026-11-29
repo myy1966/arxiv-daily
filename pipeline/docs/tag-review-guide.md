@@ -60,7 +60,7 @@ date: "2026-11-28"
 - `map:<tag1> + <tag2>`（AND）：这个名字是复合概念，单个 tag 只能描述一半，而且**每一篇**论文都同时属于这几个方向。例如 Tool-Augmented Agent → `map:LLM Agent + Tool Learning`，Personalized Federated Learning → `map:Federated Learning + Personalization`，Multi-Agent Path Finding → `map:Multi-Agent System + Path Planning`。目标一般两个，最多三个。论文已有的 tag 会保留，和新目标去重，所以有的论文会变成 4 个 tag，这是允许的。只改写历史 post，以后模型再输出这个名字不会自动展开。
 - `alias:<tag>`：**只给真正的同义词**：缩写和全称（BIM → Building Information Modeling）、换个说法的同一概念（Confidence Calibration → Model Calibration）。细分方向一律用 `map`，因为它以后可能长成独立的方向，`alias` 会挡住它。
 - `split:<tag1> | <tag2> | ...`（OR）：这个名字一词多义，或者横跨几个不相容的子方向，不同的论文落在不同的 tag 上，而且可能的落点能列举出来。例如 Attribution → `split:Data Attribution | Feature Attribution | Authorship Attribution | Credit Assignment`，Change Detection → `split:Remote Sensing | Anomaly Detection | Image Segmentation`，Social Network Analysis → `split:Social Media Analysis | Social Simulation | Graph Learning`，Spatiotemporal Reasoning → `split:Spatial Reasoning | Temporal Reasoning | Spatiotemporal Forecasting`。候选一般 2–5 个，要覆盖这些论文的主要落点。执行时逐篇读标题、摘要和已有 tag，在候选里选一个或几个；某篇哪个候选都不合适时，只删掉这个名字。
-- `add`：列表里确实缺这个方向：方向明确、会反复出现，用得多（一般 10 次以上），列表里又没有能准确描述它的 tag。加进去的 tag 不经试用期，直接留在列表里、进每天的 prompt，要谨慎。
+- `add`：学界认可的独立方向，用得多（第 1 批加的都在 16 次以上），列表里又没有能准确描述它的 tag。列表里最接近的 tag 只覆盖它的一部分、或者换了视角，也算没有，例如 Token Reduction 之于 Token Pruning / Token Compression，Certified Robustness 之于 Certified Defense，EEG Decoding 之于 EEG Analysis，Trust Calibration（人机信任校准）之于 Trustworthy AI。和列表里同类的 tag 并列的名字也加，例如 Graph Foundation Model 之于 Vision Foundation Model、Earth Foundation Model。本身就是成形方向的复合名字用 `add`，不用 AND，例如 Audio Deepfake Detection、Graph Foundation Model。加进去的 tag 不经试用期，直接留在列表里、进每天的 prompt。
 - `drop`：名字太宽泛或没有信息量，硬并到具体的 tag 会不对，例如 Computer Vision、Deep Learning、Machine Learning、Efficiency、Verification；而且论文的其他 tag 已经覆盖了主题。论文删掉它之后如果没有列表内的 tag，会另外重新打 tag，判断时不用考虑这一点。
 - `keep`：以上都不合适时才用。
 
@@ -71,9 +71,8 @@ date: "2026-11-28"
 1. **选列表里最具体、最贴切的 tag**，不要并到大类。站长多次把建议的大类改成更具体的已有 tag，例如 LLM Unlearning 改并到 Machine Unlearning（而不是 LLM Alignment），LLM Pruning 改并到 Pruning。
 2. **目标必须准确描述这些论文**，只是相关不够。找不到合适的目标时：用得多、方向明确的考虑 `add`；其他 tag 已经覆盖的考虑 `drop`；都不行才 `keep`。
 3. **单个 `map`、AND 和 `split` 的界限**：
-   - 单个目标对绝大多数论文都准确，就用 `map:<tag>`，不要为了少数例外改用 `split`。
+   - **按全部论文的比例判断**，不只看几篇例子：少数一方占到三分之一以上，才用 `split`；不到的话，`map` 到多数一方，不要为了少数例外改用 `split`。例如 Self-Awareness 的 26 篇里约 15 篇是 LLM 元认知、10 篇是涌现的自我概念，`split:Consciousness Emergence | Metacognition`；Self-Evolution 的 18 篇里 11 篇是自进化智能体、7 篇是模型自进化训练，`split:Self-Evolving Agent | Self-Improvement`。
    - 每篇论文都同时属于几个方向，才用 AND；只有一部分论文属于某个方向，那是 `split`，不是 AND。
-   - 明显有相当一部分论文落在别处，单个目标会对它们不准，才用 `split`。
 4. **`split` 和 `drop` 的界限**：没有信息量的泛词用 `drop`，即使它的论文分属很多方向。有明确的主题、只是各篇落点不同、而且落点能列举，才用 `split`。落点太散、列不出几个候选的，看论文的其他 tag 是否已覆盖：覆盖了就 `drop`，否则 `keep`。
 5. **cs.AR（硬件、体系结构）从宽**：cs.AR 每天的论文只有 cs.AI 的约 1/25，它的方向复用得慢，不要轻易把 cs.AR 的细分方向并进大类。
 6. **站长以前的决定照着来**：`prior` 或"site owner's earlier decision"给出了站长的决定，没有明显反例时照它的意思来。剪枝时的 notes 写了"可用 X / Y"时，看这些论文：大多落在同一个上就 `map` 到它，各篇落点不同就 `split` 到这几个，每篇都同时属于几个就 AND。

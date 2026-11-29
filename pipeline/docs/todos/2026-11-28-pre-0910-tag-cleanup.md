@@ -112,7 +112,7 @@ status: "BACKLOG"
    - 先读之前两张复核表（`2026-11-27-tag-merge-review.tsv`、`2026-11-28-tag-prune-review.tsv`）的决定和 notes，按你的习惯判断：列表里有更具体的 tag 就不并到大类；合并后的名字不能准确描述论文就不并；cs.AR 的 tag 从宽；
    - 看标题拿不准时，读 post 里的摘要；
    - 只改这两列，不打开同一批次的其他文件。
-3. **模型建议**（`tag_review.py propose NN`）：复核 agent 填完每一行后才能运行。用 pipeline 的模型（`call_llm`，`ARXIV_UPDATE_MODEL`），每次 25 个名字，输入和复核 agent 相同；prompt 带完整的 tag 列表、第 4 节的取值说明、你的判断习惯和 11-27 合并复核里的决定，输出决定和理由。整个清理约 130 次调用。
+3. **模型建议**（`tag_review.py propose NN`）：复核 agent 填完每一行后才能运行。用 pipeline 的模型（`call_llm`，`ARXIV_UPDATE_MODEL`），每次 10 个名字。输入是复核 agent 的那些列，加上这个名字最多 40 篇论文的标题和其他 tag（多于 40 篇时按日期均匀抽取，导出时存在 `.json` 里）：模型不能自己翻 post，只看 3 篇例子数不出各目标覆盖的比例（2026-11-29 第 1 批之后加的）。prompt 带完整的 tag 列表、复核说明第 4、5 节原文和 11-27 合并复核里的决定，输出决定和理由。整个清理约 330 次调用。
 4. **合并**（`tag_review.py merge NN`）：先检查复核 agent 交回的表，只有它的两列变了，取值合法，`map` / `alias` 的目标在 `data/tags.json` 里；不合格的列出来，退回重填。再和模型那一轮比较：一致的标 `agree`，`suggestion` 填这个决定；不一致的标 `conflict`。不再加一轮仲裁：由哪一方仲裁，都会偏向自己那一边。
 5. **人工复核**：合并写出的 `.tsv`，`conflict` 的行排在前面，两边的决定和理由并排列出，决定相关的列放在左边。填 `decision`：第 4 节的取值之一，同意 `suggestion` 时可以只写 `ok`；`notes` 写理由。**留空表示待定，执行时跳过**。
 6. **执行**：每批复核完单独执行、单独提交。决定和这次复核（`source` 指向这批的 TSV）记进 `tag_decisions.json`，改写记进 `tag_log.jsonl`，`alias` 生成 `tag_mapping.json`。顺序是先执行 `add`，再执行 `map`、`alias`、`drop`，这样目标可以是这一批新加的 tag；`split` 的名字这一步不改 post，留给第 7 步。执行的脚本等试点批次复核完再写。

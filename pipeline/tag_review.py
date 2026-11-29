@@ -45,10 +45,13 @@ PRUNE_REVIEW = "2026-11-28-tag-prune-review.tsv"
 DECISIONS_NAME = "tag_decisions.json"
 BATCH_GLOB = "*-offlist-tag-review-{n:02d}.json"
 # Names per model call; the prompt also carries the whole tag list.
-PROPOSE_CHUNK = 25
+PROPOSE_CHUNK = 10
 # Times a name with an invalid decision is asked again before it is kept as invalid.
 REPAIR_ROUNDS = 2
 EXAMPLES = 3
+# The model sees up to this many of a name's papers (the reviewer agent can grep for
+# all of them), so it can judge which share of them a target fits.
+MODEL_PAPERS = 40
 
 INPUT_COLUMNS = [
     "tag", "uses", "cs_ai", "cs_ar", "first_used", "last_used", "prior",
@@ -190,9 +193,22 @@ def batch_paths(todos_dir: Path, batch: int) -> tuple[Path, Path, Path]:
     return state, state.with_name(stem + ".agent.tsv"), state.with_name(stem + ".tsv")
 
 
-def _input_row(name: OfflistName, prior: str) -> dict[str, str]:
+def _spread(n: int, k: int) -> list[int]:
+    """k indexes spread evenly over range(n), first and last included."""
+    if n <= k:
+        return list(range(n))
+    return sorted({round(i * (n - 1) / (k - 1)) for i in range(k)})
+
+
+def _input_row(name: OfflistName, prior: str) -> dict:
+    """The reviewer's columns, plus "papers" for the model (kept in the batch's .json)."""
     key = tag_dedupe_key(name.tag)
     ordered = sorted(name.uses, key=lambda u: (u.date, u.field, u.paper))
+
+    def describe(u: Use) -> str:
+        others = ", ".join(t for t in u.tags if tag_dedupe_key(t) != key) or "无"
+        return f"{u.date} {u.field} {u.paper}: {u.title}（其他 tag：{others}）"
+
     picks = sorted({0, len(ordered) // 2, len(ordered) - 1})
     row = {
         "tag": name.tag,
@@ -204,9 +220,8 @@ def _input_row(name: OfflistName, prior: str) -> dict[str, str]:
         "prior": prior,
     }
     for i, pick in enumerate(picks[:EXAMPLES], start=1):
-        u = ordered[pick]
-        others = ", ".join(t for t in u.tags if tag_dedupe_key(t) != key) or "无"
-        row[f"example_{i}"] = f"{u.date} {u.field} {u.paper}: {u.title}（其他 tag：{others}）"
+        row[f"example_{i}"] = describe(ordered[pick])
+    row["papers"] = [describe(ordered[i]) for i in _spread(len(ordered), MODEL_PAPERS)]
     return row
 
 
@@ -329,8 +344,10 @@ def _model_messages(rows: list[dict], tags: list[str], rules: str, examples: str
         ]
         if row.get("prior"):
             lines.append(f"site owner's earlier decision: {row['prior']}")
-        lines.append("papers using it:")
-        lines += [f"- {row[c]}" for c in INPUT_COLUMNS if c.startswith("example_") and row.get(c)]
+        papers = row.get("papers") or [row[c] for c in INPUT_COLUMNS if c.startswith("example_") and row.get(c)]
+        shown = "all" if len(papers) == int(row["uses"]) else f"{len(papers)} spread over all dates"
+        lines.append(f"papers using it ({shown}):")
+        lines += [f"- {p}" for p in papers]
         blocks.append("\n".join(lines))
     content = f"""A daily arXiv digest gives each paper 1-3 tags so readers can skip or keep papers and browse tag pages across all dates. Tag pages only cover the tags in the tag list below. The names further down appear on papers but are not in that list. For each name, decide what happens to it on all of its papers.
 
