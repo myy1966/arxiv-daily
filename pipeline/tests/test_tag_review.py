@@ -243,10 +243,136 @@ def test_model_answers_are_checked(site):
     rows = [{"tag": "Image Synthesis"}, {"tag": "LLM Pruning"}]
     check = tag_review._decision_validator(rows, tag_review._listed_index(tags))
 
+    # A malformed answer is asked for again as a whole.
     with pytest.raises(ValueError, match="no decision for \\['LLM Pruning'\\]"):
         check({"decisions": [{"tag": "Image Synthesis", "decision": "drop", "reason": "r"}]})
     with pytest.raises(ValueError, match="unknown tag"):
         check({"decisions": [{"tag": "Other", "decision": "drop"}]})
-    with pytest.raises(ValueError, match="not in data/tags.json"):
-        check({"decisions": [{"tag": "Image Synthesis", "decision": "map:Nope"},
-                             {"tag": "LLM Pruning", "decision": "keep"}]})
+    # An invalid decision is kept with its error, to ask for that name again.
+    assert check({"decisions": [{"tag": "Image Synthesis", "decision": "map:Nope"},
+                                {"tag": "LLM Pruning", "decision": "keep", "reason": "r"}]}) == {
+        "Image Synthesis": {"decision": "map:Nope", "reason": "", "invalid": "'Nope' is not in data/tags.json"},
+        "LLM Pruning": {"decision": "keep", "reason": "r"},
+    }
+
+
+def _scripted_model(monkeypatch, answers):
+    """answers(names, content of the last message) -> {name: decision}; returns the calls."""
+    monkeypatch.setenv("ARXIV_UPDATE_KEY", "k")
+    monkeypatch.setenv("ARXIV_UPDATE_API", "http://unused")
+    monkeypatch.setenv("ARXIV_UPDATE_MODEL", "test-model")
+    calls = []
+
+    def fake_call_llm(messages, api, key, model, logger, batch_num=0, debug_dir=None, batch_label=None,
+                      expected_ids=None, validate=None):
+        calls.append((batch_label, messages[-1]["content"]))
+        decided = answers(len(calls), messages[-1]["content"])
+        return validate({"decisions": [{"tag": t, "decision": d, "reason": "r"} for t, d in decided.items()]}), {}
+
+    monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+    return calls
+
+
+ALL_VALID = {"Image Synthesis": "map:Image Generation", "Computer Vision": "drop", "LLM Pruning": "keep"}
+
+
+def test_invalid_decisions_are_asked_again(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+
+    def answers(call, content):
+        if call == 1:
+            return {**ALL_VALID, "Image Synthesis": "split:Image Synthesis Pro | Image Generation"}
+        assert "Image Synthesis: you answered 'split:Image Synthesis Pro | Image Generation'" in content
+        return {"Image Synthesis": "map:Image Generation"}
+
+    calls = _scripted_model(monkeypatch, answers)
+    tag_review.propose(1, tags, todos, todos)
+
+    assert [c[0] for c in calls] == ["tag_review_01_row001", "tag_review_01_row001_repair1"]
+    decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
+    assert decisions["Image Synthesis"] == {"decision": "map:Image Generation", "reason": "r"}
+
+
+def test_a_repeated_whole_answer_only_fixes_the_invalid_names(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    first = {**ALL_VALID, "Image Synthesis": "map:Nope"}
+    # Asked again about one name, the model answers for all of them, changing another.
+    calls = _scripted_model(monkeypatch, lambda call, content: (
+        first if call == 1 else {**ALL_VALID, "LLM Pruning": "drop"}
+    ))
+
+    tag_review.propose(1, tags, todos, todos)
+
+    assert len(calls) == 2
+    decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
+    assert {t: d["decision"] for t, d in decisions.items()} == ALL_VALID
+
+
+def test_a_crash_while_asking_again_keeps_the_first_answer(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+
+    def crash_on_repair(call, content):
+        if call == 2:
+            raise ValueError("model down")
+        return {**ALL_VALID, "Image Synthesis": "map:Nope"}
+
+    _scripted_model(monkeypatch, crash_on_repair)
+    with pytest.raises(tag_review.ReviewError, match="3 decisions are saved"):
+        tag_review.propose(1, tags, todos, todos)
+
+    calls = _scripted_model(monkeypatch, lambda call, content: {"Image Synthesis": "map:Image Generation"})
+    tag_review.propose(1, tags, todos, todos)
+
+    # The rerun asks only for the name that was still invalid.
+    assert [c[0] for c in calls] == ["tag_review_01_row001"]
+    assert "] Image Synthesis" in calls[0][1] and "] Computer Vision" not in calls[0][1]
+    decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
+    assert {t: d["decision"] for t, d in decisions.items()} == ALL_VALID
+
+
+def test_decisions_still_invalid_go_to_the_review_table(site, monkeypatch):
+    _, tags, todos = site
+    _, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    calls = _scripted_model(monkeypatch, lambda call, content: (
+        {**ALL_VALID, "Computer Vision": "map:Vision"} if call == 1 else {"Computer Vision": "map:Vision"}
+    ))
+
+    tag_review.propose(1, tags, todos, todos)
+    review_path, counts = tag_review.merge(1, tags, todos)
+
+    assert len(calls) == 1 + tag_review.REPAIR_ROUNDS
+    assert counts == {"conflict": 1, "agree": 2}
+    row = _rows(review_path)[0]
+    assert (row["tag"], row["status"], row["model_decision"]) == ("Computer Vision", "conflict", "(invalid) map:Vision")
+    assert row["model_reason"] == "r（无效：'Vision' is not in data/tags.json）"
+
+
+def test_a_failed_run_keeps_its_decisions_and_resumes(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    monkeypatch.setattr(tag_review, "PROPOSE_CHUNK", 2)
+
+    def first_run(call, content):
+        if call == 2:
+            raise ValueError("model down")
+        return {t: ALL_VALID[t] for t in ALL_VALID if f"] {t}" in content}
+
+    _scripted_model(monkeypatch, first_run)
+    with pytest.raises(tag_review.ReviewError, match="2 decisions are saved, run propose again"):
+        tag_review.propose(1, tags, todos, todos)
+    assert json.loads(state_path.read_text(encoding="utf-8"))["status"] == "exported"
+
+    calls = _scripted_model(monkeypatch, lambda call, content: {"LLM Pruning": "keep"})
+    tag_review.propose(1, tags, todos, todos)
+
+    assert [c[0] for c in calls] == ["tag_review_01_row003"]
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert state["status"] == "proposed" and set(state["model"]["decisions"]) == set(ALL_VALID)

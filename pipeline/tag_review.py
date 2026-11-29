@@ -46,6 +46,8 @@ DECISIONS_NAME = "tag_decisions.json"
 BATCH_GLOB = "*-offlist-tag-review-{n:02d}.json"
 # Names per model call; the prompt also carries the whole tag list.
 PROPOSE_CHUNK = 25
+# Times a name with an invalid decision is asked again before it is kept as invalid.
+REPAIR_ROUNDS = 2
 EXAMPLES = 3
 
 INPUT_COLUMNS = [
@@ -364,8 +366,15 @@ def _merge_examples(todos_dir: Path) -> str:
     return "\n".join(lines) or "(none)"
 
 
-def _decision_validator(rows: list[dict], listed_index: dict[str, str]):
+def _decision_validator(rows: list[dict], listed_index: dict[str, str], required: list[dict] | None = None):
+    """Check an answer's shape; an invalid decision is kept with its error, to ask again.
+
+    Every name of `required` (default: all of `rows`) must be answered; answers for the
+    other names of `rows` are accepted too, since a model asked again about a few names
+    may repeat its whole answer.
+    """
     names = {tag_dedupe_key(r["tag"]): r["tag"] for r in rows}
+    needed = [r["tag"] for r in (rows if required is None else required)]
 
     def check(result: object) -> dict:
         items = result.get("decisions") if isinstance(result, dict) else None
@@ -380,11 +389,14 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str]):
                 raise ValueError(f"unknown tag {item.get('tag')!r}")
             if name in out:
                 raise ValueError(f"{name!r} decided twice")
-            out[name] = {
-                "decision": parse_decision(str(item.get("decision", "")), listed_index),
-                "reason": clean_cell(item.get("reason", "")),
-            }
-        missing = [n for n in names.values() if n not in out]
+            raw = clean_cell(item.get("decision", ""))
+            entry = {"decision": raw, "reason": clean_cell(item.get("reason", ""))}
+            try:
+                entry["decision"] = parse_decision(raw, listed_index)
+            except ValueError as e:
+                entry["invalid"] = str(e)
+            out[name] = entry
+        missing = [n for n in needed if n not in out]
         if missing:
             raise ValueError(f"no decision for {missing}")
         return out
@@ -392,10 +404,29 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str]):
     return check
 
 
+def _repair_messages(messages: list[dict], invalid: dict[str, dict]) -> list[dict]:
+    """The same request again, for the names whose decision was invalid, with the errors."""
+    lines = [
+        f"- {name}: you answered {entry['decision']!r}, which is invalid: {entry['invalid']}"
+        for name, entry in invalid.items()
+    ]
+    note = (
+        "Your previous answer had invalid decisions:\n" + "\n".join(lines) + "\n"
+        "Every target must be in the tag list above; a name of this batch that is not listed yet "
+        "cannot be a target, even if it should be added. Decide these names again, in the same JSON format."
+    )
+    return [*messages, {"role": "user", "content": note}]
+
+
 def propose(
     batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
 ) -> Path:
-    """Ask the pipeline's model for its own decisions, once the reviewer agent is done."""
+    """Ask the pipeline's model for its own decisions, once the reviewer agent is done.
+
+    Decisions are saved after every call, so a rerun asks only for the names still missing.
+    Names with an invalid decision are asked again up to REPAIR_ROUNDS times; one still
+    invalid then is kept as it is, marked invalid, for the review table.
+    """
     state_path, agent_path, _ = batch_paths(todos_dir, batch)
     state = _load_state(state_path, "exported")
     if not agent_path.exists():
@@ -415,24 +446,47 @@ def propose(
     rules = guide_rules(guide_path)
     examples = _merge_examples(todos_dir)
     debug_dir = cache_dir / "debug" / "tag-review" / f"{batch:02d}"
-    decisions: dict[str, dict] = {}
-    chunks = [state["rows"][i : i + PROPOSE_CHUNK] for i in range(0, len(state["rows"]), PROPOSE_CHUNK)]
+    model = state.setdefault("model", {"name": env["ARXIV_UPDATE_MODEL"], "decisions": {}})
+    decisions: dict[str, dict] = model["decisions"]
+    # A rerun asks again for names without a decision and for those still invalid.
+    todo = [r for r in state["rows"] if "invalid" in decisions.get(r["tag"], {"invalid": ""})]
+    chunks = [todo[i : i + PROPOSE_CHUNK] for i in range(0, len(todo), PROPOSE_CHUNK)]
+
+    def save() -> None:
+        model["at"] = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds")
+        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    def ask(messages: list[dict], chunk: list[dict], label: str, required: list[dict] | None = None) -> dict:
+        try:
+            result, _ = arxiv_daily.call_llm(
+                messages, env["ARXIV_UPDATE_API"], env["ARXIV_UPDATE_KEY"], env["ARXIV_UPDATE_MODEL"],
+                logger, debug_dir=debug_dir, batch_label=label,
+                validate=_decision_validator(chunk, listed_index, required),
+            )
+        except Exception as e:
+            raise ReviewError(
+                f"the model failed on {label} ({e}); {len(decisions)} decisions are saved, run propose again"
+            ) from e
+        return result
+
     for n, chunk in enumerate(chunks, start=1):
         print(f"[{n}/{len(chunks)}] {len(chunk)} names", file=sys.stderr, flush=True)
-        result, _ = arxiv_daily.call_llm(
-            _model_messages(chunk, tags, rules, examples),
-            env["ARXIV_UPDATE_API"], env["ARXIV_UPDATE_KEY"], env["ARXIV_UPDATE_MODEL"], logger,
-            batch_num=n, debug_dir=debug_dir, batch_label=f"tag_review_{batch:02d}_{n:02d}",
-            validate=_decision_validator(chunk, listed_index),
-        )
-        decisions.update(result)
-    state["model"] = {
-        "name": env["ARXIV_UPDATE_MODEL"],
-        "at": datetime.now(OUTPUT_TZ).isoformat(timespec="seconds"),
-        "decisions": decisions,
-    }
+        # Named after the batch row of the chunk's first name, so a rerun does not reuse names.
+        label = f"tag_review_{batch:02d}_row{state['rows'].index(chunk[0]) + 1:03d}"
+        messages = _model_messages(chunk, tags, rules, examples)
+        decisions.update(ask(messages, chunk, label))
+        save()
+        for round_ in range(1, REPAIR_ROUNDS + 1):
+            invalid = {r["tag"]: decisions[r["tag"]] for r in chunk if "invalid" in decisions[r["tag"]]}
+            if not invalid:
+                break
+            print(f"  asking again for {len(invalid)} invalid decision(s)", file=sys.stderr, flush=True)
+            again = [r for r in chunk if r["tag"] in invalid]
+            answer = ask(_repair_messages(messages, invalid), chunk, f"{label}_repair{round_}", required=again)
+            decisions.update({name: answer[name] for name in invalid})
+            save()
     state["status"] = "proposed"
-    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save()
     return state_path
 
 
@@ -450,11 +504,15 @@ def merge(batch: int, tags_path: Path, todos_dir: Path) -> tuple[Path, Counter]:
             errors.append(f"{inputs['tag']}: {e}")
             continue
         model = state["model"]["decisions"][inputs["tag"]]
-        agree = agent == model["decision"]
+        agree = "invalid" not in model and agent == model["decision"]
+        model_decision, model_reason = model["decision"], model["reason"]
+        if "invalid" in model:
+            model_decision = f"(invalid) {model_decision}"
+            model_reason = f"{model_reason}（无效：{model['invalid']}）"
         merged.append({
             **inputs,
             "status": "agree" if agree else "conflict",
-            "model_decision": model["decision"], "model_reason": model["reason"],
+            "model_decision": model_decision, "model_reason": model_reason,
             "agent_decision": agent, "agent_reason": row.get("agent_reason", ""),
             "suggestion": agent if agree else "",
         })
