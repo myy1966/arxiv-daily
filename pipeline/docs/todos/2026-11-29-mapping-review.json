@@ -1,7 +1,7 @@
 {
   "kind": "mapping",
   "created": "2026-11-29",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "old": "Knowledge Graph Completion",
@@ -738,5 +738,367 @@
       "BIM"
     ]
   },
-  "identity_entries": 4106
+  "identity_entries": 4106,
+  "model": {
+    "name": "deepseek-v4-flash",
+    "decisions": {
+      "Knowledge Graph Completion": {
+        "decision": "map",
+        "reason": "Knowledge Graph Completion 是 Knowledge Graph 下的具体子任务（补全），属于细分方向，应走试用期。"
+      },
+      "Code Deobfuscation": {
+        "decision": "map",
+        "reason": "Code Deobfuscation 是 Reverse Engineering 下的具体应用场景，不是同义词。"
+      },
+      "Code Translation": {
+        "decision": "map",
+        "reason": "Code Translation 是 Code Generation 的细分方向，family 合并基本为 map。"
+      },
+      "LLM Forecasting": {
+        "decision": "map",
+        "reason": "LLM Forecasting 是 Forecasting 在 LLM 场景下的细分，可能独立成方向。"
+      },
+      "LLM Ensemble": {
+        "decision": "map",
+        "reason": "LLM Ensemble 是 Ensemble Learning 在 LLM 上的应用细分，不是同义词。"
+      },
+      "Data Quality Assessment": {
+        "decision": "alias",
+        "reason": "Data Quality Assessment 去掉修饰后与 Data Quality 范围一致，属同义改写。"
+      },
+      "Code Transformation": {
+        "decision": "map",
+        "reason": "Code Transformation 是 Code Generation 下的细分方向，family 合并应为 map。"
+      },
+      "Agent Platform": {
+        "decision": "map",
+        "reason": "Agent Platform 是 Agent Architecture 的应用场景细分，可能独立成方向。"
+      },
+      "Agent Distillation": {
+        "decision": "map",
+        "reason": "Agent Distillation 是 LLM Agent 下的具体技术子方向，family 合并应为 map。"
+      },
+      "LLM Robustness": {
+        "decision": "map",
+        "reason": "LLM Robustness 是 Robustness 在 LLM 场景的细分，不是同义词。"
+      },
+      "Scene Graph Generation": {
+        "decision": "map",
+        "reason": "Scene Graph Generation 是 Scene Graph 下的具体任务（生成），属细分方向。"
+      },
+      "Generative Model Evaluation": {
+        "decision": "map",
+        "reason": "Generative Model Evaluation 是 Model Evaluation 的子集细分，不是同义词。"
+      },
+      "Membership Inference Attack": {
+        "decision": "map",
+        "reason": "Membership Inference Attack 是 Membership Inference 下的具体攻击场景细分。"
+      },
+      "Agent Operating System": {
+        "decision": "map",
+        "reason": "Agent Operating System 是 Agent Architecture 的应用场景细分，可能独立成方向。"
+      },
+      "Agent Deception": {
+        "decision": "map",
+        "reason": "Agent Deception 是 LLM Agent 下的具体研究子方向，family 合并应为 map。"
+      },
+      "Confidence Calibration": {
+        "decision": "alias",
+        "reason": "Confidence Calibration 与 Model Calibration 是同一概念的换说法，属真正同义词。"
+      },
+      "LLM Clustering": {
+        "decision": "map",
+        "reason": "LLM Clustering 是 Clustering 在 LLM 场景的细分应用，不是同义词。"
+      },
+      "Agent Trust": {
+        "decision": "map",
+        "reason": "Agent Trust 是 Agent Safety 下的相关但不同子方向，可能独立成方向。"
+      },
+      "Agent Communication Protocol": {
+        "decision": "map",
+        "reason": "Agent Communication Protocol 是 Agent Protocol 下的具体协议细分。"
+      },
+      "LLM Self-Correction": {
+        "decision": "map",
+        "reason": "LLM Self-Correction 是 Self-Correction 在 LLM 上的细分，family 合并应为 map。"
+      },
+      "LLM Unlearning": {
+        "decision": "map",
+        "reason": "LLM Unlearning 是 Machine Unlearning 在 LLM 场景的细分应用。"
+      },
+      "Code Localization": {
+        "decision": "map",
+        "reason": "Code Localization 是 Program Repair 流程中的子任务，不是同义词。"
+      },
+      "LLM Governance": {
+        "decision": "map",
+        "reason": "LLM Governance 是 AI Governance 在 LLM 场景的细分，不是同义词。"
+      },
+      "Agent Governance": {
+        "decision": "map",
+        "reason": "Agent Governance 是 AI Governance 下的应用场景细分，可能独立成方向。"
+      },
+      "Agent Interoperability": {
+        "decision": "map",
+        "reason": "Agent Interoperability 是 Agent Protocol 下的具体子方向，不是同义词。"
+      },
+      "Agent Generation": {
+        "decision": "map",
+        "reason": "Agent Generation 是 LLM Agent 下的细分方向，family 合并应为 map。"
+      },
+      "Scientific Publishing Framework": {
+        "decision": "map",
+        "reason": "Scientific Publishing Framework 是 Scientific Publishing 下的具体工具/框架细分。"
+      },
+      "Agent-Tool Interface": {
+        "decision": "map",
+        "reason": "Agent-Tool Interface 是 Tool Learning 下的具体子方向，不是同义词。"
+      },
+      "Knowledge Graph Construction": {
+        "decision": "map",
+        "reason": "Knowledge Graph Construction 是 Knowledge Graph 下的具体子任务（构建），属细分方向。"
+      },
+      "LLM Recommendation": {
+        "decision": "map",
+        "reason": "LLM Recommendation 是 Recommender System 在 LLM 场景的细分应用，不是同义词。"
+      },
+      "Code Provenance": {
+        "decision": "map",
+        "reason": "代码溯源是数据溯源下的细分方向，可能独立成方向。"
+      },
+      "LLM Provenance": {
+        "decision": "map",
+        "reason": "LLM 溯源是模型指纹识别下的具体应用场景，不是同义词。"
+      },
+      "Mental Health Assessment": {
+        "decision": "map",
+        "reason": "去掉 Assessment 修饰后范围扩大，心理健康评估是心理健康下的细分方向。"
+      },
+      "Medical Imaging AI": {
+        "decision": "map",
+        "reason": "医学影像 AI 是医学影像下的应用场景细分，可能独立成方向。"
+      },
+      "VLM-as-a-Judge": {
+        "decision": "map",
+        "reason": "VLM 评判是 LLM 评判下的子类，不是同一概念的同义词。"
+      },
+      "Neural ODE Verification": {
+        "decision": "map",
+        "reason": "Neural ODE 验证是 Neural ODE 下的子任务，去掉修饰后范围扩大。"
+      },
+      "Agent Evolution": {
+        "decision": "map",
+        "reason": "Agent 演化是自演化 Agent 下的细分方向，不是同义词。"
+      },
+      "Mental Health AI": {
+        "decision": "map",
+        "reason": "心理健康 AI 是心理健康下的应用场景细分，可能独立成方向。"
+      },
+      "Cross-Lingual Idiom": {
+        "decision": "map",
+        "reason": "跨语言习语是跨语言下的细分方向，去掉修饰后范围扩大。"
+      },
+      "Knowledge Conflict Resolution": {
+        "decision": "map",
+        "reason": "知识冲突解决是知识冲突下的子任务，不是同义词。"
+      },
+      "Vision-Language-Action Model": {
+        "decision": "map",
+        "reason": "去掉 Model 后范围扩大，VLA 模型是 VLA 下的细分方向。"
+      },
+      "Agent Theory": {
+        "decision": "map",
+        "reason": "目标不在 tag 列表中，只能 map。"
+      },
+      "Code-Driven Evaluation": {
+        "decision": "map",
+        "reason": "代码驱动评估是评估方法下的子任务，不是同义词。"
+      },
+      "Agent-Assisted Causal Discovery": {
+        "decision": "map",
+        "reason": "family 合并，细分方向并入大类，基本为 map。"
+      },
+      "Code Stylometry": {
+        "decision": "map",
+        "reason": "代码文体计量是作者归属下的细分方向，不是同义词。"
+      },
+      "LLM Factuality": {
+        "decision": "map",
+        "reason": "family 合并，事实性是幻觉下的细分方向。"
+      },
+      "Agent Certification": {
+        "decision": "map",
+        "reason": "Agent 认证是形式化方法下的应用场景，不是同义词。"
+      },
+      "Code Evolution": {
+        "decision": "map",
+        "reason": "family 合并，代码演化是代码生成下的细分方向。"
+      },
+      "Agent Communication": {
+        "decision": "map",
+        "reason": "Agent 通信是多 Agent 协调下的细分方向，不是同义词。"
+      },
+      "Point Cloud Compression": {
+        "decision": "map",
+        "reason": "点云压缩是点云下的子任务，去掉修饰后范围扩大。"
+      },
+      "Agent Self-Evolution": {
+        "decision": "map",
+        "reason": "Agent 自演化是自演化 Agent 下的细分方向，不是同义词。"
+      },
+      "Code Refactoring": {
+        "decision": "map",
+        "reason": "代码重构是软件工程下的细分方向，不是同义词。"
+      },
+      "Knowledge Graph Embedding": {
+        "decision": "map",
+        "reason": "知识图谱嵌入是知识图谱下的子任务，去掉修饰后范围扩大。"
+      },
+      "LLM Fingerprinting": {
+        "decision": "map",
+        "reason": "LLM 指纹识别是模型指纹识别下的子类，不是同义词。"
+      },
+      "Intrusion Detection System": {
+        "decision": "map",
+        "reason": "入侵检测系统是入侵检测下的具体实例，去掉修饰后范围扩大。"
+      },
+      "LLM Persona": {
+        "decision": "map",
+        "reason": "LLM 人格是人格下的细分方向，不是同义词。"
+      },
+      "KV Cache Management": {
+        "decision": "map",
+        "reason": "KV 缓存管理是 KV 缓存下的子任务，去掉修饰后范围扩大。"
+      },
+      "Agent Architecture Search": {
+        "decision": "map",
+        "reason": "family 合并，架构搜索是 Agent 架构下的细分方向。"
+      },
+      "Long-Context Modeling": {
+        "decision": "map",
+        "reason": "长上下文建模是长上下文下的细分方向，去掉修饰后范围扩大。"
+      },
+      "LLM Persona Modeling": {
+        "decision": "map",
+        "reason": "LLM 人格建模是人格下的细分方向，不是同义词。"
+      },
+      "Agent Optimization": {
+        "decision": "map",
+        "reason": "Agent Optimization 是 Agent Harness 下的优化子方向，范围不同，不是同义词。"
+      },
+      "LLM Debate": {
+        "decision": "map",
+        "reason": "LLM Debate 是多智能体系统下的一种具体方法/子任务，属于细分方向。"
+      },
+      "Code-Mixed Text": {
+        "decision": "map",
+        "reason": "Code-Mixed Text 与 Code-Switching 是相关但不同的概念，前者是现象后者是行为，宜走试用期。"
+      },
+      "World Model Planning": {
+        "decision": "map",
+        "reason": "World Model Planning 是 World Model 的应用场景，去掉修饰后范围缩小，不是同义词。"
+      },
+      "LLM Pruning": {
+        "decision": "map",
+        "reason": "LLM Pruning 是 Pruning 大类下的细分方向，且模型仍会输出，宜保留试用机会。"
+      },
+      "Code World Model": {
+        "decision": "map",
+        "reason": "Code World Model 是 World Model 的一个具体子类，属于细分方向。"
+      },
+      "LLM Representation": {
+        "decision": "map",
+        "reason": "LLM Representation 是 Representation Learning 下的具体方向，范围不同。"
+      },
+      "LLM Deception Detection": {
+        "decision": "map",
+        "reason": "LLM Deception Detection 是 LLM Safety 下的子任务，属于细分方向。"
+      },
+      "LLM Calibration": {
+        "decision": "map",
+        "reason": "LLM Calibration 是 Model Calibration 在 LLM 上的应用场景，范围更窄。"
+      },
+      "LLM Deception": {
+        "decision": "map",
+        "reason": "LLM Deception 是 LLM Safety 下的具体研究方向，不是同义词。"
+      },
+      "Automated Research System": {
+        "decision": "map",
+        "reason": "Automated Research System 是 Automated Research 的具体实现形态，去掉修饰后范围变化，宜走试用期。"
+      },
+      "Agent Training": {
+        "decision": "map",
+        "reason": "Agent Training 是 LLM Training 下的细分方向，范围不同。"
+      },
+      "LLM Personality": {
+        "decision": "map",
+        "reason": "LLM Personality 与 Persona 是相关但不同的概念，前者是属性后者是角色设定。"
+      },
+      "Long-Context Aggregation": {
+        "decision": "map",
+        "reason": "Long-Context Aggregation 是 Long Context 下的具体子任务，属于细分方向。"
+      },
+      "Agent Memory Security": {
+        "decision": "map",
+        "reason": "family 合并，Agent Memory Security 是 Agent Security 的细分方向。"
+      },
+      "Agent-as-a-Service": {
+        "decision": "map",
+        "reason": "Agent-as-a-Service 是 Agentic AI 的一种应用模式，属于应用场景。"
+      },
+      "AI Agent Economics": {
+        "decision": "map",
+        "reason": "AI Agent Economics 是 AI Economics 下的细分方向，范围更窄。"
+      },
+      "Knowledge Graph QA": {
+        "decision": "map",
+        "reason": "Knowledge Graph QA 是 Knowledge Graph 下的具体任务，去掉修饰后范围缩小。"
+      },
+      "Agent Reliability": {
+        "decision": "map",
+        "reason": "Agent Reliability 与 Agent Safety 是不同概念，前者是可靠性后者是安全性。"
+      },
+      "LLM Self-Modeling": {
+        "decision": "map",
+        "reason": "LLM Self-Modeling 是 Metacognition 下的具体研究方向，属于细分方向。"
+      },
+      "Code Completion": {
+        "decision": "map",
+        "reason": "family 合并，Code Completion 是 Code Generation 的细分任务。"
+      },
+      "LLM Interpretability": {
+        "decision": "map",
+        "reason": "family 合并，LLM Interpretability 是 Interpretability 的细分方向。"
+      },
+      "Agent-Based": {
+        "decision": "map",
+        "reason": "family 合并，Agent-Based 是 LLM Agent 大类的细分表述。"
+      },
+      "LLM Bias": {
+        "decision": "map",
+        "reason": "LLM Bias 是 Fairness 下的一个具体问题，属于细分方向。"
+      },
+      "LLM Finetuning": {
+        "decision": "map",
+        "reason": "LLM Finetuning 是 Fine-Tuning 在 LLM 上的应用场景，范围更窄。"
+      },
+      "LLM for Healthcare": {
+        "decision": "map",
+        "reason": "LLM for Healthcare 是 Medical AI 的应用场景，属于细分方向。"
+      },
+      "LLM-as-Judge": {
+        "decision": "alias",
+        "reason": "LLM-as-Judge 与 LLM-as-a-Judge 仅连字符差异，是同一名称的写法变体。"
+      },
+      "LLM Planning": {
+        "decision": "map",
+        "reason": "LLM Planning 是 Automated Planning 在 LLM 上的应用，范围不同。"
+      },
+      "LLM Context Management": {
+        "decision": "map",
+        "reason": "LLM Context Management 是 Context Management 的细分方向，范围更窄。"
+      }
+    },
+    "at": "2026-11-29T23:37:06+08:00"
+  }
 }

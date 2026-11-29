@@ -1,0 +1,90 @@
+old	target	status	model_decision	agent_decision	suggestion	decision	notes	model_reason	agent_reason	target_listed	merged_as	prior	model_outputs_since_0910
+Data Quality Assessment	Data Quality	conflict	alias	map				Data Quality Assessment 去掉修饰后与 Data Quality 范围一致，属同义改写。	数据质量评估是数据质量方向下的具体子任务（区别于清洗与筛选），保守选 map。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Membership Inference Attack	Membership Inference	conflict	map	alias				Membership Inference Attack 是 Membership Inference 下的具体攻击场景细分。	去掉 Attack 后范围不变，与 Membership Inference 指同一隐私攻击概念。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Communication Protocol	Agent Protocol	conflict	map	alias				Agent Communication Protocol 是 Agent Protocol 下的具体协议细分。	去掉 Communication 修饰后指向同一概念，与 Agent Protocol 同义。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Protocol	0
+Scientific Publishing Framework	Scientific Publishing	conflict	map	alias				Scientific Publishing Framework 是 Scientific Publishing 下的具体工具/框架细分。	去掉 Framework 修饰后范围不变，与 Scientific Publishing 同义。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Medical Imaging AI	Medical Imaging	conflict	map	alias				医学影像 AI 是医学影像下的应用场景细分，可能独立成方向。	在本站 AI 语境下，去掉 AI 修饰后与 Medical Imaging 范围完全一致。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Mental Health AI	Mental Health	conflict	map	alias				心理健康 AI 是心理健康下的应用场景细分，可能独立成方向。	在本站 AI 语境下，去掉 AI 修饰后与 Mental Health 范围完全一致。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Vision-Language-Action Model	Vision-Language-Action	conflict	map	alias				去掉 Model 后范围扩大，VLA 模型是 VLA 下的细分方向。	去掉 Model 后范围不变，与 Vision-Language-Action 指同一概念。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	2
+Agent Self-Evolution	Self-Evolving Agent	conflict	map	alias				Agent 自演化是自演化 Agent 下的细分方向，不是同义词。	与 Self-Evolving Agent 为不同词序/词性表述的同一概念。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Self-Evolving Agent	0
+Intrusion Detection System	Intrusion Detection	conflict	map	alias				入侵检测系统是入侵检测下的具体实例，去掉修饰后范围扩大。	去掉 System 后范围不变，与 Intrusion Detection 指同一安全检测概念。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Long-Context Modeling	Long Context	conflict	map	alias				长上下文建模是长上下文下的细分方向，去掉修饰后范围扩大。	去掉 Modeling 后范围不变，与 Long Context 指同一研究方向。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Code-Mixed Text	Code-Switching	conflict	map	alias				Code-Mixed Text 与 Code-Switching 是相关但不同的概念，前者是现象后者是行为，宜走试用期。	在 NLP 中与 Code-Switching 指同一跨语言混码现象，属同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Code-Switching	0
+Automated Research System	Automated Research	conflict	map	alias				Automated Research System 是 Automated Research 的具体实现形态，去掉修饰后范围变化，宜走试用期。	去掉 System 后范围不变，与 Automated Research 指同一方向。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Knowledge Graph Completion	Knowledge Graph	agree	map	map	map			Knowledge Graph Completion 是 Knowledge Graph 下的具体子任务（补全），属于细分方向，应走试用期。	知识图谱补全是知识图谱下的经典细分任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Code Deobfuscation	Reverse Engineering	agree	map	map	map			Code Deobfuscation 是 Reverse Engineering 下的具体应用场景，不是同义词。	代码反混淆是逆向工程下的具体子方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Reverse Engineering	0
+Code Translation	Code Generation	agree	map	map	map			Code Translation 是 Code Generation 的细分方向，family 合并基本为 map。	代码翻译是代码生成下的细分任务，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Forecasting	Forecasting	agree	map	map	map			LLM Forecasting 是 Forecasting 在 LLM 场景下的细分，可能独立成方向。	面向大模型的预测属于预测方向下的细分应用，未来可能独立成类。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Forecasting	0
+LLM Ensemble	Ensemble Learning	agree	map	map	map			LLM Ensemble 是 Ensemble Learning 在 LLM 上的应用细分，不是同义词。	大模型集成是集成学习下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Ensemble Learning	0
+Code Transformation	Code Generation	agree	map	map	map			Code Transformation 是 Code Generation 下的细分方向，family 合并应为 map。	代码变换是代码生成/程序处理下的细分任务，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Agent Platform	Agent Architecture	agree	map	map	map			Agent Platform 是 Agent Architecture 的应用场景细分，可能独立成方向。	智能体平台偏工程基础设施，与智能体架构侧重点不同，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Architecture	0
+Agent Distillation	LLM Agent	agree	map	map	map			Agent Distillation 是 LLM Agent 下的具体技术子方向，family 合并应为 map。	智能体蒸馏是 LLM Agent 下的细分方法方向，未来可能独立。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Robustness	Robustness	agree	map	map	map			LLM Robustness 是 Robustness 在 LLM 场景的细分，不是同义词。	大模型鲁棒性是通用鲁棒性下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Robustness	0
+Scene Graph Generation	Scene Graph	agree	map	map	map			Scene Graph Generation 是 Scene Graph 下的具体任务（生成），属细分方向。	场景图生成是场景图方向的构建子任务（区别于基于场景图的推理与布局），保守选 map。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Generative Model Evaluation	Model Evaluation	agree	map	map	map			Generative Model Evaluation 是 Model Evaluation 的子集细分，不是同义词。	生成模型评估是模型评估下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Evaluation	0
+Agent Operating System	Agent Architecture	agree	map	map	map			Agent Operating System 是 Agent Architecture 的应用场景细分，可能独立成方向。	智能体操作系统是特定架构范式，是 Agent Architecture 下的细分方向。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Architecture	0
+Agent Deception	LLM Agent	agree	map	map	map			Agent Deception 是 LLM Agent 下的具体研究子方向，family 合并应为 map。	智能体欺骗是具体安全子方向，并非 LLM Agent 的同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Confidence Calibration	Model Calibration	agree	alias	alias	alias			Confidence Calibration 与 Model Calibration 是同一概念的换说法，属真正同义词。	与 Model Calibration 为换个说法的同一概念（复核说明中的标准同义词示例）。	yes	review（复核时改并到这里）	2026-11-28 剪枝复核 notes：Model Calibration（建议同步在 tag_mapping 合并历史30篇）	
+LLM Clustering	Clustering	agree	map	map	map			LLM Clustering 是 Clustering 在 LLM 场景的细分应用，不是同义词。	大模型聚类是聚类分析下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Clustering	0
+Agent Trust	Agent Safety	agree	map	map	map			Agent Trust 是 Agent Safety 下的相关但不同子方向，可能独立成方向。	智能体信任与智能体安全侧重点不同，属于细分相关方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Safety	0
+LLM Self-Correction	Self-Correction	agree	map	map	map			LLM Self-Correction 是 Self-Correction 在 LLM 上的细分，family 合并应为 map。	大模型自我纠错是通用自我纠错下的细分方向，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Unlearning	Machine Unlearning	agree	map	map	map			LLM Unlearning 是 Machine Unlearning 在 LLM 场景的细分应用。	大模型遗忘是机器遗忘下的高频细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Machine Unlearning	0
+Code Localization	Program Repair	agree	map	map	map			Code Localization 是 Program Repair 流程中的子任务，不是同义词。	缺陷定位是程序修复流程中的子任务，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Program Repair	0
+LLM Governance	AI Governance	agree	map	map	map			LLM Governance 是 AI Governance 在 LLM 场景的细分，不是同义词。	大模型治理是 AI 治理下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Governance	0
+Agent Governance	AI Governance	agree	map	map	map			Agent Governance 是 AI Governance 下的应用场景细分，可能独立成方向。	智能体治理是 AI 治理下的新兴细分方向，未来可能独立。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Governance	0
+Agent Interoperability	Agent Protocol	agree	map	map	map			Agent Interoperability 是 Agent Protocol 下的具体子方向，不是同义词。	智能体互操作性是目标属性，与 Agent Protocol 并非严格同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Protocol	0
+Agent Generation	LLM Agent	agree	map	map	map			Agent Generation 是 LLM Agent 下的细分方向，family 合并应为 map。	自动生成智能体是 LLM Agent 下的细分方向，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Agent-Tool Interface	Tool Learning	agree	map	map	map			Agent-Tool Interface 是 Tool Learning 下的具体子方向，不是同义词。	智能体工具接口偏系统接口设计，是 Tool Learning 下的细分角度，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Tool Learning	0
+Knowledge Graph Construction	Knowledge Graph	agree	map	map	map			Knowledge Graph Construction 是 Knowledge Graph 下的具体子任务（构建），属细分方向。	知识图谱构建是知识图谱下的经典子任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	2
+LLM Recommendation	Recommender System	agree	map	map	map			LLM Recommendation 是 Recommender System 在 LLM 场景的细分应用，不是同义词。	大模型推荐是推荐系统下的活跃细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Recommender System	2
+Code Provenance	Data Provenance	agree	map	map	map			代码溯源是数据溯源下的细分方向，可能独立成方向。	代码溯源是数据溯源下的代码领域细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Data Provenance	0
+LLM Provenance	Model Fingerprinting	agree	map	map	map			LLM 溯源是模型指纹识别下的具体应用场景，不是同义词。	大模型溯源涵盖水印与来源追踪，与 Model Fingerprinting 范围不完全相同。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Fingerprinting	0
+Mental Health Assessment	Mental Health	agree	map	map	map			去掉 Assessment 修饰后范围扩大，心理健康评估是心理健康下的细分方向。	心理健康评估是心理健康领域下的具体子任务（区别于干预与辅导），并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+VLM-as-a-Judge	LLM-as-a-Judge	agree	map	map	map			VLM 评判是 LLM 评判下的子类，不是同一概念的同义词。	视觉语言模型裁判是 LLM-as-a-Judge 的多模态细分方向，未来可能独立。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM-as-a-Judge	0
+Neural ODE Verification	Neural ODE	agree	map	map	map			Neural ODE 验证是 Neural ODE 下的子任务，去掉修饰后范围扩大。	神经常微分方程验证是 Neural ODE 下的形式化验证子方向，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Evolution	Self-Evolving Agent	agree	map	map	map			Agent 演化是自演化 Agent 下的细分方向，不是同义词。	智能体演化含义略宽于自进化智能体（也可指外部演化优化），保守选 map。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Self-Evolving Agent	0
+Cross-Lingual Idiom	Cross-Lingual	agree	map	map	map			跨语言习语是跨语言下的细分方向，去掉修饰后范围扩大。	跨语言习语处理是跨语言方向下的具体子任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Knowledge Conflict Resolution	Knowledge Conflict	agree	map	map	map			知识冲突解决是知识冲突下的子任务，不是同义词。	知识冲突消解是知识冲突下的解决子任务（区别于检测与分析），保守选 map。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Theory	Agency Theory	agree	map	map	map			目标不在 tag 列表中，只能 map。	目标 Agency Theory 不在当前标签列表中，按规则只能选 map。	no	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agency Theory	0
+Code-Driven Evaluation	Evaluation Methodology	agree	map	map	map			代码驱动评估是评估方法下的子任务，不是同义词。	代码驱动评测是评测方法论下的具体方法分支，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Evaluation Methodology	0
+Agent-Assisted Causal Discovery	LLM Agent	agree	map	map	map			family 合并，细分方向并入大类，基本为 map。	智能体辅助因果发现是具体应用场景，并非 LLM Agent 的同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Code Stylometry	Authorship Attribution	agree	map	map	map			代码文体计量是作者归属下的细分方向，不是同义词。	代码风格计量是作者归属下的代码细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Authorship Attribution	0
+LLM Factuality	LLM Hallucination	agree	map	map	map			family 合并，事实性是幻觉下的细分方向。	大模型事实性与大模型幻觉视角相关但不完全等同（还含事实知识与更新），选 map。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	1
+Agent Certification	Formal Methods	agree	map	map	map			Agent 认证是形式化方法下的应用场景，不是同义词。	智能体认证是形式化方法在智能体上的细分应用，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Formal Methods	0
+Code Evolution	Code Generation	agree	map	map	map			family 合并，代码演化是代码生成下的细分方向。	代码演化关注软件随时间演变，与代码生成并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Agent Communication	Multi-Agent Coordination	agree	map	map	map			Agent 通信是多 Agent 协调下的细分方向，不是同义词。	智能体通信是多智能体协作下的细分机制，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Multi-Agent Coordination	0
+Point Cloud Compression	Point Cloud	agree	map	map	map			点云压缩是点云下的子任务，去掉修饰后范围扩大。	点云压缩是点云处理下的经典子任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Code Refactoring	Software Engineering	agree	map	map	map			代码重构是软件工程下的细分方向，不是同义词。	代码重构是软件工程下的具体子任务，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Software Engineering	0
+Knowledge Graph Embedding	Knowledge Graph	agree	map	map	map			知识图谱嵌入是知识图谱下的子任务，去掉修饰后范围扩大。	知识图谱嵌入是知识图谱下的经典表示学习子方向，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+LLM Fingerprinting	Model Fingerprinting	agree	map	map	map			LLM 指纹识别是模型指纹识别下的子类，不是同义词。	大模型指纹是模型指纹下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Fingerprinting	0
+LLM Persona	Persona	agree	map	map	map			LLM 人格是人格下的细分方向，不是同义词。	大模型人设是通用 Persona 下的大模型细分方向，保守选 map。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0
+KV Cache Management	KV Cache	agree	map	map	map			KV 缓存管理是 KV 缓存下的子任务，去掉修饰后范围扩大。	KV Cache 管理是 KV Cache 下的调度管理子任务（区别于量化与安全），选 map。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Architecture Search	Agent Architecture	agree	map	map	map			family 合并，架构搜索是 Agent 架构下的细分方向。	智能体架构搜索是 Agent Architecture 下的自动化搜索子方向，未来可能独立。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Persona Modeling	Persona	agree	map	map	map			LLM 人格建模是人格下的细分方向，不是同义词。	大模型人设建模是 Persona 下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0
+Agent Optimization	Agent Harness	agree	map	map	map			Agent Optimization 是 Agent Harness 下的优化子方向，范围不同，不是同义词。	智能体优化范围与 Agent Harness 不完全重合，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Harness	0
+LLM Debate	Multi-Agent System	agree	map	map	map			LLM Debate 是多智能体系统下的一种具体方法/子任务，属于细分方向。	大模型辩论是多智能体系统下的具体协作范式，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Multi-Agent System	0
+World Model Planning	World Model	agree	map	map	map			World Model Planning 是 World Model 的应用场景，去掉修饰后范围缩小，不是同义词。	基于世界模型的规划是 World Model 下的具体应用子任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+LLM Pruning	Pruning	agree	map	map	map			LLM Pruning 是 Pruning 大类下的细分方向，且模型仍会输出，宜保留试用机会。	大模型剪枝是模型剪枝下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Pruning	1
+Code World Model	World Model	agree	map	map	map			Code World Model 是 World Model 的一个具体子类，属于细分方向。	代码世界模型是 World Model 在代码执行环境下的细分方向，未来可能独立。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:World Model	0
+LLM Representation	Representation Learning	agree	map	map	map			LLM Representation 是 Representation Learning 下的具体方向，范围不同。	大模型表征是表征学习下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Representation Learning	0
+LLM Deception Detection	LLM Safety	agree	map	map	map			LLM Deception Detection 是 LLM Safety 下的子任务，属于细分方向。	大模型欺骗检测是 LLM Safety 下的具体子方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Safety	0
+LLM Calibration	Model Calibration	agree	map	map	map			LLM Calibration 是 Model Calibration 在 LLM 上的应用场景，范围更窄。	大模型校准是通用模型校准下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Calibration	0
+LLM Deception	LLM Safety	agree	map	map	map			LLM Deception 是 LLM Safety 下的具体研究方向，不是同义词。	大模型欺骗是 LLM Safety 下的具体安全主题，未来可能独立。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Safety	0
+Agent Training	LLM Training	agree	map	map	map			Agent Training 是 LLM Training 下的细分方向，范围不同。	智能体训练是 LLM Training 下的细分方向，未来可能独立。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Training	0
+LLM Personality	Persona	agree	map	map	map			LLM Personality 与 Persona 是相关但不同的概念，前者是属性后者是角色设定。	大模型人格特质是 Persona 下的细分角度，并非严格同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0
+Long-Context Aggregation	Long Context	agree	map	map	map			Long-Context Aggregation 是 Long Context 下的具体子任务，属于细分方向。	长上下文聚合是 Long Context 下的具体技术子方向，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Memory Security	Agent Security	agree	map	map	map			family 合并，Agent Memory Security 是 Agent Security 的细分方向。	智能体记忆安全是 Agent Security 下的具体攻击面子方向，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Agent-as-a-Service	Agentic AI	agree	map	map	map			Agent-as-a-Service 是 Agentic AI 的一种应用模式，属于应用场景。	智能体即服务是 Agentic AI 下的部署/商业模式细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agentic AI	0
+AI Agent Economics	AI Economics	agree	map	map	map			AI Agent Economics 是 AI Economics 下的细分方向，范围更窄。	AI 智能体经济学是 AI Economics 下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Economics	0
+Knowledge Graph QA	Knowledge Graph	agree	map	map	map			Knowledge Graph QA 是 Knowledge Graph 下的具体任务，去掉修饰后范围缩小。	知识图谱问答是知识图谱下的经典子任务，并非同义词。	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0
+Agent Reliability	Agent Safety	agree	map	map	map			Agent Reliability 与 Agent Safety 是不同概念，前者是可靠性后者是安全性。	智能体可靠性与智能体安全侧重不同，属相关细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Safety	1
+LLM Self-Modeling	Metacognition	agree	map	map	map			LLM Self-Modeling 是 Metacognition 下的具体研究方向，属于细分方向。	大模型自我建模是元认知下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Metacognition	0
+Code Completion	Code Generation	agree	map	map	map			family 合并，Code Completion 是 Code Generation 的细分任务。	代码补全是代码生成下的细分任务，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Interpretability	Interpretability	agree	map	map	map			family 合并，LLM Interpretability 是 Interpretability 的细分方向。	大模型可解释性是通用可解释性下的细分方向，并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+Agent-Based	LLM Agent	agree	map	map	map			family 合并，Agent-Based 是 LLM Agent 大类的细分表述。	常指基于智能体的建模仿真（ABM），与 LLM Agent 并非同义词。	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0
+LLM Bias	Fairness	agree	map	map	map			LLM Bias 是 Fairness 下的一个具体问题，属于细分方向。	大模型偏见是公平性方向下的细分主题，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Fairness	0
+LLM Finetuning	Fine-Tuning	agree	map	map	map			LLM Finetuning 是 Fine-Tuning 在 LLM 上的应用场景，范围更窄。	大模型微调是通用微调下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Fine-Tuning	0
+LLM for Healthcare	Medical AI	agree	map	map	map			LLM for Healthcare 是 Medical AI 的应用场景，属于细分方向。	大模型医疗应用是 Medical AI 下的细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Medical AI	0
+LLM-as-Judge	LLM-as-a-Judge	agree	alias	alias	alias			LLM-as-Judge 与 LLM-as-a-Judge 仅连字符差异，是同一名称的写法变体。	仅省略冠词 a，与 LLM-as-a-Judge 为同一术语的拼写变体。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM-as-a-Judge	0
+LLM Planning	Automated Planning	agree	map	map	map			LLM Planning 是 Automated Planning 在 LLM 上的应用，范围不同。	大模型规划是自动规划下的活跃细分方向，并非同义词。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Automated Planning	0
+LLM Context Management	Context Management	agree	map	map	map			LLM Context Management 是 Context Management 的细分方向，范围更窄。	大模型上下文管理是通用上下文管理下的大模型细分方向，保守选 map。	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Context Management	0
