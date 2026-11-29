@@ -93,15 +93,54 @@ def test_export_skips_names_in_open_batches_and_decided_names(site):
         _export(site, batch=2)
 
 
-def test_decisions_take_the_list_spelling():
-    index = arxiv_daily.build_tag_index(["Image Generation", "LLM Agent"])
-    assert tag_review.parse_decision(" Map: image generations ", index) == "map:Image Generation"
-    assert tag_review.parse_decision("ALIAS:LLM Agents", index) == "alias:LLM Agent"
-    assert tag_review.parse_decision("Drop", index) == "drop"
-    with pytest.raises(ValueError, match="not in data/tags.json"):
-        tag_review.parse_decision("map:Image Synthesis", index)
-    with pytest.raises(ValueError, match="is not map"):
-        tag_review.parse_decision("merge:LLM Agent", index)
+LIST = ["Image Generation", "LLM Agent", "Tool Learning", "Data Attribution", "Feature Attribution"]
+
+
+@pytest.mark.parametrize("raw,normalized", [
+    (" Map: image generations ", "map:Image Generation"),
+    ("ALIAS:LLM Agents", "alias:LLM Agent"),
+    ("Drop", "drop"),
+    # AND: list spelling, no repeats, sorted, so the order of targets does not matter.
+    ("map:tool learning+LLM Agents", "map:LLM Agent + Tool Learning"),
+    ("map: Tool Learning + LLM Agent + tool learning", "map:LLM Agent + Tool Learning"),
+    ("map:LLM Agent + LLM Agents", "map:LLM Agent"),
+    # OR, also with the pipes escaped as in the guide's Markdown table.
+    ("split:Feature Attribution | data attribution", "split:Data Attribution | Feature Attribution"),
+    ("Split:Feature Attribution \\| Data Attribution", "split:Data Attribution | Feature Attribution"),
+])
+def test_decisions_are_normalized(raw, normalized):
+    assert tag_review.parse_decision(raw, arxiv_daily.build_tag_index(LIST)) == normalized
+
+
+@pytest.mark.parametrize("raw,error", [
+    ("map:Image Synthesis", "'Image Synthesis' is not in data/tags.json"),
+    ("map:LLM Agent + Nope", "'Nope' is not in data/tags.json"),
+    ("merge:LLM Agent", "is not map:, alias:, split:"),
+    ("alias:LLM Agent + Tool Learning", "alias takes one target"),
+    ("split:Data Attribution", "split needs two or more"),
+    ("split:Data Attribution | data attribution", "split needs two or more"),
+    ("split:Data Attribution + Feature Attribution", "split candidates are separated by \\|"),
+    ("map:Data Attribution | Feature Attribution", "use split:"),
+    ("map:LLM Agent + Tool Learning | Data Attribution", "mixes"),
+    ("map:LLM Agent + ", "empty target"),
+])
+def test_invalid_decisions_are_rejected(raw, error):
+    with pytest.raises(ValueError, match=error):
+        tag_review.parse_decision(raw, arxiv_daily.build_tag_index(LIST))
+
+
+def test_listed_tags_may_not_contain_a_separator(tmp_path):
+    tags = tmp_path / "tags.json"
+    tags.write_text(json.dumps({"tags": ["C++ Programming"]}), encoding="utf-8")
+    with pytest.raises(tag_review.ReviewError, match="C\\+\\+ Programming"):
+        tag_review._listed_index(tags)
+
+
+def test_model_gets_the_guide_rules_but_not_the_reviewer_only_parts():
+    rules = tag_review.guide_rules(tag_review.DEFAULT_GUIDE)
+    assert rules.startswith("## 4. ")
+    assert "## 5. " in rules and "map:<tag1> + <tag2>" in rules and "split:" in rules
+    assert "## 6. " not in rules and "grep" not in rules
 
 
 def test_model_runs_only_after_the_reviewer_agent(site, monkeypatch):
@@ -134,6 +173,24 @@ def _propose(site, monkeypatch, model_decisions):
     return prompts
 
 
+def test_rounds_agree_whatever_the_order_of_targets(site, monkeypatch):
+    posts, tags, todos = site
+    tags.write_text(json.dumps({"tags": ["LLM Agent", "Image Generation", "Pruning", "Generative Model"]}),
+                    encoding="utf-8")
+    _, agent_path = _export(site)
+    _fill_agent(agent_path, {"Image Synthesis": "map:Image Generation + Generative Model",
+                             "Computer Vision": "drop", "LLM Pruning": "split:Pruning | LLM Agent"})
+    _propose(site, monkeypatch, {"Image Synthesis": "map:generative model+image generation",
+                                 "Computer Vision": "drop", "LLM Pruning": "split:LLM Agent | Pruning"})
+
+    review_path, counts = tag_review.merge(1, tags, todos)
+
+    assert counts == {"agree": 3}
+    suggestions = {r["tag"]: r["suggestion"] for r in _rows(review_path)}
+    assert suggestions["Image Synthesis"] == "map:Generative Model + Image Generation"
+    assert suggestions["LLM Pruning"] == "split:LLM Agent | Pruning"
+
+
 def test_merge_puts_conflicts_first(site, monkeypatch):
     _, tags, todos = site
     state_path, agent_path = _export(site)
@@ -145,6 +202,7 @@ def test_merge_puts_conflicts_first(site, monkeypatch):
     review_path, counts = tag_review.merge(1, tags, todos)
 
     assert "Tag list: LLM Agent, Image Generation, Pruning" in prompts[0]
+    assert tag_review.guide_rules(tag_review.DEFAULT_GUIDE) in prompts[0]
     assert "- LLM Pruning (merged into Pruning): revert" in prompts[0]
     assert "site owner's earlier decision: 2026-11-28 剪枝时从列表删除" in prompts[0]
     assert counts == {"agree": 2, "conflict": 1}

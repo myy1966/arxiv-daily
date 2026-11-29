@@ -37,6 +37,9 @@ from arxiv_daily import OUTPUT_TZ, tag_dedupe_key
 from consolidate_tags import DEFAULT_POSTS_DIR, DEFAULT_TAGS_PATH, SITE_ROOT
 
 DEFAULT_TODOS_DIR = SITE_ROOT / "pipeline" / "docs" / "todos"
+# Sections 4 and 5 of the guide (decisions and criteria) go into the model's prompt
+# verbatim, so both rounds judge by the same text.
+DEFAULT_GUIDE = SITE_ROOT / "pipeline" / "docs" / "tag-review-guide.md"
 MERGE_REVIEW = "2026-11-27-tag-merge-review.tsv"
 PRUNE_REVIEW = "2026-11-28-tag-prune-review.tsv"
 DECISIONS_NAME = "tag_decisions.json"
@@ -60,7 +63,9 @@ REVIEW_COLUMNS = [
 _H3_RE = re.compile(r'^<h3 id="[^"]*">\[\d+\]\s*(.*?)</h3>\s*$')
 _ARXIV_RE = re.compile(r"^- \*\*arXiv\*\*: \[([^\]]+)\]")
 _TAGS_PREFIX = "- **Tags**: "
-_DECISION_RE = re.compile(r"^(map|alias)\s*:\s*(.+)$", re.IGNORECASE)
+_DECISION_RE = re.compile(r"^(map|alias|split)\s*:\s*(.+)$", re.IGNORECASE)
+# map:<a> + <b> puts every target on each paper (AND); split:<a> | <b> picks per paper (OR).
+AND_SEP, OR_SEP = "+", "|"
 
 logger = logging.getLogger("tag_review")
 
@@ -231,21 +236,66 @@ def export(
 
 
 def parse_decision(value: str, listed_index: dict[str, str]) -> str:
-    """Normalize a decision; map/alias targets take the tag list's spelling."""
-    v = value.strip()
+    """Normalize a decision: targets take the tag list's spelling, without repeats, sorted.
+
+    So "map:B + a" and "Map: A + b" are the same decision, "map:A + B". A "\\|" copied
+    from the guide's Markdown table counts as "|".
+    """
+    v = value.strip().replace("\\|", OR_SEP)
     if v.lower() in ("add", "drop", "keep"):
         return v.lower()
     m = _DECISION_RE.match(v)
     if not m:
-        raise ValueError(f"{value!r} is not map:<tag>, alias:<tag>, add, drop or keep")
-    target = listed_index.get(tag_dedupe_key(m.group(2)))
-    if target is None:
-        raise ValueError(f"{m.group(2).strip()!r} is not in data/tags.json")
-    return f"{m.group(1).lower()}:{target}"
+        raise ValueError(f"{value!r} is not map:, alias:, split:, add, drop or keep")
+    kind, rest = m.group(1).lower(), m.group(2)
+    if AND_SEP in rest and OR_SEP in rest:
+        raise ValueError(f"{value!r} mixes {AND_SEP} and {OR_SEP}")
+    if kind == "split":
+        if AND_SEP in rest:
+            raise ValueError(f"{value!r}: split candidates are separated by {OR_SEP}")
+        parts = rest.split(OR_SEP)
+    else:
+        if OR_SEP in rest:
+            raise ValueError(f"{value!r}: {kind} targets are separated by {AND_SEP}; use split: to choose per paper")
+        parts = rest.split(AND_SEP)
+    targets: list[str] = []
+    for part in parts:
+        if not part.strip():
+            raise ValueError(f"{value!r} has an empty target")
+        target = listed_index.get(tag_dedupe_key(part))
+        if target is None:
+            raise ValueError(f"{part.strip()!r} is not in data/tags.json")
+        if target not in targets:
+            targets.append(target)
+    if kind == "alias" and len(targets) > 1:
+        raise ValueError(f"{value!r}: alias takes one target")
+    if kind == "split" and len(targets) < 2:
+        raise ValueError(f"{value!r}: split needs two or more different candidates; use map: for one")
+    targets.sort(key=str.casefold)
+    sep = f" {OR_SEP} " if kind == "split" else f" {AND_SEP} "
+    return f"{kind}:{sep.join(targets)}"
+
+
+def _tag_list(tags_path: Path) -> tuple[list[str], dict[str, str]]:
+    """The tag list and its dedupe index; no listed tag may contain a decision separator."""
+    tags = arxiv_daily.load_tags(tags_path)
+    clash = [t for t in tags if AND_SEP in t or OR_SEP in t]
+    if clash:
+        raise ReviewError(f"listed tags contain {AND_SEP!r} or {OR_SEP!r}, which decisions use: {clash}")
+    return tags, arxiv_daily.build_tag_index(tags)
 
 
 def _listed_index(tags_path: Path) -> dict[str, str]:
-    return arxiv_daily.build_tag_index(arxiv_daily.load_tags(tags_path))
+    return _tag_list(tags_path)[1]
+
+
+def guide_rules(guide_path: Path) -> str:
+    """Sections 4 and 5 of the reviewer guide: the decisions and how to judge."""
+    text = guide_path.read_text(encoding="utf-8")
+    m = re.search(r"^## 4\. .*?(?=^## 6\. )", text, re.MULTILINE | re.DOTALL)
+    if not m:
+        raise ReviewError(f"{guide_path} has no sections 4 and 5 followed by a section 6")
+    return m.group(0).strip()
 
 
 def _load_state(state_path: Path, expected: str) -> dict:
@@ -267,7 +317,7 @@ def _check_agent_tsv(state: dict, agent_path: Path) -> list[dict[str, str]]:
     return rows
 
 
-def _model_messages(rows: list[dict], tags: list[str], examples: str) -> list[dict]:
+def _model_messages(rows: list[dict], tags: list[str], rules: str, examples: str) -> list[dict]:
     blocks = []
     for i, row in enumerate(rows, start=1):
         lines = [
@@ -282,20 +332,11 @@ def _model_messages(rows: list[dict], tags: list[str], examples: str) -> list[di
         blocks.append("\n".join(lines))
     content = f"""A daily arXiv digest gives each paper 1-3 tags so readers can skip or keep papers and browse tag pages across all dates. Tag pages only cover the tags in the tag list below. The names further down appear on papers but are not in that list. For each name, decide what happens to it on all of its papers.
 
-Decisions:
-- "map:<tag>": its papers use <tag> from the list instead. For a narrower or neighbouring topic that <tag> describes accurately. Only past posts change; if a model creates the name again, it goes through probation as a new tag.
-- "alias:<tag>": like map, and future model output of the name is renamed to <tag> too. Only for true synonyms: abbreviations, full names and rewordings of the same concept (e.g. "BIM" -> "Building Information Modeling"). A narrower topic is map, never alias, since it may grow into a topic of its own.
-- "add": add the name to the tag list, where it starts a probation. Only for a clear, recurring topic with no tag in the list that describes it, usually used 10 or more times. Every listed tag goes into the daily prompt, so be sparing.
-- "drop": remove the name from its papers. For names too broad or uninformative to rename (e.g. "Computer Vision", "Deep Learning", "Machine Learning", "Efficiency") when the papers' other tags cover the topic.
-- "keep": leave it as it is; its papers get no tag page for it. Only when nothing else fits.
+Decide with the values and criteria of the reviewer guide below (sections 4 and 5, in Chinese). Another reviewer decides the same names independently with the same guide.
 
-How to judge, from the site owner's earlier reviews:
-1. Choose the most specific listed tag that describes the papers accurately. Do not fold a subtopic into a broad family tag when a closer tag exists: the owner moved "LLM Unlearning" to "Machine Unlearning" (not "LLM Alignment") and "LLM Pruning" to "Pruning".
-2. The target must describe the papers accurately; being related is not enough. If no tag fits: "add" if the topic is clear and used often, "drop" if the other tags cover it, otherwise "keep".
-3. Be lenient with cs.AR (hardware, computer architecture) topics: cs.AR lists about 1/25 of cs.AI's papers, so its topics recur slowly. Do not fold them into broad tags lightly.
-4. A name's earlier decision by the site owner, when given, stands unless the papers clearly contradict it; when its notes name substitutes ("可用 X / Y"), pick the closest of them.
+{rules}
 
-The owner's decisions on earlier tag merges ("keep": the merge stands; "revert": the two names stay apart; "retarget:X": merged into X instead):
+The site owner's decisions on earlier tag merges ("keep": the merge stands; "revert": the two names stay apart; "retarget:X": merged into X instead):
 {examples}
 
 Tag list: {", ".join(tags)}
@@ -304,8 +345,8 @@ Names to decide:
 
 {chr(10).join(blocks)}
 
-Return strict JSON with exactly one object per name, "tag" copied verbatim:
-{{"decisions": [{{"tag": "<name>", "decision": "map:<tag> | alias:<tag> | add | drop | keep", "reason": "<one sentence in Chinese: why this target, or why not merged>"}}]}}"""
+Return strict JSON with exactly one object per name, "tag" copied verbatim, "decision" in one of the formats of section 4 (map:<tag>, map:<tag1> + <tag2>, alias:<tag>, split:<tag1> | <tag2> | ..., add, drop, keep) with every target in the tag list:
+{{"decisions": [{{"tag": "<name>", "decision": "<decision>", "reason": "<one sentence in Chinese: why this target or why not merged; for split, where the papers fall>"}}]}}"""
     return [
         {"role": "system", "content": "You review the tags of a research paper digest. Output valid JSON only, no markdown fences."},
         {"role": "user", "content": content},
@@ -351,7 +392,9 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str]):
     return check
 
 
-def propose(batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path) -> Path:
+def propose(
+    batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
+) -> Path:
     """Ask the pipeline's model for its own decisions, once the reviewer agent is done."""
     state_path, agent_path, _ = batch_paths(todos_dir, batch)
     state = _load_state(state_path, "exported")
@@ -368,8 +411,8 @@ def propose(batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path) -> Pa
     missing = [k for k, v in env.items() if not v]
     if missing:
         raise ReviewError(f"set {', '.join(missing)} first")
-    tags = arxiv_daily.load_tags(tags_path)
-    listed_index = arxiv_daily.build_tag_index(tags)
+    tags, listed_index = _tag_list(tags_path)
+    rules = guide_rules(guide_path)
     examples = _merge_examples(todos_dir)
     debug_dir = cache_dir / "debug" / "tag-review" / f"{batch:02d}"
     decisions: dict[str, dict] = {}
@@ -377,7 +420,7 @@ def propose(batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path) -> Pa
     for n, chunk in enumerate(chunks, start=1):
         print(f"[{n}/{len(chunks)}] {len(chunk)} names", file=sys.stderr, flush=True)
         result, _ = arxiv_daily.call_llm(
-            _model_messages(chunk, tags, examples),
+            _model_messages(chunk, tags, rules, examples),
             env["ARXIV_UPDATE_API"], env["ARXIV_UPDATE_KEY"], env["ARXIV_UPDATE_MODEL"], logger,
             batch_num=n, debug_dir=debug_dir, batch_label=f"tag_review_{batch:02d}_{n:02d}",
             validate=_decision_validator(chunk, listed_index),
@@ -440,6 +483,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("propose", help="Ask the pipeline's model, after the reviewer agent is done")
     p.add_argument("batch", type=int)
     p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
+    p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
     p = sub.add_parser("merge", help="Compare both rounds and write the review table")
     p.add_argument("batch", type=int)
     args = parser.parse_args(argv)
@@ -454,7 +498,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"For the reviewer agent: {agent_path}")
         elif args.command == "propose":
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
-            print(f"Model decisions saved in {propose(args.batch, tags_path, todos_dir, cache_dir)}")
+            state_path = propose(args.batch, tags_path, todos_dir, cache_dir, Path(args.guide))
+            print(f"Model decisions saved in {state_path}")
         else:
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
