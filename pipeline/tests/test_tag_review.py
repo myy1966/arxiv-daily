@@ -698,3 +698,79 @@ def test_split_merge_sends_invalid_choices_back(splitting, monkeypatch):
 def test_the_model_gets_the_per_paper_rules_only():
     rules = tag_review.guide_split_rules(tag_review.DEFAULT_GUIDE)
     assert rules.startswith("## 8. ") and "drop" in rules and "## 9. " not in rules
+
+
+def _split_decide(todos, decisions):
+    """decisions: {paper: decision} written into the split review table."""
+    path = next(todos.glob("*-01-split.tsv"))
+    rows = tag_review._read_tsv(path)
+    for row in rows:
+        row["decision"] = decisions.get(row["paper"], "")
+    tag_review._write_tsv(path, tag_review.SPLIT_REVIEW_COLUMNS, rows)
+
+
+@pytest.fixture
+def split_reviewed(splitting, monkeypatch):
+    posts, tags, todos = splitting
+    _, agent_path = _split_export(splitting)
+    # A third paper whose only other tag is not listed, so dropping the name is not done.
+    _fill_split(agent_path, {"2605.00004": "Feature Attribution", "2606.00002": "drop"})
+    _split_model(monkeypatch, lambda call, prompt: {1: "Feature Attribution", 2: "Data Attribution"})
+    tag_review.split_propose(1, todos, todos)
+    tag_review.split_merge(1, todos)
+    return posts, tags, todos
+
+
+def test_split_apply_rewrites_each_paper_in_all_its_posts(split_reviewed):
+    posts, tags, todos = split_reviewed
+    _split_decide(todos, {"2605.00004": "ok", "2606.00002": "Data Attribution + Feature Attribution"})
+
+    result = tag_review.split_apply(1, posts, tags, todos, "2026-12-03")
+
+    # 2605.00004 is in two posts; Data Attribution is already on it in the later one.
+    assert _tag_lines(posts / "2026-05-01-cs.AI.md")[3] == "- **Tags**: Computer Vision, Feature Attribution"
+    assert _tag_lines(posts / "2026-06-02-cs.AI.md") == [
+        "- **Tags**: Feature Attribution, Data Attribution",
+        "- **Tags**: Data Attribution, Feature Attribution",
+    ]
+    assert len(result.events) == 3 and {e["decision"] for e in result.events} == {"split"}
+    later = next(e for e in result.events if e["post"] == "2026-06-02-cs.AI.md" and e["paper"] == "2605.00004")
+    assert (later["to"], later["before"], later["after"]) == (
+        ["Feature Attribution"], ["Attribution", "Data Attribution"], ["Feature Attribution", "Data Attribution"],
+    )
+    decided = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
+    entry = decided["decisions"]["Attribution"]
+    assert entry["status"] == "split done" and entry["split_source"].endswith("-01-split.tsv")
+    assert decided["reviews"][-1]["kind"] == "split"
+    log = tags.with_name("tag_log.jsonl").read_text(encoding="utf-8").splitlines()
+    assert sum('"decision": "split"' in line for line in log) == 3
+
+
+def test_split_papers_left_blank_stay_pending(split_reviewed):
+    posts, tags, todos = split_reviewed
+    _split_decide(todos, {"2605.00004": "drop"})
+
+    result = tag_review.split_apply(1, posts, tags, todos, "2026-12-03")
+
+    assert result.pending == ["2606.00002|Attribution"]
+    assert _tag_lines(posts / "2026-06-02-cs.AI.md")[1] == "- **Tags**: attribution"
+    # In the first post the paper's other tag is not listed, so the drop waits for re-tagging.
+    assert result.fallback == [{"post": "2026-05-01-cs.AI.md", "paper": "2605.00004", "tag": "Attribution"}]
+    assert _tag_lines(posts / "2026-06-02-cs.AI.md")[0] == "- **Tags**: Data Attribution"
+    entry = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))["decisions"]["Attribution"]
+    assert entry["status"] == "split pending" and entry["pending_papers"] == ["2606.00002"]
+
+
+def test_split_choices_follow_the_current_candidates(split_reviewed):
+    posts, tags, todos = split_reviewed
+    _split_decide(todos, {"2605.00004": "Image Generation", "2606.00002": "drop"})
+    with pytest.raises(tag_review.ReviewError, match="'Image Generation' is not a candidate"):
+        tag_review.split_apply(1, posts, tags, todos, "2026-12-03", dry_run=True)
+
+    # A candidate added to the name's decision is accepted.
+    path = tags.with_name(tag_review.DECISIONS_NAME)
+    decided = json.loads(path.read_text(encoding="utf-8"))
+    decided["decisions"]["Attribution"]["decision"] += " | Image Generation"
+    path.write_text(json.dumps(decided), encoding="utf-8")
+    result = tag_review.split_apply(1, posts, tags, todos, "2026-12-03", dry_run=True)
+    assert result.counts == {"one": 1, "drop": 1}

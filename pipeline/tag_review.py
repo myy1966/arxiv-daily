@@ -1019,6 +1019,120 @@ def split_merge(batch: int, todos_dir: Path) -> tuple[Path, Counter]:
     return review_path, Counter(r["status"] for r in merged)
 
 
+def _split_candidates(tags_path: Path, batch: int) -> dict[str, list[str]]:
+    """Current candidates of the batch's split names, from tag_decisions.json."""
+    path = tags_path.with_name(DECISIONS_NAME)
+    decided = json.loads(path.read_text(encoding="utf-8")).get("decisions", {}) if path.exists() else {}
+    return {
+        name: [t.strip() for t in d["decision"].split(":", 1)[1].split(OR_SEP)]
+        for name, d in decided.items()
+        if d.get("batch") == batch and d["decision"].startswith("split:")
+    }
+
+
+def plan_split_apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str) -> Applied:
+    """Work out the per-paper rewrites of a reviewed split table without writing anything."""
+    state_path, _, review_path = split_paths(todos_dir, batch)
+    _load_state(state_path, "merged")
+    rows = _read_tsv(review_path)
+    candidates = _split_candidates(tags_path, batch)
+    errors, choices, pending = [], {}, []
+    for row in rows:
+        value = row.get("decision", "").strip()
+        if value.lower() == "ok":
+            value = row.get("suggestion", "")
+            if not value:
+                errors.append(f"{row['paper']} ({row['tag']}): ok, but the two rounds disagree")
+                continue
+        if not value:
+            pending.append(split_key(row))
+            continue
+        if row["tag"] not in candidates:
+            errors.append(f"{row['paper']}: {row['tag']!r} is not a split name of batch {batch:02d}")
+            continue
+        try:
+            choices[split_key(row)] = parse_choice(value, candidates[row["tag"]])
+        except ValueError as e:
+            errors.append(f"{row['paper']} ({row['tag']}): {e}")
+    if errors:
+        raise ReviewError(f"{len(errors)} invalid choice(s):\n" + "\n".join(f"  {e}" for e in errors))
+    names = {tag_dedupe_key(n): n for n in candidates}
+    listed = {tag_dedupe_key(t) for t in arxiv_daily.load_tags(tags_path)}
+    events, posts, fallback = [], {}, []
+    for path in sorted(posts_dir.glob("*.md")):
+        if not arxiv_daily._POST_NAME_RE.match(path.name):
+            continue
+        old = path.read_text(encoding="utf-8")
+        lines, paper, changed = old.split("\n"), "", False
+        for i, line in enumerate(lines):
+            if a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX):
+                tags_before = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+                plan = {}
+                for tag in tags_before:
+                    name = names.get(tag_dedupe_key(tag))
+                    choice = choices.get(f"{paper}|{name}") if name else None
+                    if choice == "drop":
+                        plan[tag_dedupe_key(tag)] = ("drop", [])
+                    elif choice:
+                        plan[tag_dedupe_key(tag)] = ("split", choice.split(f" {AND_SEP} "))
+                after, steps, blocked = _rewrite_tags(tags_before, plan, listed)
+                fallback += [{"post": path.name, "paper": paper, "tag": t} for t in blocked]
+                for tag, _, targets, before, after_step in steps:
+                    events.append({
+                        "event": "rewrite", "date": date, "batch": batch, "post": path.name, "paper": paper,
+                        "from": tag, "decision": "split", "to": targets, "before": before, "after": after_step,
+                    })
+                if after != tags_before:
+                    lines[i], changed = _TAGS_PREFIX + ", ".join(after), True
+        if changed:
+            new = arxiv_daily.rebuild_tag_overview("\n".join(lines))
+            _check_changed_lines(path.name, old, new)
+            posts[path.name] = new
+    counts = Counter("drop" if c == "drop" else "several" if f" {AND_SEP} " in c else "one" for c in choices.values())
+    return Applied([], {}, events, posts, fallback, [], pending, counts)
+
+
+def split_apply(
+    batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str, dry_run: bool = False,
+) -> Applied:
+    """Step 7: rewrite each paper's split name as chosen, and record it.
+
+    A paper left blank keeps the name; its split name stays pending with the paper listed.
+    """
+    result = plan_split_apply(batch, posts_dir, tags_path, todos_dir, date)
+    if dry_run:
+        return result
+    state_path, _, review_path = split_paths(todos_dir, batch)
+    state = _load_state(state_path, "merged")
+    now, source = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds"), _site_path(review_path)
+    for name, text in result.posts.items():
+        (posts_dir / name).write_text(text, encoding="utf-8")
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    record = json.loads(decisions_path.read_text(encoding="utf-8"))
+    for name in _split_candidates(tags_path, batch):
+        entry = record["decisions"][name]
+        left = sorted(k.split("|", 1)[0] for k in result.pending if k.split("|", 1)[1] == name)
+        entry["split_source"] = source
+        if left:
+            entry["status"], entry["pending_papers"] = "split pending", left
+        else:
+            entry["status"] = "split done"
+            entry.pop("pending_papers", None)
+    record.setdefault("reviews", []).append({
+        "batch": batch, "kind": "split", "applied_at": now, "source": source, "counts": dict(result.counts),
+        "rewrites": len(result.events), "posts": len(result.posts), "drop_blocked": result.fallback,
+        "pending": result.pending,
+    })
+    decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    arxiv_daily.append_tag_log(tags_path, result.events)
+    state["status"] = "applied"
+    state["applied"] = {"at": now, "rewrites": len(result.events), "posts": len(result.posts)}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Review the off-list tags in posts, batch by batch")
     parser.add_argument("--posts", default=str(DEFAULT_POSTS_DIR), help="Posts directory (default: %(default)s)")
@@ -1044,6 +1158,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
     p = sub.add_parser("split-merge", help="Compare both rounds per paper and write the review table")
     p.add_argument("batch", type=int)
+    p = sub.add_parser("split-apply", help="Rewrite the posts as the per-paper table decides")
+    p.add_argument("batch", type=int)
+    p.add_argument("--date", help="Date of the rewrite events (default: today)")
+    p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
     p = sub.add_parser("apply", help="Add the tags and rewrite the posts of a reviewed batch")
     p.add_argument("batch", type=int)
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
@@ -1074,6 +1192,13 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "split-merge":
             review_path, counts = split_merge(args.batch, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
+        elif args.command == "split-apply":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            r = split_apply(args.batch, Path(args.posts), tags_path, todos_dir, date, args.dry_run)
+            print(("Would apply" if args.dry_run else "Applied") + f" per-paper choices: {dict(r.counts)}")
+            print(f"  {len(r.events)} rewrite(s) in {len(r.posts)} post(s)")
+            print(f"  {len(r.fallback)} drop(s) not done, the paper would keep no listed tag")
+            print(f"  {len(r.pending)} paper(s) left undecided")
         elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
