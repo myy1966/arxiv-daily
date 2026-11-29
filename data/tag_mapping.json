@@ -9,8 +9,8 @@
     "post_assignments": 125096
   },
   "canonical_count": 702,
-  "alias_count": 99,
-  "identity_count": 3408,
+  "alias_count": 103,
+  "identity_count": 3405,
   "canonical": [
     "LLM Agent",
     "LLM Evaluation",
@@ -814,7 +814,11 @@
     "Multi-hop Reasoning": "Multi-Hop Reasoning",
     "LLM Context Management": "Context Management",
     "Processing-In-Memory": "Processing-in-Memory",
-    "Confidence Calibration": "Model Calibration"
+    "Confidence Calibration": "Model Calibration",
+    "Image Synthesis": "Image Generation",
+    "Diffusion LLM": "Diffusion Language Model",
+    "PDE Solving": "PDE Solver",
+    "Low-Rank Adaptation": "LoRA"
   },
   "mapping": {
     "LLM Reasoning": "LLM Reasoning",
@@ -968,7 +972,7 @@
     "Sentiment Analysis": "Sentiment Analysis",
     "Image Quality Assessment": "Image Quality Assessment",
     "Tabular Learning": "Tabular Learning",
-    "Image Synthesis": "Image Synthesis",
+    "Image Synthesis": "Image Generation",
     "Symbolic Regression": "Symbolic Regression",
     "Embodied AI": "Embodied AI",
     "Bayesian Optimization": "Bayesian Optimization",
@@ -2244,7 +2248,7 @@
     "Mutual Information Estimation": "Mutual Information Estimation",
     "Hyperbolic Learning": "Hyperbolic Learning",
     "On-Policy Distillation": "On-Policy Distillation",
-    "Low-Rank Adaptation": "Low-Rank Adaptation",
+    "Low-Rank Adaptation": "LoRA",
     "Multi-Class Classification": "Multi-Class Classification",
     "Information Bottleneck": "Information Bottleneck",
     "Fast Adversarial Training": "Fast Adversarial Training",
@@ -3186,7 +3190,7 @@
     "Motion Hallucination": "Motion Hallucination",
     "Transportation Optimization": "Transportation Optimization",
     "Indoor Safety": "Indoor Safety",
-    "PDE Solving": "PDE Solving",
+    "PDE Solving": "PDE Solver",
     "Molecular Machine Learning": "Molecular Machine Learning",
     "Psycholinguistics": "Psycholinguistics",
     "Model-Based Systems Engineering": "Model-Based Systems Engineering",
@@ -3824,7 +3828,7 @@
     "Aerial Imagery": "Aerial Imagery",
     "Social Influence Recognition": "Social Influence Recognition",
     "Embedding-based Retrieval": "Embedding-based Retrieval",
-    "Diffusion LLM": "Diffusion LLM",
+    "Diffusion LLM": "Diffusion Language Model",
     "Action Generation": "Action Generation",
     "Memory-Efficient Training": "Memory-Efficient Training",
     "Occupancy Prediction": "Occupancy Prediction",
@@ -5914,7 +5918,6 @@
     "Difficulty Estimation",
     "Diffusion Acceleration",
     "Diffusion Hallucination",
-    "Diffusion LLM",
     "Diffusion MRI",
     "Diffusion Memorization",
     "Diffusion Policy",
@@ -6752,7 +6755,6 @@
     "Loss Landscape",
     "Low-Level Control",
     "Low-Light Enhancement",
-    "Low-Rank Adaptation",
     "Low-Rank Compression",
     "Low-Resource Learning",
     "Lung CT",
@@ -7240,7 +7242,6 @@
     "PCB Design",
     "PCB Routing",
     "PCM (Phase Change Memory)",
-    "PDE Solving",
     "PHY Modeling",
     "PID Tuning",
     "PII Detection",
@@ -9223,7 +9224,7 @@
     "Continuous Reasoning": "identity",
     "Mutual Information Estimation": "identity",
     "Hyperbolic Learning": "identity",
-    "Low-Rank Adaptation": "identity",
+    "Low-Rank Adaptation": "review",
     "Multi-Class Classification": "identity",
     "Information Bottleneck": "identity",
     "Fast Adversarial Training": "identity",
@@ -10122,7 +10123,7 @@
     "Motion Hallucination": "identity",
     "Transportation Optimization": "identity",
     "Indoor Safety": "identity",
-    "PDE Solving": "identity",
+    "PDE Solving": "review",
     "Molecular Machine Learning": "identity",
     "Psycholinguistics": "identity",
     "Model-Based Systems Engineering": "identity",
@@ -10746,7 +10747,7 @@
     "Aerial Imagery": "identity",
     "Social Influence Recognition": "identity",
     "Embedding-based Retrieval": "identity",
-    "Diffusion LLM": "identity",
+    "Diffusion LLM": "review",
     "Action Generation": "identity",
     "Memory-Efficient Training": "identity",
     "Occupancy Prediction": "identity",
@@ -11944,7 +11945,8 @@
     "MoE": "identity",
     "Synchronization": "identity",
     "Memory System": "identity",
-    "Confidence Calibration": "review"
+    "Confidence Calibration": "review",
+    "Image Synthesis": "review"
   },
   "notes": "mapping[old] = new. Identity entries are omitted from aliases; rewrite of historical posts should use mapping and only change `- **Tags**:` lines (section headers are left unchanged).",
   "review": {
@@ -11978,6 +11980,16 @@
         "source": "pipeline/docs/todos/2026-11-28-tag-prune-review.tsv",
         "retargets": {
           "Confidence Calibration": "Model Calibration"
+        }
+      },
+      {
+        "applied_at": "2026-11-29T21:50:10+08:00",
+        "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
+        "aliases": {
+          "Image Synthesis": "Image Generation",
+          "Diffusion LLM": "Diffusion Language Model",
+          "PDE Solving": "PDE Solver",
+          "Low-Rank Adaptation": "LoRA"
         }
       }
     ]

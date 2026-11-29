@@ -1,7 +1,7 @@
 {
   "batch": 1,
   "created": "2026-11-29",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Computer Vision",
@@ -1609,5 +1609,10 @@
       }
     },
     "at": "2026-11-29T15:50:52+08:00"
+  },
+  "applied": {
+    "at": "2026-11-29T21:50:10+08:00",
+    "rewrites": 1482,
+    "posts": 164
   }
 }
