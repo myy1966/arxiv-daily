@@ -58,17 +58,19 @@ status: "BACKLOG"
 | `map:<tag1> + <tag2>` | 改成这几个 tag（AND） | 不写 | 不变 |
 | `alias:<tag>` | 改成 `<tag>` | 加一条 `old → <tag>` | 不变 |
 | `split:<tag1> \| <tag2>` | 逐篇改成候选里的一个或几个，或删掉（OR） | 不写 | 不变 |
-| `add` | 不变 | 不写 | 加入，进入试用期 |
+| `add` | 不变 | 不写 | 加入，不进试用期 |
 | `drop` | 从这篇论文删掉 | 不写 | 不变 |
 | `keep` | 不变，没有 tag 页 | 不写 | 不变 |
 
 取值的格式、各自的适用场景和判断标准写在复核说明 `pipeline/docs/tag-review-guide.md` 的第 4、5 节，模型那一轮的 prompt 原样使用这两节。格式要点：目标都必须在 `data/tags.json` 里；AND 用 ` + `、`split` 用 ` | ` 分隔，都至少两个目标；`alias` 只能一个目标。`tag_review.py` 把目标统一成列表里的写法、去重并排序，所以两轮只是目标顺序不同时算一致。列表里的 tag 不能含 `+` 或 `|`，脚本会检查。
 
+两轮复核只能选已经在列表里的 tag。你最后填的 `decision` 可以多一种目标：同一批里你定为 `add` 的名字（2026-11-29 决定），例如 Computational Social Science 定为 `add` 后，Social Science 可以 `map` 到它。执行时先加、再映射；被依赖的名字最后不是 `add` 时，执行前列出依赖它的决定，让你改。
+
 - `map`：细分方向并到列表里相近或更大的 tag。按 tag 名映射，同一个名字在所有论文里改成同一个目标，目标必须在 `data/tags.json` 里。模型以后再造出这个名字，照常进试用期；它回到列表时，第 7 节的恢复检查会建议把改写过的论文改回来。
 - `map:<tag1> + <tag2>`（AND）：复合概念，每篇论文都同时属于这几个方向，如 Tool-Augmented Agent → LLM Agent + Tool Learning、Personalized Federated Learning → Federated Learning + Personalization。旧名在论文 tag 里的位置换成这几个目标，和论文已有的 tag 去重。旧论文原来有 2–3 个 tag，展开后可能变成 4 个：允许，不截掉原有的 tag，每天新论文的 prompt 仍是 1–2 个 tag。AND 不写进 `mapping`：模型以后再输出这个名字，照常进试用期。
 - `alias`：只用于同义词和缩写，如 BIM → Building Information Modeling、Confidence Calibration → Model Calibration。这种名字再造出来只会和列表里的 tag 重复，所以日常运行时直接改成目标。
 - `split:<tag1> | <tag2> | ...`（OR）：一词多义或横跨几个不相容的子方向，各篇落点不同、候选能列举，如 Attribution → Data Attribution / Feature Attribution / Authorship Attribution / Credit Assignment。决定时只定候选；执行时逐篇选（第 5 节第 7 步）。和 `drop` 的界限：Computer Vision、Deep Learning、Verification 这类没有信息量的泛词仍是 `drop`。
-- `add`：列表里确实缺这个方向，例如用得多、又没有合适的列表 tag 可以并过去。
+- `add`：列表里确实缺这个方向，例如用得多、又没有合适的列表 tag 可以并过去。直接加进列表，不进试用期（2026-11-29 决定）：试用期只算加入后的新使用，这些名字 09-10 之后基本不在列表里、也就没再被用过，未必能在 21 个更新日里用满 3 次；没通过就会离开列表，连同映射到它的论文一起又成了列表外 tag，等于撤回了这次复核。试用期是筛模型自己造的 tag 的，复核加的 tag 已经过三轮判断。先例是 11-28 合并复核加回的 7 个 tag（LLM-as-a-Judge、Code Review 等），也没进试用期。以后用得太少，可以在剪枝复核里删，同时决定历史 post 怎么改。
 - `drop`：名字太宽泛或没有信息量，硬并到一个具体 tag 会不对（如 Computer Vision、Deep Learning），而论文的其他 tag 已经覆盖了。只在论文还剩列表内 tag 时生效；否则这篇论文进第 5 节第 8 步重新打 tag。不写进 `mapping`：写成空字符串会让日常运行时把模型输出的同名 tag 静默删掉。
 - `keep`：尽量少用，完成时单独列出数量。
 
@@ -113,7 +115,7 @@ status: "BACKLOG"
 3. **模型建议**（`tag_review.py propose NN`）：复核 agent 填完每一行后才能运行。用 pipeline 的模型（`call_llm`，`ARXIV_UPDATE_MODEL`），每次 25 个名字，输入和复核 agent 相同；prompt 带完整的 tag 列表、第 4 节的取值说明、你的判断习惯和 11-27 合并复核里的决定，输出决定和理由。整个清理约 130 次调用。
 4. **合并**（`tag_review.py merge NN`）：先检查复核 agent 交回的表，只有它的两列变了，取值合法，`map` / `alias` 的目标在 `data/tags.json` 里；不合格的列出来，退回重填。再和模型那一轮比较：一致的标 `agree`，`suggestion` 填这个决定；不一致的标 `conflict`。不再加一轮仲裁：由哪一方仲裁，都会偏向自己那一边。
 5. **人工复核**：合并写出的 `.tsv`，`conflict` 的行排在前面，两边的决定和理由并排列出，决定相关的列放在左边。填 `decision`：第 4 节的取值之一，同意 `suggestion` 时可以只写 `ok`；`notes` 写理由。**留空表示待定，执行时跳过**。
-6. **执行**：每批复核完单独执行、单独提交。决定和这次复核（`source` 指向这批的 TSV）记进 `tag_decisions.json`，改写记进 `tag_log.jsonl`，`alias` 生成 `tag_mapping.json`。`split` 的名字这一步不改 post，留给第 7 步。执行的脚本等试点批次复核完再写。
+6. **执行**：每批复核完单独执行、单独提交。决定和这次复核（`source` 指向这批的 TSV）记进 `tag_decisions.json`，改写记进 `tag_log.jsonl`，`alias` 生成 `tag_mapping.json`。顺序是先执行 `add`，再执行 `map`、`alias`、`drop`，这样目标可以是这一批新加的 tag；`split` 的名字这一步不改 post，留给第 7 步。执行的脚本等试点批次复核完再写。
 7. **逐篇分流**：为这批 `split` 的名字导出一张逐篇表 `YYYY-MM-DD-offlist-tag-review-NN-split`（同样是 `.json`、`.agent.tsv`、`.tsv` 三个文件），每行一篇论文：post、arXiv 编号、标题、摘要、这篇论文已有的 tag、旧名和候选。和名字一样走三轮：复核 agent 和模型各自独立为每篇选，模型每次约 20 篇；合并后一致的标 `agree`，冲突的排在前面，最后你决定。每篇的取值：
    - 候选里的一个 tag，或用 ` + ` 连接的几个（这篇同时属于几个方向时）；
    - `drop`：哪个候选都不合适，只删掉这个旧名。论文因此没有列表内 tag 时，进第 8 步。

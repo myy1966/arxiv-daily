@@ -43,7 +43,7 @@ date: "2026-11-28"
 | `map:<tag1> + <tag2>` | 每篇论文同时改用这几个 tag（AND） |
 | `alias:<tag>` | 同 `map:<tag>`，而且以后模型再输出这个名字也自动改成 `<tag>` |
 | `split:<tag1> \| <tag2> \| ...` | 逐篇判断：每篇论文从这几个候选里选最贴切的（OR） |
-| `add` | 把这个名字加进列表（进入试用期），论文不变 |
+| `add` | 把这个名字加进列表（不进试用期），论文不变 |
 | `drop` | 从这些论文上删掉这个名字 |
 | `keep` | 不动，这些论文不会因为它出现在任何 tag 页上 |
 
@@ -60,7 +60,7 @@ date: "2026-11-28"
 - `map:<tag1> + <tag2>`（AND）：这个名字是复合概念，单个 tag 只能描述一半，而且**每一篇**论文都同时属于这几个方向。例如 Tool-Augmented Agent → `map:LLM Agent + Tool Learning`，Personalized Federated Learning → `map:Federated Learning + Personalization`，Multi-Agent Path Finding → `map:Multi-Agent System + Path Planning`。目标一般两个，最多三个。论文已有的 tag 会保留，和新目标去重，所以有的论文会变成 4 个 tag，这是允许的。只改写历史 post，以后模型再输出这个名字不会自动展开。
 - `alias:<tag>`：**只给真正的同义词**：缩写和全称（BIM → Building Information Modeling）、换个说法的同一概念（Confidence Calibration → Model Calibration）。细分方向一律用 `map`，因为它以后可能长成独立的方向，`alias` 会挡住它。
 - `split:<tag1> | <tag2> | ...`（OR）：这个名字一词多义，或者横跨几个不相容的子方向，不同的论文落在不同的 tag 上，而且可能的落点能列举出来。例如 Attribution → `split:Data Attribution | Feature Attribution | Authorship Attribution | Credit Assignment`，Change Detection → `split:Remote Sensing | Anomaly Detection | Image Segmentation`，Social Network Analysis → `split:Social Media Analysis | Social Simulation | Graph Learning`，Spatiotemporal Reasoning → `split:Spatial Reasoning | Temporal Reasoning | Spatiotemporal Forecasting`。候选一般 2–5 个，要覆盖这些论文的主要落点。执行时逐篇读标题、摘要和已有 tag，在候选里选一个或几个；某篇哪个候选都不合适时，只删掉这个名字。
-- `add`：列表里确实缺这个方向：方向明确、会反复出现，用得多（一般 10 次以上），列表里又没有能准确描述它的 tag。新 tag 会进每天的 prompt，要谨慎。
+- `add`：列表里确实缺这个方向：方向明确、会反复出现，用得多（一般 10 次以上），列表里又没有能准确描述它的 tag。加进去的 tag 不经试用期，直接留在列表里、进每天的 prompt，要谨慎。
 - `drop`：名字太宽泛或没有信息量，硬并到具体的 tag 会不对，例如 Computer Vision、Deep Learning、Machine Learning、Efficiency、Verification；而且论文的其他 tag 已经覆盖了主题。论文删掉它之后如果没有列表内的 tag，会另外重新打 tag，判断时不用考虑这一点。
 - `keep`：以上都不合适时才用。
 
