@@ -132,7 +132,9 @@ status: "BACKLOG"
 - BIM 和第 1 批定的 4 个 `alias` 不用复核，保留；
 - 其余 89 条语义合并逐条定为 `alias`（留在 `mapping`）或 `map`（从 `mapping` 删掉）。它们的历史已经在 11-27 ~ 28 改写过了，这一步只决定运行时还要不要改写这个名字。其中 Agent Theory 的目标 Agency Theory 在 11-28 剪枝时离开了列表，只能 `map`。
 
-复核完执行时，`tag_mapping.json` 按第 4 节改成只有 `mapping`，由 `tag_decisions.json` 里全部 `alias` 决定生成；`review` 移到 `tag_decisions.json`。执行的命令等这张表复核完再写，同时把 `apply` 改成生成 `mapping`，不再直接改原来的结构。
+复核完用 `tag_review.py mapping-apply` 执行：决定记进 `tag_decisions.json`（`batch` 为 `mapping`，BIM 也补记为 `alias`），`tag_mapping.json` 按第 4 节改成只有 `mapping`，由 `tag_decisions.json` 里全部 `alias` 决定生成；原来的 `review` 移到 `tag_decisions.json` 的 `earlier_reviews`。写入前逐个名字比较新旧 mapping 在运行时的改写，变化只能来自定为 `map` 的条目和 `tag_dedupe_key` 已覆盖的写法。`apply` 遇到 `alias` 时也重新生成 `mapping`，mapping 还没整理时拒绝执行。
+
+2026-11-29 执行：89 条里 12 条留作 `alias`、77 条改为 `map`，`mapping` 从 4,209 条变成 17 条（12 条加上 BIM 和第 1 批的 4 条），运行时只有这 77 个旧名不再被改写。
 
 每批在 `pipeline/docs/todos/` 下有三个文件，都以 `YYYY-MM-DD-offlist-tag-review-NN` 开头：`.json` 是这批的输入，之后加上模型的决定，记录进度；`.agent.tsv` 给复核 agent；`.tsv` 是人工复核表。
 

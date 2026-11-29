@@ -439,9 +439,11 @@ def reviewed(tmp_path):
                                          "Feature Attribution"], "probation": {"Tool Learning": "2026-11-20"}}),
                     encoding="utf-8")
     (tmp_path / "tag_mapping.json").write_text(json.dumps({
-        "mapping": {"Image Synthesis": "Image Synthesis", "BIM": "Building Information Modeling"},
-        "aliases": {"BIM": "Building Information Modeling"}, "identity": ["Image Synthesis"], "reason": {},
+        "notes": "n", "mapping": {"BIM": "Building Information Modeling"},
     }), encoding="utf-8")
+    tags.with_name(tag_review.DECISIONS_NAME).write_text(json.dumps({"decisions": {
+        "BIM": {"decision": "alias:Building Information Modeling", "batch": "mapping"},
+    }}), encoding="utf-8")
     _real_post(posts, "2026-05-01-cs.AI.md", [
         ("2605.00001", "A", "LLM Agent, Image Synthesis"),
         ("2605.00002", "B", "Image Synthesis, Computer Vision"),
@@ -509,8 +511,9 @@ def test_apply_records_decisions_rewrites_and_aliases(reviewed):
     assert steps[0]["after"] == steps[1]["before"] == ["Image Generation", "Computer Vision"]
 
     mapping = json.loads(tags.with_name("tag_mapping.json").read_text(encoding="utf-8"))
-    assert mapping["mapping"]["Image Synthesis"] == "Image Generation"
-    assert mapping["aliases"]["Image Synthesis"] == "Image Generation" and mapping["identity"] == []
+    # Generated from all alias decisions, the earlier one included.
+    assert mapping == {"notes": tag_review.MAPPING_NOTES, "mapping": {
+        "BIM": "Building Information Modeling", "Image Synthesis": "Image Generation"}}
     decided = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
     assert decided["decisions"]["New Topic"] == {
         "decision": "add", "batch": 1, "date": "2026-12-01", "source": "2026-11-29-offlist-tag-review-01.tsv",
@@ -904,3 +907,64 @@ def test_mapping_rounds_are_compared(mapped, monkeypatch):
 def test_the_model_gets_the_mapping_rules_only():
     rules = tag_review.guide_mapping_rules(tag_review.DEFAULT_GUIDE)
     assert rules.startswith("## 10. ") and "`alias`" in rules and "## 11. " not in rules
+
+
+def test_apply_needs_a_tidy_mapping_for_aliases(reviewed):
+    _, tags, _ = reviewed
+    tags.with_name("tag_mapping.json").write_text(json.dumps({
+        "mapping": {"Image Synthesis": "Image Synthesis"}, "identity": ["Image Synthesis"]}), encoding="utf-8")
+    with pytest.raises(tag_review.ReviewError, match="run mapping-apply before applying aliases"):
+        _apply(reviewed)
+
+
+def _mapping_reviewed(mapped, monkeypatch, decisions):
+    tags, todos = mapped
+    _, agent_path = tag_review.mapping_export(tags, todos, "2026-12-05")
+    lines = agent_path.read_text(encoding="utf-8").splitlines()
+    agent_path.write_text("\n".join([lines[0]] + [
+        "\t".join(line.split("\t")[:-2] + ["map", "理由"]) for line in lines[1:]]) + "\n", encoding="utf-8")
+    monkeypatch.setenv("ARXIV_UPDATE_KEY", "k")
+    monkeypatch.setenv("ARXIV_UPDATE_API", "http://unused")
+    monkeypatch.setenv("ARXIV_UPDATE_MODEL", "test-model")
+    monkeypatch.setattr(arxiv_daily, "call_llm", lambda messages, *a, validate=None, **k: (validate(
+        {"decisions": [{"row": i, "decision": "map", "reason": "r"} for i in range(1, 5)]}), {}))
+    tag_review.mapping_propose(todos, todos)
+    review_path, _ = tag_review.mapping_merge(todos)
+    rows = tag_review._read_tsv(review_path)
+    for row in rows:
+        row["decision"] = decisions.get(row["old"], "ok")
+    tag_review._write_tsv(review_path, tag_review.MAPPING_REVIEW_COLUMNS, rows)
+    return tags, todos
+
+
+def test_mapping_apply_keeps_only_aliases(mapped, monkeypatch):
+    tags, todos = _mapping_reviewed(mapped, monkeypatch, {"KV Cache Management": "alias", "LLM Ensemble": ""})
+    files = {p: p.read_text(encoding="utf-8") for p in tags.parent.rglob("*") if p.is_file()}
+    assert tag_review.mapping_apply(tags, todos, "2026-12-06", dry_run=True).maps == [
+        "Agent Theory", "Confidence Calibration"]
+    assert {p: p.read_text(encoding="utf-8") for p in tags.parent.rglob("*") if p.is_file()} == files
+
+    result = tag_review.mapping_apply(tags, todos, "2026-12-06")
+
+    data = json.loads(tags.with_name("tag_mapping.json").read_text(encoding="utf-8"))
+    # LLM Ensemble was left blank, so it keeps renaming; Code Agents is a spelling.
+    assert data == {"notes": tag_review.MAPPING_NOTES, "mapping": {
+        "BIM": "Building Information Modeling", "Image Synthesis": "Image Generation",
+        "KV Cache Management": "KV Cache", "LLM Ensemble": "LLM Evaluation"}}
+    assert result.removed == {"identity": 1, "spelling": 1, "map": 2}
+    record = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
+    assert record["decisions"]["Agent Theory"]["decision"] == "map:Agency Theory"
+    assert record["decisions"]["LLM Ensemble"]["notes"] == "复核时留空，照现状保留"
+    assert record["decisions"]["BIM"]["decision"] == "alias:Building Information Modeling"
+    assert record["reviews"][-1]["kind"] == "mapping" and record["reviews"][-1]["mapping_entries"] == 4
+    assert tag_review.mapping_is_tidy(tags)
+
+
+def test_mapping_change_is_checked():
+    old = {"A": "X", "a": "A", "B": "Y"}
+    tag_review.check_mapping_change(old, {"A": "X"}, {"B"}, {"x", "y", "a"})
+    with pytest.raises(tag_review.ReviewError, match="'B' -> 'Y' would stop being renamed"):
+        tag_review.check_mapping_change(old, {"A": "X"}, set(), {"x", "y", "a"})
+    with pytest.raises(tag_review.ReviewError, match="'C' -> 'X' is new"):
+        tag_review.check_mapping_change(old, {"A": "X", "C": "X"}, {"B"}, {"x", "y", "a"})
+
