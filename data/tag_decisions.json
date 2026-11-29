@@ -62,7 +62,8 @@
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
       "notes": "全量 30 篇中约 23 篇为 LLM 代理，约 7 篇为广义自主代理生态或非 LLM 特定领域代理，按篇 split。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Change Detection": {
       "decision": "add",
@@ -112,7 +113,8 @@
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
       "notes": "全量 26 篇清晰分为 LLM 元认知/内省（约 15 篇）与涌现自我/镜像识别/自我概念（约 10 篇），采纳模型 split。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Manifold Learning": {
       "decision": "add",
@@ -134,7 +136,8 @@
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
       "notes": "采纳 agent_decision。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Usability Evaluation": {
       "decision": "map:Human-Computer Interaction",
@@ -331,7 +334,8 @@
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
       "notes": "全量 18 篇约 11 篇为自进化智能体，7 篇为大模型/多模态自进化训练，按篇分流更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Token Reduction": {
       "decision": "add",
@@ -489,7 +493,8 @@
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Repo-Level Code Generation": {
       "decision": "map:Code Generation",
@@ -508,14 +513,25 @@
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split pending",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv",
+      "pending_papers": [
+        "2606.23989",
+        "2606.26449",
+        "2607.01420",
+        "2607.23804",
+        "2608.16775",
+        "2608.21376",
+        "2609.14245"
+      ]
     },
     "Spatiotemporal Reasoning": {
       "decision": "split:Spatial Reasoning | Spatiotemporal Forecasting | Temporal Reasoning",
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Proactive Agent": {
       "decision": "map:LLM Agent",
@@ -540,14 +556,16 @@
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Narrative Understanding": {
       "decision": "split:Document Understanding | Natural Language Understanding | Story Generation",
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Personalized Federated Learning": {
       "decision": "map:Federated Learning + Personalization",
@@ -560,7 +578,8 @@
       "batch": 1,
       "date": "2026-11-29",
       "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv"
     },
     "Grasping": {
       "decision": "map:Robot Manipulation",
@@ -785,6 +804,35 @@
         }
       ],
       "pending": []
+    },
+    {
+      "batch": 1,
+      "kind": "split",
+      "applied_at": "2026-11-29T22:45:07+08:00",
+      "source": "pipeline/docs/todos/2026-11-29-offlist-tag-review-01-split.tsv",
+      "counts": {
+        "one": 156,
+        "drop": 31,
+        "several": 28
+      },
+      "rewrites": 235,
+      "posts": 95,
+      "drop_blocked": [
+        {
+          "post": "2026-05-28-cs.AI.md",
+          "paper": "2505.09861",
+          "tag": "Attribution"
+        }
+      ],
+      "pending": [
+        "2606.26449|Attribution",
+        "2607.01420|Attribution",
+        "2607.23804|Attribution",
+        "2608.16775|Attribution",
+        "2606.23989|Attribution",
+        "2609.14245|Attribution",
+        "2608.21376|Attribution"
+      ]
     }
   ]
 }
