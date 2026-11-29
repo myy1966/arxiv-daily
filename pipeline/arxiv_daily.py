@@ -48,6 +48,7 @@ except ImportError:
 from consolidate_tags import (
     DEFAULT_POSTS_DIR,
     DEFAULT_TAGS_PATH,
+    canonicalize_tag,
     canonicalize_tag_list,
     load_tag_mapping,
 )
@@ -103,6 +104,11 @@ TAG_PROBATION_DAYS = 21
 TAG_PROBATION_MIN_USES = 3
 TAG_PROBATION_CS_AR_DAYS = 42
 TAG_PROBATION_CS_AR_MIN_USES = 2
+# Append-only history of the tag data next to tags.json, one JSON object a line. Daily
+# runs add "probation" (a tag's probation ended) and "mapped" (tag_mapping.json renamed a
+# tag in the model's output) events; the planned tag review scripts will add "rewrite"
+# events (pipeline/docs/todos/2026-11-28-pre-0910-tag-cleanup.md).
+TAG_LOG_NAME = "tag_log.jsonl"
 # Content check: the LLM sometimes writes a batch neighbour's summary under a
 # paper's id. A summary fails when none of its rare English terms (appearing in
 # at most CONTENT_RARE_MAX_DF abstracts of the listing) are in its own abstract,
@@ -210,6 +216,8 @@ class BatchProcessResult:
     failed: bool
     new_tags: list[str] = field(default_factory=list)
     current_tags_snapshot: list[str] = field(default_factory=list)
+    # (paper id, tag in the model's output, tag_mapping.json target) of accepted papers.
+    mapped: list[tuple[str, str, str]] = field(default_factory=list)
 
 
 @dataclass
@@ -1381,6 +1389,55 @@ def _apply_tag_mapping(
     return matched, resolved
 
 
+def _mapping_hits(matched: dict[str, dict], mapping: dict[str, str]) -> list[tuple[str, str, str]]:
+    """(paper id, tag, target) for each paper tag that `mapping` renames."""
+    hits: list[tuple[str, str, str]] = []
+    for pid, rec in matched.items():
+        for tag in rec.get("tags") or []:
+            if not isinstance(tag, str):
+                continue
+            target = canonicalize_tag(tag, mapping)
+            if target != tag.strip():
+                hits.append((pid, tag.strip(), target))
+    return hits
+
+
+def _tag_log_key(event: dict) -> str:
+    """Events with the same key record the same thing: a probation ends once per start."""
+    if event.get("event") == "probation":
+        return json.dumps(["probation", event.get("tag"), event.get("start")], ensure_ascii=False)
+    return json.dumps(event, ensure_ascii=False, sort_keys=True)
+
+
+def append_tag_log(tags_path: Path, events: list[dict]) -> None:
+    """Append events to the tag log next to `tags_path` (see TAG_LOG_NAME).
+
+    An event already in the log (same _tag_log_key) is skipped, so running the same
+    listing again does not record it twice.
+    """
+    if not events:
+        return
+    path = tags_path.with_name(TAG_LOG_NAME)
+    seen: set[str] = set()
+    if path.exists():
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    seen.add(_tag_log_key(json.loads(line)))
+                except (json.JSONDecodeError, AttributeError):
+                    continue
+    lines: list[str] = []
+    for event in events:
+        key = _tag_log_key(event)
+        if key not in seen:
+            seen.add(key)
+            lines.append(json.dumps(event, ensure_ascii=False))
+    if lines:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("".join(line + "\n" for line in lines))
+
+
 def tag_dedupe_key(tag: str) -> str:
     """Key under which two tag spellings are the same tag.
 
@@ -1501,6 +1558,7 @@ def _process_batch(
         )
 
         new_tags = result.get("new_tags", [])
+        mapped = _mapping_hits(matched, tag_mapping or {})
         matched, new_tags = _apply_tag_mapping(matched, new_tags, tag_mapping or {})
         matched, new_tags = _dedupe_new_tags(matched, new_tags, current_tags, logger, blabel)
 
@@ -1546,6 +1604,7 @@ def _process_batch(
             False,
             new_tags=list(new_tags),
             current_tags_snapshot=list(current_tags),
+            mapped=mapped,
         )
 
     except Exception as e:
@@ -1656,7 +1715,8 @@ def review_tag_probation(
     TAG_PROBATION_MIN_USES uses stays; one without a cs.AR use leaves; one with a cs.AR
     use waits for TAG_PROBATION_CS_AR_DAYS and then stays with TAG_PROBATION_MIN_USES
     uses in all or TAG_PROBATION_CS_AR_MIN_USES in cs.AR. Leaving only removes the tag
-    from the list; posts keep it. Returns (kept, dropped).
+    from the list; posts keep it. Each settled tag gets a "probation" event in the tag
+    log with its window and counts, since tags.json forgets it. Returns (kept, dropped).
     """
     if not tags_path.exists():
         return [], []
@@ -1669,6 +1729,7 @@ def review_tag_probation(
     })
     kept: list[str] = []
     dropped: list[str] = []
+    events: list[dict] = []
     uses_by_window: dict[tuple[str, int], dict[str, Counter]] = {}
 
     def window_uses(start: str, length: int, key: str) -> tuple[int, int, str]:
@@ -1685,7 +1746,8 @@ def review_tag_probation(
         if passed < TAG_PROBATION_DAYS:
             continue
         key = tag_dedupe_key(tag)
-        total, cs_ar, last = window_uses(start, TAG_PROBATION_DAYS, key)
+        window = TAG_PROBATION_DAYS
+        total, cs_ar, last = window_uses(start, window, key)
         if total >= TAG_PROBATION_MIN_USES:
             verdict = "kept"
         elif not cs_ar:
@@ -1693,9 +1755,14 @@ def review_tag_probation(
         elif passed < TAG_PROBATION_CS_AR_DAYS:
             continue
         else:
-            total, cs_ar, last = window_uses(start, TAG_PROBATION_CS_AR_DAYS, key)
+            window = TAG_PROBATION_CS_AR_DAYS
+            total, cs_ar, last = window_uses(start, window, key)
             verdict = "kept" if total >= TAG_PROBATION_MIN_USES or cs_ar >= TAG_PROBATION_CS_AR_MIN_USES else "dropped"
         (kept if verdict == "kept" else dropped).append(tag)
+        events.append({
+            "event": "probation", "date": today, "tag": tag, "start": start, "window_end": last,
+            "days": window, "uses": total, "cs_ar": cs_ar, "result": verdict,
+        })
         logger.info(f"[Tags] probation of {tag!r} ({start} to {last}): {total} paper(s), {cs_ar} in cs.AR, {verdict}")
     if not kept and not dropped:
         return [], []
@@ -1705,6 +1772,9 @@ def review_tag_probation(
     payload["probation"] = {t: d for t, d in probation.items() if t not in settled}
     if not payload["probation"]:
         del payload["probation"]
+    # Log first: if writing tags.json then fails, the next run settles the same tags
+    # again and their events are skipped as already logged, instead of being lost.
+    append_tag_log(tags_path, events)
     _atomic_write_json(tags_path, payload)
     return kept, dropped
 
@@ -1756,6 +1826,8 @@ def run_phase2(
 
     results_by_id: dict[str, dict] = {}
     all_unresolved: list[UnresolvedPaper] = []
+    # Only fresh model output counts: cache replays and reused summaries are not logged.
+    mapping_hits: list[tuple[str, str, str]] = []
 
     for idx, batch in enumerate(batches):
         batch_num = idx + 1
@@ -1797,6 +1869,7 @@ def run_phase2(
             content_index=content_index, content_strict=True,
         )
         results_by_id.update(processed.matched)
+        mapping_hits.extend(processed.mapped)
         if processed.failed:
             for paper in processed.unresolved:
                 all_unresolved.append(
@@ -1830,6 +1903,7 @@ def run_phase2(
                 content_index=content_index, content_strict=False,
             )
             results_by_id.update(processed.matched)
+            mapping_hits.extend(processed.mapped)
             still_failed_papers.extend(processed.unresolved)
 
             if cache_writes_enabled and processed.matched:
@@ -1863,6 +1937,11 @@ def run_phase2(
         added=[tag for tag in current_tags if tag not in initial_tags],
         added_on=data.get("listing_date"),
     )
+    append_tag_log(tags_path, [
+        {"event": "mapped", "date": data.get("listing_date"), "field": data.get("field"),
+         "paper": pid, "from": old, "to": new}
+        for pid, old, new in mapping_hits
+    ])
 
     return results_by_id, len(still_failed_papers)
 

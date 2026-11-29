@@ -17,12 +17,14 @@ import json
 import os
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 SITE_ROOT = PIPELINE_DIR.parent
 DEFAULT_FIELDS = ["cs.AR", "cs.AI"]
 TAGS_FILE = "data/tags.json"
+TAG_LOG_FILE = "data/tag_log.jsonl"
 VENUES_FILE = "data/venue_abbreviations.json"
 # The repository's commit hook requires +0800 commit dates.
 COMMIT_TZ = "Asia/Singapore"
@@ -61,6 +63,24 @@ def json_at_head(repo: Path, path: str) -> dict:
         return {}
 
 
+def new_log_events(repo: Path, path: str) -> list[dict]:
+    """Events of the append-only log at `path` that HEAD does not have yet."""
+    proc = git(repo, "show", f"HEAD:{path}")
+    old = set(proc.stdout.splitlines()) if proc.returncode == 0 else set()
+    try:
+        lines = (repo / path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    events = []
+    for line in lines:
+        if line.strip() and line not in old:
+            try:
+                events.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return events
+
+
 def read_json(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -96,22 +116,36 @@ def validate(posts: list[Path]) -> None:
 
 
 def describe(repo: Path, summaries: list[dict]) -> list[str]:
-    """One line per field, then the tags and venue abbreviations added since HEAD."""
+    """One line per field, then the tag changes and venue abbreviations added since HEAD."""
     lines = []
     for s in summaries:
         if s.get("skipped"):
             lines.append(f"{s['field']}: {s['total']} papers (post from an earlier run)")
         else:
             lines.append(f"{s['field']}: {s['total']} papers, {s.get('reused_summaries', 0)} summaries reused")
-    old_tag_list = json_at_head(repo, TAGS_FILE).get("tags", [])
-    current = read_json(repo / TAGS_FILE).get("tags", [])
+    old_tags_json, current_tags_json = json_at_head(repo, TAGS_FILE), read_json(repo / TAGS_FILE)
+    old_tag_list = old_tags_json.get("tags", [])
+    current = current_tags_json.get("tags", [])
     old_tags, current_set = set(old_tag_list), set(current)
     new_tags = [t for t in current if t not in old_tags]
     if new_tags:
         lines.append(f"New tags: {', '.join(new_tags)}")
+    current_probation = current_tags_json.get("probation") or {}
+    kept = [
+        t for t in old_tags_json.get("probation") or {}
+        if t not in current_probation and t in current_set
+    ]
+    if kept:
+        lines.append(f"Tags kept after probation: {', '.join(kept)}")
     dropped = [t for t in old_tag_list if t not in current_set]
     if dropped:
         lines.append(f"Tags dropped after probation: {', '.join(dropped)}")
+    renames = Counter(
+        (e.get("from"), e.get("to")) for e in new_log_events(repo, TAG_LOG_FILE)
+        if isinstance(e, dict) and e.get("event") == "mapped"
+    )
+    if renames:
+        lines.append("Tags mapped: " + ", ".join(f"{old} -> {new} ({n})" for (old, new), n in renames.items()))
     old_venues = json_at_head(repo, VENUES_FILE).get("full_names", {})
     added = {
         k: v for k, v in read_json(repo / VENUES_FILE).get("full_names", {}).items() if k not in old_venues
@@ -126,7 +160,7 @@ def describe(repo: Path, summaries: list[dict]) -> list[str]:
 def commit_day(repo: Path, summaries: list[dict], body: list[str]) -> str | None:
     """Commit the day's posts and changed data files; None when there is nothing new."""
     posts = {str(Path(s["output_file"]).resolve().relative_to(repo)): s["listing_date"] for s in summaries}
-    pending = pending_paths(repo, list(posts) + [TAGS_FILE, VENUES_FILE])
+    pending = pending_paths(repo, list(posts) + [TAGS_FILE, TAG_LOG_FILE, VENUES_FILE])
     new_posts = [p for p in posts if p in pending]
     if not new_posts:
         return None

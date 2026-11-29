@@ -3050,6 +3050,93 @@ class TestTagProbation:
         assert arxiv_daily.review_tag_probation(path, posts, days[42], logger) == (["Chip"], ["Rare"])
         assert json.loads(path.read_text(encoding="utf-8"))["tags"] == ["Chip"]
 
+    @staticmethod
+    def _log(tmp_path):
+        path = tmp_path / arxiv_daily.TAG_LOG_NAME
+        if not path.exists():
+            return []
+        return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+    def test_review_logs_each_settled_tag(self, tmp_path, logger):
+        posts, days = tmp_path / "posts", _update_days(43)
+        _probation_posts(posts, days, {
+            0: ("cs.AR", ["Chip", "Rare"]),
+            1: ("cs.AI", ["AI Only", "AI Only", "Kept", "Kept", "Kept"]),
+            30: ("cs.AR", ["Chip"]),
+        })
+        path = _probation_file(
+            tmp_path, ["Chip", "Rare", "AI Only", "Kept"],
+            {"Chip": days[0], "Rare": days[0], "AI Only": days[0], "Kept": days[1]},
+        )
+
+        arxiv_daily.review_tag_probation(path, posts, days[22], logger)
+        arxiv_daily.review_tag_probation(path, posts, days[42], logger)
+
+        def event(date, tag, start, end, window, uses, cs_ar, result):
+            return {"event": "probation", "date": date, "tag": tag, "start": start, "window_end": end,
+                    "days": window, "uses": uses, "cs_ar": cs_ar, "result": result}
+
+        assert self._log(tmp_path) == [
+            event(days[22], "AI Only", days[0], days[20], 21, 2, 0, "dropped"),
+            event(days[22], "Kept", days[1], days[21], 21, 3, 0, "kept"),
+            event(days[42], "Chip", days[0], days[41], 42, 2, 2, "kept"),
+            event(days[42], "Rare", days[0], days[41], 42, 1, 1, "dropped"),
+        ]
+
+    def test_tag_log_skips_events_already_logged(self, tmp_path):
+        tags_path = tmp_path / "tags.json"
+        probation = {"event": "probation", "date": "2026-12-01", "tag": "A", "start": "2026-11-01",
+                     "window_end": "2026-11-30", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+        mapped = {"event": "mapped", "date": "2026-12-01", "field": "cs.AI", "paper": "1", "from": "X", "to": "Y"}
+        arxiv_daily.append_tag_log(tags_path, [probation, mapped])
+
+        # The same probation settled again on a later run, the same listing run again,
+        # and a new paper.
+        arxiv_daily.append_tag_log(tags_path, [
+            {**probation, "date": "2026-12-02"}, dict(mapped), {**mapped, "paper": "2"},
+        ])
+
+        assert self._log(tmp_path) == [probation, mapped, {**mapped, "paper": "2"}]
+
+    def test_run_phase2_logs_mappings_of_fresh_output_only(
+        self, monkeypatch, logger, tags_file, tmp_path, sample_data
+    ):
+        data = self._undeclared_tag_data(sample_data)
+        (tmp_path / "tag_mapping.json").write_text(
+            json.dumps({"mapping": {"Old Name": "Robotics", "Robotics": "Robotics"}}), encoding="utf-8",
+        )
+
+        def fake_call_llm(messages, api_endpoint, api_key, model, logger, batch_num=0, debug_dir=None,
+                          batch_label=None, expected_ids=None):
+            return {
+                "papers": [{"id": pid, "summary": self._LONG_SUMMARY, "tags": ["Old Name", "LLM Reasoning"],
+                            "venue": None} for pid in expected_ids],
+                "new_tags": [],
+            }, {}
+
+        monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+        results, failed = arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+
+        assert failed == 0
+        assert {tuple(r["tags"]) for r in results.values()} == {("Robotics", "LLM Reasoning")}
+        assert self._log(tmp_path) == [
+            {"event": "mapped", "date": data["listing_date"], "field": data["field"],
+             "paper": p["id"], "from": "Old Name", "to": "Robotics"}
+            for p in data["sections"][0]["papers"]
+        ]
+
+        # Replaying the cached batch does not log the mapping again.
+        (tmp_path / arxiv_daily.TAG_LOG_NAME).unlink()
+        monkeypatch.setattr(arxiv_daily, "call_llm", lambda *a, **k: pytest.fail("cache must be used"))
+        arxiv_daily.run_phase2(
+            data, tags_file, tmp_path / "cache", no_cache=False,
+            api_endpoint="http://unused", api_key="test-key", model="test-model", logger=logger,
+        )
+        assert self._log(tmp_path) == []
+
     def test_review_without_settled_tags_leaves_the_file_alone(self, tmp_path, logger):
         path = tmp_path / "tags.json"
         original = json.dumps({"tags": ["A"], "probation": {"A": "2026-11-20"}})

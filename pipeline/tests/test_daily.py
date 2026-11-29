@@ -132,6 +132,43 @@ def test_description_lists_tags_dropped_since_head(site):
     assert "Tags dropped after probation: LLM Reasoning" in daily.describe(repo, [])
 
 
+def test_description_lists_tags_kept_after_probation(site):
+    repo, _ = site
+    (repo / daily.TAGS_FILE).write_text(
+        '{"tags": ["LLM Reasoning", "Kept", "Waiting"], "probation": {"Kept": "2026-11-02", "Waiting": "2026-11-20"}}\n',
+        encoding="utf-8",
+    )
+    _git(repo, "commit", "-q", "-am", "chore: probation")
+    (repo / daily.TAGS_FILE).write_text(
+        '{"tags": ["LLM Reasoning", "Kept", "Waiting"], "probation": {"Waiting": "2026-11-20"}}\n',
+        encoding="utf-8",
+    )
+
+    body = daily.describe(repo, [])
+
+    assert "Tags kept after probation: Kept" in body
+    assert not any(line.startswith("Tags dropped") for line in body)
+
+
+def test_mapped_tags_are_logged_and_committed(site):
+    # The fake model tags every paper "LLM Reasoning", "AI Evaluation".
+    repo, _ = site
+    (repo / "data" / "tag_mapping.json").write_text(
+        '{"mapping": {"AI Evaluation": "LLM Reasoning"}}\n', encoding="utf-8",
+    )
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "chore: mapping")
+
+    assert _run(site) == 0
+
+    assert daily.TAG_LOG_FILE in _git(repo, "show", "--name-only", "--format=", "HEAD").split()
+    message = _git(repo, "log", "-1", "--format=%B")
+    # Only cs.AR asks the model; cs.AI reuses its summaries, which logs nothing.
+    assert "Tags mapped: AI Evaluation -> LLM Reasoning (4)" in message
+    assert "New tags" not in message
+    assert _git(repo, "status", "--porcelain") == ""
+
+
 def test_nothing_is_committed_when_the_posts_are_already_committed(site):
     repo, _ = site
     assert _run(site) == 0
