@@ -1,7 +1,7 @@
 {
   "batch": 1,
   "created": "2026-11-29",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "Computer Vision",
@@ -1203,5 +1203,411 @@
       "example_2": "2026-07-21 cs.AI 2603.03043: IoUCert: Robustness Verification for Anchor-based Object Detectors（其他 tag：Object Detection, Neural Network Verification）",
       "example_3": "2026-08-24 cs.AI 2608.20820: Certified Multi-Turn Robustness for LLM Safety via Compositional Bounds and Safety Persistence（其他 tag：LLM Safety, Adversarial Robustness）"
     }
-  ]
+  ],
+  "model": {
+    "name": "deepseek-v4-flash",
+    "decisions": {
+      "Computer Vision": {
+        "decision": "drop",
+        "reason": "太宽泛的泛词，论文的其他 tag（Interpretability、Causal Inference、Industrial AI）已覆盖主题，硬并到具体 tag 会不准。"
+      },
+      "Image Synthesis": {
+        "decision": "split:Image Editing | Image Generation | Text-to-Image",
+        "reason": "站长剪枝时给出 Image Generation / Text-to-Image 两个落点，但各篇落点不同：高分辨率合成与医学图像翻译偏 Image Generation，需按篇在候选里选最贴切的。"
+      },
+      "Social Network Analysis": {
+        "decision": "split:Graph Learning | Social Media Analysis | Social Simulation",
+        "reason": "站长剪枝时明确给出这三个候选，各篇分别落在社会语言学分析、社会选择与影响力优化等不同方向。"
+      },
+      "Jailbreak Detection": {
+        "decision": "split:Guardrail | Jailbreak Attack | Jailbreak Defense",
+        "reason": "站长剪枝时给出这三个候选，检测类论文有的偏防御、有的偏审计护栏、有的偏攻击面分析，需逐篇判断。"
+      },
+      "Variational Inference": {
+        "decision": "map:Probabilistic Inference",
+        "reason": "变分推断是概率推断的具体方法，列表里 Probabilistic Inference 能准确描述这些论文，站长 notes 也指向它。"
+      },
+      "Deep Learning": {
+        "decision": "drop",
+        "reason": "太宽泛没有信息量，论文的其他 tag（Medical Imaging、Remote Sensing、IoT 等）已覆盖主题。"
+      },
+      "Test Generation": {
+        "decision": "split:Code Generation | Software Testing",
+        "reason": "站长剪枝时给出 Software Testing / Code Generation 两个落点，测试生成有的落在软件测试、有的落在代码生成，逐篇选。"
+      },
+      "Temporal Learning": {
+        "decision": "split:Temporal Knowledge Graph | Temporal Reasoning | Time Series Analysis",
+        "reason": "站长 notes 明确说过泛，可用这三个候选；论文分别落在时序图学习、时间序列分析与时序推理上。"
+      },
+      "Text-to-3D": {
+        "decision": "split:3D Generation | 3D Vision | Text-to-Image",
+        "reason": "站长剪枝时给出这三个候选，各篇分别偏 3D 生成、3D 视觉与文本到图像，需逐篇判断。"
+      },
+      "Personalized Learning": {
+        "decision": "split:AI Tutoring | Education Technology | Personalization",
+        "reason": "站长剪枝时给出这三个候选，教育阅读个性化落 Education Technology，图像偏好评估落 Personalization，逐篇选。"
+      },
+      "Citation Analysis": {
+        "decision": "split:Peer Review | Science of Science | Scientific Publishing",
+        "reason": "站长剪枝时给出这三个候选，引用影响分析、算法提及动机与偏好数据中的引用分别落在不同方向。"
+      },
+      "Provenance": {
+        "decision": "split:Data Provenance | Model Fingerprinting",
+        "reason": "站长剪枝时给出这两个候选，多智能体溯源与文本因果溯源偏 Data Provenance，机器人状态溯源也归此，逐篇判断。"
+      },
+      "AI Agent": {
+        "decision": "map:LLM Agent",
+        "reason": "AI Agent 与列表里的 LLM Agent 是同一概念，站长 notes 也指向 LLM Agent / Agentic AI，用最具体的 LLM Agent。"
+      },
+      "Repo-Level Code Generation": {
+        "decision": "map:Code Generation",
+        "reason": "仓库级代码生成是代码生成的细分方向，Code Generation 能准确描述这些论文。"
+      },
+      "Change Detection": {
+        "decision": "split:Anomaly Detection | Image Segmentation | Remote Sensing",
+        "reason": "站长剪枝时给出这三个候选，医学影像变化检测、图像变化描述分割与开放词汇变化检测分别落在不同方向。"
+      },
+      "Compositional Reasoning": {
+        "decision": "split:Compositional Generalization | LLM Reasoning | Visual Reasoning",
+        "reason": "站长剪枝时给出这三个候选，强化学习组合推理、神经符号组合性与视觉语言否定分别落在不同方向。"
+      },
+      "Gesture Recognition": {
+        "decision": "split:Action Recognition | Human Activity Recognition",
+        "reason": "站长剪枝时给出这两个候选，振动/触觉手势与语音表情手势交互分别落在活动识别与动作识别上。"
+      },
+      "Rule Learning": {
+        "decision": "split:Logic Programming | Neurosymbolic AI | Symbolic Reasoning",
+        "reason": "站长剪枝时给出这三个候选，规则抽取、知识图谱规则推理与规则挖掘分别落在不同方向。"
+      },
+      "EEG Foundation Models": {
+        "decision": "map:EEG Analysis",
+        "reason": "EEG 基础模型是 EEG 分析的细分方向，列表里 EEG Analysis 能准确描述这些论文。"
+      },
+      "EEG Processing": {
+        "decision": "split:Brain-Computer Interface | EEG Analysis | EEG Classification",
+        "reason": "站长剪枝时给出这三个候选，伪迹去除、频谱偏差分析与去噪评估分别落在不同方向。"
+      },
+      "Self-Awareness": {
+        "decision": "split:Consciousness Emergence | Metacognition",
+        "reason": "站长剪枝时给出这两个候选，认知觉察与自我概念偏 Metacognition，能动性与自我消解偏 Consciousness Emergence。"
+      },
+      "Affordance Learning": {
+        "decision": "map:Robot Manipulation",
+        "reason": "可供性学习服务于机器人操作，列表里 Robot Manipulation 能准确描述这些论文，站长 notes 也指向它。"
+      },
+      "Attribution": {
+        "decision": "split:Authorship Attribution | Credit Assignment | Data Attribution | Feature Attribution",
+        "reason": "一词多义，多智能体涌现归因、因果特征识别与信用分配分别落在不同候选上，逐篇选。"
+      },
+      "Spatiotemporal Reasoning": {
+        "decision": "split:Spatial Reasoning | Spatiotemporal Forecasting | Temporal Reasoning",
+        "reason": "站长剪枝时给出这三个候选，多智能体时空推理、焊接预测与出行推断分别落在不同方向。"
+      },
+      "Manifold Learning": {
+        "decision": "split:Dimensionality Reduction | Geometric Deep Learning | Representation Learning",
+        "reason": "站长剪枝时给出这三个候选，核希尔伯特重构嵌入、黎曼深度学习与流形匹配自编码器分别落在不同方向。"
+      },
+      "Dynamic Graph": {
+        "decision": "split:Graph Learning | Temporal Knowledge Graph | Time Series Forecasting",
+        "reason": "站长 notes 给了三个候选，三篇论文分别落在图学习、时序预测和时序知识图谱上，落点不同，逐篇选最贴切的。"
+      },
+      "Proactive Agent": {
+        "decision": "map:LLM Agent",
+        "reason": "三篇论文都是 LLM Agent 的主动式变体，已有 LLM Agent 标签，LLM Agent 能准确描述，notes 中的 Multi-Turn Interaction 只是部分相关。"
+      },
+      "Tool-Augmented Agent": {
+        "decision": "map:LLM Agent + Tool Learning",
+        "reason": "复合概念，每篇论文都同时是 LLM Agent 且涉及工具使用，按站长 notes 用 AND 展开。"
+      },
+      "Survey Research": {
+        "decision": "split:AI Ethics | Data Synthesis | LLM Evaluation",
+        "reason": "这里的 Survey 指问卷调查研究而非综述，三篇分别落在 LLM 评估、合成数据、AI 伦理，落点不同。"
+      },
+      "Temporal Grounding": {
+        "decision": "map:Video Understanding",
+        "reason": "三篇论文都是视频时序定位，属于视频理解方向，Video Understanding 比 Temporal Reasoning 更具体贴切。"
+      },
+      "Usability Evaluation": {
+        "decision": "split:Human Evaluation | Human-Computer Interaction | User Study",
+        "reason": "三篇分别落在 HCI 界面评估、用户研究、GUI Agent 可用性评估，落点不同，按 notes 候选逐篇选。"
+      },
+      "Geometric Reasoning": {
+        "decision": "split:Mathematical Reasoning | Spatial Reasoning | Visual Reasoning",
+        "reason": "三篇分别落在几何数学推理、空间/流形推理、机制设计组合性，落点不同，按 notes 候选逐篇选。"
+      },
+      "Narrative Understanding": {
+        "decision": "split:Document Understanding | Natural Language Understanding | Story Generation",
+        "reason": "三篇分别落在叙事生成与游戏规划、文化 AI 文本理解、长文主题发现，落点不同，按 notes 候选逐篇选。"
+      },
+      "Parallel Decoding": {
+        "decision": "split:Decoding Strategy | Diffusion Language Model | Speculative Decoding",
+        "reason": "三篇分别落在通用解码策略、高效文本生成、扩散语言模型并行解码，落点不同，按 notes 候选逐篇选。"
+      },
+      "Personalized Federated Learning": {
+        "decision": "map:Federated Learning + Personalization",
+        "reason": "复合概念，每篇论文都同时属于联邦学习与个性化方向，按站长 notes 用 AND 展开。"
+      },
+      "Self-Training": {
+        "decision": "split:Self-Improvement | Semi-Supervised Learning",
+        "reason": "三篇中两篇是 LLM 自我改进式自训练，一篇是半监督自训练，落点不同，按 notes 候选逐篇选。"
+      },
+      "Semantic Similarity": {
+        "decision": "split:Information Retrieval | Representation Learning | Text Embedding",
+        "reason": "三篇分别落在语义表征、课程文本相似度分类、检索式逻辑对齐，落点不同，按 notes 候选逐篇选。"
+      },
+      "Biosignal Processing": {
+        "decision": "map:Physiological Sensing",
+        "reason": "三篇都是 PPG/ECG/心音等生理信号处理，Physiological Sensing 是列表中最具体贴切的 tag。"
+      },
+      "Collective Intelligence": {
+        "decision": "split:Computational Social Choice | Multi-Agent System",
+        "reason": "两篇是智能体群体的集体智能，一篇是参与式民主的集体偏好聚合，落点不同。"
+      },
+      "Contextual Bandits": {
+        "decision": "split:Multi-Armed Bandit | Online Learning | Reinforcement Learning",
+        "reason": "三篇分别落在上下文赌博机理论、LLM 路由的 bandit 应用、在线公平分配，落点不同。"
+      },
+      "Grasping": {
+        "decision": "map:Robot Manipulation",
+        "reason": "三篇都是机器人抓取与操作，Robot Manipulation 能准确覆盖，比 Robotic Manipulation 更贴切。"
+      },
+      "Link Prediction": {
+        "decision": "split:Graph Learning | Graph Neural Network | Knowledge Graph",
+        "reason": "三篇分别落在 GNN 链接预测偏差、谱 GNN、时序知识图谱链接预测，落点不同，按 notes 候选逐篇选。"
+      },
+      "Low-Rank Adaptation": {
+        "decision": "alias:LoRA",
+        "reason": "Low-Rank Adaptation 就是 LoRA 的全称，属真正的同义词，用 alias 统一。"
+      },
+      "Multi-View Learning": {
+        "decision": "split:3D Vision | Graph Learning | Semi-Supervised Learning",
+        "reason": "三篇分别落在多视图图卷积、多视图 3D 生成、不完整多视图半监督学习，落点不同。"
+      },
+      "Open-Ended Evolution": {
+        "decision": "split:Artificial Life | Evolutionary Computation | Reinforcement Learning",
+        "reason": "三篇分别落在种群训练开放式发现、开放式学习信息论、强化学习探索，落点不同。"
+      },
+      "Prognostics and Health Management": {
+        "decision": "map:Predictive Maintenance",
+        "reason": "三篇都是 PHM/剩余寿命预测与预测性维护，Predictive Maintenance 是列表中最具体贴切的 tag。"
+      },
+      "Prompt Optimization": {
+        "decision": "map:Prompt Engineering",
+        "reason": "三篇都是提示词优化，属于 Prompt Engineering 方向，列表中最具体贴切。"
+      },
+      "Risk Management": {
+        "decision": "split:AI Governance | Financial AI | Misinformation",
+        "reason": "三篇分别落在 DeFi 金融风险、错误信息风险评估、AI 开发治理风险，落点不同。"
+      },
+      "Runtime Verification": {
+        "decision": "split:Agent Safety | Formal Methods | Runtime Monitoring",
+        "reason": "三篇分别落在分布式智能体工作流运行时验证、安全执行准入、部分可观测下的运行时保障，落点不同。"
+      },
+      "Smart Home": {
+        "decision": "split:Blockchain | LLM Agent | Sim-to-Real",
+        "reason": "三篇分别落在智能家居智能体评测、区块链社区设施管理、仿真到物理部署，落点不同。"
+      },
+      "Social Science": {
+        "decision": "split:AI Governance | Social Media Analysis | Social Simulation",
+        "reason": "这些论文分别落在社交媒体分析、AI治理与社会科学模拟等不同方向，Computational Social Science 不在列表内，只能从列表内候选逐篇选择。"
+      },
+      "System Design": {
+        "decision": "split:Distributed Computing | Hardware Design | Software Engineering",
+        "reason": "站长 notes 明确可用这三个 tag，且各篇分别落在网络/系统设计、农业基础设施、分布式计算，落点不同。"
+      },
+      "Tensor Network": {
+        "decision": "map:Probabilistic Inference",
+        "reason": "三篇论文都围绕张量网络做概率推断与密度估计，列表里 Probabilistic Inference 最贴切。"
+      },
+      "Trust Calibration": {
+        "decision": "map:Human-AI Collaboration",
+        "reason": "这些论文研究人对 AI 的信任校准与交互反馈，属于人机协作范畴，其他 tag 已覆盖 HCI 部分。"
+      },
+      "Variational Autoencoder": {
+        "decision": "map:Generative Model",
+        "reason": "VAE 是生成模型的具体方法，三篇论文均属生成建模与表示学习，归入 Generative Model 最准确。"
+      },
+      "6G Networks": {
+        "decision": "map:Wireless Networks",
+        "reason": "6G 是无线网络的细分代际，三篇论文都属无线/移动网络场景，用 Wireless Networks 准确描述。"
+      },
+      "Audio Deepfake Detection": {
+        "decision": "map:Deepfake Detection",
+        "reason": "音频深度伪造检测是 Deepfake Detection 的细分方向，列表已有该 tag，无需另立。"
+      },
+      "Bayesian Network": {
+        "decision": "map:Probabilistic Inference",
+        "reason": "贝叶斯网络结构学习属于概率推断/图模型方法，三篇论文均围绕此展开。"
+      },
+      "Computational Social Science": {
+        "decision": "add",
+        "reason": "方向明确、反复出现（18 次），列表里没有能准确描述计算社会科学的 tag，建议加入列表。"
+      },
+      "Creative AI": {
+        "decision": "split:AI Ethics | Human-Computer Interaction | Video Generation",
+        "reason": "一词多义：分别涉及创意经济的治理伦理、生成式设计的人机交互、短剧视频生成，落点不同。"
+      },
+      "Data Valuation": {
+        "decision": "map:Data Attribution",
+        "reason": "数据估值与 Shapley 值归因同属数据贡献度量，Data Attribution 最贴切。"
+      },
+      "Diffusion LLM": {
+        "decision": "map:Diffusion Language Model",
+        "reason": "与列表中的 Diffusion Language Model 是同一概念的缩写/全称，属真正同义词。"
+      },
+      "Event Camera": {
+        "decision": "map:Event-Based Vision",
+        "reason": "事件相机是事件视觉的硬件载体，三篇论文均属事件视觉感知，列表已有 Event-Based Vision。"
+      },
+      "Feature Engineering": {
+        "decision": "map:Data Curation",
+        "reason": "特征工程属于数据预处理与特征构建，Data Curation 能较准确覆盖这些论文的数据加工工作。"
+      },
+      "Graph Foundation Model": {
+        "decision": "map:Graph Learning",
+        "reason": "图基础模型是图学习的细分方向，列表无更具体 tag，Graph Learning 准确覆盖。"
+      },
+      "Health Monitoring": {
+        "decision": "map:Healthcare Monitoring",
+        "reason": "与列表中的 Healthcare Monitoring 是同一概念的不同写法，属同义词。"
+      },
+      "Image Watermarking": {
+        "decision": "map:Watermarking",
+        "reason": "图像水印是 Watermarking 的细分，列表已有通用 Watermarking tag，准确覆盖。"
+      },
+      "Labor Market Analysis": {
+        "decision": "map:AI and Labor",
+        "reason": "这些论文研究 AI 对劳动力市场与就业的影响，列表中的 AI and Labor 准确对应。"
+      },
+      "Multi-Agent Debate": {
+        "decision": "map:Multi-Agent System",
+        "reason": "多智能体辩论是多智能体系统的具体协作形式，归入 Multi-Agent System 最贴切。"
+      },
+      "Multi-Agent Path Finding": {
+        "decision": "map:Multi-Agent System + Path Planning",
+        "reason": "复合概念，每篇论文都同时涉及多智能体协作与路径规划两个方向。"
+      },
+      "Network Protocol": {
+        "decision": "split:Agent Protocol | Formal Methods | Telecom AI",
+        "reason": "一词多义：分别涉及智能体协议合成、电信应用评测、通信协议形式化验证，落点不同。"
+      },
+      "PDE Solving": {
+        "decision": "map:Scientific Computing",
+        "reason": "偏微分方程求解属科学计算核心内容，三篇论文均围绕 PDE 的数值/算子求解。"
+      },
+      "Philosophy of Science": {
+        "decision": "map:Cognitive Science",
+        "reason": "这些论文讨论科学知识、理解与解释的认知基础，Cognitive Science 能较准确覆盖。"
+      },
+      "Self-Evolution": {
+        "decision": "map:Self-Evolving Agent",
+        "reason": "与列表中的 Self-Evolving Agent 概念一致，站长此前也把 Agent Evolution 重定向到此。"
+      },
+      "Token Reduction": {
+        "decision": "map:Token Pruning",
+        "reason": "减少冗余 token 即 token 剪枝，列表中的 Token Pruning 准确描述这些论文。"
+      },
+      "User Profiling": {
+        "decision": "map:Personalization",
+        "reason": "三篇论文都是对用户建模以做个性化（说服预测、派单推荐、用户表征），列表里 Personalization 最贴切，且已有 LLM Personalization 等 tag 覆盖具体场景。"
+      },
+      "AI Transparency": {
+        "decision": "map:Explainable AI",
+        "reason": "透明性、可审计、可追溯的决策解释与 Explainable AI 最接近，且各篇已有 AI Audit、AI Ethics 等 tag 补充。"
+      },
+      "AI-Generated Image": {
+        "decision": "split:AI-Generated Content | Deepfake Detection | Text-to-Image",
+        "reason": "一篇是 AI 生成图像数据集（Text-to-Image），一篇是生成图像/视频检测（Deepfake Detection），一篇是合成媒体溯源取证（AI-Generated Content），落点不同。"
+      },
+      "Cyber-Physical Systems": {
+        "decision": "split:Anomaly Detection | Fault Tolerance | Industrial Monitoring",
+        "reason": "cs.AR 那篇是标准单元故障硬化（Fault Tolerance），另两篇是控制系统漂移/异常检测与鲁棒性（Anomaly Detection、Industrial Monitoring），落点分散。"
+      },
+      "Data Analysis": {
+        "decision": "drop",
+        "reason": "过于宽泛，三篇分别是风险估计、Agent 评测与长程数据分析基准，其他 tag（Risk Analysis、LLM Evaluation、Benchmark、LLM Agent）已覆盖主题。"
+      },
+      "Decentralized Learning": {
+        "decision": "map:Federated Learning",
+        "reason": "三篇都是去中心化/联邦式分布式训练（gossip 算法、时序网络联邦学习、P2P 蒸馏），Federated Learning 最贴切。"
+      },
+      "EEG Decoding": {
+        "decision": "map:Brain-Computer Interface",
+        "reason": "三篇均为 EEG 运动想象/解码与辅助目标选择，属脑机接口方向，列表里 Brain-Computer Interface 最具体。"
+      },
+      "Environmental Planning": {
+        "decision": "split:Anomaly Detection | Environmental AI | Geoscience",
+        "reason": "一篇是土地利用优化的强化学习（Environmental AI），一篇是土壤重金属污染异常检测（Anomaly Detection），一篇是海洋入侵物种路径建模（Geoscience/环境建模）。"
+      },
+      "Error Detection": {
+        "decision": "split:Clinical NLP | Machine Translation | Self-Correction",
+        "reason": "一篇是长程推理中的自我纠错（Self-Correction），一篇是机器翻译评价的错误片段检测（Machine Translation），一篇是放射报告错误检测（Clinical NLP）。"
+      },
+      "Food Computing": {
+        "decision": "split:Explainable AI | Food Safety | Vision-Language Model",
+        "reason": "一篇是食品模型可解释性综述（Explainable AI），一篇是饮食识别视觉语言模型（Vision-Language Model），一篇是食品安全内容水印（Food Safety）。"
+      },
+      "Gender Bias": {
+        "decision": "map:Fairness",
+        "reason": "三篇都涉及性别偏见/性别表征分析，列表里 Fairness 最贴切，且已有 Bias Mitigation、AI Ethics 等 tag 补充。"
+      },
+      "Layout Generation": {
+        "decision": "split:Controllable Generation | GUI Generation | UI Generation",
+        "reason": "按站长 notes 的三个候选：室内平面布置与空间概念设计偏 Controllable Generation/UI Generation，场景图引导布局偏 GUI/UI Generation，逐篇选择。"
+      },
+      "Long-Term Memory": {
+        "decision": "map:Memory Architecture",
+        "reason": "三篇都是长期/时序记忆的构建与推理（世界模型记忆、视频流记忆、时序语义记忆），列表里 Memory Architecture 最准确。"
+      },
+      "OOD Generalization": {
+        "decision": "map:Out-of-Distribution Detection",
+        "reason": "三篇核心都是分布外泛化/外推问题，列表里 Out-of-Distribution Detection 是最接近的已有 tag。"
+      },
+      "Psychometric Evaluation": {
+        "decision": "map:LLM Evaluation",
+        "reason": "三篇都是用心理测量学方法（情境判断、IRT、自评）评估 LLM，本质是 LLM 评测方法，LLM Evaluation 最贴切。"
+      },
+      "Semantic Search": {
+        "decision": "map:Information Retrieval",
+        "reason": "三篇都是语义检索/向量检索（临床笔记检索、GPU 检索、可复用类规范化），Information Retrieval 最准确。"
+      },
+      "Side-Channel Attack": {
+        "decision": "map:Side-Channel Analysis",
+        "reason": "三篇都是侧信道攻击/分析（电磁泄漏、CPU-GPU 缓存侧信道、KV-Cache 时序侧信道），列表里 Side-Channel Analysis 准确对应。"
+      },
+      "Spurious Correlation": {
+        "decision": "map:Robustness",
+        "reason": "三篇都是关于虚假相关导致的鲁棒性问题（偏差缓解、捷径饱和、潜在群组鲁棒分类），Robustness 最贴切。"
+      },
+      "Statistical Testing": {
+        "decision": "map:Evaluation Methodology",
+        "reason": "三篇都是评测中的统计检验方法（随时有效审计、序贯停止、双重差分审计），Evaluation Methodology 最准确。"
+      },
+      "Token Efficiency": {
+        "decision": "map:Inference Optimization",
+        "reason": "三篇都是减少 token 以提升推理/服务效率（VLM 简洁化、token 路由、最小充分用户画像），Inference Optimization 最贴切。"
+      },
+      "Tree Search": {
+        "decision": "split:Monte Carlo Tree Search | Policy Optimization | Test-Time Scaling",
+        "reason": "一篇是随机回溯的测试时扩展（Test-Time Scaling），一篇是假设驱动探索的 Agent 技能提升（Monte Carlo Tree Search/探索），一篇是树结构策略优化（Policy Optimization）。"
+      },
+      "Verification": {
+        "decision": "drop",
+        "reason": "过于宽泛，三篇分别是推理熵消除、模型集成协调、Agent 评测证据充分性，其他 tag 已覆盖，硬并到具体 tag 会不准。"
+      },
+      "Automated Grading": {
+        "decision": "map:Education Technology",
+        "reason": "三篇都是自动评分/写作评估系统与教育场景研究，Education Technology 最贴切。"
+      },
+      "Business Process Management": {
+        "decision": "map:Workflow Automation",
+        "reason": "三篇都是业务流程建模、执行与 RPA 机会识别，Workflow Automation 最准确。"
+      },
+      "Certified Robustness": {
+        "decision": "map:Neural Network Verification",
+        "reason": "三篇都是可证明鲁棒性/形式化验证（持续学习防御、检测器鲁棒验证、LLM 安全认证界），Neural Network Verification 最贴切。"
+      }
+    },
+    "at": "2026-11-29T15:50:52+08:00"
+  }
 }
