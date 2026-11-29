@@ -1,0 +1,90 @@
+old	target	target_listed	merged_as	prior	model_outputs_since_0910	agent_decision	agent_reason
+Knowledge Graph Completion	Knowledge Graph	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Code Deobfuscation	Reverse Engineering	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Reverse Engineering	0		
+Code Translation	Code Generation	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+LLM Forecasting	Forecasting	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Forecasting	0		
+LLM Ensemble	Ensemble Learning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Ensemble Learning	0		
+Data Quality Assessment	Data Quality	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Code Transformation	Code Generation	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Agent Platform	Agent Architecture	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Architecture	0		
+Agent Distillation	LLM Agent	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+LLM Robustness	Robustness	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Robustness	0		
+Scene Graph Generation	Scene Graph	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Generative Model Evaluation	Model Evaluation	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Evaluation	0		
+Membership Inference Attack	Membership Inference	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Operating System	Agent Architecture	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Architecture	0		
+Agent Deception	LLM Agent	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Confidence Calibration	Model Calibration	yes	review（复核时改并到这里）	2026-11-28 剪枝复核 notes：Model Calibration（建议同步在 tag_mapping 合并历史30篇）			
+LLM Clustering	Clustering	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Clustering	0		
+Agent Trust	Agent Safety	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Safety	0		
+Agent Communication Protocol	Agent Protocol	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Protocol	0		
+LLM Self-Correction	Self-Correction	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+LLM Unlearning	Machine Unlearning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Machine Unlearning	0		
+Code Localization	Program Repair	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Program Repair	0		
+LLM Governance	AI Governance	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Governance	0		
+Agent Governance	AI Governance	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Governance	0		
+Agent Interoperability	Agent Protocol	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Protocol	0		
+Agent Generation	LLM Agent	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Scientific Publishing Framework	Scientific Publishing	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent-Tool Interface	Tool Learning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Tool Learning	0		
+Knowledge Graph Construction	Knowledge Graph	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	2		
+LLM Recommendation	Recommender System	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Recommender System	2		
+Code Provenance	Data Provenance	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Data Provenance	0		
+LLM Provenance	Model Fingerprinting	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Fingerprinting	0		
+Mental Health Assessment	Mental Health	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Medical Imaging AI	Medical Imaging	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+VLM-as-a-Judge	LLM-as-a-Judge	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM-as-a-Judge	0		
+Neural ODE Verification	Neural ODE	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Evolution	Self-Evolving Agent	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Self-Evolving Agent	0		
+Mental Health AI	Mental Health	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Cross-Lingual Idiom	Cross-Lingual	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Knowledge Conflict Resolution	Knowledge Conflict	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Vision-Language-Action Model	Vision-Language-Action	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	2		
+Agent Theory	Agency Theory	no	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agency Theory	0		
+Code-Driven Evaluation	Evaluation Methodology	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Evaluation Methodology	0		
+Agent-Assisted Causal Discovery	LLM Agent	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Code Stylometry	Authorship Attribution	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Authorship Attribution	0		
+LLM Factuality	LLM Hallucination	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	1		
+Agent Certification	Formal Methods	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Formal Methods	0		
+Code Evolution	Code Generation	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Agent Communication	Multi-Agent Coordination	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Multi-Agent Coordination	0		
+Point Cloud Compression	Point Cloud	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Self-Evolution	Self-Evolving Agent	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Self-Evolving Agent	0		
+Code Refactoring	Software Engineering	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Software Engineering	0		
+Knowledge Graph Embedding	Knowledge Graph	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+LLM Fingerprinting	Model Fingerprinting	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Fingerprinting	0		
+Intrusion Detection System	Intrusion Detection	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+LLM Persona	Persona	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0		
+KV Cache Management	KV Cache	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Architecture Search	Agent Architecture	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Long-Context Modeling	Long Context	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+LLM Persona Modeling	Persona	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0		
+Agent Optimization	Agent Harness	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Harness	0		
+LLM Debate	Multi-Agent System	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Multi-Agent System	0		
+Code-Mixed Text	Code-Switching	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Code-Switching	0		
+World Model Planning	World Model	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+LLM Pruning	Pruning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Pruning	1		
+Code World Model	World Model	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:World Model	0		
+LLM Representation	Representation Learning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Representation Learning	0		
+LLM Deception Detection	LLM Safety	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Safety	0		
+LLM Calibration	Model Calibration	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Model Calibration	0		
+LLM Deception	LLM Safety	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Safety	0		
+Automated Research System	Automated Research	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Training	LLM Training	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM Training	0		
+LLM Personality	Persona	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Persona	0		
+Long-Context Aggregation	Long Context	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Memory Security	Agent Security	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Agent-as-a-Service	Agentic AI	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agentic AI	0		
+AI Agent Economics	AI Economics	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:AI Economics	0		
+Knowledge Graph QA	Knowledge Graph	yes	prefix（去掉名字里的修饰）	2026-11-27/28 合并复核：keep	0		
+Agent Reliability	Agent Safety	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Agent Safety	1		
+LLM Self-Modeling	Metacognition	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Metacognition	0		
+Code Completion	Code Generation	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+LLM Interpretability	Interpretability	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+Agent-Based	LLM Agent	yes	family（细分方向并入大类）	2026-11-27/28 合并复核：keep	0		
+LLM Bias	Fairness	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Fairness	0		
+LLM Finetuning	Fine-Tuning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Fine-Tuning	0		
+LLM for Healthcare	Medical AI	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Medical AI	0		
+LLM-as-Judge	LLM-as-a-Judge	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:LLM-as-a-Judge	0		
+LLM Planning	Automated Planning	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Automated Planning	0		
+LLM Context Management	Context Management	yes	review（复核时改并到这里）	2026-11-27/28 合并复核：retarget:Context Management	0		

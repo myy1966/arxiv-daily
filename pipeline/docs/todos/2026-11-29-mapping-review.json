@@ -1,0 +1,742 @@
+{
+  "kind": "mapping",
+  "created": "2026-11-29",
+  "status": "exported",
+  "rows": [
+    {
+      "old": "Knowledge Graph Completion",
+      "target": "Knowledge Graph",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Deobfuscation",
+      "target": "Reverse Engineering",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Reverse Engineering",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Translation",
+      "target": "Code Generation",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Forecasting",
+      "target": "Forecasting",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Forecasting",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Ensemble",
+      "target": "Ensemble Learning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Ensemble Learning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Data Quality Assessment",
+      "target": "Data Quality",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Transformation",
+      "target": "Code Generation",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Platform",
+      "target": "Agent Architecture",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Architecture",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Distillation",
+      "target": "LLM Agent",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Robustness",
+      "target": "Robustness",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Robustness",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Scene Graph Generation",
+      "target": "Scene Graph",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Generative Model Evaluation",
+      "target": "Model Evaluation",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Model Evaluation",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Membership Inference Attack",
+      "target": "Membership Inference",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Operating System",
+      "target": "Agent Architecture",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Architecture",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Deception",
+      "target": "LLM Agent",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Confidence Calibration",
+      "target": "Model Calibration",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-28 剪枝复核 notes：Model Calibration（建议同步在 tag_mapping 合并历史30篇）",
+      "model_outputs_since_0910": ""
+    },
+    {
+      "old": "LLM Clustering",
+      "target": "Clustering",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Clustering",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Trust",
+      "target": "Agent Safety",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Safety",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Communication Protocol",
+      "target": "Agent Protocol",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Protocol",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Self-Correction",
+      "target": "Self-Correction",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Unlearning",
+      "target": "Machine Unlearning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Machine Unlearning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Localization",
+      "target": "Program Repair",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Program Repair",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Governance",
+      "target": "AI Governance",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:AI Governance",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Governance",
+      "target": "AI Governance",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:AI Governance",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Interoperability",
+      "target": "Agent Protocol",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Protocol",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Generation",
+      "target": "LLM Agent",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Scientific Publishing Framework",
+      "target": "Scientific Publishing",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent-Tool Interface",
+      "target": "Tool Learning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Tool Learning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Knowledge Graph Construction",
+      "target": "Knowledge Graph",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "2"
+    },
+    {
+      "old": "LLM Recommendation",
+      "target": "Recommender System",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Recommender System",
+      "model_outputs_since_0910": "2"
+    },
+    {
+      "old": "Code Provenance",
+      "target": "Data Provenance",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Data Provenance",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Provenance",
+      "target": "Model Fingerprinting",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Model Fingerprinting",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Mental Health Assessment",
+      "target": "Mental Health",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Medical Imaging AI",
+      "target": "Medical Imaging",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "VLM-as-a-Judge",
+      "target": "LLM-as-a-Judge",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:LLM-as-a-Judge",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Neural ODE Verification",
+      "target": "Neural ODE",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Evolution",
+      "target": "Self-Evolving Agent",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Self-Evolving Agent",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Mental Health AI",
+      "target": "Mental Health",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Cross-Lingual Idiom",
+      "target": "Cross-Lingual",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Knowledge Conflict Resolution",
+      "target": "Knowledge Conflict",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Vision-Language-Action Model",
+      "target": "Vision-Language-Action",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "2"
+    },
+    {
+      "old": "Agent Theory",
+      "target": "Agency Theory",
+      "target_listed": "no",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agency Theory",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code-Driven Evaluation",
+      "target": "Evaluation Methodology",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Evaluation Methodology",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent-Assisted Causal Discovery",
+      "target": "LLM Agent",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Stylometry",
+      "target": "Authorship Attribution",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Authorship Attribution",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Factuality",
+      "target": "LLM Hallucination",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "1"
+    },
+    {
+      "old": "Agent Certification",
+      "target": "Formal Methods",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Formal Methods",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Evolution",
+      "target": "Code Generation",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Communication",
+      "target": "Multi-Agent Coordination",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Multi-Agent Coordination",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Point Cloud Compression",
+      "target": "Point Cloud",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Self-Evolution",
+      "target": "Self-Evolving Agent",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Self-Evolving Agent",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Refactoring",
+      "target": "Software Engineering",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Software Engineering",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Knowledge Graph Embedding",
+      "target": "Knowledge Graph",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Fingerprinting",
+      "target": "Model Fingerprinting",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Model Fingerprinting",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Intrusion Detection System",
+      "target": "Intrusion Detection",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Persona",
+      "target": "Persona",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Persona",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "KV Cache Management",
+      "target": "KV Cache",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Architecture Search",
+      "target": "Agent Architecture",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Long-Context Modeling",
+      "target": "Long Context",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Persona Modeling",
+      "target": "Persona",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Persona",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Optimization",
+      "target": "Agent Harness",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Harness",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Debate",
+      "target": "Multi-Agent System",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Multi-Agent System",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code-Mixed Text",
+      "target": "Code-Switching",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Code-Switching",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "World Model Planning",
+      "target": "World Model",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Pruning",
+      "target": "Pruning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Pruning",
+      "model_outputs_since_0910": "1"
+    },
+    {
+      "old": "Code World Model",
+      "target": "World Model",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:World Model",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Representation",
+      "target": "Representation Learning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Representation Learning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Deception Detection",
+      "target": "LLM Safety",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:LLM Safety",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Calibration",
+      "target": "Model Calibration",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Model Calibration",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Deception",
+      "target": "LLM Safety",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:LLM Safety",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Automated Research System",
+      "target": "Automated Research",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Training",
+      "target": "LLM Training",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:LLM Training",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Personality",
+      "target": "Persona",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Persona",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Long-Context Aggregation",
+      "target": "Long Context",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Memory Security",
+      "target": "Agent Security",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent-as-a-Service",
+      "target": "Agentic AI",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agentic AI",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "AI Agent Economics",
+      "target": "AI Economics",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:AI Economics",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Knowledge Graph QA",
+      "target": "Knowledge Graph",
+      "target_listed": "yes",
+      "merged_as": "prefix（去掉名字里的修饰）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent Reliability",
+      "target": "Agent Safety",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Agent Safety",
+      "model_outputs_since_0910": "1"
+    },
+    {
+      "old": "LLM Self-Modeling",
+      "target": "Metacognition",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Metacognition",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Code Completion",
+      "target": "Code Generation",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Interpretability",
+      "target": "Interpretability",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "Agent-Based",
+      "target": "LLM Agent",
+      "target_listed": "yes",
+      "merged_as": "family（细分方向并入大类）",
+      "prior": "2026-11-27/28 合并复核：keep",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Bias",
+      "target": "Fairness",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Fairness",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Finetuning",
+      "target": "Fine-Tuning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Fine-Tuning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM for Healthcare",
+      "target": "Medical AI",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Medical AI",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM-as-Judge",
+      "target": "LLM-as-a-Judge",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:LLM-as-a-Judge",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Planning",
+      "target": "Automated Planning",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Automated Planning",
+      "model_outputs_since_0910": "0"
+    },
+    {
+      "old": "LLM Context Management",
+      "target": "Context Management",
+      "target_listed": "yes",
+      "merged_as": "review（复核时改并到这里）",
+      "prior": "2026-11-27/28 合并复核：retarget:Context Management",
+      "model_outputs_since_0910": "0"
+    }
+  ],
+  "without_review": {
+    "spelling": [
+      "Agent-based Model",
+      "Code Agents",
+      "Computer-Use Agent",
+      "CyberSecurity",
+      "Energy-based Model",
+      "LLM-as-a-judge",
+      "Multi-hop Reasoning",
+      "Neuro-symbolic AI",
+      "Processing-In-Memory"
+    ],
+    "decided_alias": [
+      "Diffusion LLM",
+      "Image Synthesis",
+      "Low-Rank Adaptation",
+      "PDE Solving"
+    ],
+    "kept_without_review": [
+      "BIM"
+    ]
+  },
+  "identity_entries": 4106
+}
