@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone, timedelta
 from html import unescape
 from pathlib import Path
+from typing import Callable
 
 try:
     from json_repair import loads as json_repair_loads
@@ -652,8 +653,12 @@ def call_llm(
     debug_dir: Path | None = None,
     batch_label: str | None = None,
     expected_ids: list[str] | None = None,
+    validate: Callable[[object], dict] | None = None,
 ) -> tuple[dict, dict]:
     """Call LLM API with retries using streaming mode.
+
+    `validate` checks the parsed JSON instead of the paper schema (default) and raises
+    ValueError to retry.
 
     Returns:
         (parsed_result, usage_info)
@@ -679,6 +684,9 @@ def call_llm(
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
     }
+
+    def _check(result: object) -> dict:
+        return validate(result) if validate is not None else _validate_llm_schema(result, expected_ids)
 
     last_error = None
     for attempt in range(MAX_RETRIES):
@@ -751,7 +759,7 @@ def call_llm(
                             f"[Phase2] {log_label} attempt {attempt + 1}: "
                             f"json.loads failed ({je}), repaired by json_repair"
                         )
-                        return _validate_llm_schema(result, expected_ids), usage
+                        return _check(result), usage
                 if debug_dir is not None:
                     debug_dir.mkdir(parents=True, exist_ok=True)
                     debug_path = debug_dir / f"{label}_json_error_attempt{attempt + 1}.json"
@@ -767,7 +775,7 @@ def call_llm(
                 if debug_dir is not None:
                     logger.error(f"[Phase2] {log_label} JSON parse debug saved to {debug_path}")
                 raise je
-            return _validate_llm_schema(result, expected_ids), usage
+            return _check(result), usage
         except urllib.error.HTTPError as e:
             last_error = e
             logger.error(

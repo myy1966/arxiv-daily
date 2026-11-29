@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Review the tags in posts that are not in the tag list, one batch of names at a time.
+
+Plan: pipeline/docs/todos/2026-11-28-pre-0910-tag-cleanup.md. Each batch gets three
+independent rounds: a reviewer agent run by hand (pipeline/docs/tag-review-guide.md),
+the pipeline's model, and the final decision by hand. The model runs only after the
+reviewer agent is done, so neither round can see the other:
+
+    .venv/bin/python pipeline/tag_review.py export 1 --size 100
+        # the reviewer agent fills agent_decision / agent_reason in the .agent.tsv
+    .venv/bin/python pipeline/tag_review.py propose 1
+    .venv/bin/python pipeline/tag_review.py merge 1
+        # decide in the review table (.tsv)
+
+Batch NN lives in pipeline/docs/todos/ as YYYY-MM-DD-offlist-tag-review-NN.json (the
+batch's inputs, later the model's decisions), .agent.tsv (for the reviewer agent) and
+.tsv (the review table). propose needs ARXIV_UPDATE_KEY, ARXIV_UPDATE_API and
+ARXIV_UPDATE_MODEL, like arxiv_daily.py.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import logging
+import os
+import re
+import sys
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+import arxiv_daily
+from arxiv_daily import OUTPUT_TZ, tag_dedupe_key
+from consolidate_tags import DEFAULT_POSTS_DIR, DEFAULT_TAGS_PATH, SITE_ROOT
+
+DEFAULT_TODOS_DIR = SITE_ROOT / "pipeline" / "docs" / "todos"
+MERGE_REVIEW = "2026-11-27-tag-merge-review.tsv"
+PRUNE_REVIEW = "2026-11-28-tag-prune-review.tsv"
+DECISIONS_NAME = "tag_decisions.json"
+BATCH_GLOB = "*-offlist-tag-review-{n:02d}.json"
+# Names per model call; the prompt also carries the whole tag list.
+PROPOSE_CHUNK = 25
+EXAMPLES = 3
+
+INPUT_COLUMNS = [
+    "tag", "uses", "cs_ai", "cs_ar", "first_used", "last_used", "prior",
+    *[f"example_{i}" for i in range(1, EXAMPLES + 1)],
+]
+AGENT_COLUMNS = [*INPUT_COLUMNS, "agent_decision", "agent_reason"]
+# Decision columns first: the example columns are long.
+REVIEW_COLUMNS = [
+    "tag", "uses", "cs_ai", "cs_ar", "status", "model_decision", "agent_decision", "suggestion",
+    "decision", "notes", "model_reason", "agent_reason", "prior", "first_used", "last_used",
+    *[f"example_{i}" for i in range(1, EXAMPLES + 1)],
+]
+
+_H3_RE = re.compile(r'^<h3 id="[^"]*">\[\d+\]\s*(.*?)</h3>\s*$')
+_ARXIV_RE = re.compile(r"^- \*\*arXiv\*\*: \[([^\]]+)\]")
+_TAGS_PREFIX = "- **Tags**: "
+_DECISION_RE = re.compile(r"^(map|alias)\s*:\s*(.+)$", re.IGNORECASE)
+
+logger = logging.getLogger("tag_review")
+
+
+class ReviewError(Exception):
+    pass
+
+
+@dataclass
+class Use:
+    date: str
+    field: str
+    paper: str
+    title: str
+    tags: list[str]
+
+
+@dataclass
+class OfflistName:
+    tag: str
+    uses: list[Use] = field(default_factory=list)
+
+
+def clean_cell(text: str) -> str:
+    return " ".join(str(text).split())
+
+
+def scan_posts(posts_dir: Path) -> list[tuple[str, Use]]:
+    """(tag as written, use) for every tag of every paper in the posts."""
+    out: list[tuple[str, Use]] = []
+    for path in sorted(posts_dir.glob("*.md")):
+        m = arxiv_daily._POST_NAME_RE.match(path.name)
+        if not m:
+            continue
+        date, field_name = m.group(1), m.group(2)
+        title, paper = "", ""
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if h3 := _H3_RE.match(line):
+                title, paper = clean_cell(html.unescape(h3.group(1))), ""
+            elif a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX):
+                tags = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+                use = Use(date, field_name, paper, title, tags)
+                out.extend((tag, use) for tag in tags)
+    return out
+
+
+def offlist_names(posts_dir: Path, listed: list[str]) -> dict[str, OfflistName]:
+    """Tags in posts that are not in `listed`, keyed by tag_dedupe_key, most common spelling."""
+    listed_keys = {tag_dedupe_key(t) for t in listed}
+    spellings: dict[str, Counter] = {}
+    names: dict[str, OfflistName] = {}
+    for tag, use in scan_posts(posts_dir):
+        key = tag_dedupe_key(tag)
+        if key in listed_keys:
+            continue
+        spellings.setdefault(key, Counter())[tag] += 1
+        names.setdefault(key, OfflistName(tag)).uses.append(use)
+    for key, name in names.items():
+        name.tag = spellings[key].most_common(1)[0][0]
+    return names
+
+
+def _read_tsv(path: Path) -> list[dict[str, str]]:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        return []
+    header = lines[0].split("\t")
+    return [dict(zip(header, line.split("\t"))) for line in lines[1:] if line.strip()]
+
+
+def _write_tsv(path: Path, columns: list[str], rows: list[dict]) -> None:
+    text = "\t".join(columns) + "\n"
+    text += "".join("\t".join(clean_cell(row.get(c, "")) for c in columns) + "\n" for row in rows)
+    path.write_text(text, encoding="utf-8")
+
+
+def load_priors(todos_dir: Path) -> dict[str, str]:
+    """The site owner's earlier decisions on names that are now off the list."""
+    priors: dict[str, list[str]] = {}
+    prune = todos_dir / PRUNE_REVIEW
+    if prune.exists():
+        for row in _read_tsv(prune):
+            if row.get("decision") == "remove":
+                note = f"2026-11-28 剪枝时从列表删除；notes：{row.get('notes', '')}"
+                priors.setdefault(tag_dedupe_key(row["tag"]), []).append(note)
+    merge = todos_dir / MERGE_REVIEW
+    if merge.exists():
+        for row in _read_tsv(merge):
+            if row.get("decision", "").startswith("revert"):
+                note = f"2026-11-27 合并复核：revert，不并入 {row.get('merged_into', '')}"
+                priors.setdefault(tag_dedupe_key(row["old"]), []).append(note)
+    return {key: "；".join(notes) for key, notes in priors.items()}
+
+
+def decided_keys(tags_path: Path) -> set[str]:
+    path = tags_path.with_name(DECISIONS_NAME)
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {tag_dedupe_key(name) for name in data.get("decisions", {})}
+
+
+def _batch_states(todos_dir: Path) -> list[tuple[Path, dict]]:
+    return [
+        (p, json.loads(p.read_text(encoding="utf-8")))
+        for p in sorted(todos_dir.glob("*-offlist-tag-review-[0-9][0-9].json"))
+    ]
+
+
+def batch_paths(todos_dir: Path, batch: int) -> tuple[Path, Path, Path]:
+    found = sorted(todos_dir.glob(BATCH_GLOB.format(n=batch)))
+    if not found:
+        raise ReviewError(f"no batch {batch:02d} in {todos_dir}; run export first")
+    if len(found) > 1:
+        raise ReviewError(f"more than one batch {batch:02d}: {', '.join(p.name for p in found)}")
+    state = found[0]
+    stem = state.name[: -len(".json")]
+    return state, state.with_name(stem + ".agent.tsv"), state.with_name(stem + ".tsv")
+
+
+def _input_row(name: OfflistName, prior: str) -> dict[str, str]:
+    key = tag_dedupe_key(name.tag)
+    ordered = sorted(name.uses, key=lambda u: (u.date, u.field, u.paper))
+    picks = sorted({0, len(ordered) // 2, len(ordered) - 1})
+    row = {
+        "tag": name.tag,
+        "uses": str(len(ordered)),
+        "cs_ai": str(sum(u.field == "cs.AI" for u in ordered)),
+        "cs_ar": str(sum(u.field == "cs.AR" for u in ordered)),
+        "first_used": ordered[0].date,
+        "last_used": ordered[-1].date,
+        "prior": prior,
+    }
+    for i, pick in enumerate(picks[:EXAMPLES], start=1):
+        u = ordered[pick]
+        others = ", ".join(t for t in u.tags if tag_dedupe_key(t) != key) or "无"
+        row[f"example_{i}"] = f"{u.date} {u.field} {u.paper}: {u.title}（其他 tag：{others}）"
+    return row
+
+
+def export(
+    batch: int, size: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str,
+) -> tuple[Path, Path]:
+    """Pick the `size` most used undecided names and write the batch and the reviewer's TSV."""
+    if sorted(todos_dir.glob(BATCH_GLOB.format(n=batch))):
+        raise ReviewError(f"batch {batch:02d} already exists")
+    taken = decided_keys(tags_path)
+    for _, state in _batch_states(todos_dir):
+        if state.get("status") != "applied":
+            taken |= {tag_dedupe_key(r["tag"]) for r in state["rows"]}
+    names = offlist_names(posts_dir, arxiv_daily.load_tags(tags_path))
+    candidates = sorted(
+        (n for key, n in names.items() if key not in taken),
+        key=lambda n: (-len(n.uses), n.tag.lower()),
+    )[:size]
+    if not candidates:
+        raise ReviewError("no undecided off-list tags left")
+    priors = load_priors(todos_dir)
+    rows = [_input_row(n, priors.get(tag_dedupe_key(n.tag), "")) for n in candidates]
+    stem = f"{date}-offlist-tag-review-{batch:02d}"
+    state_path, agent_path = todos_dir / f"{stem}.json", todos_dir / f"{stem}.agent.tsv"
+    state = {"batch": batch, "created": date, "status": "exported", "rows": rows}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_tsv(agent_path, AGENT_COLUMNS, rows)
+    return state_path, agent_path
+
+
+def parse_decision(value: str, listed_index: dict[str, str]) -> str:
+    """Normalize a decision; map/alias targets take the tag list's spelling."""
+    v = value.strip()
+    if v.lower() in ("add", "drop", "keep"):
+        return v.lower()
+    m = _DECISION_RE.match(v)
+    if not m:
+        raise ValueError(f"{value!r} is not map:<tag>, alias:<tag>, add, drop or keep")
+    target = listed_index.get(tag_dedupe_key(m.group(2)))
+    if target is None:
+        raise ValueError(f"{m.group(2).strip()!r} is not in data/tags.json")
+    return f"{m.group(1).lower()}:{target}"
+
+
+def _listed_index(tags_path: Path) -> dict[str, str]:
+    return arxiv_daily.build_tag_index(arxiv_daily.load_tags(tags_path))
+
+
+def _load_state(state_path: Path, expected: str) -> dict:
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state.get("status") != expected:
+        raise ReviewError(f"{state_path.name} is {state.get('status')!r}, expected {expected!r}")
+    return state
+
+
+def _check_agent_tsv(state: dict, agent_path: Path) -> list[dict[str, str]]:
+    """The reviewer's rows, after checking that only the agent columns changed."""
+    rows = _read_tsv(agent_path)
+    if [r.get("tag") for r in rows] != [r["tag"] for r in state["rows"]]:
+        raise ReviewError(f"{agent_path.name}: rows were added, removed or reordered")
+    for got, want in zip(rows, state["rows"]):
+        changed = [c for c in INPUT_COLUMNS if got.get(c, "") != clean_cell(want.get(c, ""))]
+        if changed:
+            raise ReviewError(f"{agent_path.name}: {want['tag']!r} has changed input columns: {', '.join(changed)}")
+    return rows
+
+
+def _model_messages(rows: list[dict], tags: list[str], examples: str) -> list[dict]:
+    blocks = []
+    for i, row in enumerate(rows, start=1):
+        lines = [
+            f"[{i}] {row['tag']}",
+            f"uses: {row['uses']} (cs.AI {row['cs_ai']}, cs.AR {row['cs_ar']}); "
+            f"used {row['first_used']} to {row['last_used']}",
+        ]
+        if row.get("prior"):
+            lines.append(f"site owner's earlier decision: {row['prior']}")
+        lines.append("papers using it:")
+        lines += [f"- {row[c]}" for c in INPUT_COLUMNS if c.startswith("example_") and row.get(c)]
+        blocks.append("\n".join(lines))
+    content = f"""A daily arXiv digest gives each paper 1-3 tags so readers can skip or keep papers and browse tag pages across all dates. Tag pages only cover the tags in the tag list below. The names further down appear on papers but are not in that list. For each name, decide what happens to it on all of its papers.
+
+Decisions:
+- "map:<tag>": its papers use <tag> from the list instead. For a narrower or neighbouring topic that <tag> describes accurately. Only past posts change; if a model creates the name again, it goes through probation as a new tag.
+- "alias:<tag>": like map, and future model output of the name is renamed to <tag> too. Only for true synonyms: abbreviations, full names and rewordings of the same concept (e.g. "BIM" -> "Building Information Modeling"). A narrower topic is map, never alias, since it may grow into a topic of its own.
+- "add": add the name to the tag list, where it starts a probation. Only for a clear, recurring topic with no tag in the list that describes it, usually used 10 or more times. Every listed tag goes into the daily prompt, so be sparing.
+- "drop": remove the name from its papers. For names too broad or uninformative to rename (e.g. "Computer Vision", "Deep Learning", "Machine Learning", "Efficiency") when the papers' other tags cover the topic.
+- "keep": leave it as it is; its papers get no tag page for it. Only when nothing else fits.
+
+How to judge, from the site owner's earlier reviews:
+1. Choose the most specific listed tag that describes the papers accurately. Do not fold a subtopic into a broad family tag when a closer tag exists: the owner moved "LLM Unlearning" to "Machine Unlearning" (not "LLM Alignment") and "LLM Pruning" to "Pruning".
+2. The target must describe the papers accurately; being related is not enough. If no tag fits: "add" if the topic is clear and used often, "drop" if the other tags cover it, otherwise "keep".
+3. Be lenient with cs.AR (hardware, computer architecture) topics: cs.AR lists about 1/25 of cs.AI's papers, so its topics recur slowly. Do not fold them into broad tags lightly.
+4. A name's earlier decision by the site owner, when given, stands unless the papers clearly contradict it; when its notes name substitutes ("可用 X / Y"), pick the closest of them.
+
+The owner's decisions on earlier tag merges ("keep": the merge stands; "revert": the two names stay apart; "retarget:X": merged into X instead):
+{examples}
+
+Tag list: {", ".join(tags)}
+
+Names to decide:
+
+{chr(10).join(blocks)}
+
+Return strict JSON with exactly one object per name, "tag" copied verbatim:
+{{"decisions": [{{"tag": "<name>", "decision": "map:<tag> | alias:<tag> | add | drop | keep", "reason": "<one sentence in Chinese: why this target, or why not merged>"}}]}}"""
+    return [
+        {"role": "system", "content": "You review the tags of a research paper digest. Output valid JSON only, no markdown fences."},
+        {"role": "user", "content": content},
+    ]
+
+
+def _merge_examples(todos_dir: Path) -> str:
+    path = todos_dir / MERGE_REVIEW
+    if not path.exists():
+        return "(none)"
+    lines = [
+        f"- {r['old']} (merged into {r['merged_into']}): {r['decision']}"
+        for r in _read_tsv(path) if r.get("decision")
+    ]
+    return "\n".join(lines) or "(none)"
+
+
+def _decision_validator(rows: list[dict], listed_index: dict[str, str]):
+    names = {tag_dedupe_key(r["tag"]): r["tag"] for r in rows}
+
+    def check(result: object) -> dict:
+        items = result.get("decisions") if isinstance(result, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("response has no 'decisions' list")
+        out: dict[str, dict] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError("a decision is not an object")
+            name = names.get(tag_dedupe_key(str(item.get("tag", ""))))
+            if name is None:
+                raise ValueError(f"unknown tag {item.get('tag')!r}")
+            if name in out:
+                raise ValueError(f"{name!r} decided twice")
+            out[name] = {
+                "decision": parse_decision(str(item.get("decision", "")), listed_index),
+                "reason": clean_cell(item.get("reason", "")),
+            }
+        missing = [n for n in names.values() if n not in out]
+        if missing:
+            raise ValueError(f"no decision for {missing}")
+        return out
+
+    return check
+
+
+def propose(batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path) -> Path:
+    """Ask the pipeline's model for its own decisions, once the reviewer agent is done."""
+    state_path, agent_path, _ = batch_paths(todos_dir, batch)
+    state = _load_state(state_path, "exported")
+    if not agent_path.exists():
+        raise ReviewError(f"{agent_path.name} is missing")
+    rows = _check_agent_tsv(state, agent_path)
+    blank = [r["tag"] for r in rows if not r.get("agent_decision", "").strip()]
+    if blank:
+        raise ReviewError(
+            f"the reviewer agent has not decided {len(blank)} name(s) yet (e.g. {blank[0]!r}); "
+            "the model runs only after it is done"
+        )
+    env = {k: os.environ.get(k) for k in ("ARXIV_UPDATE_KEY", "ARXIV_UPDATE_API", "ARXIV_UPDATE_MODEL")}
+    missing = [k for k, v in env.items() if not v]
+    if missing:
+        raise ReviewError(f"set {', '.join(missing)} first")
+    tags = arxiv_daily.load_tags(tags_path)
+    listed_index = arxiv_daily.build_tag_index(tags)
+    examples = _merge_examples(todos_dir)
+    debug_dir = cache_dir / "debug" / "tag-review" / f"{batch:02d}"
+    decisions: dict[str, dict] = {}
+    chunks = [state["rows"][i : i + PROPOSE_CHUNK] for i in range(0, len(state["rows"]), PROPOSE_CHUNK)]
+    for n, chunk in enumerate(chunks, start=1):
+        print(f"[{n}/{len(chunks)}] {len(chunk)} names", file=sys.stderr, flush=True)
+        result, _ = arxiv_daily.call_llm(
+            _model_messages(chunk, tags, examples),
+            env["ARXIV_UPDATE_API"], env["ARXIV_UPDATE_KEY"], env["ARXIV_UPDATE_MODEL"], logger,
+            batch_num=n, debug_dir=debug_dir, batch_label=f"tag_review_{batch:02d}_{n:02d}",
+            validate=_decision_validator(chunk, listed_index),
+        )
+        decisions.update(result)
+    state["model"] = {
+        "name": env["ARXIV_UPDATE_MODEL"],
+        "at": datetime.now(OUTPUT_TZ).isoformat(timespec="seconds"),
+        "decisions": decisions,
+    }
+    state["status"] = "proposed"
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return state_path
+
+
+def merge(batch: int, tags_path: Path, todos_dir: Path) -> tuple[Path, Counter]:
+    """Compare the two rounds and write the review table, conflicts first."""
+    state_path, agent_path, review_path = batch_paths(todos_dir, batch)
+    state = _load_state(state_path, "proposed")
+    rows = _check_agent_tsv(state, agent_path)
+    listed_index = _listed_index(tags_path)
+    errors, merged = [], []
+    for row, inputs in zip(rows, state["rows"]):
+        try:
+            agent = parse_decision(row.get("agent_decision", ""), listed_index)
+        except ValueError as e:
+            errors.append(f"{inputs['tag']}: {e}")
+            continue
+        model = state["model"]["decisions"][inputs["tag"]]
+        agree = agent == model["decision"]
+        merged.append({
+            **inputs,
+            "status": "agree" if agree else "conflict",
+            "model_decision": model["decision"], "model_reason": model["reason"],
+            "agent_decision": agent, "agent_reason": row.get("agent_reason", ""),
+            "suggestion": agent if agree else "",
+        })
+    if errors:
+        raise ReviewError(
+            f"{agent_path.name} has {len(errors)} invalid decision(s); send them back to the reviewer agent:\n"
+            + "\n".join(f"  {e}" for e in errors)
+        )
+    merged.sort(key=lambda r: r["status"] != "conflict")
+    _write_tsv(review_path, REVIEW_COLUMNS, merged)
+    state["status"] = "merged"
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return review_path, Counter(r["status"] for r in merged)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Review the off-list tags in posts, batch by batch")
+    parser.add_argument("--posts", default=str(DEFAULT_POSTS_DIR), help="Posts directory (default: %(default)s)")
+    parser.add_argument("--tags", default=str(DEFAULT_TAGS_PATH), help="Path to tags.json (default: %(default)s)")
+    parser.add_argument("--todos", default=str(DEFAULT_TODOS_DIR), help="Batch directory (default: %(default)s)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("export", help="Pick names and write the reviewer agent's TSV")
+    p.add_argument("batch", type=int)
+    p.add_argument("--size", type=int, default=200, help="Names in the batch (default: %(default)s)")
+    p.add_argument("--date", help="Date in the file names (default: today)")
+    p = sub.add_parser("propose", help="Ask the pipeline's model, after the reviewer agent is done")
+    p.add_argument("batch", type=int)
+    p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
+    p = sub.add_parser("merge", help="Compare both rounds and write the review table")
+    p.add_argument("batch", type=int)
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stderr)
+    tags_path, todos_dir = Path(args.tags), Path(args.todos)
+    try:
+        if args.command == "export":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            state_path, agent_path = export(args.batch, args.size, Path(args.posts), tags_path, todos_dir, date)
+            rows = json.loads(state_path.read_text(encoding="utf-8"))["rows"]
+            print(f"{len(rows)} names ({rows[0]['uses']} to {rows[-1]['uses']} uses)")
+            print(f"For the reviewer agent: {agent_path}")
+        elif args.command == "propose":
+            cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
+            print(f"Model decisions saved in {propose(args.batch, tags_path, todos_dir, cache_dir)}")
+        else:
+            review_path, counts = merge(args.batch, tags_path, todos_dir)
+            print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
+    except ReviewError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

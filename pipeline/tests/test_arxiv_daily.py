@@ -2703,6 +2703,25 @@ class TestCallLlmErrorModes:
                 self._build_single_paper_messages(), api_url, "test-key", "test-model", logger,
             )
 
+    def test_custom_validator_replaces_the_paper_schema(self, fake_llm_server, logger, monkeypatch):
+        api_url, handler_cls = fake_llm_server
+        monkeypatch.setattr(arxiv_daily, "RETRY_DELAYS", [0, 0, 0])
+        seen = []
+
+        def validate(result):
+            seen.append(result)
+            if len(seen) == 1:
+                raise ValueError("first answer rejected")
+            return {"checked": True}
+
+        result, _ = arxiv_daily.call_llm(
+            self._build_single_paper_messages(), api_url, "test-key", "test-model", logger,
+            validate=validate,
+        )
+
+        assert result == {"checked": True}
+        assert len(seen) == 2 and "papers" in seen[0]
+
 
 # ===========================================================================
 # TestTagDedupe
