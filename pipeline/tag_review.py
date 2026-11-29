@@ -1030,11 +1030,31 @@ def _split_candidates(tags_path: Path, batch: int) -> dict[str, list[str]]:
     }
 
 
-def plan_split_apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str) -> Applied:
-    """Work out the per-paper rewrites of a reviewed split table without writing anything."""
+def _pending_split_keys(tags_path: Path, batch: int) -> set[str]:
+    path = tags_path.with_name(DECISIONS_NAME)
+    decided = json.loads(path.read_text(encoding="utf-8")).get("decisions", {}) if path.exists() else {}
+    return {
+        f"{paper}|{name}"
+        for name, d in decided.items() if d.get("batch") == batch
+        for paper in d.get("pending_papers", [])
+    }
+
+
+def plan_split_apply(
+    batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str, pending_only: bool = False,
+) -> Applied:
+    """Work out the per-paper rewrites of a reviewed split table without writing anything.
+
+    pending_only takes, from a table already applied, only the papers left blank then.
+    """
     state_path, _, review_path = split_paths(todos_dir, batch)
-    _load_state(state_path, "merged")
+    _load_state(state_path, "applied" if pending_only else "merged")
     rows = _read_tsv(review_path)
+    if pending_only:
+        keys = _pending_split_keys(tags_path, batch)
+        if not keys:
+            raise ReviewError(f"batch {batch:02d} has no papers left pending")
+        rows = [r for r in rows if split_key(r) in keys]
     candidates = _split_candidates(tags_path, batch)
     errors, choices, pending = [], {}, []
     for row in rows:
@@ -1096,22 +1116,27 @@ def plan_split_apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Pa
 
 def split_apply(
     batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str, dry_run: bool = False,
+    pending_only: bool = False,
 ) -> Applied:
     """Step 7: rewrite each paper's split name as chosen, and record it.
 
-    A paper left blank keeps the name; its split name stays pending with the paper listed.
+    A paper left blank keeps the name; its split name stays pending with the paper listed,
+    until pending_only applies the decisions filled in later.
     """
-    result = plan_split_apply(batch, posts_dir, tags_path, todos_dir, date)
+    result = plan_split_apply(batch, posts_dir, tags_path, todos_dir, date, pending_only)
     if dry_run:
         return result
     state_path, _, review_path = split_paths(todos_dir, batch)
-    state = _load_state(state_path, "merged")
+    state = _load_state(state_path, "applied" if pending_only else "merged")
     now, source = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds"), _site_path(review_path)
     for name, text in result.posts.items():
         (posts_dir / name).write_text(text, encoding="utf-8")
     decisions_path = tags_path.with_name(DECISIONS_NAME)
     record = json.loads(decisions_path.read_text(encoding="utf-8"))
-    for name in _split_candidates(tags_path, batch):
+    names = _split_candidates(tags_path, batch)
+    if pending_only:
+        names = {n for n in names if record["decisions"][n].get("pending_papers")}
+    for name in names:
         entry = record["decisions"][name]
         left = sorted(k.split("|", 1)[0] for k in result.pending if k.split("|", 1)[1] == name)
         entry["split_source"] = source
@@ -1123,12 +1148,15 @@ def split_apply(
     record.setdefault("reviews", []).append({
         "batch": batch, "kind": "split", "applied_at": now, "source": source, "counts": dict(result.counts),
         "rewrites": len(result.events), "posts": len(result.posts), "drop_blocked": result.fallback,
-        "pending": result.pending,
+        "pending": result.pending, **({"pending_only": True} if pending_only else {}),
     })
     decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     arxiv_daily.append_tag_log(tags_path, result.events)
-    state["status"] = "applied"
-    state["applied"] = {"at": now, "rewrites": len(result.events), "posts": len(result.posts)}
+    run = {"at": now, "rewrites": len(result.events), "posts": len(result.posts)}
+    if pending_only:
+        state.setdefault("applied_later", []).append(run)
+    else:
+        state["status"], state["applied"] = "applied", run
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
 
@@ -1162,6 +1190,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("batch", type=int)
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
     p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
+    p.add_argument("--pending", action="store_true",
+                   help="Only the papers left blank when the table was applied, decided since")
     p = sub.add_parser("apply", help="Add the tags and rewrite the posts of a reviewed batch")
     p.add_argument("batch", type=int)
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
@@ -1194,7 +1224,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
         elif args.command == "split-apply":
             date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
-            r = split_apply(args.batch, Path(args.posts), tags_path, todos_dir, date, args.dry_run)
+            r = split_apply(args.batch, Path(args.posts), tags_path, todos_dir, date, args.dry_run, args.pending)
             print(("Would apply" if args.dry_run else "Applied") + f" per-paper choices: {dict(r.counts)}")
             print(f"  {len(r.events)} rewrite(s) in {len(r.posts)} post(s)")
             print(f"  {len(r.fallback)} drop(s) not done, the paper would keep no listed tag")

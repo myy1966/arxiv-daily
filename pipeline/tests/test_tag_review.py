@@ -774,3 +774,30 @@ def test_split_choices_follow_the_current_candidates(split_reviewed):
     path.write_text(json.dumps(decided), encoding="utf-8")
     result = tag_review.split_apply(1, posts, tags, todos, "2026-12-03", dry_run=True)
     assert result.counts == {"one": 1, "drop": 1}
+
+
+def test_papers_decided_later_are_applied_on_their_own(split_reviewed):
+    posts, tags, todos = split_reviewed
+    _split_decide(todos, {"2605.00004": "Feature Attribution"})
+    tag_review.split_apply(1, posts, tags, todos, "2026-12-03")
+    with pytest.raises(tag_review.ReviewError, match="'applied', expected 'merged'"):
+        tag_review.split_apply(1, posts, tags, todos, "2026-12-03")
+    before = _tag_lines(posts / "2026-05-01-cs.AI.md")
+
+    # The name gets a candidate, and the blank paper a decision that uses it.
+    path = tags.with_name(tag_review.DECISIONS_NAME)
+    decided = json.loads(path.read_text(encoding="utf-8"))
+    decided["decisions"]["Attribution"]["decision"] += " | Image Generation"
+    path.write_text(json.dumps(decided), encoding="utf-8")
+    _split_decide(todos, {"2605.00004": "Feature Attribution", "2606.00002": "Image Generation"})
+    result = tag_review.split_apply(1, posts, tags, todos, "2026-12-04", pending_only=True)
+
+    assert [(e["paper"], e["to"]) for e in result.events] == [("2606.00002", ["Image Generation"])]
+    assert _tag_lines(posts / "2026-06-02-cs.AI.md")[1] == "- **Tags**: Image Generation"
+    assert _tag_lines(posts / "2026-05-01-cs.AI.md") == before
+    entry = json.loads(path.read_text(encoding="utf-8"))["decisions"]["Attribution"]
+    assert entry["status"] == "split done" and "pending_papers" not in entry
+    state = json.loads(next(todos.glob("*-01-split.json")).read_text(encoding="utf-8"))
+    assert state["status"] == "applied" and len(state["applied_later"]) == 1
+    with pytest.raises(tag_review.ReviewError, match="no papers left pending"):
+        tag_review.split_apply(1, posts, tags, todos, "2026-12-04", pending_only=True)
