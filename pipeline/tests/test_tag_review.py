@@ -398,3 +398,169 @@ def test_a_failed_run_keeps_its_decisions_and_resumes(site, monkeypatch):
     assert [c[0] for c in calls] == ["tag_review_01_row003"]
     state = json.loads(state_path.read_text(encoding="utf-8"))
     assert state["status"] == "proposed" and set(state["model"]["decisions"]) == set(ALL_VALID)
+
+
+# ---------------------------------------------------------------------------
+# apply
+# ---------------------------------------------------------------------------
+
+def _real_post(posts, name, papers):
+    """A post with a header overview and one section, as the pipeline writes them."""
+    header = (
+        "---\ntitle: t\n---\n\ncs.AI 领域共有论文更新：\n\n- **1 篇新投稿**：x\n\n**整体趋势**：x\n\n---\n\n"
+        f"## 新投稿 ({len(papers)})\n\n"
+    )
+    body = "".join(
+        f'<h3 id="{i}">[{i}] {title}</h3>\n- **arXiv**: [{pid}](https://arxiv.org/abs/{pid})\n'
+        f"- **Tags**: {tags}\n- **Summary**: s\n\n"
+        for i, (pid, title, tags) in enumerate(papers, start=1)
+    )
+    (posts / name).write_text(arxiv_daily.rebuild_tag_overview(header + body), encoding="utf-8")
+
+
+DECIDED = {
+    "Image Synthesis": "ok",                              # suggestion alias:Image Generation
+    "Computer Vision": "drop",
+    "Tool-Augmented Agent": "map:Tool Learning + LLM Agent",
+    "New Topic": "add",
+    "Old Topic": "map:New Topic",                         # a name this batch adds
+    "Attribution": "split:Data Attribution | Feature Attribution",
+    "Undecided": "",
+}
+
+
+@pytest.fixture
+def reviewed(tmp_path):
+    posts, todos = tmp_path / "_posts", tmp_path / "todos"
+    posts.mkdir()
+    todos.mkdir()
+    tags = tmp_path / "tags.json"
+    tags.write_text(json.dumps({"tags": ["LLM Agent", "Image Generation", "Tool Learning", "Data Attribution",
+                                         "Feature Attribution"], "probation": {"Tool Learning": "2026-11-20"}}),
+                    encoding="utf-8")
+    (tmp_path / "tag_mapping.json").write_text(json.dumps({
+        "mapping": {"Image Synthesis": "Image Synthesis", "BIM": "Building Information Modeling"},
+        "aliases": {"BIM": "Building Information Modeling"}, "identity": ["Image Synthesis"], "reason": {},
+    }), encoding="utf-8")
+    _real_post(posts, "2026-05-01-cs.AI.md", [
+        ("2605.00001", "A", "LLM Agent, Image Synthesis"),
+        ("2605.00002", "B", "Image Synthesis, Computer Vision"),
+        ("2605.00003", "C", "Tool-Augmented Agent, LLM Agent"),
+        ("2605.00004", "D", "Computer Vision, Attribution"),
+    ])
+    _post(posts, "2026-06-01-cs.AI.md", [("2606.00001", "E", "Old Topic, Undecided")])
+    state = {"batch": 1, "status": "merged", "rows": [{"tag": t} for t in DECIDED]}
+    (todos / "2026-11-29-offlist-tag-review-01.json").write_text(json.dumps(state), encoding="utf-8")
+    rows = [{"tag": t, "decision": d, "suggestion": "alias:Image Generation" if t == "Image Synthesis" else "",
+             "notes": "n" if t == "New Topic" else ""} for t, d in DECIDED.items()]
+    tag_review._write_tsv(todos / "2026-11-29-offlist-tag-review-01.tsv", tag_review.REVIEW_COLUMNS, rows)
+    return posts, tags, todos
+
+
+def _apply(reviewed, **kw):
+    posts, tags, todos = reviewed
+    return tag_review.apply(1, posts, tags, todos, "2026-12-01", **kw)
+
+
+def _tag_lines(path):
+    return [line for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("- **Tags**")]
+
+
+def test_apply_adds_tags_then_rewrites_the_posts(reviewed):
+    posts, tags, todos = reviewed
+    before = (posts / "2026-05-01-cs.AI.md").read_text(encoding="utf-8")
+
+    result = _apply(reviewed)
+
+    saved = json.loads(tags.read_text(encoding="utf-8"))
+    # Added without probation; Old Topic maps onto the newly added tag.
+    assert saved["tags"][-1] == "New Topic" and saved["probation"] == {"Tool Learning": "2026-11-20"}
+    assert _tag_lines(posts / "2026-05-01-cs.AI.md") == [
+        "- **Tags**: LLM Agent, Image Generation",
+        "- **Tags**: Image Generation",
+        "- **Tags**: Tool Learning, LLM Agent",          # AND, deduplicated against LLM Agent
+        "- **Tags**: Computer Vision, Attribution",      # no listed tag would be left; split comes later
+    ]
+    assert _tag_lines(posts / "2026-06-01-cs.AI.md") == ["- **Tags**: New Topic, Undecided"]
+    after = (posts / "2026-05-01-cs.AI.md").read_text(encoding="utf-8")
+    assert after != before and "Image Generation" in after.split("## 新投稿")[0]
+    assert result.fallback == [{"post": "2026-05-01-cs.AI.md", "paper": "2605.00004", "tag": "Computer Vision"}]
+    assert (result.split, result.pending) == (["Attribution"], ["Undecided"])
+
+
+def test_apply_records_decisions_rewrites_and_aliases(reviewed):
+    posts, tags, todos = reviewed
+    _apply(reviewed)
+
+    log = [json.loads(line) for line in tags.with_name("tag_log.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {(e["paper"], e["from"], e["decision"]) for e in log} == {
+        ("2605.00001", "Image Synthesis", "alias"), ("2605.00002", "Image Synthesis", "alias"),
+        ("2605.00002", "Computer Vision", "drop"), ("2605.00003", "Tool-Augmented Agent", "map"),
+        ("2606.00001", "Old Topic", "map"),
+    }
+    and_event = next(e for e in log if e["from"] == "Tool-Augmented Agent")
+    assert and_event == {
+        "event": "rewrite", "date": "2026-12-01", "batch": 1, "post": "2026-05-01-cs.AI.md", "paper": "2605.00003",
+        "from": "Tool-Augmented Agent", "decision": "map", "to": ["LLM Agent", "Tool Learning"],
+        "before": ["Tool-Augmented Agent", "LLM Agent"], "after": ["Tool Learning", "LLM Agent"],
+    }
+    # Renames come before drops, and each step chains on the previous one.
+    steps = [e for e in log if e["paper"] == "2605.00002"]
+    assert steps[0]["after"] == steps[1]["before"] == ["Image Generation", "Computer Vision"]
+
+    mapping = json.loads(tags.with_name("tag_mapping.json").read_text(encoding="utf-8"))
+    assert mapping["mapping"]["Image Synthesis"] == "Image Generation"
+    assert mapping["aliases"]["Image Synthesis"] == "Image Generation" and mapping["identity"] == []
+    decided = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
+    assert decided["decisions"]["New Topic"] == {
+        "decision": "add", "batch": 1, "date": "2026-12-01", "source": "2026-11-29-offlist-tag-review-01.tsv",
+        "notes": "n",
+    }
+    assert decided["decisions"]["Attribution"]["status"] == "split pending"
+    assert "Undecided" not in decided["decisions"]
+    review = decided["reviews"][0]
+    assert review["rewrites"] == 5 and review["drop_blocked"][0]["paper"] == "2605.00004"
+    state = json.loads((todos / "2026-11-29-offlist-tag-review-01.json").read_text(encoding="utf-8"))
+    assert state["status"] == "applied"
+    with pytest.raises(tag_review.ReviewError, match="'applied', expected 'merged'"):
+        _apply(reviewed)
+
+
+def test_dry_run_writes_nothing(reviewed, tmp_path):
+    files = {p: p.read_text(encoding="utf-8") for p in tmp_path.rglob("*") if p.is_file()}
+
+    result = _apply(reviewed, dry_run=True)
+
+    assert len(result.events) == 5 and result.added == ["New Topic"]
+    assert {p: p.read_text(encoding="utf-8") for p in tmp_path.rglob("*") if p.is_file()} == files
+
+
+def _redecide(reviewed, tag, decision, suggestion=""):
+    _, _, todos = reviewed
+    path = todos / "2026-11-29-offlist-tag-review-01.tsv"
+    rows = tag_review._read_tsv(path)
+    for row in rows:
+        if row["tag"] == tag:
+            row["decision"], row["suggestion"] = decision, suggestion
+    tag_review._write_tsv(path, tag_review.REVIEW_COLUMNS, rows)
+
+
+def test_a_target_in_the_batch_must_be_added(reviewed):
+    _redecide(reviewed, "New Topic", "keep")
+    with pytest.raises(tag_review.ReviewError, match="Old Topic: 'New Topic' is not in data/tags.json "
+                                                     "\\(a name of this batch can be a target only if"):
+        _apply(reviewed, dry_run=True)
+
+
+def test_ok_needs_a_suggestion(reviewed):
+    _redecide(reviewed, "Computer Vision", "ok")
+    with pytest.raises(tag_review.ReviewError, match="Computer Vision: ok, but the two rounds disagree"):
+        _apply(reviewed, dry_run=True)
+
+
+def test_only_tags_and_overview_lines_may_change():
+    tag_review._check_changed_lines("p", "- **Tags**: A\n**整体趋势**：x", "- **Tags**: B\n**整体趋势**：y")
+    with pytest.raises(tag_review.ReviewError, match="must not touch"):
+        tag_review._check_changed_lines("p", "- **Summary**: a", "- **Summary**: b")
+    with pytest.raises(tag_review.ReviewError, match="number of lines"):
+        tag_review._check_changed_lines("p", "a", "a\nb")

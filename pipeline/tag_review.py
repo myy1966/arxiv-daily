@@ -545,6 +545,223 @@ def merge(batch: int, tags_path: Path, todos_dir: Path) -> tuple[Path, Counter]:
     return review_path, Counter(r["status"] for r in merged)
 
 
+_OVERVIEW_LINE_RE = re.compile(r"^(- \*\*\d+ 篇[^*\n]+\*\*：|\*\*整体趋势\*\*：)")
+
+
+@dataclass
+class Applied:
+    """What apply did, or would do with dry_run."""
+    added: list[str]
+    aliases: dict[str, str]
+    events: list[dict]
+    posts: dict[str, str]
+    fallback: list[dict]
+    split: list[str]
+    pending: list[str]
+    counts: Counter
+
+
+def final_decisions(rows: list[dict], tags: list[str]) -> tuple[dict[str, str], list[str]]:
+    """The final decision per name (an "ok" takes the suggestion); blank ones are left out.
+
+    A target may be a name that the same batch adds. Returns (decisions, pending names).
+    """
+    def chosen(row: dict) -> str:
+        d = row.get("decision", "").strip()
+        if d.lower() == "ok":
+            if not row.get("suggestion"):
+                raise ValueError("ok, but the two rounds disagree, so there is no suggestion to take")
+            return row["suggestion"]
+        return d
+
+    errors, decided, pending = [], {}, []
+    for row in rows:
+        try:
+            value = chosen(row)
+        except ValueError as e:
+            errors.append(f"{row['tag']}: {e}")
+            continue
+        if not value:
+            pending.append(row["tag"])
+        else:
+            decided[row["tag"]] = value
+    adds = [name for name, value in decided.items() if value.lower() == "add"]
+    index = arxiv_daily.build_tag_index([*tags, *adds])
+    batch_keys = {tag_dedupe_key(r["tag"]) for r in rows}
+    decisions = {}
+    for name, value in decided.items():
+        try:
+            decisions[name] = parse_decision(value, index)
+        except ValueError as e:
+            hint = ""
+            m = _DECISION_RE.match(value.strip())
+            if m and any(tag_dedupe_key(t) in batch_keys for t in re.split(r"[+|]", m.group(2))):
+                hint = " (a name of this batch can be a target only if the batch adds it)"
+            errors.append(f"{name}: {e}{hint}")
+    if errors:
+        raise ReviewError(f"{len(errors)} invalid decision(s):\n" + "\n".join(f"  {e}" for e in errors))
+    return decisions, pending
+
+
+def _rewrite_tags(tags: list[str], plan: dict[str, tuple[str, list[str]]], listed: set[str]):
+    """Apply map/alias/drop decisions to one paper's tags: (tags after, events, dropped-blocked).
+
+    Renames come first, so a drop sees the tags they bring; a drop that would leave the
+    paper without a listed tag is not done and reported instead.
+    """
+    current, steps, blocked = list(tags), [], []
+    for phase in ("rename", "drop"):
+        for tag in list(current):
+            kind, targets = plan.get(tag_dedupe_key(tag), (None, []))
+            if kind is None or (kind == "drop") != (phase == "drop"):
+                continue
+            i = current.index(tag)
+            rest = current[:i] + current[i + 1:]
+            if kind == "drop":
+                if not any(tag_dedupe_key(t) in listed for t in rest):
+                    blocked.append(tag)
+                    continue
+                after = rest
+            else:
+                present = {tag_dedupe_key(t) for t in rest}
+                after = current[:i] + [t for t in targets if tag_dedupe_key(t) not in present] + current[i + 1:]
+            steps.append((tag, kind, [] if kind == "drop" else targets, list(current), after))
+            current = after
+    return current, steps, blocked
+
+
+def _check_changed_lines(name: str, old: str, new: str) -> None:
+    """Only Tags lines and the header's tag overview may change."""
+    a, b = old.split("\n"), new.split("\n")
+    if len(a) != len(b):
+        raise ReviewError(f"{name}: the rewrite changed the number of lines")
+    for x, y in zip(a, b):
+        if x != y and not (x.startswith(_TAGS_PREFIX) or (_OVERVIEW_LINE_RE.match(x) and _OVERVIEW_LINE_RE.match(y))):
+            raise ReviewError(f"{name}: the rewrite changed a line it must not touch: {x[:80]!r}")
+
+
+def plan_apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str) -> Applied:
+    """Work out a batch's adds and post rewrites (step 6) without writing anything."""
+    state_path, _, review_path = batch_paths(todos_dir, batch)
+    state = _load_state(state_path, "merged")
+    rows = _read_tsv(review_path)
+    if sorted(r["tag"] for r in rows) != sorted(r["tag"] for r in state["rows"]):
+        raise ReviewError(f"{review_path.name} does not have the batch's names")
+    tags, _ = _tag_list(tags_path)
+    decisions, pending = final_decisions(rows, tags)
+    listed_keys = {tag_dedupe_key(t) for t in tags}
+    added = [n for n, d in decisions.items() if d == "add" and tag_dedupe_key(n) not in listed_keys]
+    listed = listed_keys | {tag_dedupe_key(n) for n in added}
+    plan: dict[str, tuple[str, list[str]]] = {}
+    aliases: dict[str, str] = {}
+    for name, d in decisions.items():
+        kind = d.split(":", 1)[0]
+        if kind in ("map", "alias"):
+            plan[tag_dedupe_key(name)] = (kind, [t.strip() for t in d.split(":", 1)[1].split(AND_SEP)])
+            if kind == "alias":
+                aliases[name] = plan[tag_dedupe_key(name)][1][0]
+        elif kind == "drop":
+            plan[tag_dedupe_key(name)] = ("drop", [])
+    events, posts, fallback = [], {}, []
+    for path in sorted(posts_dir.glob("*.md")):
+        if not arxiv_daily._POST_NAME_RE.match(path.name):
+            continue
+        old = path.read_text(encoding="utf-8")
+        lines, paper, changed = old.split("\n"), "", False
+        for i, line in enumerate(lines):
+            if a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX):
+                tags_before = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+                after, steps, blocked = _rewrite_tags(tags_before, plan, listed)
+                fallback += [{"post": path.name, "paper": paper, "tag": t} for t in blocked]
+                for tag, kind, targets, before, after_step in steps:
+                    events.append({
+                        "event": "rewrite", "date": date, "batch": batch, "post": path.name, "paper": paper,
+                        "from": tag, "decision": kind, "to": targets, "before": before, "after": after_step,
+                    })
+                if after != tags_before:
+                    lines[i], changed = _TAGS_PREFIX + ", ".join(after), True
+        if changed:
+            new = arxiv_daily.rebuild_tag_overview("\n".join(lines))
+            _check_changed_lines(path.name, old, new)
+            posts[path.name] = new
+    counts = Counter(d.split(":", 1)[0] + (" AND" if f" {AND_SEP} " in d else "") for d in decisions.values())
+    split = [n for n, d in decisions.items() if d.startswith("split:")]
+    return Applied(added, aliases, events, posts, fallback, split, pending, counts)
+
+
+def _site_path(path: Path) -> str:
+    try:
+        return str(path.resolve().relative_to(SITE_ROOT))
+    except ValueError:
+        return path.name
+
+
+def apply(batch: int, posts_dir: Path, tags_path: Path, todos_dir: Path, date: str, dry_run: bool = False) -> Applied:
+    """Step 6 of a reviewed batch: add the tags, then rewrite the posts and record it all.
+
+    Added tags join the list without probation. split names keep their posts for the
+    per-paper step and are recorded as pending; blank decisions are left for a later batch.
+    """
+    result = plan_apply(batch, posts_dir, tags_path, todos_dir, date)
+    if dry_run:
+        return result
+    state_path, _, review_path = batch_paths(todos_dir, batch)
+    state = _load_state(state_path, "merged")
+    rows = {r["tag"]: r for r in _read_tsv(review_path)}
+    decisions, _ = final_decisions(list(rows.values()), arxiv_daily.load_tags(tags_path))
+    now = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds")
+    source = _site_path(review_path)
+
+    for name, text in result.posts.items():
+        (posts_dir / name).write_text(text, encoding="utf-8")
+
+    with open(tags_path, encoding="utf-8") as f:
+        payload = json.load(f)
+    payload["tags"] = [*payload.get("tags", []), *result.added]
+    payload["updated_at"] = now
+    arxiv_daily._atomic_write_json(tags_path, payload)
+
+    if result.aliases:
+        mapping_path = tags_path.with_name("tag_mapping.json")
+        data = json.loads(mapping_path.read_text(encoding="utf-8"))
+        for old, new in result.aliases.items():
+            data.setdefault("mapping", {})[old] = new
+            data.setdefault("aliases", {})[old] = new
+            data.setdefault("reason", {})[old] = "review"
+        data["identity"] = [t for t in data.get("identity", []) if t not in result.aliases]
+        data["alias_count"], data["identity_count"] = len(data.get("aliases", {})), len(data["identity"])
+        data.setdefault("review", {}).setdefault("runs", []).append(
+            {"applied_at": now, "source": source, "aliases": result.aliases}
+        )
+        mapping_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    record = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
+    record.setdefault("decisions", {})
+    for name, d in decisions.items():
+        entry = {"decision": d, "batch": batch, "date": date, "source": source}
+        if rows[name].get("notes"):
+            entry["notes"] = rows[name]["notes"]
+        if d.startswith("split:"):
+            entry["status"] = "split pending"
+        record["decisions"][name] = entry
+    record.setdefault("reviews", []).append({
+        "batch": batch, "applied_at": now, "source": source, "counts": dict(result.counts),
+        "added": result.added, "rewrites": len(result.events), "posts": len(result.posts),
+        "drop_blocked": result.fallback, "pending": result.pending,
+    })
+    decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    arxiv_daily.append_tag_log(tags_path, result.events)
+
+    state["status"] = "applied"
+    state["applied"] = {"at": now, "rewrites": len(result.events), "posts": len(result.posts)}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Review the off-list tags in posts, batch by batch")
     parser.add_argument("--posts", default=str(DEFAULT_POSTS_DIR), help="Posts directory (default: %(default)s)")
@@ -561,6 +778,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
     p = sub.add_parser("merge", help="Compare both rounds and write the review table")
     p.add_argument("batch", type=int)
+    p = sub.add_parser("apply", help="Add the tags and rewrite the posts of a reviewed batch")
+    p.add_argument("batch", type=int)
+    p.add_argument("--date", help="Date of the rewrite events (default: today)")
+    p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stderr)
     tags_path, todos_dir = Path(args.tags), Path(args.todos)
@@ -575,9 +796,17 @@ def main(argv: list[str] | None = None) -> int:
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
             state_path = propose(args.batch, tags_path, todos_dir, cache_dir, Path(args.guide))
             print(f"Model decisions saved in {state_path}")
-        else:
+        elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
+        else:
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            r = apply(args.batch, Path(args.posts), tags_path, todos_dir, date, args.dry_run)
+            print(("Would apply" if args.dry_run else "Applied") + f": {dict(r.counts)}")
+            print(f"  {len(r.added)} tag(s) added to the list: {', '.join(r.added)}")
+            print(f"  {len(r.events)} rewrite(s) in {len(r.posts)} post(s); {len(r.aliases)} alias(es)")
+            print(f"  {len(r.fallback)} drop(s) not done, the paper would keep no listed tag")
+            print(f"  {len(r.split)} split name(s) for the per-paper step; {len(r.pending)} undecided")
     except ReviewError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1

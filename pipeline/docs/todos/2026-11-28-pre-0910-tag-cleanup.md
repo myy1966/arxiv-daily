@@ -92,10 +92,10 @@ status: "BACKLOG"
   - `rewrite`：执行复核时，每篇论文的每个旧名一行。恢复历史要靠它：只看名字，分不出目标 tag 下哪些论文原来是旧名。
 
     ```json
-    {"event": "rewrite", "date": "2026-12-01", "batch": 1, "post": "2026-05-01-cs.AI.md", "paper": "2605.00001", "from": "Tool-Augmented Agent", "decision": "map", "to": ["LLM Agent", "Tool Learning"], "before": ["Tool-Augmented Agent", "LLM Agent"], "after": ["LLM Agent", "Tool Learning"]}
+    {"event": "rewrite", "date": "2026-12-01", "batch": 1, "post": "2026-05-01-cs.AI.md", "paper": "2605.00001", "from": "Tool-Augmented Agent", "decision": "map", "to": ["LLM Agent", "Tool Learning"], "before": ["Tool-Augmented Agent", "LLM Agent"], "after": ["Tool Learning", "LLM Agent"]}
     ```
 
-    `decision` 是 `map`、`alias`、`split` 或 `drop`；`to` 是给这篇论文的目标，AND 有多个，`split` 是这篇选中的候选，`drop` 是空列表；`before` / `after` 是这次改写前后这篇论文的全部 tag。这次加上的 tag 是 `after` 里有、`before` 里没有的，上例只有 Tool Learning，因为 LLM Agent 原来就在。同一篇论文有几个旧名时逐个改写，各记一行，前一行的 `after` 是后一行的 `before`。
+    `decision` 是 `map`、`alias`、`split` 或 `drop`；`to` 是给这篇论文的目标，AND 有多个，`split` 是这篇选中的候选，`drop` 是空列表；`before` / `after` 是这次改写前后这篇论文的全部 tag。旧名的位置换成论文上还没有的目标，其他 tag 的顺序不变：上例只加上 Tool Learning，因为 LLM Agent 原来就在。这次加上的 tag 是 `after` 里有、`before` 里没有的。同一篇论文有几个旧名时逐个改写，各记一行，前一行的 `after` 是后一行的 `before`。
   - `probation`：`review_tag_probation` 每结束一个 tag 记一行：tag、开始日期、窗口最后一个更新日、窗口长度、使用次数、cs.AR 次数、结果、判定日期。现在结果只写进本机日志，`tags.json` 里的试用期记录一结束就删掉，通过的 tag 在仓库里查不到。结果取决于当时的规则（已经改过两次），以后按新规则重算不一定一样；调整试用期参数也要看这些记录。
   - `mapped`：`mapping` 改写模型输出时记一行：日期、领域、论文 id、原名、目标。只在模型新输出时记，缓存回放和摘要复用不记，免得重跑时重复。改写前的原名只在模型的原始输出里有，post 里已经是目标，所以要明确记下来，不靠 debug 记录：它在缓存目录里，格式是流式响应的分片，混着重试和重跑，也没有保留的约定。
 
