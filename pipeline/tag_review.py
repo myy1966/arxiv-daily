@@ -1161,6 +1161,210 @@ def split_apply(
     return result
 
 
+# ---------------------------------------------------------------------------
+# Mapping tidy-up: which semantic merges stay runtime aliases
+# ---------------------------------------------------------------------------
+
+MAPPING_GLOB = "*-mapping-review.json"
+MAPPING_CHUNK = 30
+MAPPING_INPUT_COLUMNS = ["old", "target", "target_listed", "merged_as", "prior", "model_outputs_since_0910"]
+MAPPING_AGENT_COLUMNS = [*MAPPING_INPUT_COLUMNS, "agent_decision", "agent_reason"]
+MAPPING_REVIEW_COLUMNS = [
+    "old", "target", "status", "model_decision", "agent_decision", "suggestion", "decision", "notes",
+    "model_reason", "agent_reason", "target_listed", "merged_as", "prior", "model_outputs_since_0910",
+]
+_MERGED_AS = {
+    "family": "family（细分方向并入大类）",
+    "prefix": "prefix（去掉名字里的修饰）",
+    "review": "review（复核时改并到这里）",
+}
+
+
+def guide_mapping_rules(guide_path: Path) -> str:
+    """Section 10 of the reviewer guide: alias or map for an earlier merge."""
+    text = guide_path.read_text(encoding="utf-8")
+    m = re.search(r"^## 10\. .*?(?=^## 11\. )", text, re.MULTILINE | re.DOTALL)
+    if not m:
+        raise ReviewError(f"{guide_path} has no section 10 followed by a section 11")
+    return m.group(0).strip()
+
+
+def mapping_paths(todos_dir: Path) -> tuple[Path, Path, Path]:
+    found = sorted(todos_dir.glob(MAPPING_GLOB))
+    if not found:
+        raise ReviewError(f"no mapping review in {todos_dir}; run mapping-export first")
+    state = found[0]
+    stem = state.name[: -len(".json")]
+    return state, state.with_name(stem + ".agent.tsv"), state.with_name(stem + ".tsv")
+
+
+def mapping_candidates(tags_path: Path, todos_dir: Path) -> tuple[list[dict], dict[str, list[str]]]:
+    """The semantic merges to review, and the entries the tidy-up removes or keeps without review."""
+    data = json.loads(tags_path.with_name("tag_mapping.json").read_text(encoding="utf-8"))
+    listed = {tag_dedupe_key(t) for t in arxiv_daily.load_tags(tags_path)}
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    decided = json.loads(decisions_path.read_text(encoding="utf-8")).get("decisions", {}) if decisions_path.exists() else {}
+    aliases = {n for n, d in decided.items() if d["decision"].startswith("alias:")}
+    merges = {r["old"]: r for r in _read_tsv(todos_dir / MERGE_REVIEW)} if (todos_dir / MERGE_REVIEW).exists() else {}
+    prune = {r["tag"]: r for r in _read_tsv(todos_dir / PRUNE_REVIEW)} if (todos_dir / PRUNE_REVIEW).exists() else {}
+    other = {"identity": [], "spelling": [], "decided_alias": [], "kept_without_review": []}
+    rows = []
+    for old, target in data.get("mapping", {}).items():
+        reason = data.get("reason", {}).get(old, "")
+        if old == target:
+            other["identity"].append(old)
+        elif tag_dedupe_key(old) == tag_dedupe_key(target) and tag_dedupe_key(target) in listed:
+            other["spelling"].append(old)
+        elif old in aliases:
+            other["decided_alias"].append(old)
+        elif reason == "spelling":
+            other["kept_without_review"].append(old)   # BIM: an abbreviation, decided 2026-11-24
+        else:
+            prior = ""
+            if old in merges:
+                prior = f"2026-11-27/28 合并复核：{merges[old].get('decision', '')}"
+            elif old in prune:
+                prior = f"2026-11-28 剪枝复核 notes：{prune[old].get('notes', '')}"
+            rows.append({
+                "old": old, "target": target,
+                "target_listed": "yes" if tag_dedupe_key(target) in listed else "no",
+                "merged_as": _MERGED_AS.get(reason, reason), "prior": prior,
+                "model_outputs_since_0910": merges.get(old, {}).get("model_uses_since_0910", ""),
+            })
+    return rows, other
+
+
+def mapping_export(tags_path: Path, todos_dir: Path, date: str) -> tuple[Path, Path]:
+    if sorted(todos_dir.glob(MAPPING_GLOB)):
+        raise ReviewError("the mapping review already exists")
+    rows, other = mapping_candidates(tags_path, todos_dir)
+    stem = f"{date}-mapping-review"
+    state_path, agent_path = todos_dir / f"{stem}.json", todos_dir / f"{stem}.agent.tsv"
+    state = {"kind": "mapping", "created": date, "status": "exported", "rows": rows,
+             "without_review": {k: sorted(v) for k, v in other.items() if k != "identity"},
+             "identity_entries": len(other["identity"])}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_tsv(agent_path, MAPPING_AGENT_COLUMNS, rows)
+    return state_path, agent_path
+
+
+def parse_mapping_decision(value: str, row: dict) -> str:
+    v = value.strip().lower()
+    if v not in ("alias", "map"):
+        raise ValueError(f"{value!r} is not alias or map")
+    if v == "alias" and row["target_listed"] != "yes":
+        raise ValueError(f"alias needs a listed target, and {row['target']!r} is not in data/tags.json")
+    return v
+
+
+def _mapping_messages(rows: list[dict], rules: str) -> list[dict]:
+    blocks = [
+        f"[{i}] {r['old']} -> {r['target']} (target listed: {r['target_listed']}; merged as: {r['merged_as']}; "
+        f"model outputs of the old name since 2026-09-10: {r['model_outputs_since_0910'] or 'unknown'})"
+        + (f"\n    site owner's earlier decision: {r['prior']}" if r["prior"] else "")
+        for i, r in enumerate(rows, start=1)
+    ]
+    content = f"""A daily arXiv digest gives each paper tags from a tag list. Each line below is an earlier merge: papers tagged with the old name were rewritten to the target. Decide whether the model's future output of the old name is also renamed to the target at runtime ("alias"), or not ("map").
+
+Decide with the rules of the reviewer guide below (section 10, in Chinese). Another reviewer decides the same merges independently with the same rules.
+
+{rules}
+
+Merges:
+
+{chr(10).join(blocks)}
+
+Return strict JSON with exactly one object per merge, "row" being its number above:
+{{"decisions": [{{"row": 1, "decision": "alias | map", "reason": "<one sentence in Chinese>"}}]}}"""
+    return [
+        {"role": "system", "content": "You review the tags of a research paper digest. Output valid JSON only, no markdown fences."},
+        {"role": "user", "content": content},
+    ]
+
+
+def _mapping_validator(rows: list[dict], required: list[dict] | None = None):
+    needed = [r["old"] for r in (rows if required is None else required)]
+
+    def check(result: object) -> dict:
+        items = result.get("decisions") if isinstance(result, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("response has no 'decisions' list")
+        out: dict[str, dict] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError("a decision is not an object")
+            try:
+                row = rows[int(item.get("row")) - 1]
+            except (TypeError, ValueError, IndexError):
+                raise ValueError(f"unknown row {item.get('row')!r}") from None
+            if row["old"] in out:
+                raise ValueError(f"row {item.get('row')} answered twice")
+            raw = clean_cell(item.get("decision", ""))
+            entry = {"decision": raw, "reason": clean_cell(item.get("reason", ""))}
+            try:
+                entry["decision"] = parse_mapping_decision(raw, row)
+            except ValueError as e:
+                entry["invalid"] = str(e)
+            out[row["old"]] = entry
+        missing = [n for n in needed if n not in out]
+        if missing:
+            raise ValueError(f"no decision for {missing}")
+        return out
+
+    return check
+
+
+def mapping_propose(todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE) -> Path:
+    state_path, agent_path, _ = mapping_paths(todos_dir)
+    state = _load_state(state_path, "exported")
+    if not agent_path.exists():
+        raise ReviewError(f"{agent_path.name} is missing")
+    key = lambda r: r["old"]  # noqa: E731
+    _reviewer_done(_check_agent_tsv(state, agent_path, MAPPING_INPUT_COLUMNS, key), "agent_decision", key)
+    rules = guide_mapping_rules(guide_path)
+    _model_round(
+        state_path, state, key=key, chunk_size=MAPPING_CHUNK, label="tag_review_mapping",
+        build_messages=lambda chunk: _mapping_messages(chunk, rules), make_validator=_mapping_validator,
+        describe=lambda old: old, hint="Every decision must be alias or map; alias needs a listed target.",
+        debug_dir=cache_dir / "debug" / "tag-review" / "mapping", env=_model_env(),
+    )
+    return state_path
+
+
+def mapping_merge(todos_dir: Path) -> tuple[Path, Counter]:
+    state_path, agent_path, review_path = mapping_paths(todos_dir)
+    state = _load_state(state_path, "proposed")
+    rows = _check_agent_tsv(state, agent_path, MAPPING_INPUT_COLUMNS, lambda r: r["old"])
+    errors, merged = [], []
+    for row, inputs in zip(rows, state["rows"]):
+        try:
+            agent = parse_mapping_decision(row.get("agent_decision", ""), inputs)
+        except ValueError as e:
+            errors.append(f"{inputs['old']}: {e}")
+            continue
+        model = state["model"]["decisions"][inputs["old"]]
+        agree = "invalid" not in model and agent == model["decision"]
+        model_decision, model_reason = model["decision"], model["reason"]
+        if "invalid" in model:
+            model_decision, model_reason = f"(invalid) {model_decision}", f"{model_reason}（无效：{model['invalid']}）"
+        merged.append({
+            **inputs, "status": "agree" if agree else "conflict",
+            "model_decision": model_decision, "model_reason": model_reason,
+            "agent_decision": agent, "agent_reason": row.get("agent_reason", ""),
+            "suggestion": agent if agree else "",
+        })
+    if errors:
+        raise ReviewError(
+            f"{agent_path.name} has {len(errors)} invalid decision(s); send them back to the reviewer agent:\n"
+            + "\n".join(f"  {e}" for e in errors)
+        )
+    merged.sort(key=lambda r: r["status"] != "conflict")
+    _write_tsv(review_path, MAPPING_REVIEW_COLUMNS, merged)
+    state["status"] = "merged"
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return review_path, Counter(r["status"] for r in merged)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Review the off-list tags in posts, batch by batch")
     parser.add_argument("--posts", default=str(DEFAULT_POSTS_DIR), help="Posts directory (default: %(default)s)")
@@ -1192,6 +1396,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
     p.add_argument("--pending", action="store_true",
                    help="Only the papers left blank when the table was applied, decided since")
+    p = sub.add_parser("mapping-export", help="Write the review of which merges stay runtime aliases")
+    p.add_argument("--date", help="Date in the file names (default: today)")
+    p = sub.add_parser("mapping-propose", help="Ask the pipeline's model about the merges, after the reviewer")
+    p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
+    p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
+    sub.add_parser("mapping-merge", help="Compare both rounds on the merges and write the review table")
     p = sub.add_parser("apply", help="Add the tags and rewrite the posts of a reviewed batch")
     p.add_argument("batch", type=int)
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
@@ -1229,6 +1439,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {len(r.events)} rewrite(s) in {len(r.posts)} post(s)")
             print(f"  {len(r.fallback)} drop(s) not done, the paper would keep no listed tag")
             print(f"  {len(r.pending)} paper(s) left undecided")
+        elif args.command == "mapping-export":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            state_path, agent_path = mapping_export(tags_path, todos_dir, date)
+            state = json.loads(state_path.read_text(encoding="utf-8"))
+            print(f"{len(state['rows'])} merges to review; without review: "
+                  + ", ".join(f"{k} {len(v)}" for k, v in state["without_review"].items())
+                  + f", identity {state['identity_entries']}")
+            print(f"For the reviewer agent: {agent_path}")
+        elif args.command == "mapping-propose":
+            cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
+            print(f"Model decisions saved in {mapping_propose(todos_dir, cache_dir, Path(args.guide))}")
+        elif args.command == "mapping-merge":
+            review_path, counts = mapping_merge(todos_dir)
+            print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
         elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")

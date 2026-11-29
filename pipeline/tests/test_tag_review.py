@@ -801,3 +801,106 @@ def test_papers_decided_later_are_applied_on_their_own(split_reviewed):
     assert state["status"] == "applied" and len(state["applied_later"]) == 1
     with pytest.raises(tag_review.ReviewError, match="no papers left pending"):
         tag_review.split_apply(1, posts, tags, todos, "2026-12-04", pending_only=True)
+
+
+# ---------------------------------------------------------------------------
+# mapping tidy-up
+# ---------------------------------------------------------------------------
+
+@pytest.fixture
+def mapped(tmp_path):
+    todos = tmp_path / "todos"
+    todos.mkdir()
+    tags = tmp_path / "tags.json"
+    tags.write_text(json.dumps({"tags": ["KV Cache", "Code Agent", "Model Calibration", "Building Information Modeling",
+                                         "Image Generation", "LLM Evaluation"]}), encoding="utf-8")
+    (tmp_path / "tag_mapping.json").write_text(json.dumps({
+        "mapping": {
+            "KV Cache": "KV Cache", "KV Cache Management": "KV Cache", "Code Agents": "Code Agent",
+            "BIM": "Building Information Modeling", "Image Synthesis": "Image Generation",
+            "LLM Ensemble": "LLM Evaluation", "Agent Theory": "Agency Theory",
+            "Confidence Calibration": "Model Calibration",
+        },
+        "reason": {"KV Cache Management": "prefix", "Code Agents": "family", "BIM": "spelling",
+                   "Image Synthesis": "review", "LLM Ensemble": "family", "Agent Theory": "review",
+                   "Confidence Calibration": "review"},
+    }), encoding="utf-8")
+    tags.with_name(tag_review.DECISIONS_NAME).write_text(json.dumps({"decisions": {
+        "Image Synthesis": {"decision": "alias:Image Generation", "batch": 1}}}), encoding="utf-8")
+    (todos / tag_review.MERGE_REVIEW).write_text(
+        "old\tmerged_into\treason\tpost_uses\tmodel_uses_since_0910\tsuggestion\treadd\tnote\tdecision\n"
+        "KV Cache Management\tKV Cache\tprefix\t18\t0\tkeep\t\t\tkeep\n"
+        "LLM Ensemble\tLLM Evaluation\tfamily\t9\t2\trevert\t\t\tkeep\n"
+        "Agent Theory\tLLM Agent\tfamily\t1\t0\tkeep\t\t\tretarget:Agency Theory\n", encoding="utf-8")
+    (todos / tag_review.PRUNE_REVIEW).write_text(
+        "tag\tdecision\tnotes\nConfidence Calibration\tremove\t并入 Model Calibration\n", encoding="utf-8")
+    return tags, todos
+
+
+def test_mapping_export_reviews_only_semantic_merges(mapped):
+    tags, todos = mapped
+    state_path, agent_path = tag_review.mapping_export(tags, todos, "2026-12-05")
+
+    rows = _rows(agent_path)
+    assert list(rows[0]) == tag_review.MAPPING_AGENT_COLUMNS
+    assert [(r["old"], r["target"], r["target_listed"]) for r in rows] == [
+        ("KV Cache Management", "KV Cache", "yes"), ("LLM Ensemble", "LLM Evaluation", "yes"),
+        ("Agent Theory", "Agency Theory", "no"), ("Confidence Calibration", "Model Calibration", "yes"),
+    ]
+    assert rows[0]["merged_as"].startswith("prefix") and rows[0]["prior"] == "2026-11-27/28 合并复核：keep"
+    assert rows[1]["model_outputs_since_0910"] == "2"
+    assert rows[3]["prior"] == "2026-11-28 剪枝复核 notes：并入 Model Calibration"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    # Spellings tag_dedupe_key covers go; BIM and decided aliases stay without review.
+    assert state["without_review"] == {"spelling": ["Code Agents"], "decided_alias": ["Image Synthesis"],
+                                       "kept_without_review": ["BIM"]}
+    assert state["identity_entries"] == 1
+
+
+def test_mapping_decisions(mapped):
+    row = {"target": "Agency Theory", "target_listed": "no"}
+    assert tag_review.parse_mapping_decision(" Map ", row) == "map"
+    with pytest.raises(ValueError, match="alias needs a listed target"):
+        tag_review.parse_mapping_decision("alias", row)
+    with pytest.raises(ValueError, match="is not alias or map"):
+        tag_review.parse_mapping_decision("keep", row)
+
+
+def test_mapping_rounds_are_compared(mapped, monkeypatch):
+    tags, todos = mapped
+    _, agent_path = tag_review.mapping_export(tags, todos, "2026-12-05")
+    lines = agent_path.read_text(encoding="utf-8").splitlines()
+    picks = {"KV Cache Management": "alias", "LLM Ensemble": "map", "Agent Theory": "map",
+             "Confidence Calibration": "alias"}
+    agent_path.write_text("\n".join([lines[0]] + [
+        "\t".join(line.split("\t")[:-2] + [picks[line.split("\t")[0]], "理由"]) for line in lines[1:]
+    ]) + "\n", encoding="utf-8")
+    monkeypatch.setenv("ARXIV_UPDATE_KEY", "k")
+    monkeypatch.setenv("ARXIV_UPDATE_API", "http://unused")
+    monkeypatch.setenv("ARXIV_UPDATE_MODEL", "test-model")
+    prompts = []
+
+    def fake_call_llm(messages, api, key, model, logger, batch_num=0, debug_dir=None, batch_label=None,
+                      expected_ids=None, validate=None):
+        prompts.append(messages[-1]["content"])
+        # Row 3 (Agent Theory) first comes back as an alias, which its unlisted target forbids.
+        answer = {1: "alias", 2: "map", 3: "alias", 4: "map"} if len(prompts) == 1 else {3: "map"}
+        return validate({"decisions": [{"row": r, "decision": d, "reason": "r"} for r, d in answer.items()]}), {}
+
+    monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+    tag_review.mapping_propose(todos, todos)
+    review_path, counts = tag_review.mapping_merge(todos)
+
+    assert tag_review.guide_mapping_rules(tag_review.DEFAULT_GUIDE) in prompts[0]
+    assert "[3] Agent Theory -> Agency Theory (target listed: no" in prompts[0]
+    assert "Agent Theory: you answered 'alias'" in prompts[1]
+    assert counts == {"agree": 3, "conflict": 1}
+    assert [(r["old"], r["status"], r["suggestion"]) for r in _rows(review_path)] == [
+        ("Confidence Calibration", "conflict", ""), ("KV Cache Management", "agree", "alias"),
+        ("LLM Ensemble", "agree", "map"), ("Agent Theory", "agree", "map"),
+    ]
+
+
+def test_the_model_gets_the_mapping_rules_only():
+    rules = tag_review.guide_mapping_rules(tag_review.DEFAULT_GUIDE)
+    assert rules.startswith("## 10. ") and "`alias`" in rules and "## 11. " not in rules
