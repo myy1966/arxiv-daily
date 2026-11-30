@@ -26,8 +26,10 @@ import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -454,6 +456,7 @@ class Engine:
     name: str
     call: Callable[[list[dict], str, Callable], dict]
     workers: int = 1
+    close: Callable[[], None] = lambda: None
 
 
 def pipeline_engine(debug_dir: Path) -> Engine:
@@ -470,8 +473,9 @@ def pipeline_engine(debug_dir: Path) -> Engine:
     return Engine(env["ARXIV_UPDATE_MODEL"], call)
 
 
-# The Codex round reads the repository itself (posts, summaries, the tag list) in a
-# read-only sandbox; several chunks run at once, as one takes minutes.
+# The Codex round reads the posts itself (more papers, summaries) in a read-only sandbox,
+# in a temporary copy of _posts/ and data/tags.json, so the review's files, with the
+# other round's answers, are not where it works; several chunks run at once.
 CODEX_WORKERS = 4
 CODEX_ATTEMPTS = 2
 CODEX_TIMEOUT = 3600
@@ -490,29 +494,47 @@ def _codex_schema(kind: str) -> dict:
             "properties": {key: {"type": "array", "items": item}}}
 
 
-def codex_prompt(messages: list[dict], forbid: str) -> str:
-    """The chat messages as one Codex prompt, with what it may and may not read."""
+class NotBlind(ReviewError):
+    """The model round saw the files of the review it answers."""
+
+
+def codex_prompt(messages: list[dict]) -> str:
+    """The chat messages as one Codex prompt, with what it may read."""
     note = (
-        "You work in the repository of this site (the current directory). To judge, you may read files: "
-        "grep _posts/ for more papers that use a name, read a paper's '- **Summary**:' line, read "
-        f"data/tags.json. Do not open any file under pipeline/docs/todos/ whose name contains {forbid!r}, "
-        "do not look for other reviewers' conclusions, and do not modify any file. "
-        "Your final answer is the JSON only."
+        "You work in a copy of this site's posts and tag list (the current directory): _posts/ holds the "
+        "daily posts, data/tags.json the tag list. To judge, you may grep _posts/ for more papers that use "
+        "a name and read a paper's '- **Summary**:' line. Use only the files in the current directory, do "
+        "not read anything outside it, do not look for other reviewers' conclusions, and do not modify any "
+        "file. Your final answer is the JSON only."
     )
     system = [m["content"] for m in messages if m["role"] == "system"]
     turns = [m["content"] for m in messages if m["role"] != "system"]
     return "\n\n".join([*system, note, "\n\n---\n\n".join(turns)])
 
 
-def codex_engine(debug_dir: Path, kind: str, forbid: str) -> Engine:
+def codex_workspace(posts_dir: Path, tags_path: Path) -> Path:
+    """A temporary directory holding only what the model round may read."""
+    root = Path(tempfile.mkdtemp(prefix="tag-review-codex-"))
+    shutil.copytree(posts_dir, root / "_posts")
+    (root / "data").mkdir()
+    shutil.copy2(tags_path, root / "data" / "tags.json")
+    return root
+
+
+def codex_engine(debug_dir: Path, kind: str, forbid: str, posts_dir: Path, tags_path: Path) -> Engine:
+    """Codex in a read-only sandbox in a copy of the posts and tag list.
+
+    A call whose log mentions `forbid` (the review's file names) fails with NotBlind.
+    """
     try:
         version = subprocess.run(["codex", "--version"], capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError) as e:
         raise ReviewError(f"codex is not available ({e})") from e
+    workspace = codex_workspace(posts_dir, tags_path)
 
     def call(messages: list[dict], label: str, validate) -> dict:
         debug_dir.mkdir(parents=True, exist_ok=True)
-        prompt = codex_prompt(messages, forbid)
+        prompt = codex_prompt(messages)
         (debug_dir / f"{label}.prompt.txt").write_text(prompt, encoding="utf-8")
         schema = debug_dir / f"{label}.schema.json"
         schema.write_text(json.dumps(_codex_schema(kind)), encoding="utf-8")
@@ -521,11 +543,14 @@ def codex_engine(debug_dir: Path, kind: str, forbid: str) -> Engine:
         for attempt in range(1, CODEX_ATTEMPTS + 1):
             out.unlink(missing_ok=True)
             proc = subprocess.run(
-                ["codex", "exec", "-s", "read-only", "--ephemeral", "-C", str(SITE_ROOT),
+                ["codex", "exec", "-s", "read-only", "--ephemeral", "--skip-git-repo-check", "-C", str(workspace),
                  "--output-schema", str(schema), "-o", str(out), "-"],
                 input=prompt, capture_output=True, text=True, timeout=CODEX_TIMEOUT,
             )
-            (debug_dir / f"{label}.attempt{attempt}.log").write_text(proc.stderr, encoding="utf-8")
+            log = debug_dir / f"{label}.attempt{attempt}.log"
+            log.write_text(proc.stderr, encoding="utf-8")
+            if forbid in proc.stderr or forbid in proc.stdout:
+                raise NotBlind(f"its log {log} mentions {forbid!r}: it may have read the other round's answers")
             try:
                 if proc.returncode != 0:
                     raise RuntimeError(f"codex exited with {proc.returncode}")
@@ -535,10 +560,21 @@ def codex_engine(debug_dir: Path, kind: str, forbid: str) -> Engine:
                 logger.error(f"[TagReview] {label} attempt {attempt} failed: {e}")
         raise error  # type: ignore[misc]
 
-    return Engine(f"codex ({version})", call, CODEX_WORKERS)
+    return Engine(f"codex ({version})", call, CODEX_WORKERS, lambda: shutil.rmtree(workspace, ignore_errors=True))
 
 
 def _model_round(
+    state_path: Path, state: dict, key, chunk_size: int, label: str, build_messages, make_validator,
+    describe, hint: str, engine: Engine,
+) -> None:
+    """Run _ask_in_chunks, then let the engine clean up (Codex's temporary copy)."""
+    try:
+        _ask_in_chunks(state_path, state, key, chunk_size, label, build_messages, make_validator, describe, hint, engine)
+    finally:
+        engine.close()
+
+
+def _ask_in_chunks(
     state_path: Path, state: dict, key, chunk_size: int, label: str, build_messages, make_validator,
     describe, hint: str, engine: Engine,
 ) -> None:
@@ -567,6 +603,8 @@ def _model_round(
     def ask(messages: list[dict], chunk: list[dict], call: str, required: list[dict] | None = None) -> dict:
         try:
             return engine.call(messages, call, make_validator(chunk, required))
+        except NotBlind as e:
+            raise ReviewError(f"{call} is not blind: {e}; its answers are not used") from e
         except Exception as e:
             raise ReviewError(f"the model failed on {call} ({e})") from e
 
@@ -621,12 +659,15 @@ def _restart_model_round(state_path: Path, state: dict, review_path: Path) -> No
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def make_engine(name: str, cache_dir: Path, debug_name: str, kind: str, forbid: str) -> Engine:
+def make_engine(
+    name: str, cache_dir: Path, debug_name: str, kind: str, forbid: str,
+    posts_dir: Path = DEFAULT_POSTS_DIR, tags_path: Path = DEFAULT_TAGS_PATH,
+) -> Engine:
     debug_dir = cache_dir / "debug" / "tag-review" / debug_name
     if name == "pipeline":
         return pipeline_engine(debug_dir)
     if name == "codex":
-        return codex_engine(debug_dir.with_name(debug_name + "-codex"), kind, forbid)
+        return codex_engine(debug_dir.with_name(debug_name + "-codex"), kind, forbid, posts_dir, tags_path)
     raise ReviewError(f"unknown engine {name!r}")
 
 
@@ -641,7 +682,7 @@ def _reviewer_done(rows: list[dict], column: str, key) -> None:
 
 def propose(
     batch: int, tags_path: Path, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
-    engine: str = "codex", again: bool = False,
+    engine: str = "codex", again: bool = False, posts_dir: Path = DEFAULT_POSTS_DIR,
 ) -> Path:
     """The model round's own decisions, once the reviewer agent is done."""
     state_path, agent_path, review_path = batch_paths(todos_dir, batch)
@@ -652,9 +693,9 @@ def propose(
     if not agent_path.exists():
         raise ReviewError(f"{agent_path.name} is missing")
     _reviewer_done(_check_agent_tsv(state, agent_path), "agent_decision", lambda r: r["tag"])
-    eng = make_engine(engine, cache_dir, f"{batch:02d}", "names", f"offlist-tag-review-{batch:02d}")
     tags, listed_index = _tag_list(tags_path)
     rules, examples = guide_rules(guide_path), _merge_examples(todos_dir)
+    eng = make_engine(engine, cache_dir, f"{batch:02d}", "names", f"offlist-tag-review-{batch:02d}", posts_dir, tags_path)
     _model_round(
         state_path, state, key=lambda r: r["tag"], label=f"tag_review_{batch:02d}",
         chunk_size=CODEX_CHUNK["names"] if engine == "codex" else PROPOSE_CHUNK,
@@ -1093,7 +1134,8 @@ def _choice_validator(rows: list[dict], required: list[dict] | None = None):
 
 def split_propose(
     batch: int, todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE,
-    engine: str = "codex", again: bool = False,
+    engine: str = "codex", again: bool = False, posts_dir: Path = DEFAULT_POSTS_DIR,
+    tags_path: Path = DEFAULT_TAGS_PATH,
 ) -> Path:
     """The model round's per-paper choices, once the reviewer agent is done."""
     state_path, agent_path, review_path = split_paths(todos_dir, batch)
@@ -1112,7 +1154,8 @@ def split_propose(
         make_validator=_choice_validator,
         describe=lambda key: "paper {} ({})".format(*key.split("|", 1)),
         hint="Every choice must be one or more of that paper's candidates joined by \" + \", or drop.",
-        engine=make_engine(engine, cache_dir, f"{batch:02d}-split", "split", f"offlist-tag-review-{batch:02d}"),
+        engine=make_engine(engine, cache_dir, f"{batch:02d}-split", "split", f"offlist-tag-review-{batch:02d}",
+                           posts_dir, tags_path),
     )
     return state_path
 
@@ -1450,6 +1493,7 @@ def _mapping_validator(rows: list[dict], required: list[dict] | None = None):
 
 def mapping_propose(
     todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE, engine: str = "codex", again: bool = False,
+    posts_dir: Path = DEFAULT_POSTS_DIR, tags_path: Path = DEFAULT_TAGS_PATH,
 ) -> Path:
     state_path, agent_path, review_path = mapping_paths(todos_dir)
     if again:
@@ -1465,7 +1509,7 @@ def mapping_propose(
         chunk_size=CODEX_CHUNK["mapping"] if engine == "codex" else MAPPING_CHUNK,
         build_messages=lambda chunk: _mapping_messages(chunk, rules), make_validator=_mapping_validator,
         describe=lambda old: old, hint="Every decision must be alias or map; alias needs a listed target.",
-        engine=make_engine(engine, cache_dir, "mapping", "mapping", "mapping-review"),
+        engine=make_engine(engine, cache_dir, "mapping", "mapping", "mapping-review", posts_dir, tags_path),
     )
     return state_path
 
@@ -1709,7 +1753,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"For the reviewer agent: {agent_path}")
         elif args.command == "propose":
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
-            state_path = propose(args.batch, tags_path, todos_dir, cache_dir, Path(args.guide), args.engine, args.again)
+            state_path = propose(args.batch, tags_path, todos_dir, cache_dir, Path(args.guide), args.engine, args.again,
+                                 Path(args.posts))
             print(f"Model decisions saved in {state_path}")
         elif args.command == "split-export":
             date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
@@ -1719,7 +1764,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"For the reviewer agent: {agent_path}")
         elif args.command == "split-propose":
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
-            print(f"Model choices saved in {split_propose(args.batch, todos_dir, cache_dir, Path(args.guide), args.engine, args.again)}")
+            print(f"Model choices saved in {split_propose(args.batch, todos_dir, cache_dir, Path(args.guide), args.engine,
+                                                        args.again, Path(args.posts), tags_path)}")
         elif args.command == "split-merge":
             review_path, counts = split_merge(args.batch, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
@@ -1740,7 +1786,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"For the reviewer agent: {agent_path}")
         elif args.command == "mapping-propose":
             cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
-            print(f"Model decisions saved in {mapping_propose(todos_dir, cache_dir, Path(args.guide), args.engine, args.again)}")
+            print(f"Model decisions saved in {mapping_propose(todos_dir, cache_dir, Path(args.guide), args.engine,
+                                                             args.again, Path(args.posts), tags_path)}")
         elif args.command == "mapping-merge":
             review_path, counts = mapping_merge(todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")

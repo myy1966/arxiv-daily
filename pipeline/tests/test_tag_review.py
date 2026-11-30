@@ -975,17 +975,18 @@ def test_mapping_change_is_checked():
 # Codex as the model round
 # ---------------------------------------------------------------------------
 
-def _fake_codex(monkeypatch, answers):
-    """answers(prompt) -> the JSON Codex writes; returns the codex exec calls."""
+def _fake_codex(monkeypatch, answers, log="log"):
+    """answers(prompt) -> the JSON Codex writes; returns the codex exec calls with their workspace's files."""
     calls = []
 
     def fake_run(cmd, input=None, capture_output=False, text=False, timeout=None, check=False):
         if cmd[:2] == ["codex", "--version"]:
             return subprocess.CompletedProcess(cmd, 0, "codex-cli 9.9.9\n", "")
-        calls.append((cmd, input))
+        workspace = Path(cmd[cmd.index("-C") + 1])
+        calls.append((cmd, input, sorted(str(p.relative_to(workspace)) for p in workspace.rglob("*") if p.is_file())))
         out = Path(cmd[cmd.index("-o") + 1])
         out.write_text(json.dumps(answers(input)), encoding="utf-8")
-        return subprocess.CompletedProcess(cmd, 0, "", "log")
+        return subprocess.CompletedProcess(cmd, 0, "", log)
 
     monkeypatch.setattr(tag_review.subprocess, "run", fake_run)
     return calls
@@ -998,13 +999,18 @@ def test_codex_answers_the_model_round_read_only(site, monkeypatch):
     calls = _fake_codex(monkeypatch, lambda prompt: {"decisions": [
         {"tag": t, "decision": d, "reason": "r"} for t, d in ALL_VALID.items()]})
 
-    tag_review.propose(1, tags, todos, todos)
+    posts, _, _ = site
+    tag_review.propose(1, tags, todos, todos, posts_dir=posts)
 
-    cmd, prompt = calls[0]
-    assert cmd[:6] == ["codex", "exec", "-s", "read-only", "--ephemeral", "-C"] and cmd[-1] == "-"
+    cmd, prompt, files = calls[0]
+    assert cmd[:7] == ["codex", "exec", "-s", "read-only", "--ephemeral", "--skip-git-repo-check", "-C"]
+    assert cmd[-1] == "-"
+    # It works in a copy holding only the posts and the tag list, removed afterwards.
+    assert files == ["_posts/" + p.name for p in sorted(posts.glob("*.md"))] + ["data/tags.json"]
+    assert not Path(cmd[cmd.index("-C") + 1]).exists()
     schema = json.loads(Path(cmd[cmd.index("--output-schema") + 1]).read_text(encoding="utf-8"))
     assert schema["required"] == ["decisions"]
-    assert "Do not open any file under pipeline/docs/todos/ whose name contains 'offlist-tag-review-01'" in prompt
+    assert "Use only the files in the current directory" in prompt and "offlist-tag-review" not in prompt
     assert tag_review.guide_rules(tag_review.DEFAULT_GUIDE) in prompt
     state = json.loads(state_path.read_text(encoding="utf-8"))
     assert state["model"]["name"] == "codex (codex-cli 9.9.9)" and state["status"] == "proposed"
@@ -1019,7 +1025,7 @@ def test_codex_is_asked_again_with_the_errors(site, monkeypatch):
         {"tag": t, "decision": ("map:Nope" if t == "Image Synthesis" and "invalid" not in prompt else d), "reason": "r"}
         for t, d in ALL_VALID.items()]})
 
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, posts_dir=site[0])
 
     assert len(calls) == 2 and "Image Synthesis: you answered 'map:Nope'" in calls[1][1]
     decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
@@ -1038,7 +1044,7 @@ def test_again_keeps_the_earlier_model_round(site, monkeypatch):
     with pytest.raises(tag_review.ReviewError, match="finished model round"):
         tag_review._restart_model_round(state_path, {"status": "exported"}, todos / "none.tsv")
 
-    tag_review.propose(1, tags, todos, todos, again=True)
+    tag_review.propose(1, tags, todos, todos, again=True, posts_dir=site[0])
 
     state = json.loads(state_path.read_text(encoding="utf-8"))
     assert state["model_runs"][0]["name"] == "test-model" and state["model"]["name"].startswith("codex")
@@ -1058,7 +1064,7 @@ def test_again_refuses_once_decisions_are_filled(site, monkeypatch):
     tag_review._write_tsv(review_path, tag_review.REVIEW_COLUMNS, rows)
 
     with pytest.raises(tag_review.ReviewError, match="already has final decisions"):
-        tag_review.propose(1, tags, todos, todos, again=True)
+        tag_review.propose(1, tags, todos, todos, again=True, posts_dir=site[0])
 
 
 def test_a_resumed_round_keeps_its_engine(site, monkeypatch):
@@ -1071,5 +1077,20 @@ def test_a_resumed_round_keeps_its_engine(site, monkeypatch):
     _fake_codex(monkeypatch, lambda prompt: {"decisions": []})
 
     with pytest.raises(tag_review.ReviewError, match="saved answers come from 'test-model'"):
-        tag_review.propose(1, tags, todos, todos)
+        tag_review.propose(1, tags, todos, todos, posts_dir=site[0])
+
+
+def test_a_codex_round_that_saw_the_review_files_is_not_used(site, monkeypatch):
+    posts, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    _fake_codex(monkeypatch, lambda prompt: {"decisions": [
+        {"tag": t, "decision": d, "reason": "r"} for t, d in ALL_VALID.items()]},
+        log="exec rg -n Image /home/x/pipeline/docs/todos/2026-11-29-offlist-tag-review-01.agent.tsv")
+
+    with pytest.raises(tag_review.ReviewError, match="is not blind"):
+        tag_review.propose(1, tags, todos, todos, posts_dir=posts)
+
+    # Nothing of that round is saved.
+    assert "model" not in json.loads(state_path.read_text(encoding="utf-8"))
 
