@@ -2,7 +2,7 @@
   "batch": 3,
   "kind": "split",
   "created": "2026-11-30",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Position Bias",
@@ -1609,5 +1609,10 @@
       }
     },
     "at": "2026-11-30T17:48:44+08:00"
+  },
+  "applied": {
+    "at": "2026-11-30T18:42:36+08:00",
+    "rewrites": 136,
+    "posts": 70
   }
 }

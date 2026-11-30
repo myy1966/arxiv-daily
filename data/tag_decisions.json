@@ -2630,7 +2630,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "遵照剪枝prior；11篇跨位置偏差检测、偏差修正（注意力/蒸馏）与LLM顺序敏感度评测，少数类合计超三分之一。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Proof Verification": {
       "decision": "add",
@@ -2743,7 +2744,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "10篇跨城市GPS轨迹合成（Urban Mobility/Synthetic Data Generation）、驾驶/机器人运动轨迹（Motion Planning）与智能体行动规划（Automated Planning）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Value Learning": {
       "decision": "split:Reinforcement Learning | Value Alignment",
@@ -2751,7 +2753,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "严格一词多义：6篇为强化学习价值函数/Critic估计，3篇为大模型人类道德价值表达与对齐，不可强行合并。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "AGI": {
       "decision": "split:AGI Architecture | Philosophy of AI",
@@ -2759,7 +2762,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "9篇跨AGI架构范式与概念哲学探讨（后AGI经济篇已有AI Economics可在分流时drop），与第2批General Intelligence口径一致。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "AI Consciousness": {
       "decision": "split:AI Ethics | Consciousness Emergence | Philosophy of AI",
@@ -2767,7 +2771,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "9篇分属机器意识涌现/关联结构（Consciousness Emergence）、哲学判据（Philosophy of AI）与意识不确定性保护伦理（AI Ethics）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Algorithmic Recourse": {
       "decision": "map:Counterfactual Explanation",
@@ -2782,7 +2787,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "6篇电池退化/热失控预警归Predictive Maintenance，2篇材料文献挖掘归Materials Science，1篇电动车功率预测归Energy Management（原已带Time Series Forecasting）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Bayesian Neural Network": {
       "decision": "add",
@@ -2839,7 +2845,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "5篇为3DGS/重建/SLAM，另4篇（超三分之一）为2D高斯超分、时序预测与遥感开放词汇分割，不宜整体并入3D Gaussian Splatting。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Hypothesis Generation": {
       "decision": "map:Automated Scientific Discovery",
@@ -2861,7 +2868,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "9篇跨模型指纹/水印溯源（5篇）、硬件电路逻辑加密（2篇cs.AR）与发明人/AI版权法律研究（2篇，Legal AI更精准）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Marketing Analytics": {
       "decision": "split:E-Commerce | Online Advertising",
@@ -2869,7 +2877,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "5篇聚焦广告预算/归因/广告基准（Online Advertising），3篇偏零售顾客轨迹/优惠券/市场调研（E-Commerce），优于keep留白。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Markov Decision Process": {
       "decision": "map:Reinforcement Learning",
@@ -2919,7 +2928,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "5篇偏科学复现/群体信息聚合预测（Forecasting），4篇偏市场预言机结算与交易盈利（Financial AI），两类均超三分之一。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Sign Language Translation": {
       "decision": "map:Machine Translation + Sign Language Processing",
@@ -2941,7 +2951,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "9篇分属大模型微调/机制级去毒防御（LLM Safety）与多语言辱骂检测/去毒数据集（Content Moderation），两类均超三分之一。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Video Quality Assessment": {
       "decision": "split:Video Generation | Video Streaming | Video Understanding",
@@ -2949,7 +2960,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "6篇独立论文跨AIGC视频生成质量评测、直播QoE与长视频质量理解（另1篇重复3次为社交文本研究，分流时drop更干净）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Writing Assistance": {
       "decision": "add",
@@ -2999,7 +3011,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "8篇分别落入3D化身编辑/设计、单目视频化身重建、数字人视频生成与面部/人体动作合成，分流比单并3D Generation更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Code Execution": {
       "decision": "keep",
@@ -3084,7 +3097,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
       "notes": "一词多义：分流托管模型替换/指纹核验（Model Fingerprinting）、可验证推理/ZKP（Verifiable Inference）与神经网络验证，其余3篇分流时drop。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Natural Language Query": {
       "decision": "map:Query Processing",
@@ -3831,7 +3845,8 @@
       "batch": 3,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv"
     },
     "Shortcut Learning": {
       "decision": "map:Spurious Correlation",
@@ -4363,6 +4378,21 @@
           "notes": "站长复核第 3 批时手动加进 tags.json，与 FPGA 并列，不进试用期；ASIC Design 定为它的 alias"
         }
       ]
+    },
+    {
+      "batch": 3,
+      "kind": "split",
+      "applied_at": "2026-11-30T18:42:36+08:00",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-03-split.tsv",
+      "counts": {
+        "one": 104,
+        "drop": 18,
+        "several": 1
+      },
+      "rewrites": 136,
+      "posts": 70,
+      "drop_blocked": [],
+      "pending": []
     }
   ],
   "earlier_reviews": {
