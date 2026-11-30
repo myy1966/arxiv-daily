@@ -1,7 +1,7 @@
 {
   "batch": 2,
   "created": "2026-11-30",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Cultural Evolution",
@@ -6216,5 +6216,10 @@
       }
     },
     "at": "2026-11-30T09:55:36+08:00"
+  },
+  "applied": {
+    "at": "2026-11-30T13:51:44+08:00",
+    "rewrites": 908,
+    "posts": 126
   }
 }

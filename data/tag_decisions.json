@@ -1246,6 +1246,1365 @@
       "date": "2026-11-29",
       "source": "2026-11-24 fix(tags): drop Position Paper and spell out BIM (76439ee)",
       "notes": "缩写；整理 mapping 时照旧保留"
+    },
+    "Database Optimization": {
+      "decision": "map:Database",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部围绕数据库索引、查询、调优与存储优化，已有 Database 可整体覆盖，无需拆散。"
+    },
+    "Deception Detection": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "大模型/智能体欺骗检测与测谎探针是独立聚焦的安全专题，已有 7 篇带 LLM Safety。"
+    },
+    "Deep Research Agent": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "深度研究智能体（与 Deep Research 合计 27 次）是当前独立高频方向，与 Code Agent/Web Agent 等并列，LLM Agent 过宽。"
+    },
+    "Disentanglement": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "解耦表征学习是经典独立子领域，16 篇中 10 篇已带 Representation Learning，归并会丢失核心信息。"
+    },
+    "Fault Detection": {
+      "decision": "map:Fault Diagnosis",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "16 篇中 13 篇为设备/工业/系统故障检测与诊断（FDD），运行时监控类不足 1/3，直接归 Fault Diagnosis。"
+    },
+    "Human-Object Interaction": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "人-物交互（HOI）是视觉与具身智能经典独立主题，拆分到四个大类会完全丢失 HOI 语义。"
+    },
+    "Hyperbolic Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "双曲空间学习与双曲神经网络是几何学习下独立活跃专题，Representation Learning 过宽。"
+    },
+    "Inverse Design": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "逆向设计（含 4 篇 cs.AR）是 AI for Science 与器件设计的核心独立范式，拆分会丢失“逆向设计”方法视角。"
+    },
+    "Kernel Methods": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "16 篇涵盖 KRR、RKHS、Nyström、随机特征与核缩减，仅 1 篇属 Gaussian Process，11-28 剪枝主因刚进表仅 5 天，建议重新入表。"
+    },
+    "Model Selection": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "模型选择（基座/预训练模型选择、检查点筛选、无监督选模）是机器学习经典独立主题，拆分后检查点与选模语义会丢失。"
+    },
+    "Neural Compression": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "16 篇中 13 篇是神经数据/音视频/图像/科学数据压缩，并非 Model Compression，属独立成熟子领域。"
+    },
+    "Political Analysis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "政治计算分析（议会演讲、政治新闻、选举、政治问答与意识形态追踪）是独立垂直领域，拆分会丢失政治领域维度。"
+    },
+    "Scene Understanding": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "场景理解是计算机视觉经典独立主题，横跨 2D/3D/多模态场景解析，拆到几个大类会丢失主题。"
+    },
+    "Semantic Parsing": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "语义解析是自然语言处理经典独立任务，Text-to-SQL 仅覆盖其中一部分，不宜拆散。"
+    },
+    "Spoken Language Model": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "口语语言模型是语音与大模型交叉的高频独立方向，16 篇中 7 篇已带 Speech Processing，直接归并会丢失核心方向。"
+    },
+    "State Estimation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "状态估计（卡尔曼滤波、随机滤波与机器人状态观测）是控制与机器人经典独立问题，不宜拆散。"
+    },
+    "Actor-Critic": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "强化学习核心算法范式之一，与已入表的 Policy Gradient 并列，15 篇中 8 篇已带 Reinforcement Learning。"
+    },
+    "AI-Assisted Design": {
+      "decision": "split:Engineering Design | Hardware Design | Human-Computer Interaction",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "工程/硬件两类双方一致；交互/UX 研究类论文（4 篇中 3 篇已带 Human-Computer Interaction）用 Human-Computer Interaction 比 Human-AI Collaboration 更贴切。",
+      "status": "split pending"
+    },
+    "BEV Perception": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "自动驾驶视觉感知的成熟独立专题，15 篇中 10 篇已带 Autonomous Driving，归并会丢失核心方向。"
+    },
+    "Contrastive Decoding": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "对比解码是与已入表 Speculative Decoding 并列的独立解码范式，15 篇聚焦度高。"
+    },
+    "Cryptography": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "基础独立领域（含 6 篇 cs.AR），现有表仅有后量子/零知识等细分分支，缺少上位核心词 Cryptography。"
+    },
+    "Cultural AI": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型意见；15 篇涵盖文化胜任力评测、跨文化推理、文化翻译与文化遗产，Cultural Alignment 仅覆盖价值观对齐子集。"
+    },
+    "Domain-Specific Language": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "多数论文涉及用 DSL 建模物理/优化/动作空间与协议语言，仅少数是代码生成，Code Generation 覆盖不全。"
+    },
+    "Educational Assessment": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "教育测评与列表中已有的 AI Tutoring、Knowledge Tracing、Learning Analytics 并列，Education Technology 过宽。"
+    },
+    "GraphRAG": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "GraphRAG 已是成形的独立检索增强方向（且并非都基于知识图谱），按指南复合独立方向应 add 而非拆成 AND。"
+    },
+    "Kernel Generation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "GPU/NPU 底层算子核自动生成（CUDA/Triton）是当前独立高频方向，归入 Code Generation 会丢失算子内核特征。"
+    },
+    "Memristor": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "cs.AR 占 12 篇的经典器件与体系结构专题，两轮均认为不宜并入大类，15 次使用宜直接入表而非 keep。"
+    },
+    "Multi-Objective Reinforcement Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "MORL 是与 Multi-Agent Reinforcement Learning、Safe RL 等并列的成形独立分支，按指南应 add 而非拆成 AND。"
+    },
+    "Network Traffic Analysis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "网络流量分析（加密流量分类、异常检测与流量预测）是成熟独立专题，拆分会丢失网络流量主题。"
+    },
+    "Neural Verification": {
+      "decision": "alias:Neural Network Verification",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有 Neural Network Verification，Neural Verification 为其直接省略变体，严格同义。"
+    },
+    "Style Transfer": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "风格迁移是生成式 AI 经典独立主题，跨图像/视频/语音/文本，拆分会丢失风格迁移这一核心概念。"
+    },
+    "Text-to-Audio": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "与表内已有的 Text-to-Image/Text-to-Video/Text-to-Speech/Text-to-Motion 呈完整平行系列，宜 add。"
+    },
+    "Training Stability": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "15 篇聚焦大模型预训练与 RL 策略优化中的发散抑制、裁剪、归一化与崩溃恢复，偏工程与算法稳定机制，与偏过程分析的 Training Dynamics 视角不同。"
+    },
+    "Activation Function": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "14 篇高度聚焦激活函数设计、逼近理论与硬件非线性单元（含 2 篇 cs.AR），与表内 Position Encoding 同粒度。"
+    },
+    "AI-Generated Image Detection": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "与表内已有的 AI-Generated Text Detection、Audio Deepfake Detection 呈平行关系，且是当前高频独立专题。"
+    },
+    "Complexity Theory": {
+      "decision": "alias:Computational Complexity",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 14 篇均是在各具体问题上做计算复杂度分析（领域已有其他 tag 覆盖），Complexity Theory 与 Computational Complexity 严格同义。"
+    },
+    "Concept Bottleneck Model": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "概念瓶颈模型是内生可解释经典模型家族，14 篇中 10 篇已带 Interpretability，与 Sparse Autoencoder 同粒度。"
+    },
+    "Data Efficiency": {
+      "decision": "map:Sample Efficiency",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "核查全部 14 篇，约 12 篇属少样本/数据稀缺学习（Sample Efficiency），Training Efficiency/Data Selection 合计不足 1/3，遵循 11-28 剪枝意见归入 Sample Efficiency。"
+    },
+    "Diffusion Acceleration": {
+      "decision": "map:Diffusion Model + Inference Optimization",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 14 篇聚焦扩散/流匹配推理加速，组合映射既保留未标 Diffusion Model 论文的扩散模型标签，又对已有该标签的 12 篇自动去重。"
+    },
+    "Feature Generation": {
+      "decision": "map:Feature Engineering",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "14 篇中 13 篇为表格/图/序列自动化特征构造与特征工程，仅 1 篇偏大模型可解释特征发现（远不足 1/3），直接归 Feature Engineering。"
+    },
+    "Image Fusion": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "图像融合（全色锐化、多曝光、红外-可见光与医学像素级融合）是 CV 经典独立任务，不同于偏特征融合的 Multi-Modal Fusion。"
+    },
+    "Locomotion Control": {
+      "decision": "map:Legged Locomotion",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "14 篇中 13 篇为四足/人形足式运动控制，表内已有 Legged Locomotion 精准对应（Robot Manipulation 偏机械臂操作，不准确）。"
+    },
+    "Medical Report Generation": {
+      "decision": "map:Medical AI + Report Generation",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 14 篇均属医学报告生成，其中 3 篇尚无 Medical AI 标签，用组合映射可避免丢失医学领域信息且自动去重。"
+    },
+    "Missing Modality": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "模态缺失是不完整多模态学习的经典独立问题，14 篇中 9 篇已带 Multimodal Learning，直接归并会丢失核心问题。"
+    },
+    "Model Architecture": {
+      "decision": "map:Neural Architecture",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "除大模型结构外还含交通预测网络、球面归一化、可解释架构与压缩基等通用网络结构，Neural Architecture 可完整覆盖 14 篇。"
+    },
+    "Neural Rendering": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "神经渲染（可微渲染、全局光照、体渲染与神经纹理）是图形学与视觉经典独立方向，半数论文已带 3D Reconstruction。"
+    },
+    "Phishing Detection": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "钓鱼检测与表内 Malware Detection、Intrusion Detection、Fraud Detection 并列，半数论文已带 Cybersecurity。"
+    },
+    "Pragmatics": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "语用学是计算语言学与大模型语言理解的经典独立分支，Natural Language Understanding 过于宽泛。"
+    },
+    "Resource Management": {
+      "decision": "map:Resource Allocation",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "论文均聚焦算力、OS、云与无线资源配额控制与调度，领域信息（LLM Serving/Cloud Computing/Agent Evaluation）多已自带，统一归 Resource Allocation 更保真。"
+    },
+    "Selective Prediction": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "选择性预测（与 Abstention 合计 27 次）是不确定性建模与可靠 AI 经典独立问题，半数论文已带 Uncertainty Estimation。"
+    },
+    "Sound Event Detection": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "声音事件检测（SED/SELD）是音频智能核心独立任务，与视觉 Object Detection 对应，Audio Processing 过宽。"
+    },
+    "Speaker Verification": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "说话人确认/声纹验证是语音与生物识别经典独立任务，与表内 Speaker Diarization、Face Recognition 并列。"
+    },
+    "Streaming Learning": {
+      "decision": "map:Online Learning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "14 篇中绝大多数为数据流上的在线/单遍学习，Concept Drift 与 Continual Learning 类均不足 1/3 且多已自带对应标签，直接归 Online Learning。"
+    },
+    "Abstention": {
+      "decision": "alias:Selective Prediction",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "同批次 Selective Prediction 入表，两词在 AI/大模型拒答与选择性预测语境下实质同义且共用论文，直接设为 alias:Selective Prediction。"
+    },
+    "Audio Classification": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "与表内已有的 Image Classification、Text Classification、Time Series Classification 呈完整平行关系。"
+    },
+    "Concept Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "13 篇中仅约半数属可解释性，另涵盖逻辑概念综合、概念对齐与概念表征复杂度，Interpretability 无法完整覆盖。"
+    },
+    "Continuous Control": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "连续动作空间控制是 RL 与控制交叉的经典独立设定，13 篇中 10 篇已带 Reinforcement Learning，归并会丢失核心特征。"
+    },
+    "Direct Preference Optimization": {
+      "decision": "map:Preference Optimization",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致；DPO 是 Preference Optimization 下的代表性具体算法而非严格同义词，按准则用 map 而非 alias。"
+    },
+    "Discrete Diffusion": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "离散扩散（掩码/分数熵扩散，横跨文本、分子、单细胞、语音与理论）是生成模型核心独立分支，Diffusion Model 过宽。"
+    },
+    "Distributional RL": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "分布式强化学习是 RL 经典独立分支，与表内 Offline RL/Model-Based RL 同粒度，9 篇已带 Reinforcement Learning。"
+    },
+    "Evolutionary Game Theory": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "演化博弈论（演化稳定策略与群体复制动力学）是博弈论与社会演化交叉的经典独立学科分支。"
+    },
+    "Exploration": {
+      "decision": "map:Exploration Strategy",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有更具体的 Exploration Strategy，比大类 Reinforcement Learning 更贴切且可覆盖老虎机与 LLM 探索。"
+    },
+    "Fault Localization": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "软件缺陷/Issue 定位是软件工程经典独立任务，与 Program Repair 属上下游关系（已有 5 篇共现）。"
+    },
+    "Generative Retrieval": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "生成式检索（语义 ID/自回归检索）是当前检索领域独立热点，与表内 Dense Retrieval、Generative Recommendation 平行。"
+    },
+    "GIS": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "地理信息系统（GIS，含 WebGIS、制图综合、空间分区与地理工具智能体）是独立应用领域，Spatial Reasoning 无法准确覆盖。"
+    },
+    "LLM Interoperability": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "13 篇聚焦跨模型 KV/隐状态桥接与跨厂商协议标准，11-27 已否决并入 LLM Application，两轮均认无表内替代，宜 add 而非 keep。"
+    },
+    "Material Property Prediction": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "材料性质预测与表内已有的 Molecular Property Prediction 呈明确平行关系，不同于偏生成筛选的 Material Discovery。"
+    },
+    "Matrix Multiplication": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "矩阵乘法（GEMM 内核、张量核精度仿真与存算矩阵乘硬件，含 7 篇 cs.AR）是体系结构与 AI 计算的核心独立专题，不宜拆散。"
+    },
+    "Molecular Representation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "分子表征学习与表内 Molecular Generation、Molecular Property Prediction、Molecular Dynamics 构成完整分子 AI 系列。"
+    },
+    "Monitoring": {
+      "decision": "split:AI Monitoring | Runtime Monitoring",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有 AI Monitoring 可精准承接 8 篇大模型/智能体运行监控，其余 5 篇归 Runtime Monitoring（异常检测类多已自带 Anomaly Detection）。",
+      "status": "split pending"
+    },
+    "Neuroimaging": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "神经影像（脑部结构/功能 MRI 与 fMRI 分析）是医学影像与神经科学交叉的成熟独立领域，Medical Imaging 偏泛。"
+    },
+    "Noisy Label Learning": {
+      "decision": "alias:Label Noise",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致；Noisy Label Learning 与 Label Noise 范围完全重合，不会长成两个独立方向，应设 alias。"
+    },
+    "Output Diversity": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "输出多样性（模型同质化坍塌度量、多样性对齐与采样）是当前后训练与生成式 AI 的独立热点，拆分会完全丢失多样性主题。"
+    },
+    "Prefetching": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "经典 cs.AR 微架构主题（cs.AR 占 10 篇），与表内 Branch Prediction、Cache Policy 同粒度，宜 add 而非 keep。"
+    },
+    "Robust Optimization": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "鲁棒优化是经典数学优化独立分支，与表内 Constrained/Bilevel/Submodular/Multi-Objective Optimization 并列。"
+    },
+    "Routing Optimization": {
+      "decision": "split:EDA | Route Planning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "存在明显一词多义：9 篇车辆路径规划归 Route Planning（已有 Neural Combinatorial Optimization 保留），2 篇 cs.AR 芯片布线归 EDA（避免误标 Route Planning），另 2 篇网络/潜层路由逐篇按需 drop。",
+      "status": "split pending"
+    },
+    "Safety Guardrail": {
+      "decision": "alias:Guardrail",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致；Safety Guardrail 仅比 Guardrail 多出冗余修饰词 Safety，范围不变，应设 alias。"
+    },
+    "Skill Retrieval": {
+      "decision": "map:Agent Skill + Information Retrieval",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "双方均选 AND；13 篇全部面向大模型 Agent Skill（SKILL.md/技能库）检索而非机器人 Skill Learning，用 Agent Skill 更精准。"
+    },
+    "Speech Translation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "语音翻译（S2TT/S2ST）是语音与翻译交叉的经典成形任务，按指南独立成形方向应 add 而非拆成 AND。"
+    },
+    "Surgical Video Analysis": {
+      "decision": "map:Surgical Perception",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有更具体的 Surgical Perception（且零共现），按“优先选最具体已有 tag”准则直接归入。"
+    },
+    "3D Integration": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "cs.AR 占 9 篇的三维集成与 3D 堆叠核心专题，按 cs.AR 从宽原则不宜并入宽泛的 Hardware Architecture。"
+    },
+    "Action Chunking": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "动作分块横跨强化学习、模仿学习与 VLA 控制（并非每篇都属 Imitation Learning），是机器人学习独立热点专题。"
+    },
+    "Adversarial Training": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "对抗训练是鲁棒学习与 AI 安全经典独立训练范式，与表内 Adversarial Attack、Certified Robustness 并列。"
+    },
+    "Assertion Generation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "cs.AR 占 8 篇的 LLM for EDA 形式验证热点任务（8 篇已带 RTL Verification），按 cs.AR 从宽原则独立入表以保留断言生成任务粒度。"
+    },
+    "Cancer Diagnosis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "肿瘤诊断是医学 AI 体量最大的独立临床专题，12 篇中 11 篇已带 Medical AI/Medical Imaging，归并会丢失肿瘤场景。"
+    },
+    "Cellular Automata": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "元胞自动机（含 NCA 与 Lenia）是经典独立计算与演化模型，拆分到四个应用方向会丢失核心主题。"
+    },
+    "Constrained Generation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "约束生成（语法约束解码与硬约束扩散/流匹配）是统一的生成约束满足专题，拆到 Diffusion Model 会丢失约束核心。"
+    },
+    "Convergence Analysis": {
+      "decision": "map:Optimization",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "核查 12 篇，优化与随机逼近收敛占主体（RL 仅 3 篇且已自带 Reinforcement Learning，DL 理论仅 1 篇），不足 1/3 不拆分，归 Optimization。"
+    },
+    "Debugging": {
+      "decision": "split:Agent Debugging | Fault Diagnosis | Hardware Verification",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "硬件侧含模拟电路、FPGA 与 RISC-V 追踪，用 Hardware Verification 较 RTL Verification 完整；多智能体轨迹调试已有更具体的 Agent Debugging。",
+      "status": "split pending"
+    },
+    "Diagnostic Reasoning": {
+      "decision": "map:Clinical Reasoning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "12 篇中 10 篇均为临床医学诊断推理，表内已有更具体的 Clinical Reasoning（且零共现），非医学类仅 2 篇不足 1/3。"
+    },
+    "Diffusion Sampling": {
+      "decision": "map:Diffusion Model + Sampling",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "12 篇中 9 篇已带 Diffusion Model，仅映射到 Diffusion Model 会丢失采样核心信息，用 Diffusion Model + Sampling 组合更完整。"
+    },
+    "Diffusion Transformer": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "扩散 Transformer（DiT）已是主流独立架构范式，与表内已有的 Vision Transformer、Graph Transformer 呈平行关系。"
+    },
+    "Entity Linking": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "实体链接是 NLP 与知识图谱经典独立任务，与表内 Named Entity Recognition、Entity Resolution 并列。"
+    },
+    "Environmental Monitoring": {
+      "decision": "map:Environmental AI",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 12 篇均属环境监测领域（遥感、时序、边缘等方法标签多已自带），归入表内 Environmental AI（零共现）即可保留环境领域语义。"
+    },
+    "General Intelligence": {
+      "decision": "split:AGI Architecture | AI Evaluation | Philosophy of AI",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型意见；12 篇明显分属智能/超智能哲学定义（Philosophy of AI）、AGI 范式架构（AGI Architecture）与通用智能评测（AI Evaluation），拆至表内三词比新增宽泛的 General Intelligence 更清晰。",
+      "status": "split pending"
+    },
+    "Genetic Programming": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "遗传编程（含 3 篇 cs.AR）是演化计算与程序综合经典独立范式，与表内 Symbolic Regression 并列。"
+    },
+    "Goal-Conditioned RL": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标条件强化学习（GCRL）是 RL 经典独立分支，与表内 Offline RL/Hierarchical RL 同粒度。"
+    },
+    "Graph Theory": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "图论是离散数学与理论计算机基础独立学科，与偏神经网络的 Graph Learning 不同，拆分会丢失图论主题。"
+    },
+    "Image Inpainting": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "图像修复/补全是 CV 经典独立任务，与表内 Image Restoration、Image Super-Resolution、Image Editing 并列。"
+    },
+    "Image Translation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "图像到图像翻译（扩散桥、虚拟染色、Sim2Real 转换）是生成视觉经典独立任务，不同于偏特征迁移的 Domain Adaptation。"
+    },
+    "Inductive Logic Programming": {
+      "decision": "map:Logic Programming",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 12 篇均属归纳逻辑编程，归入 Logic Programming 最统一（神经符号与符号推理类均已自带 Neurosymbolic AI/Symbolic Reasoning），无需拆分。"
+    },
+    "Missing Data": {
+      "decision": "split:Causal Inference | Data Imputation | Missing Modality | Time Series Forecasting",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型拆分思路：仅约 4 篇属插补（Data Imputation），其余涉及缺失机制因果推断、时序观测建模与模态缺失（改用同批入表的 Missing Modality），不强行统归插补。",
+      "status": "split pending"
+    },
+    "Motion Generation": {
+      "decision": "alias:Motion Synthesis",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "Motion Generation 与表内 Motion Synthesis 完全同义（两者零共现），人形机器人/文本驱动等细分标签论文多已自带，无需拆分。"
+    },
+    "Ontology Learning": {
+      "decision": "map:Ontology",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有更具体的 Ontology（与本词零共现），且 12 篇中 7 篇已带 Knowledge Graph，归 Ontology 更精准。"
+    },
+    "Open-World Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "开放世界学习（广义类别发现与未知类持续学习）是经典独立学习范式，拆分到检测/分割等任务会丢失开放世界设定。"
+    },
+    "Planning": {
+      "decision": "map:Automated Planning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 12 篇均属规划问题（世界模型/MBRL 与长程规划类论文多已自带对应标签），统一归表内主干标签 Automated Planning 更简洁。"
+    },
+    "Q-Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "强化学习值函数核心基础范式，与 Policy Gradient、Actor-Critic 并列，12 篇中 9 篇已带 Reinforcement Learning。"
+    },
+    "Quality-Diversity Search": {
+      "decision": "alias:Quality-Diversity",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有 Quality-Diversity，Quality-Diversity Search 为其直接同义变体，设 alias。"
+    },
+    "Regret Minimization": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "遗憾最小化（无遗憾学习理论）是贯通老虎机、在线优化与重复博弈的经典独立理论专题，不宜拆散。"
+    },
+    "Scientific Writing": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "科技论文写作（综述/引言/配图生成与学术手稿编辑）与表内 Creative Writing 平行，且多篇并非 Scientific Reasoning。"
+    },
+    "Self-Verification": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "自我验证（生成-验证差异与测试时自检）是大模型推理独立核心机制，与表内 Self-Correction、Self-Consistency 并列。"
+    },
+    "Time Series": {
+      "decision": "alias:Time Series Analysis",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "核查 12 篇均属通用时序解释、因果、预训练与标注（无预测或异常检测），Time Series 与上位标签 Time Series Analysis 完全同义。"
+    },
+    "Vulnerability Assessment": {
+      "decision": "map:Vulnerability Detection",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "12 篇中 10 篇聚焦软件/Web/IoT/加密漏洞发现、复现与分析，非漏洞检测类仅 2 篇不足 1/3，直接归 Vulnerability Detection。"
+    },
+    "4D Reconstruction": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "四维动态重建并非 4D Generation，与表内 3D Reconstruction/3D Generation/4D Generation 构成完整平行矩阵。"
+    },
+    "AI Reliability": {
+      "decision": "split:Agent Safety | Fault Tolerance | Model Evaluation | Reliability Engineering",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型拆分思路（原 Trustworthy AI 偏伦理不够贴切）：智能体运行保障与停机控制归 Agent Safety，静默错误容错归 Fault Tolerance，可靠性评测归 Model Evaluation，系统工程可靠性归 Reliability Engineering。",
+      "status": "split pending"
+    },
+    "Algorithmic Audit": {
+      "decision": "alias:AI Audit",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 11 篇均为算法与 AI 系统审计（公平性、评测等维度多已自带标签），与表内 AI Audit 实质同义。"
+    },
+    "Autonomous Research": {
+      "decision": "alias:Automated Research",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致，且两轮均认定与 Automated Research 为同一概念的不同表述，应设 alias。"
+    },
+    "Behavior Prediction": {
+      "decision": "split:Behavioral Modeling | Trajectory Prediction",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "双方均选 split；除轨迹/过街预测归 Trajectory Prediction 外，日常/自闭症/群体与通用行为预测用 Behavioral Modeling 比 Human Activity Recognition 更准确。",
+      "status": "split pending"
+    },
+    "Biosecurity": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "生物安全（军民两用生物风险评估与拒答机制）是前沿 AI 安全核心独立专题，半数以上论文已带 AI Safety。"
+    },
+    "Cancer Prognosis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "癌症预后（生存、复发与化疗响应预测）与 Cancer Diagnosis 配套构成肿瘤 AI 两大支柱，7 篇已带 Medical AI。"
+    },
+    "Category Theory": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "基础数学形式化工具，与表内 Type Theory 并列，两轮均认表内无替代，11 次使用宜 add 而非 keep。"
+    },
+    "Complex Systems": {
+      "decision": "map:Dynamical Systems",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "核查全部 11 篇无典型 Agent-Based Model 论文，主体为临界性、熵动力学与演化动力学，遵循 11-28 剪枝意见直接归 Dynamical Systems。"
+    },
+    "Content Analysis": {
+      "decision": "map:Computational Social Science",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 11 篇均属媒体话语、政策文本与社会科学编码分析（情感/社媒类多已自带标签），统一归批次 1 新入表的 Computational Social Science 更清晰。"
+    },
+    "Cross-View Localization": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "跨视角地理定位（地面/无人机与卫星图像匹配）是经典视觉定位任务，与表内 Indoor Localization 并列（Visual Grounding 偏图文短语定位，不准确）。"
+    },
+    "Description Logic": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "描述逻辑是知识表示经典独立逻辑分支，与表内 Answer Set Programming、Fuzzy Logic 并列，半数以上已带 Knowledge Representation。"
+    },
+    "DRAM": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 11 篇均为 cs.AR（RowHammer、DRAM 器件表征与近存架构），与 CXL、FPGA 同粒度，按 cs.AR 从宽原则入表。"
+    },
+    "Energy Systems": {
+      "decision": "map:Power System",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "11 篇中 8 篇属电力市场、电网、光伏与输电负荷等电力系统（预测类已自带 Time Series Forecasting），非电力类不足 1/3，直接归 Power System。"
+    },
+    "Epistemology": {
+      "decision": "map:Philosophy of AI",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "认识论是哲学核心分支而非狭义伦理，且 11 篇中 6 篇已带 AI Ethics，归 Philosophy of AI 可保留知识论视角。"
+    },
+    "Forensic AI": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "11 篇横跨音视频、文本、文档、AI 系统事后取证与司法取证推理，Image Forensics 仅覆盖极少数图像论文，保留 Forensic AI 入表更准确。"
+    },
+    "Human Behavior Simulation": {
+      "decision": "split:Behavioral Modeling | Social Simulation",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "11 篇约半数为群体讨论/舆论/疫情模拟（Social Simulation），另半数为个体下棋、路径选择偏差与个体活动仿真（Behavioral Modeling），超半数不宜硬并 Social Simulation。",
+      "status": "split pending"
+    },
+    "Human-AI Teaming": {
+      "decision": "alias:Human-AI Collaboration",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致；人机编组（Teaming）与人机协作（Collaboration）在学界同义且范围重合，应设 alias。"
+    },
+    "Identifiability Theory": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "可辨识性理论涵盖因果效应与潜变量/动力学唯一可识别性，11 篇中 8 篇已带 Causal Inference，归并会丢失理论主题。"
+    },
+    "Imperfect-Information Games": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "不完全信息博弈是博弈论与游戏 AI 交叉经典分支，多数论文已带 Game Theory 或 Game AI，直接归并会丢失核心设定。"
+    },
+    "Information Bottleneck": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "信息瓶颈是信息论与机器学习交叉的经典独立理论与方法，用于图学习、可解释性与推理捷径分析，不仅限于 Representation Learning。"
+    },
+    "Information Fusion": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "11 篇中 8 篇属 Dempster-Shafer 证据理论、可能性/模糊测度与概率密度融合，与偏神经特征融合的 Multimodal Fusion 明显不同。"
+    },
+    "Knowledge Discovery": {
+      "decision": "map:Scientific Discovery",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "11 篇中 9 篇属科学假设、生物医学与技术创新发现（仅 2 篇偏通用聚类/专利档案，不足 1/3），直接归 Scientific Discovery。"
+    },
+    "Maritime AI": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型意见；约半数论文涉及海事遇险通信、渔船遥感监测、危货合规与舰船三维重建，超出 Maritime Navigation 范围，且与表内 Agricultural AI/Industrial AI 等垂直领域标签平行。"
+    },
+    "Market Simulation": {
+      "decision": "map:Economic Modeling",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 11 篇聚焦定价、零售买卖、电力合谋、金融与企业竞争市场建模仿真，归 Economic Modeling 比泛化的 Social Simulation 更精准。"
+    },
+    "Medical VQA": {
+      "decision": "map:Medical AI + Visual Question Answering",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "全部 11 篇均为医学视觉问答，仅归 Medical AI 会丢失 VQA 任务信息，用 Medical AI + Visual Question Answering 组合更完整。"
+    },
+    "Metacognitive AI": {
+      "decision": "alias:Metacognition",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "目标双方一致；在本站 AI 论文语境下 Metacognitive AI 与 Metacognition 范围完全等价，应设 alias。"
+    },
+    "Mixed Precision Training": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "混合精度训练（FP4/FP8 预训练与混合精度张量核硬件，含 3 篇 cs.AR）是独立热点方向，区别于偏推理量化的 Quantization/Post-Training Quantization。"
+    },
+    "Multi-Domain Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "多领域学习（单模型跨多域联合建模、推荐、知识图谱、RLVR 与中训配比）是学界公认的独立研究方向，按站长确认单独入表。"
+    },
+    "Multi-Object Tracking": {
+      "decision": "map:Object Tracking",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有上位词 Object Tracking（涵盖单/多目标跟踪且无 Single-Object Tracking），11 篇与之零共现，归并可避免跟踪标签分裂。"
+    },
+    "Network Automation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "采纳模型意见；11 篇高度聚焦大模型/智能体驱动的 NetConf/CLI 配置、意图驱动编排与自治网络运维，涵盖企业网、光网与 6G，超出 Telecom AI 范围。"
+    },
+    "Network Design": {
+      "decision": "split:Network Automation | Network Protocol | Route Planning | Telecom AI",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "多篇论文的其他标签仅含 LLM Reasoning/Reinforcement Learning/Power Management 或表外词，drop 会丢失网络领域信息，宜按意图驱动自动化、网络系统协议、电信架构与动态路网拆分（纳入同批入表的 Network Automation）。",
+      "status": "split pending"
+    },
+    "Neural PDE": {
+      "decision": "map:PDE Solver",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "表内已有更具体的 PDE Solver（仅 1 篇共现，而 Physics-Informed Learning 已有 4 篇共现且范围更宽），直接归 PDE Solver。"
+    },
+    "Cultural Evolution": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Quantum Compiler": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "AI Education": {
+      "decision": "map:Education Technology",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Geospatial Foundation Model": {
+      "decision": "map:Earth Foundation Model",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Ising Machine": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Patent Analysis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Program Optimization": {
+      "decision": "map:Code Optimization",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Reward Shaping": {
+      "decision": "map:Reward Design",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Thermal Management": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Time Series Foundation Model": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Trusted Execution Environment": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "AI Accelerator": {
+      "decision": "map:Hardware Accelerator",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Channel Estimation": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Incentive Mechanism": {
+      "decision": "map:Mechanism Design",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "LLM": {
+      "decision": "drop",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Long Video Understanding": {
+      "decision": "map:Video Understanding",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Static Analysis": {
+      "decision": "map:Program Analysis",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Taxonomy": {
+      "decision": "drop",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Video Compression": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "AI Creativity": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Algorithm Discovery": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Augmented Reality": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Black-Box Attack": {
+      "decision": "map:Adversarial Attack",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Chiplet Design": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "DNN Accelerator": {
+      "decision": "map:Hardware Accelerator",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Knowledge Extraction": {
+      "decision": "map:Information Extraction",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Multi-Instance Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Multi-Label Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Normalizing Flows": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Object-Centric Learning": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "On-Policy RL": {
+      "decision": "split:On-Policy Distillation | Reinforcement Learning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "status": "split pending"
+    },
+    "Protein Language Model": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Retrosynthesis": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Reward Learning": {
+      "decision": "map:Reward Model",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Training-Free": {
+      "decision": "drop",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Budget Awareness": {
+      "decision": "map:Cost Optimization",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Earth Observation": {
+      "decision": "map:Remote Sensing",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Egocentric Video": {
+      "decision": "map:Egocentric Vision",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Equivariant Network": {
+      "decision": "map:Equivariant Learning",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Model Context Protocol": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "MCP 已成事实标准且安全与工具生态研究活跃，按站长确认参照 LoRA/RISC-V 单列入表。"
+    },
+    "Probabilistic Reasoning": {
+      "decision": "map:Probabilistic Inference",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Prompt Compression": {
+      "decision": "map:Context Compression",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Public Policy": {
+      "decision": "map:AI Policy",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Sign Language Processing": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Virtual Reality": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Activation Probing": {
+      "decision": "map:Probing",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Audio Editing": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Data Contamination": {
+      "decision": "map:Benchmark Contamination",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Deep Research": {
+      "decision": "alias:Deep Research Agent",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "notes": "同批次 Deep Research Agent 入表，两词完全同主题且共用多篇论文，直接改设为 alias:Deep Research Agent（替代原临时目标 AI Research Agent）。"
+    },
+    "Demand Forecasting": {
+      "decision": "map:Time Series Forecasting",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Intrinsic Motivation": {
+      "decision": "map:Exploration Strategy",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Large-Scale System": {
+      "decision": "drop",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Model Training": {
+      "decision": "drop",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
+    },
+    "Online Advertising": {
+      "decision": "add",
+      "batch": 2,
+      "date": "2026-11-30",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv"
     }
   },
   "reviews": [
@@ -1426,6 +2785,148 @@
         ]
       },
       "mapping_entries": 17
+    },
+    {
+      "batch": 2,
+      "applied_at": "2026-11-30T13:51:44+08:00",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
+      "counts": {
+        "map": 49,
+        "add": 117,
+        "split": 11,
+        "alias": 13,
+        "map AND": 5,
+        "drop": 5
+      },
+      "added": [
+        "Deception Detection",
+        "Deep Research Agent",
+        "Disentanglement",
+        "Human-Object Interaction",
+        "Hyperbolic Learning",
+        "Inverse Design",
+        "Kernel Methods",
+        "Model Selection",
+        "Neural Compression",
+        "Political Analysis",
+        "Scene Understanding",
+        "Semantic Parsing",
+        "Spoken Language Model",
+        "State Estimation",
+        "Actor-Critic",
+        "BEV Perception",
+        "Contrastive Decoding",
+        "Cryptography",
+        "Cultural AI",
+        "Domain-Specific Language",
+        "Educational Assessment",
+        "GraphRAG",
+        "Kernel Generation",
+        "Memristor",
+        "Multi-Objective Reinforcement Learning",
+        "Network Traffic Analysis",
+        "Style Transfer",
+        "Text-to-Audio",
+        "Training Stability",
+        "Activation Function",
+        "AI-Generated Image Detection",
+        "Concept Bottleneck Model",
+        "Image Fusion",
+        "Missing Modality",
+        "Neural Rendering",
+        "Phishing Detection",
+        "Pragmatics",
+        "Selective Prediction",
+        "Sound Event Detection",
+        "Speaker Verification",
+        "Audio Classification",
+        "Concept Learning",
+        "Continuous Control",
+        "Discrete Diffusion",
+        "Distributional RL",
+        "Evolutionary Game Theory",
+        "Fault Localization",
+        "Generative Retrieval",
+        "GIS",
+        "LLM Interoperability",
+        "Material Property Prediction",
+        "Matrix Multiplication",
+        "Molecular Representation",
+        "Neuroimaging",
+        "Output Diversity",
+        "Prefetching",
+        "Robust Optimization",
+        "Speech Translation",
+        "3D Integration",
+        "Action Chunking",
+        "Adversarial Training",
+        "Assertion Generation",
+        "Cancer Diagnosis",
+        "Cellular Automata",
+        "Constrained Generation",
+        "Diffusion Transformer",
+        "Entity Linking",
+        "Genetic Programming",
+        "Goal-Conditioned RL",
+        "Graph Theory",
+        "Image Inpainting",
+        "Image Translation",
+        "Open-World Learning",
+        "Q-Learning",
+        "Regret Minimization",
+        "Scientific Writing",
+        "Self-Verification",
+        "4D Reconstruction",
+        "Biosecurity",
+        "Cancer Prognosis",
+        "Category Theory",
+        "Cross-View Localization",
+        "Description Logic",
+        "DRAM",
+        "Forensic AI",
+        "Identifiability Theory",
+        "Imperfect-Information Games",
+        "Information Bottleneck",
+        "Information Fusion",
+        "Maritime AI",
+        "Mixed Precision Training",
+        "Multi-Domain Learning",
+        "Network Automation",
+        "Cultural Evolution",
+        "Quantum Compiler",
+        "Ising Machine",
+        "Patent Analysis",
+        "Thermal Management",
+        "Time Series Foundation Model",
+        "Trusted Execution Environment",
+        "Channel Estimation",
+        "Video Compression",
+        "AI Creativity",
+        "Algorithm Discovery",
+        "Augmented Reality",
+        "Chiplet Design",
+        "Multi-Instance Learning",
+        "Multi-Label Learning",
+        "Normalizing Flows",
+        "Object-Centric Learning",
+        "Protein Language Model",
+        "Retrosynthesis",
+        "Model Context Protocol",
+        "Sign Language Processing",
+        "Virtual Reality",
+        "Audio Editing",
+        "Online Advertising"
+      ],
+      "rewrites": 908,
+      "posts": 126,
+      "drop_blocked": [
+        {
+          "post": "2026-07-21-cs.AI.md",
+          "paper": "2607.18026",
+          "tag": "LLM"
+        }
+      ],
+      "pending": []
     }
   ],
   "earlier_reviews": {
