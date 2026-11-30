@@ -3946,7 +3946,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇研究拍卖机制设计、3篇研究竞价与MEV博弈策略，双方均达1/3，拆分更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Automated Data Analysis": {
       "decision": "map:Data Science Automation",
@@ -3975,7 +3976,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：3篇海报/幻灯片归Layout Generation，其余4篇为企业争议文档、标书与模型卡撰写，Report Generation比泛化的Text Generation更具体。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Equivariant Neural Networks": {
       "decision": "map:Equivariant Learning",
@@ -3990,7 +3992,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：量子纠错、内存硬件容错与耦合时空预测误差校正各占2次，加入Spatiotemporal Forecasting可顺带补全05-12那篇的标签。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Evidence Synthesis": {
       "decision": "split:Automated Research | Information Fusion | Science of Science | Systematic Review",
@@ -3998,7 +4001,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：原词有明确主题且拆分可为系统综述、学者评估与多源证据融合补全缺失的列表标签，比直接drop更有信息量。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Feature Extraction": {
       "decision": "drop",
@@ -4027,7 +4031,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：3路各2-3次，且可为仅有列表外标签的多粒度NLI论文补上Natural Language Understanding。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Information Geometry": {
       "decision": "keep",
@@ -4070,7 +4075,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：3篇LLM自动证明与质量评测归Automated Theorem Proving，4篇交互证明器/约束认证/逻辑嵌入归Formal Methods，拆分更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Reliability Analysis": {
       "decision": "split:Evaluation Methodology | Hardware Reliability",
@@ -4078,7 +4084,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：2次为智能体心理测量信度论文，虽略低于1/3但硬并Hardware Reliability会严重误标，拆分更稳妥。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Sharpness-Aware Minimization": {
       "decision": "map:Regularization",
@@ -4107,7 +4114,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：2篇为软件/智能体依赖供应链安全，硬并Supply Chain Management会严重误标，按一词多义拆分。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Sustainability": {
       "decision": "split:AI Sustainability | Environmental AI",
@@ -4115,7 +4123,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：5篇研究AI自身环境足迹（AI Sustainability），2篇研究垃圾分类与循环经济本体（Environmental AI），拆分避免混淆。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Syntax": {
       "decision": "keep",
@@ -4144,7 +4153,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "第三方选择：3篇数学/推理弱到强蒸馏归Knowledge Distillation，2篇弱到强对齐风险与对比对齐归LLM Alignment，拆分避免任一方误标。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "3D IC": {
       "decision": "alias:3D Integration",
@@ -4222,7 +4232,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：6篇拆5类过于细碎且Adversarial Robustness与LLM Memorization已有覆盖，精简为Legal AI与Watermarking两路更干净。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Defect Detection": {
       "decision": "map:Manufacturing AI",
@@ -4244,7 +4255,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇离散扩散与2篇（恰1/3）离散流匹配，按具体范式拆分比并入宽泛的Generative Model更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Dynamic Pricing": {
       "decision": "keep",
@@ -4259,7 +4271,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇属EEG Decoding、2篇（恰1/3）属EEG Classification，按具体任务拆分比统一归入EEG Analysis更精细。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Geolocation": {
       "decision": "keep",
@@ -4302,7 +4315,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：遵循prior剪枝建议，4篇上下文权重生成/元学习归Meta-Learning，2篇（恰1/3）个性化VAD与模型合并超网络归Neural Architecture。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Information Leakage": {
       "decision": "split:Data Privacy | Model Evaluation | Model Security",
@@ -4310,7 +4324,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：可为工具编排隐私泄漏（无安全/隐私tag）和临床后验标签泄漏补上缺失标签，比直接drop更有价值。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Intent Understanding": {
       "decision": "map:Intent Recognition",
@@ -4339,7 +4354,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇临床纵向研究均缺时序维度（补Time Series Analysis），2篇为人机长期交互测量（Human-AI Interaction），恰2/3对1/3。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Medical Foundation Model": {
       "decision": "map:Foundation Model + Medical AI",
@@ -4382,7 +4398,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "第三方选择：2篇形式可废止/道义逻辑归Logical Reasoning，4篇机械良知、反事实规范与道德规范评估归Moral Reasoning（剔除不贴切的Control Theory）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Open Science": {
       "decision": "map:Research Reproducibility",
@@ -4397,7 +4414,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇属神经算子（Neural Operator），2次（恰1/3）为非神经的算子推断降阶模型（Surrogate Model），拆分更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Overthinking": {
       "decision": "map:Chain-of-Thought",
@@ -4426,7 +4444,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇属机器学习/LLM偏好获取与构建（Preference Learning），2篇（恰1/3）属成对权重与AHP决策分析（Decision Making）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Probabilistic Programming": {
       "decision": "keep",
@@ -4448,7 +4467,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：2篇定性物理归Physical Reasoning，4次科学发现定性模型形成属Scientific Reasoning而非符号逻辑推理（Symbolic Reasoning）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Radio Frequency Fingerprinting": {
       "decision": "map:Wireless Networks",
@@ -4477,7 +4497,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "第三方选择：3篇智能体运行时架构归Agent Architecture，3篇ROS 2架构恢复/自主系统/对话数据系统归Software Engineering（避免将ROS 2归入二进制Reverse Engineering）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Software Quality": {
       "decision": "map:Code Quality Assessment",
@@ -4492,7 +4513,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：辐射场从稀疏传感代理重建属Inverse Problem而非预测未来，补充Inverse Problem后三路覆盖更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Speaker Recognition": {
       "decision": "keep",
@@ -4507,7 +4529,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳agent：智能体投机工具/沙箱调度属推理延迟优化而非Agent Harness，精简为Inference Optimization与Microarchitecture两路更清晰准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "State Representation": {
       "decision": "keep",
@@ -4529,7 +4552,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：3篇示性类/SECT/持续同调侧重Topological Data Analysis，3篇最大团复形与细胞层论模型侧重Geometric Deep Learning，恰各占一半。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Uncertainty Calibration": {
       "decision": "split:Model Calibration | Uncertainty Estimation",
@@ -4537,7 +4561,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
       "notes": "采纳model：4篇属概率校准（Model Calibration），2篇（恰1/3）实为探针与跨语言不确定性估计（Uncertainty Estimation），拆分避免误并。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Video Reasoning": {
       "decision": "map:Video Understanding + Visual Reasoning",
@@ -4695,7 +4720,8 @@
       "batch": 4,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv"
     },
     "Looped Transformer": {
       "decision": "map:Transformer Architecture",
@@ -5731,6 +5757,21 @@
           "tag": "Error Analysis"
         }
       ],
+      "pending": []
+    },
+    {
+      "batch": 4,
+      "kind": "split",
+      "applied_at": "2026-11-30T23:18:20+08:00",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-04-split.tsv",
+      "counts": {
+        "one": 144,
+        "drop": 9,
+        "several": 1
+      },
+      "rewrites": 167,
+      "posts": 83,
+      "drop_blocked": [],
       "pending": []
     }
   ],
