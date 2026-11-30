@@ -2,7 +2,7 @@
   "batch": 2,
   "kind": "split",
   "created": "2026-11-30",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "AI-Assisted Design",
@@ -1120,5 +1120,507 @@
       "summary": "针对harness进化与模型权重更新之间的冲突，该文发现弱模型在进化后的harness上完整模仿专家轨迹会导致七项企业任务性能下降4-30点。为此提出由元层MLE智能体自动定位失败回合、请专家仅重写该回合的on-policy专家修正流程，在保留弱模型自身规划风格的同时兼容harness进化，从而同时获得两种收益。",
       "other_tags": "LLM Agent, Agent Harness"
     }
-  ]
+  ],
+  "model": {
+    "name": "deepseek-v4-flash",
+    "decisions": {
+      "2605.31146|AI-Assisted Design": {
+        "decision": "Human-Computer Interaction",
+        "reason": "论文将AI辅助分析与UX研究方法结合，产出面向应急人员的数字健康设计卡，属于人机交互方向。"
+      },
+      "2605.31147|AI-Assisted Design": {
+        "decision": "Human-Computer Interaction",
+        "reason": "论文以远程医疗痴呆症照护为例构建AI增强的UX研究观点，核心是人机交互与用户体验研究。"
+      },
+      "2605.31149|AI-Assisted Design": {
+        "decision": "Human-Computer Interaction",
+        "reason": "论文结合UX研究原则与LLM分析改进移动学习系统需求，属于人机交互方向。"
+      },
+      "2606.04126|AI-Assisted Design": {
+        "decision": "Hardware Design",
+        "reason": "HighTide是面向VLSI设计的开源基准套件，含RTL到GDS编译与AI辅助设计管理，属硬件设计。"
+      },
+      "2312.02873|AI-Assisted Design": {
+        "decision": "Engineering Design",
+        "reason": "论文用LLM自动修正化工流程图，属于工程流程设计方向。"
+      },
+      "2606.07564|AI-Assisted Design": {
+        "decision": "Engineering Design",
+        "reason": "论文记录人-AI协作完成FCC-ee探测器子系统设计，属于工程（探测器）设计。"
+      },
+      "2606.11835|AI-Assisted Design": {
+        "decision": "Human-Computer Interaction",
+        "reason": "论文提出AI支持焦点小组的角色×模态设计框架，属于人机交互方法研究。"
+      },
+      "2511.14007|AI-Assisted Design": {
+        "decision": "drop",
+        "reason": "论文是研究者对AI在制造与材料科学中作用的访谈研究，不涉及具体设计方法，候选不合适。"
+      },
+      "2606.28126|AI-Assisted Design": {
+        "decision": "Engineering Design",
+        "reason": "论文提出生成式AI驱动的计算设计合成框架，用于高科技系统创新，属工程设计。"
+      },
+      "2607.16631|AI-Assisted Design": {
+        "decision": "Engineering Design",
+        "reason": "论文提出闭环生成式设计管道用于定制足矫形器，属于工程设计应用。"
+      },
+      "2608.07364|AI-Assisted Design": {
+        "decision": "drop",
+        "reason": "论文是AI辅助的教学设计架构（课程即代码），面向教育内容生成，候选不合适。"
+      },
+      "2608.20688|AI-Assisted Design": {
+        "decision": "Engineering Design",
+        "reason": "论文提出智能体框架实现集成光子器件自主设计，属于工程设计自动化。"
+      },
+      "2609.04058|AI-Assisted Design": {
+        "decision": "Hardware Design",
+        "reason": "论文以部署硅片案例展示AI辅助后量子密码加速器的RTL到bring-up设计，属硬件设计。"
+      },
+      "2604.13759|Monitoring": {
+        "decision": "AI Monitoring",
+        "reason": "论文提出并行监控架构检测LLM代理推理退化，属于AI系统监控。"
+      },
+      "2603.01283|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文提出可预测性度量并用于部署RL系统的运行时可靠性监测，属运行时监控。"
+      },
+      "2604.09563|Monitoring": {
+        "decision": "AI Monitoring",
+        "reason": "论文给出AI系统日志分析流水线，属于AI系统监控分析。"
+      },
+      "2604.21361|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文分析分布式AI推理系统的可观测性失败与时钟偏移，属于运行时监控。"
+      },
+      "2605.06455|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "PrefixGuard从LLM智能体轨迹合成在线故障预警监视器，属于运行时监控。"
+      },
+      "2605.11135|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文将自适应控制图扩展到多智能体系统实现自动化在线监控，属运行时监控。"
+      },
+      "2605.14666|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文提出监测带SMT理论的线性时间属性的形式化框架，属于运行时监控。"
+      },
+      "2605.24926|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文提出能量盾在决策序列运行时概率性干预以保证运行时公平性，属于运行时监控而非AI模型监控。"
+      },
+      "2606.00052|Monitoring": {
+        "decision": "AI Monitoring",
+        "reason": "论文用产品感知自编码器对多产品信息物理系统做过程异常监控，属于AI驱动的监控。"
+      },
+      "2606.10747|Monitoring": {
+        "decision": "AI Monitoring",
+        "reason": "Arbiter代理持续监控多智能体对话以检测涌现失配，属于对AI系统的监控。"
+      },
+      "2608.04247|Monitoring": {
+        "decision": "Runtime Monitoring",
+        "reason": "论文提出集中式性能监控架构，在RISC-V SoC上实时采集性能事件，属于运行时监控。"
+      },
+      "2608.20513|Monitoring": {
+        "decision": "AI Monitoring",
+        "reason": "Meta的部署健康检查基础设施做指标查询与自动回滚，并展望AI辅助调优，属于AI运维监控。"
+      },
+      "2605.11910|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文研究神经车辆路由问题中的位置编码，属于路径规划。"
+      },
+      "2605.14323|Routing Optimization": {
+        "decision": "drop",
+        "reason": "论文的动态潜在路由指LLM微调中的专家/潜在路由机制，与EDA和路径规划均无关，候选不合适。"
+      },
+      "2605.18094|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文求解组合几何路径问题，属于路径规划。"
+      },
+      "2405.01906|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文改进神经路由求解器的大规模泛化，属于路径规划。"
+      },
+      "2607.16875|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文用深度强化学习求解随机需求车辆路径问题，属于路径规划。"
+      },
+      "2607.23116|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "KAYROS是时变车辆路径问题的精确求解器，属于路径规划。"
+      },
+      "2607.23676|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文为大规模路径规划问题自动设计启发式，属于路径规划。"
+      },
+      "2608.18672|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文研究不确定时变奖励的定向越野问题并用于服务机器人路径规划。"
+      },
+      "2406.16424|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文提出记忆增强神经求解器求解TSP和CVRP等路由问题，属于路径规划。"
+      },
+      "2608.30268|Routing Optimization": {
+        "decision": "EDA",
+        "reason": "论文用LLM引导发现时序驱动布线树的分叉点联合优化，属于EDA布线。"
+      },
+      "2609.03590|Routing Optimization": {
+        "decision": "Route Planning",
+        "reason": "论文针对延迟敏感网络控制的路由指标与多智能体强化学习训练，属于路径规划。"
+      },
+      "2609.08232|Routing Optimization": {
+        "decision": "EDA",
+        "reason": "论文用历史感知离线强化学习改进高密度布局的详细布线，属于EDA。"
+      },
+      "2603.02583|Debugging": {
+        "decision": "Hardware Verification",
+        "reason": "Pecker对时序RTL设计做错误定位，属于硬件验证。"
+      },
+      "2604.23027|Debugging": {
+        "decision": "drop",
+        "reason": "论文是LLM调试的系统性方法，既不涉及智能体调试也不涉及故障诊断或硬件验证，候选不合适。"
+      },
+      "2604.28118|Debugging": {
+        "decision": "Fault Diagnosis",
+        "reason": "DEFault++对Transformer架构做层次化故障检测、定位与根因识别，属于故障诊断。"
+      },
+      "2605.14612|Debugging": {
+        "decision": "Agent Debugging",
+        "reason": "论文介绍IDE内AI功能的追踪与评估工具包，服务于AI开发调试循环，属于Agent Debugging方向。"
+      },
+      "2605.28876|Debugging": {
+        "decision": "Fault Diagnosis",
+        "reason": "论文基准评测日志缩减工具以支持LLM根因诊断，核心是故障根因诊断。"
+      },
+      "2606.01365|Debugging": {
+        "decision": "Fault Diagnosis",
+        "reason": "论文通过故障感知可观测性框架早期诊断多智能体LLM系统中的计算浪费与失败机制，属于故障诊断。"
+      },
+      "2606.04594|Debugging": {
+        "decision": "Fault Diagnosis",
+        "reason": "论文提出Ekka自动诊断LLM推理中的静默错误并定位根因，属于故障诊断。"
+      },
+      "2606.14805|Debugging": {
+        "decision": "Agent Debugging",
+        "reason": "论文针对多智能体LLM轨迹提出零重放调试方法，属于Agent Debugging。"
+      },
+      "2608.02955|Debugging": {
+        "decision": "Fault Diagnosis",
+        "reason": "论文研究学生借助LLM对话调试模拟电路故障，核心是故障诊断。"
+      },
+      "2608.12934|Debugging": {
+        "decision": "Hardware Verification",
+        "reason": "论文提出基于FPGA的高速互连追踪与分析引擎，用于硬件互连调试，属于硬件验证方向。"
+      },
+      "2608.18170|Debugging": {
+        "decision": "Hardware Verification",
+        "reason": "论文提出RISC-V追踪编码器，用于硬件追踪与验证基础设施。"
+      },
+      "2604.19845|General Intelligence": {
+        "decision": "Philosophy of AI",
+        "reason": "论文从算子代数形式化超级智能的自我修改并联系德里达延异，属于AI哲学探讨。"
+      },
+      "2604.10873|General Intelligence": {
+        "decision": "Philosophy of AI",
+        "reason": "论文提出智能的定量定义并反驳Searle的语法语义前提，属于AI哲学。"
+      },
+      "2605.02175|General Intelligence": {
+        "decision": "AGI Architecture",
+        "reason": "论文提出干预复杂度作为通用智能的规范奖励并建立智能表征框架，属于AGI架构设计。"
+      },
+      "2605.16844|General Intelligence": {
+        "decision": "AGI Architecture",
+        "reason": "论文提出人工自适应智能作为窄AI与AGI之间的阶段并组织研究路径，属于AGI架构。"
+      },
+      "2605.25931|General Intelligence": {
+        "decision": "AI Evaluation",
+        "reason": "论文系统分析ARC-AGI-3基准并揭示交互推理基准的局限，属于AI评估。"
+      },
+      "2606.12683|General Intelligence": {
+        "decision": "AGI Architecture",
+        "reason": "论文探讨从AGI到ASI的过渡路径与架构式扩展，属于AGI架构。"
+      },
+      "2606.12713|General Intelligence": {
+        "decision": "AI Evaluation",
+        "reason": "论文提出判定AGI主张的设计科学框架，强调基于性能的操作化认证，属于AI评估。"
+      },
+      "2308.02950|General Intelligence": {
+        "decision": "AI Evaluation",
+        "reason": "论文提出假设-演绎推理作为AGI判据并在ChatGPT上测试，属于AI评估。"
+      },
+      "2509.14474|General Intelligence": {
+        "decision": "AGI Architecture",
+        "reason": "论文提出真智能范式与可评估架构支柱及AGI分类法，属于AGI架构。"
+      },
+      "2507.22423|General Intelligence": {
+        "decision": "Philosophy of AI",
+        "reason": "论文探讨智能的本质定义并提出基于实体保真度的智能标准，属于AI哲学。"
+      },
+      "2009.09083|General Intelligence": {
+        "decision": "Philosophy of AI",
+        "reason": "论文对智能系统作一般性描述与概念梳理，属于AI哲学。"
+      },
+      "2605.12262|Missing Data": {
+        "decision": "Causal Inference + Missing Modality",
+        "reason": "论文将缺失数据理论与POMDP结合，利用缺失类型结构推导学习算法，涉及因果推断与缺失模态。"
+      },
+      "2605.22775|Missing Data": {
+        "decision": "Missing Modality",
+        "reason": "论文针对眼动追踪信号中的数据缺失进行显式建模，属于传感器模态缺失下的建模问题，而非插补或因果推断。"
+      },
+      "2605.29272|Missing Data": {
+        "decision": "Causal Inference",
+        "reason": "论文将支付标签偏差形式化为序列缺失数据问题并构建因果三重稳健估计器，核心是因果推断。"
+      },
+      "2606.12362|Missing Data": {
+        "decision": "Missing Modality",
+        "reason": "论文研究模态缺失下的多模态学习，仅用可用模态融合而不显式补全，正对应缺失模态方向。"
+      },
+      "2606.13571|Missing Data": {
+        "decision": "Time Series Forecasting",
+        "reason": "论文将未来可观测性推断与数值估计联合建模用于时间序列预测，核心是预测任务。"
+      },
+      "2607.09165|Missing Data": {
+        "decision": "drop",
+        "reason": "论文评估部分观测特征子集是否足以达到全特征性能，属于特征充分性分析，四个候选均不贴切。"
+      },
+      "2607.23295|Missing Data": {
+        "decision": "Data Imputation",
+        "reason": "论文提出基于潜在空间搜索的特征插补方法FILLER，直接对应数据插补。"
+      },
+      "2608.02366|Missing Data": {
+        "decision": "Data Imputation",
+        "reason": "论文研究多变量时间序列插补的全局与局部依赖建模，核心是数据插补。"
+      },
+      "2608.02402|Missing Data": {
+        "decision": "drop",
+        "reason": "论文用物理校准的混合专家从部分观测直接学习，无需目标插补，四个候选均不准确。"
+      },
+      "2608.22920|Missing Data": {
+        "decision": "Missing Modality",
+        "reason": "论文处理多行为推荐中辅助行为信号缺失与不可靠问题，属于缺失模态/信号方向。"
+      },
+      "2610.19211|Missing Data": {
+        "decision": "Causal Inference",
+        "reason": "论文将因果发现的可识别性结果从完整数据推广到缺失数据，核心是因果推断。"
+      },
+      "2602.16666|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文提出12个指标分解代理可靠性维度并评估15个模型，核心是评估方法。"
+      },
+      "2604.11915|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文用人工生命方法检验AI生命检测的分布外误判，属于模型评估与可靠性检验。"
+      },
+      "2405.01741|AI Reliability": {
+        "decision": "Fault Tolerance",
+        "reason": "论文关注硬件静默数据损坏对模型参数的影响并提出脆弱因子指标，属于容错。"
+      },
+      "2607.17136|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文分析代理型计算机使用RL单次运行结果的误导性并做方差分解，核心是评估可靠性。"
+      },
+      "2605.07161|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文提出高保真SRE智能体基准并评估前沿智能体表现，属于模型评估。"
+      },
+      "2608.01056|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文提出CompressAgent基准评估压缩下工具使用智能体的操作可靠性，核心是评估。"
+      },
+      "2608.09253|AI Reliability": {
+        "decision": "Fault Tolerance",
+        "reason": "论文提出运行时保障框架监控并引导智能体技能执行以降低失败与变异，属于容错。"
+      },
+      "2608.13900|AI Reliability": {
+        "decision": "Fault Tolerance",
+        "reason": "论文提出ACID合规的智能体事务框架以保证语义原子性与一致性，属于容错与可靠性工程。"
+      },
+      "2608.19125|AI Reliability": {
+        "decision": "Reliability Engineering",
+        "reason": "论文以系统工程师视角提出LLM栈的运维纪律与错误循环，属于可靠性工程。"
+      },
+      "2608.19140|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文提出分组度量以一致性而非平均能力评估AI系统，核心是评估指标。"
+      },
+      "2609.01345|AI Reliability": {
+        "decision": "Model Evaluation",
+        "reason": "论文测量级联与自改进循环的可靠性、揭示验证器盲区导致的性能失真，属于对模型/系统可靠性的评测，最贴近 Model Evaluation。"
+      },
+      "2604.23578|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文用课程学习将LLM整合进人类行为建模，做行为预测与生成，属于 Behavioral Modeling。"
+      },
+      "2605.05092|Behavior Prediction": {
+        "decision": "Trajectory Prediction",
+        "reason": "论文以世界模型推演驾驶员车内动态并做长期几何预测，本质是轨迹/状态序列预测。"
+      },
+      "2605.17618|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文用可穿戴传感器预测自闭症儿童挑战性行为，属于对个体行为的建模与预测。"
+      },
+      "2604.23728|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文预测行人意图（结构化行为意图），而非具体轨迹，属于 Behavioral Modeling。"
+      },
+      "2605.28552|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文建模车辆类型特定的行人避撞行为，关注行为模式而非轨迹输出。"
+      },
+      "2606.11445|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文把预测LLM未来行为作为学习任务，属于对智能体行为的建模。"
+      },
+      "2606.23588|Behavior Prediction": {
+        "decision": "Trajectory Prediction",
+        "reason": "论文做信号交叉口闭环微观仿真，生成智能体速度与位置演化，属于轨迹/运动预测。"
+      },
+      "2608.05673|Behavior Prediction": {
+        "decision": "Trajectory Prediction",
+        "reason": "论文标题与内容均为轨迹预测框架，明确属于 Trajectory Prediction。"
+      },
+      "2608.06587|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文从局部感知推断并分类群体级集体行为，属于群体行为建模。"
+      },
+      "2604.07126|Behavior Prediction": {
+        "decision": "Trajectory Prediction",
+        "reason": "论文提出多智能体多模态轨迹预测模型，明确属于 Trajectory Prediction。"
+      },
+      "2511.20011|Behavior Prediction": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文预测行人过街意图，属于行为意图建模而非轨迹预测。"
+      },
+      "2606.14199|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling + Social Simulation",
+        "reason": "论文构建人类行为基础模型用于LLM人类模拟，同时涉及个体行为建模与社会模拟。"
+      },
+      "2606.14715|Human Behavior Simulation": {
+        "decision": "Social Simulation",
+        "reason": "论文基准评估LLM代理模拟真实讨论的真实感，属于社会模拟。"
+      },
+      "2607.11632|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文用LLM复现人类路径选择偏差，属于可扩展的行为建模。"
+      },
+      "2608.03044|Human Behavior Simulation": {
+        "decision": "Social Simulation",
+        "reason": "论文比较基础与后训练模型在意见模拟/估计上的表现，属于社会模拟。"
+      },
+      "2608.05206|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文建模人类棋手选子的时间感知行为，属于人类行为建模而非社会模拟。"
+      },
+      "2608.06115|Human Behavior Simulation": {
+        "decision": "Social Simulation",
+        "reason": "论文提出受众模拟模型以保留个体异质性，属于社会模拟。"
+      },
+      "2608.18265|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文用提示模拟人类经济游戏选择并提炼行为结构维度，属于行为建模。"
+      },
+      "2608.29535|Human Behavior Simulation": {
+        "decision": "Social Simulation",
+        "reason": "论文将LLM作为自适应行为层耦合流行病模型，模拟人群行为反应，属于社会模拟。"
+      },
+      "2608.30033|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "本文用认知受限的用户模拟器建模儿童读者的工作记忆限制与答题策略，属于对个体行为的建模而非群体社会模拟。"
+      },
+      "2510.15144|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文构建个体级人类推理与信念更新的模拟基准，关注个体行为与认知轨迹的建模。"
+      },
+      "2609.01257|Human Behavior Simulation": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文评估LLM长时程人类活动模拟的行为保真度，核心是对个体行为模式的建模与评测。"
+      },
+      "2604.25506|Network Design": {
+        "decision": "Network Automation",
+        "reason": "论文用LLM加SMT优化实现网络系统架构设计的自动化探索，属于网络自动化设计。"
+      },
+      "2504.18902|Network Design": {
+        "decision": "Network Automation",
+        "reason": "论文用强化学习自动完成6G服务功能链划分，属于网络资源编排的自动化。"
+      },
+      "2605.04333|Network Design": {
+        "decision": "Network Protocol + Route Planning",
+        "reason": "论文结合MRC传输协议、多平面Clos冗余与SRv6源路由绕障，同时涉及协议机制与路由路径规划。"
+      },
+      "2605.15553|Network Design": {
+        "decision": "Telecom AI",
+        "reason": "论文讨论6G运营商可控的保证型数字服务与控制公约，属于电信网络与AI结合的运营架构。"
+      },
+      "2605.20608|Network Design": {
+        "decision": "Network Automation",
+        "reason": "论文提出分层多代理架构实现4/5级自主网络，核心是网络运维的自动化与自治。"
+      },
+      "2607.16408|Network Design": {
+        "decision": "Network Protocol",
+        "reason": "论文研究服务核心网络栈中轮询与等待策略的设计，属于协议栈实现层面的机制设计。"
+      },
+      "2608.00867|Network Design": {
+        "decision": "Route Planning",
+        "reason": "论文提出NUNA感知路由与放置以选择空间感知的互连路径，核心是网络路径选择与放置优化。"
+      },
+      "2410.08875|Network Design": {
+        "decision": "Route Planning",
+        "reason": "论文用蒙特卡洛树搜索在线构建公交线路网络，属于线路与路径规划问题。"
+      },
+      "2607.00292|Network Design": {
+        "decision": "Network Automation",
+        "reason": "论文用LLM从自然语言意图自动设计网络拓扑，属于意图驱动网络设计的自动化。"
+      },
+      "2606.02218|On-Policy RL": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文针对同步在线策略强化学习的滞后问题动态调整训练组规模，属于强化学习训练效率优化。"
+      },
+      "2606.22600|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文研究在线策略蒸馏中的位置偏差并提出重要性加权方法，核心是在线蒸馏。"
+      },
+      "2607.10481|On-Policy RL": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文研究LLM强化学习中的过优化问题并提出锚点采样与混合优化框架，属于强化学习。"
+      },
+      "2606.27814|On-Policy RL": {
+        "decision": "On-Policy Distillation + Reinforcement Learning",
+        "reason": "论文提出退火的在线蒸馏与强化学习混合调度用于多轮智能体任务，同时属于两个方向。"
+      },
+      "2607.20918|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文提出面向多教师全模态模型的在线策略蒸馏方法OPOD，核心是在线蒸馏。"
+      },
+      "2608.03972|On-Policy RL": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文利用失败轨迹进行反思推理训练并适配多种在线训练方法，属于强化学习训练框架。"
+      },
+      "2608.06243|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文研究在线自蒸馏的监督视界自适应问题，核心是在线蒸馏方法改进。"
+      },
+      "2608.11698|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文提出在线蒸馏中的可靠性自适应奖励外推框架，核心是在线蒸馏。"
+      },
+      "2608.04419|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文研究在策略蒸馏中的探测位置与蒸馏目标校准，属于On-Policy Distillation方向，而非强化学习。"
+      },
+      "2609.01245|On-Policy RL": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文讨论仅结果奖励的强化学习在长程交互智能体上的探索与策略漂移问题，属于Reinforcement Learning方向。"
+      },
+      "2609.02998|On-Policy RL": {
+        "decision": "On-Policy Distillation",
+        "reason": "论文针对在线策略蒸馏的提示级教师门控改进，核心是On-Policy Distillation。"
+      },
+      "2609.09134|On-Policy RL": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文提出on-policy专家修正流程以缓解模仿失败，本质是在策略强化学习式修正，属于Reinforcement Learning。"
+      }
+    },
+    "at": "2026-11-30T14:56:54+08:00"
+  }
 }
