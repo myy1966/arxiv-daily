@@ -2,7 +2,7 @@
   "batch": 2,
   "kind": "split",
   "created": "2026-11-30",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "AI-Assisted Design",
@@ -1622,5 +1622,10 @@
       }
     },
     "at": "2026-11-30T14:56:54+08:00"
+  },
+  "applied": {
+    "at": "2026-11-30T15:20:12+08:00",
+    "rewrites": 134,
+    "posts": 75
   }
 }

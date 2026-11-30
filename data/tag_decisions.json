@@ -1372,7 +1372,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "工程/硬件两类双方一致；交互/UX 研究类论文（4 篇中 3 篇已带 Human-Computer Interaction）用 Human-Computer Interaction 比 Human-AI Collaboration 更贴切。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "BEV Perception": {
       "decision": "add",
@@ -1737,7 +1738,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "表内已有 AI Monitoring 可精准承接 8 篇大模型/智能体运行监控，其余 5 篇归 Runtime Monitoring（异常检测类多已自带 Anomaly Detection）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Neuroimaging": {
       "decision": "add",
@@ -1780,7 +1782,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "存在明显一词多义：9 篇车辆路径规划归 Route Planning（已有 Neural Combinatorial Optimization 保留），2 篇 cs.AR 芯片布线归 EDA（避免误标 Route Planning），另 2 篇网络/潜层路由逐篇按需 drop。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Safety Guardrail": {
       "decision": "alias:Guardrail",
@@ -1872,7 +1875,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "硬件侧含模拟电路、FPGA 与 RISC-V 追踪，用 Hardware Verification 较 RTL Verification 完整；多智能体轨迹调试已有更具体的 Agent Debugging。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Diagnostic Reasoning": {
       "decision": "map:Clinical Reasoning",
@@ -1915,7 +1919,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "采纳模型意见；12 篇明显分属智能/超智能哲学定义（Philosophy of AI）、AGI 范式架构（AGI Architecture）与通用智能评测（AI Evaluation），拆至表内三词比新增宽泛的 General Intelligence 更清晰。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Genetic Programming": {
       "decision": "add",
@@ -1965,7 +1970,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "采纳模型拆分思路：仅约 4 篇属插补（Data Imputation），其余涉及缺失机制因果推断、时序观测建模与模态缺失（改用同批入表的 Missing Modality），不强行统归插补。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Motion Generation": {
       "decision": "alias:Motion Synthesis",
@@ -2057,7 +2063,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "采纳模型拆分思路（原 Trustworthy AI 偏伦理不够贴切）：智能体运行保障与停机控制归 Agent Safety，静默错误容错归 Fault Tolerance，可靠性评测归 Model Evaluation，系统工程可靠性归 Reliability Engineering。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Algorithmic Audit": {
       "decision": "alias:AI Audit",
@@ -2079,7 +2086,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "双方均选 split；除轨迹/过街预测归 Trajectory Prediction 外，日常/自闭症/群体与通用行为预测用 Behavioral Modeling 比 Human Activity Recognition 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Biosecurity": {
       "decision": "add",
@@ -2164,7 +2172,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "11 篇约半数为群体讨论/舆论/疫情模拟（Social Simulation），另半数为个体下棋、路径选择偏差与个体活动仿真（Behavioral Modeling），超半数不宜硬并 Social Simulation。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Human-AI Teaming": {
       "decision": "alias:Human-AI Collaboration",
@@ -2270,7 +2279,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
       "notes": "多篇论文的其他标签仅含 LLM Reasoning/Reinforcement Learning/Power Management 或表外词，drop 会丢失网络领域信息，宜按意图驱动自动化、网络系统协议、电信架构与动态路网拆分（纳入同批入表的 Network Automation）。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Neural PDE": {
       "decision": "map:PDE Solver",
@@ -2464,7 +2474,8 @@
       "batch": 2,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv"
     },
     "Protein Language Model": {
       "decision": "add",
@@ -2926,6 +2937,20 @@
           "tag": "LLM"
         }
       ],
+      "pending": []
+    },
+    {
+      "batch": 2,
+      "kind": "split",
+      "applied_at": "2026-11-30T15:20:12+08:00",
+      "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-02-split.tsv",
+      "counts": {
+        "one": 111,
+        "drop": 13
+      },
+      "rewrites": 134,
+      "posts": 75,
+      "drop_blocked": [],
       "pending": []
     }
   ],
