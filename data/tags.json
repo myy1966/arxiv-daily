@@ -1,7 +1,7 @@
 {
   "consolidated_from": "tags_full.json",
   "min_frequency": 20,
-  "updated_at": "2026-11-30T22:25:17+08:00",
+  "updated_at": "2026-11-30T23:39:22.727138+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1059,7 +1059,17 @@
     "Floating-Point Arithmetic",
     "Symbolic Execution",
     "CGRA",
-    "Power Estimation"
+    "Power Estimation",
+    "Port-Hamiltonian",
+    "Signal Integrity",
+    "Predict-Then-Optimize",
+    "Photovoltaic Forecasting",
+    "Semantic Web",
+    "Sea Ice Forecasting",
+    "Scenario-Based Programming",
+    "Air Traffic Management",
+    "Occupational Coding",
+    "Normalization"
   ],
   "probation": {
     "History of Computing": "2026-10-28",
@@ -1151,6 +1161,16 @@
     "Differentiable Physics": "2026-11-26",
     "Bilevel Optimization": "2026-11-26",
     "Numerical Reasoning": "2026-11-26",
-    "Submodular Optimization": "2026-11-26"
+    "Submodular Optimization": "2026-11-26",
+    "Port-Hamiltonian": "2026-11-30",
+    "Signal Integrity": "2026-11-30",
+    "Predict-Then-Optimize": "2026-11-30",
+    "Photovoltaic Forecasting": "2026-11-30",
+    "Semantic Web": "2026-11-30",
+    "Sea Ice Forecasting": "2026-11-30",
+    "Scenario-Based Programming": "2026-11-30",
+    "Air Traffic Management": "2026-11-30",
+    "Occupational Coding": "2026-11-30",
+    "Normalization": "2026-11-30"
   }
 }

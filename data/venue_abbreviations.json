@@ -769,6 +769,9 @@
     "brazilian conference on robotics": {
       "abbr": "CROS"
     },
+    "brazilian symposium on robotics": {
+      "abbr": "SBR"
+    },
     "brazilian symposium on software components architectures and reuse": {
       "abbr": "SBCARS"
     },
@@ -1094,6 +1097,9 @@
     },
     "euromicro dsd": {
       "abbr": "DSD"
+    },
+    "european chapter of association for computational linguistics": {
+      "abbr": "EACL"
     },
     "european conference in computer vision": {
       "abbr": "ECCV"
@@ -1704,6 +1710,9 @@
     },
     "ieee international conference on optics machine learning and emerging technology": {
       "abbr": "OMLET"
+    },
+    "ieee international conference on parallel and distributed systems": {
+      "abbr": "ICPADS"
     },
     "ieee international conference on quantum computing and engineering": {
       "abbr": "QCE"
@@ -3020,6 +3029,9 @@
     "international conference on simulation of adaptive behavior": {
       "abbr": "SAB"
     },
+    "international conference on social impact of ai": {
+      "abbr": "SIAI"
+    },
     "international conference on social robotics": {
       "abbr": "ICSR",
       "review": true
@@ -3069,6 +3081,9 @@
     },
     "international conference on sustainable technologies for industry 5 0": {
       "abbr": "STI"
+    },
+    "international conference on swarm intelligence": {
+      "abbr": "ICSI"
     },
     "international conference on systems man and cybernetics": {
       "abbr": "SMC",
