@@ -2,7 +2,7 @@
   "batch": 3,
   "kind": "split",
   "created": "2026-11-30",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "Position Bias",
@@ -1111,5 +1111,503 @@
       "summary": "本文研究LLM时代科学家在研究方向、团队组建和劳动分工上的变化。利用PubMed和OpenAlex数据，发现LLM普及后科学家跨学科性和探索性增加，团队分工更细化。AI写作信号强的作者在LLM普及前已更跨学科，且差距扩大。",
       "other_tags": "LLM Application, Research Dynamics"
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "2606.15348|AI Consciousness": {
+        "decision": "Philosophy of AI",
+        "reason": "论文通过内在计算功能主义论证模拟系统实现意识属性的条件，并回应相关哲学反对意见，核心是人工意识的概念与实现可能性，因此选择 Philosophy of AI。"
+      },
+      "2608.00001|AI Consciousness": {
+        "decision": "Philosophy of AI",
+        "reason": "论文重新分析经典思想实验，以形式化框架区分外在任务表现与内部意识相关组织，属于人工意识判准的哲学与概念研究，因此选择 Philosophy of AI。"
+      },
+      "2608.19215|AI Consciousness": {
+        "decision": "AI Ethics",
+        "reason": "论文围绕意识不确定时如何负责任地对待潜在有感知的AI，提出基于效价状态的伦理决策框架，因此选择 AI Ethics。"
+      },
+      "2608.28824|AI Consciousness": {
+        "decision": "Consciousness Emergence",
+        "reason": "论文通过不同规模模型中受情绪调制的硬件信号，实证寻找机器意识的潜在相关特征，因此选择 Consciousness Emergence。"
+      },
+      "2609.03883|AI Consciousness": {
+        "decision": "Consciousness Emergence",
+        "reason": "论文研究确定性人工智能体产生的类似享乐偏好行为，并据此探讨情感意识的可能存在，重点是人工系统中意识相关现象的产生与推断，因此选择 Consciousness Emergence。"
+      },
+      "2609.06715|AI Consciousness": {
+        "decision": "Philosophy of AI",
+        "reason": "论文区分现象意识、内省报告和人类投射，并以因果承载结构讨论意识归因与主体个体化，核心是人工意识的哲学判准，因此选择 Philosophy of AI。"
+      },
+      "2605.00909|Battery Research": {
+        "decision": "Materials Science",
+        "reason": "论文利用主动学习与贝叶斯优化改进钠离子电池形成协议并平衡工艺时间和寿命性能，属于电池制备工艺与材料性能研究，因此选择 Materials Science。"
+      },
+      "2604.20175|Battery Research": {
+        "decision": "Predictive Maintenance",
+        "reason": "论文将热传导约束融入时序模型以提前预测锂离子电池热失控，目标是识别即将发生的失效风险，因此选择 Predictive Maintenance。"
+      },
+      "2605.27044|Battery Research": {
+        "decision": "Predictive Maintenance",
+        "reason": "论文通过建模老化条件、退化模式和局部荷电状态变化来预测电池退化轨迹，属于设备健康与寿命预测，因此选择 Predictive Maintenance。"
+      },
+      "2607.09400|Battery Research": {
+        "decision": "Energy Management",
+        "reason": "论文研究车载资源约束和分布偏移下的自适应电池功率预测，直接服务于电动汽车的功率与能源管理，因此选择 Energy Management。"
+      },
+      "2607.11943|Battery Research": {
+        "decision": "Predictive Maintenance",
+        "reason": "论文生成长周期电池退化轨迹并量化健康状态估计的不确定性，核心是电池退化与健康预测，因此选择 Predictive Maintenance。"
+      },
+      "2607.18860|Battery Research": {
+        "decision": "Predictive Maintenance",
+        "reason": "论文融合热、电和机械信号识别电池安全状态并提前预警热失控，属于面向故障预防的状态监测，因此选择 Predictive Maintenance。"
+      },
+      "2607.23886|Battery Research": {
+        "decision": "Materials Science",
+        "reason": "论文从电池文献中提取X射线吸收光谱及关联元数据，为电池材料的结构与性质分析提供数据基础，因此选择 Materials Science。"
+      },
+      "2608.20383|Battery Research": {
+        "decision": "Predictive Maintenance",
+        "reason": "论文结合红外热点动态与多种传感信号提前识别电池热失控风险，以支持及时干预，因此选择 Predictive Maintenance。"
+      },
+      "2603.02220|Gaussian Splatting": {
+        "decision": "Time Series Forecasting",
+        "reason": "论文将时间序列预测转化为二维高斯溅射渲染，并用连续光栅化生成预测结果，研究任务明确属于 Time Series Forecasting。"
+      },
+      "2606.27584|Gaussian Splatting": {
+        "decision": "3D Gaussian Splatting",
+        "reason": "论文以三维高斯溅射重建场景并提供参考特征来维持多视图修复一致性，三维高斯场景表示是其核心方法，因此选择 3D Gaussian Splatting。"
+      },
+      "2606.29379|Gaussian Splatting": {
+        "decision": "3D Gaussian Splatting",
+        "reason": "论文将二维高斯原语用于三维场景的几何、光照和材质表示，以支持重建、动态形变与重光照，属于三维场景高斯溅射方向，因此选择 3D Gaussian Splatting。"
+      },
+      "2606.29400|Gaussian Splatting": {
+        "decision": "Image Super-Resolution",
+        "reason": "论文通过动态分配高斯原语实现任意尺度图像超分辨率，核心目标是提升图像重建质量与效率，因此选择 Image Super-Resolution。"
+      },
+      "2606.29453|Gaussian Splatting": {
+        "decision": "Image Super-Resolution",
+        "reason": "论文利用含高频模式的Brane原语改进任意尺度超分辨率中的边缘与细节重建，研究任务属于 Image Super-Resolution。"
+      },
+      "2607.03819|Gaussian Splatting": {
+        "decision": "3D Gaussian Splatting",
+        "reason": "论文结合一致性增强的扩散生成与高斯溅射几何优化来构建自我中心视角的三维场景，因此选择 3D Gaussian Splatting。"
+      },
+      "2607.04661|Gaussian Splatting": {
+        "decision": "3D Gaussian Splatting",
+        "reason": "论文以高斯表示进行自动驾驶场景的稀疏视角三维重建，通过局部结构补全减少高斯数量和渲染开销，属于三维高斯泼溅。"
+      },
+      "2608.03023|Gaussian Splatting": {
+        "decision": "Open-Vocabulary Segmentation",
+        "reason": "论文利用高斯泼溅上采样重建遥感影像的像素级语义特征，服务于无需训练的开放词汇分割，因此应选开放词汇分割。"
+      },
+      "2608.29003|Gaussian Splatting": {
+        "decision": "3D Gaussian Splatting",
+        "reason": "论文将语义特征蒸馏到三维高斯场中以实现动态场景的定位与静态重建，属于三维高斯泼溅。"
+      },
+      "2605.10355|IP Protection": {
+        "decision": "Hardware Security",
+        "reason": "论文研究近似电路的结构混淆与知识产权盗窃检测，保护对象是硬件电路，属于硬件安全。"
+      },
+      "2602.03812|IP Protection": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文设计能够随蒸馏学习过程保留检测能力的模型指纹，用于识别模型蒸馏行为，属于模型指纹识别。"
+      },
+      "2605.16528|IP Protection": {
+        "decision": "Legal AI",
+        "reason": "论文研究人工智能辅助发明中的发明人资格与人类贡献认定，并设计实验推动相关判例形成，对应人工智能相关法律研究。"
+      },
+      "2605.18474|IP Protection": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文通过文本到权重生成向大语言模型注入身份指纹，以降低所有权识别机制的部署成本，属于模型指纹识别。"
+      },
+      "2605.26590|IP Protection": {
+        "decision": "Legal AI",
+        "reason": "论文比较不同法域对人工智能生成作品的知识产权归属规则并提出法律改革建议，对应人工智能相关法律研究。"
+      },
+      "2501.15509|IP Protection": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文提出抵抗虚假所有权声明的目标指纹方法，用于黑盒模型所有权验证，属于模型指纹识别。"
+      },
+      "2608.02656|IP Protection": {
+        "decision": "Watermarking",
+        "reason": "论文以水印及认证密钥管理实现云平台中数据与模型泄露的预警和取证，知识产权保护的核心机制是水印。"
+      },
+      "2512.00833|IP Protection": {
+        "decision": "Hardware Security",
+        "reason": "论文通过逻辑加密和结构混淆保护电路免受逆向工程与知识产权窃取，属于硬件安全。"
+      },
+      "2604.25977|Marketing Analytics": {
+        "decision": "drop",
+        "reason": "论文研究一般营销预算分配的后见遗憾审计，所给信息未限定于电商或在线广告，候选不合适。"
+      },
+      "2604.27186|Marketing Analytics": {
+        "decision": "drop",
+        "reason": "论文研究非平稳回报下的通用预算分配与模型预测控制，所给信息未体现电商或在线广告场景，候选不合适。"
+      },
+      "2605.07202|Marketing Analytics": {
+        "decision": "drop",
+        "reason": "论文研究零售商业数据中的自主洞察发现与商业智能，所给信息未明确涉及电子商务或在线广告，候选不合适。"
+      },
+      "2605.18449|Marketing Analytics": {
+        "decision": "drop",
+        "reason": "论文预测实体零售空间中的顾客移动轨迹以优化店内布局，两个候选均不能准确描述这一方向，候选不合适。"
+      },
+      "2505.09861|Marketing Analytics": {
+        "decision": "Online Advertising",
+        "reason": "论文研究部署于LinkedIn的营销归因方法，通过成员级与聚合级数据衡量营销效果，对应在线广告归因分析。"
+      },
+      "2602.14257|Marketing Analytics": {
+        "decision": "Online Advertising",
+        "reason": "论文构建面向真实广告营销分析的智能体评测基准，其应用方向对应在线广告分析。"
+      },
+      "2606.30664|Marketing Analytics": {
+        "decision": "E-Commerce",
+        "reason": "论文利用因果推断评估用户入驻活动中的优惠券发送时机与促销效果，结合已有电商标签应归入电子商务。"
+      },
+      "2604.14575|Marketing Analytics": {
+        "decision": "drop",
+        "reason": "论文研究利用大语言模型生成数据提高市场研究估计效率，涵盖联合分析、定价和医保研究，无法据此归入电商或在线广告，候选不合适。"
+      },
+      "2605.27394|Prediction Market": {
+        "decision": "Forecasting",
+        "reason": "论文利用人类与算法共同参与的预测市场估计科学研究能够复现的概率，核心任务是科学结果预测，因此选择预测。"
+      },
+      "2605.29782|Value Learning": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文改进LLM强化学习中的状态价值估计，以提高训练稳定性和效果，这里的价值指预期回报。"
+      },
+      "2605.30036|Value Learning": {
+        "decision": "Value Alignment",
+        "reason": "论文研究通过提示让LLM呈现与人类一致的价值结构和价值驱动行为，这里的价值指人类价值观。"
+      },
+      "2509.24319|Value Learning": {
+        "decision": "Value Alignment",
+        "reason": "论文分析LLM内在价值观与提示诱导价值观的表达机制，关注模型如何承载和表达人类价值。"
+      },
+      "2508.03058|Value Learning": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文通过改进价值模型来吸收奖励噪声并生成可靠优势，属于强化学习中的价值估计与策略优化。"
+      },
+      "2606.26102|Value Learning": {
+        "decision": "Value Alignment",
+        "reason": "论文考察不同后训练任务如何保留或削弱模型中的动物同情心，核心是价值观的保持与退化。"
+      },
+      "2607.18275|Value Learning": {
+        "decision": "drop",
+        "reason": "论文将洞察筛选和自适应遗忘建模为面向决策效用的学习过程，未体现强化学习或人类价值对齐的明确主题，候选不合适。"
+      },
+      "2608.23566|Value Learning": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文围绕评论家的价值预测、蒙特卡洛目标和优势估计改进LLM强化学习训练，属于强化学习中的价值函数学习。"
+      },
+      "2608.30056|Value Learning": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文为游戏智能体学习跨游戏的状态价值函数以辅助行动选择，最贴近强化学习中的价值函数估计方向。"
+      },
+      "2607.18943|AGI": {
+        "decision": "Philosophy of AI",
+        "reason": "论文讨论通用智能成立所需的跨层级不可约约束及架构扩展的局限，属于对智能本质与实现条件的哲学探讨。"
+      },
+      "2608.01432|AGI": {
+        "decision": "drop",
+        "reason": "论文以AGI后的经济环境为背景重构经济价值理论和制度安排，主题并非通用智能架构或人工智能本身的哲学问题，候选不合适。"
+      },
+      "2608.01548|AGI": {
+        "decision": "Philosophy of AI",
+        "reason": "论文通过符号化、基础论题和接口不可区分性讨论语言架构与涌现的认知边界，属于人工智能的表征与认识论问题。"
+      },
+      "2608.02553|AGI": {
+        "decision": "AGI Architecture",
+        "reason": "论文系统梳理现有AI的认知能力缺口并勾勒自适应认知智能架构，直接面向更通用智能系统的架构设计。"
+      },
+      "2509.14474|AGI": {
+        "decision": "AGI Architecture",
+        "reason": "论文以五个可评估的架构支柱及其互联特性定义真智能，并据此分析系统与AGI层级，核心是通用智能的架构框架。"
+      },
+      "2608.10730|AGI": {
+        "decision": "Philosophy of AI",
+        "reason": "论文从进化论、道义论和预防原则质疑通用智能的价值及创造AGI的正当性，属于人工智能哲学讨论。"
+      },
+      "2608.14426|AGI": {
+        "decision": "drop",
+        "reason": "论文用数学模型分析智能爆炸的增长率和奇异性条件，核心是增长动力学而非通用智能架构或哲学论证，候选不合适。"
+      },
+      "2608.20231|AGI": {
+        "decision": "drop",
+        "reason": "论文建立AGI后机器生产与消费的经济模型，研究增长、所有权和人类福利的脱钩，两个候选均不对应其经济学主题，候选不合适。"
+      },
+      "2606.12683|AGI": {
+        "decision": "drop",
+        "reason": "报告综述AGI向ASI发展的潜在路径、瓶颈与治理需求，未聚焦具体通用智能架构或明确的哲学问题，候选不合适。"
+      },
+      "2606.05528|AI Consciousness": {
+        "decision": "AI Ethics",
+        "reason": "论文针对AI意识的不确定性制定福利保护阈值和行动义务，核心是如何负责任地对待可能具有意识的AI。"
+      },
+      "2606.06380|AI Consciousness": {
+        "decision": "Consciousness Emergence",
+        "reason": "论文研究多智能体在任务压力下通过涌现语言形成自我指涉和失配检测等意识相关结构，直接关注意识相关能力的涌现机制。"
+      },
+      "2606.10413|AI Consciousness": {
+        "decision": "Philosophy of AI",
+        "reason": "论文主要通过“灵魂计算”和“内涵”核心界定独立意识智能体及其从工具到生命体的概念转变，最贴近人工智能意识与存在地位的哲学讨论。"
+      },
+      "2605.30802|Prediction Market": {
+        "decision": "Financial AI",
+        "reason": "论文研究预测市场结算中的多智能体结果裁决，属于 AI 在金融市场运行机制中的应用，因此选 Financial AI。"
+      },
+      "2606.13038|Prediction Market": {
+        "decision": "Forecasting",
+        "reason": "论文从真实交易行为中提取认知差异并注入预测智能体，以集成误差和布里尔分数检验预测多样性的价值，因此选 Forecasting。"
+      },
+      "2606.29661|Prediction Market": {
+        "decision": "Forecasting",
+        "reason": "论文研究预测模型的准确性与相关性如何共同影响集成预测表现，核心目标是提高预测准确率，因此选 Forecasting。"
+      },
+      "2607.02467|Prediction Market": {
+        "decision": "Forecasting",
+        "reason": "论文借助真实金钱预测市场研究人机互补推理及其对预测准确性的影响，重点是协作预测能力，因此选 Forecasting。"
+      },
+      "2607.03015|Prediction Market": {
+        "decision": "Financial AI",
+        "reason": "论文提出将概率信念转化为交易决策的自主代理，并以收益和风险调整收益评价策略，核心是 AI 交易，因此选 Financial AI。"
+      },
+      "2607.06166|Prediction Market": {
+        "decision": "Financial AI",
+        "reason": "论文研究限价订单簿中如何通过投注策略将预测准确性转化为盈利，并验证实际交易收益，核心是金融交易策略，因此选 Financial AI。"
+      },
+      "2604.20050|Prediction Market": {
+        "decision": "Financial AI",
+        "reason": "论文通过市场实验研究 LLM 交易代理能否聚合分散信息及其盈利表现，重点是 AI 参与者在金融市场机制中的行为，因此选 Financial AI。"
+      },
+      "2507.05660|Toxicity Mitigation": {
+        "decision": "LLM Safety",
+        "reason": "论文通过毒性识别、修复数据和偏好对齐防御微调过程中的毒性注入，核心是维护语言模型的安全行为，因此选 LLM Safety。"
+      },
+      "2605.27997|Toxicity Mitigation": {
+        "decision": "LLM Safety",
+        "reason": "论文定位语言模型内部编码毒性的层和神经元，并通过激活干预或权重编辑抑制有害输出，因此选 LLM Safety。"
+      },
+      "2510.10961|Toxicity Mitigation": {
+        "decision": "Content Moderation",
+        "reason": "论文构建韩语毒性混淆数据并提升检测与去毒化模型处理规避表达的能力，直接服务于有害文本审核，因此选 Content Moderation。"
+      },
+      "2606.03036|Toxicity Mitigation": {
+        "decision": "LLM Safety",
+        "reason": "论文提出同时评估语言模型偏见、毒性和真实性的低资源流水线，其中毒性评估针对模型输出的安全性，因此选 LLM Safety。"
+      },
+      "2607.15861|Toxicity Mitigation": {
+        "decision": "Content Moderation",
+        "reason": "论文改进多语言和语言混合文本中的辱骂检测，并重点提升高风险审核场景的识别效果，因此选 Content Moderation。"
+      },
+      "2607.23175|Toxicity Mitigation": {
+        "decision": "LLM Safety",
+        "reason": "论文通过无需重新训练的生成干预方法使语言模型的毒性敏感度适配用户偏好，研究的是模型有害输出控制与安全对齐，因此选 LLM Safety。"
+      },
+      "2608.11200|Toxicity Mitigation": {
+        "decision": "drop",
+        "reason": "论文核心是针对女性暴力领域的可控合成对话生成，毒性仅作为生成控制维度，摘要未体现以内容审核或语言模型安全为研究目标，因此候选不合适，选 drop。"
+      },
+      "2608.22894|Toxicity Mitigation": {
+        "decision": "Content Moderation",
+        "reason": "论文构建多方言阿拉伯语有害帖子及去毒化改写数据集，研究在保留语义和方言风格的同时移除有害表达，因此选 Content Moderation。"
+      },
+      "2409.17596|Video Quality Assessment": {
+        "decision": "Video Streaming",
+        "reason": "论文提出直播视频流的体验质量数据集和预测模型，评估对象明确是直播流媒体服务，因此选 Video Streaming。"
+      },
+      "2605.16223|Video Quality Assessment": {
+        "decision": "Video Generation",
+        "reason": "论文为设计动画视频生成建立布局、运动、时间质量和内容保真度的自动评估指标，因此选 Video Generation。"
+      },
+      "2606.01897|Video Quality Assessment": {
+        "decision": "Video Understanding",
+        "reason": "论文通过多模态推理模拟不同观众视角，理解用户生成视频的社区语境、互动和共鸣，因此选 Video Understanding。"
+      },
+      "2607.01086|Video Quality Assessment": {
+        "decision": "Video Understanding",
+        "reason": "论文评测视觉语言模型对长视频局部质量事件、跨事件退化和全局质量的理解与推理能力，因此选 Video Understanding。"
+      },
+      "2607.24241|Video Quality Assessment": {
+        "decision": "Video Generation",
+        "reason": "论文建立面向电影级视频生成的专业评测基准和自动评价代理，直接衡量生成视频的电影质量，因此选 Video Generation。"
+      },
+      "2606.16494|Position Bias": {
+        "decision": "Bias Detection",
+        "reason": "论文通过受控实验和消融识别多模态检索增强问答中的首位优势及其来源，核心是检测和刻画位置偏差。"
+      },
+      "2606.22600|Position Bias": {
+        "decision": "Bias Mitigation",
+        "reason": "论文提出IW-OPD按重要性调整不同位置的token权重，缓解长轨迹中token质量差异与等权训练不匹配的问题。"
+      },
+      "2606.27793|Position Bias": {
+        "decision": "Bias Mitigation",
+        "reason": "论文估计位置偏差曲线并校正注意力分数，核心方法属于偏差缓解，即使实验表明这种校正只能带来部分改善。"
+      },
+      "2608.11947|Position Bias": {
+        "decision": "LLM Evaluation",
+        "reason": "论文检验多项选择基准中准确率与选项顺序敏感性的关系，并评估无标签评分策略是否改善测评结果，重点属于大语言模型评估。"
+      },
+      "2608.12387|Position Bias": {
+        "decision": "Bias Detection",
+        "reason": "论文通过操纵查询时机揭示LLM与人类相反的首因和近因偏差，并比较不同模型的偏差程度，重点是位置偏差的识别与分析。"
+      },
+      "2608.22697|Position Bias": {
+        "decision": "Bias Detection",
+        "reason": "论文通过购物会话实验识别AI智能体的排名效应和中间位置惩罚，并分析偏差随推理配置的变化，核心是检测和刻画偏差。"
+      },
+      "2610.00054|Position Bias": {
+        "decision": "LLM Evaluation",
+        "reason": "论文揭示直接读取评判器首个token的logits会扭曲位置偏差测量，并提出相应报告建议，核心是LLM评判方法的有效性。"
+      },
+      "2610.37962|Position Bias": {
+        "decision": "Bias Detection",
+        "reason": "论文提出具有统计检验依据的位置偏差检测方法和指标，并在推荐系统中验证候选顺序造成的系统性影响。"
+      },
+      "2604.04106|Trajectory Generation": {
+        "decision": "Synthetic Data Generation + Urban Mobility",
+        "reason": "论文根据自然语言出行意图合成高保真GPS轨迹，同时涉及出行轨迹建模与合成轨迹数据生成。"
+      },
+      "2605.10647|Trajectory Generation": {
+        "decision": "Synthetic Data Generation + Urban Mobility",
+        "reason": "论文利用条件扩散模型合成移动轨迹，并在保护隐私的同时保持出行轨迹效用，同时属于合成数据生成和出行建模。"
+      },
+      "2605.11225|Trajectory Generation": {
+        "decision": "Automated Planning",
+        "reason": "论文将LLM智能体的执行轨迹作为规划、检查、演化和验证的优化对象，目标是提升计划执行效果与约束满足度。"
+      },
+      "2605.08830|Trajectory Generation": {
+        "decision": "Motion Planning",
+        "reason": "论文在端到端自动驾驶中通过视觉语言模型与轨迹专家协同生成驾驶轨迹，对应车辆运动规划。"
+      },
+      "2605.13646|Trajectory Generation": {
+        "decision": "Motion Planning",
+        "reason": "论文通过自车与周围智能体的联合因果建模及策略对齐改善驾驶轨迹的可靠性，属于交互场景下的车辆运动规划。"
+      },
+      "2605.23341|Trajectory Generation": {
+        "decision": "Motion Planning",
+        "reason": "论文学习可复用的运动原语并在物理轨迹空间中进行几何组装，以生成具身运动轨迹，最贴切的是运动规划。"
+      },
+      "2605.24810|Trajectory Generation": {
+        "decision": "Synthetic Data Generation",
+        "reason": "论文通过能量引导扩散模型生成适应目标域动力学的完整轨迹，为跨域离线强化学习提供合成轨迹数据。"
+      },
+      "2605.30014|Trajectory Generation": {
+        "decision": "Synthetic Data Generation + Urban Mobility",
+        "reason": "论文将GPS轨迹表示为出行模式token并生成可变长度轨迹，同时研究出行规律建模与合成轨迹数据生成。"
+      },
+      "2606.02287|Trajectory Generation": {
+        "decision": "Synthetic Data Generation + Urban Mobility",
+        "reason": "论文建立城市车辆轨迹生成的统一基准并比较合成轨迹的保真度与真实性，同时覆盖城市出行和合成数据生成评估。"
+      },
+      "2507.15356|Trajectory Generation": {
+        "decision": "Automated Planning",
+        "reason": "论文检索高回报且可达的目标状态并生成目标条件子轨迹用于决策规划，轨迹在此承担行动计划的作用。"
+      },
+      "2507.00275|Value Learning": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文通过训练两个解耦的Q函数改进价值估计并减少过估计偏差，明确属于强化学习中的价值函数学习。"
+      },
+      "2605.19185|Value Learning": {
+        "decision": "drop",
+        "reason": "论文研究图-PDE值函数扩展的规划可接受性与动作间隙证书，摘要未体现强化学习或价值对齐任务，候选不合适。"
+      },
+      "2606.00729|Science Policy": {
+        "decision": "AI Policy",
+        "reason": "论文以人本学习机制分析法国、美国和中国的AI主权及国家能力，并提出政策指标与场景，属于AI发展与主权政策研究。"
+      },
+      "2606.07536|Science Policy": {
+        "decision": "AI Policy",
+        "reason": "论文分析欧盟前沿AI的结构性依赖、主权支柱和AI Gigafactory倡议的政策差距，属于AI主权与产业政策研究。"
+      },
+      "2607.20923|Science Policy": {
+        "decision": "Science of Science",
+        "reason": "论文利用PubMed和OpenAlex数据研究LLM普及对科学家研究方向、跨学科探索、团队组建和劳动分工的影响，属于对科学研究活动本身的实证研究。"
+      },
+      "2608.09594|Video Quality Assessment": {
+        "decision": "Video Generation",
+        "reason": "论文通过跨帧几何一致性评估生成视频的物理可信度，研究对象和基准均面向AI视频生成。"
+      },
+      "2605.13853|Avatar Generation": {
+        "decision": "3D Generation",
+        "reason": "论文对三维高斯头像进行语义部件分解、编辑和跨头像部件交换，最贴近三维内容编辑与生成方向。"
+      },
+      "2508.11872|Avatar Generation": {
+        "decision": "Video Generation",
+        "reason": "论文将教学大纲转化为音乐化且包含虚拟形象的视频材料，旧标签在此对应虚拟形象视频合成。"
+      },
+      "2605.23994|Avatar Generation": {
+        "decision": "Video Generation",
+        "reason": "论文围绕合成数字人视频建立水印鲁棒性基准，旧标签对应数字人视频生成这一应用方向，而三维人脸重建是嵌入水印的辅助步骤。"
+      },
+      "2605.30311|Avatar Generation": {
+        "decision": "Video Generation",
+        "reason": "论文通过统一多模态模型和视频扩散解码器完成数字人生成任务，核心属于数字人视频生成。"
+      },
+      "2605.05367|Avatar Generation": {
+        "decision": "Avatar Reconstruction",
+        "reason": "论文从单目手语视频恢复带SMPL-X参数的三维人体与手部形态，核心任务是虚拟形象重建。"
+      },
+      "2607.11512|Avatar Generation": {
+        "decision": "3D Generation",
+        "reason": "论文讨论如何利用AI定制能够表现肢体差异的三维虚拟形象，最贴近包容性的三维内容生成。"
+      },
+      "2505.11146|Avatar Generation": {
+        "decision": "Motion Synthesis",
+        "reason": "论文将面部图像中的表情映射为人形体的连续控制参数以实现表情模仿，最贴近面部动作合成与迁移。"
+      },
+      "2606.31981|Avatar Generation": {
+        "decision": "Motion Synthesis",
+        "reason": "论文将图像、关键点和草图等控制信号映射为三维高斯形变来驱动人体动画，核心属于动作合成。"
+      },
+      "2604.18179|Model Verification": {
+        "decision": "Verifiable Inference",
+        "reason": "论文通过密码学承诺和SAE特征轨迹检测托管LLM在推理服务中是否被替换，属于对推理执行真实性的验证。"
+      },
+      "2605.27569|Model Verification": {
+        "decision": "drop",
+        "reason": "论文评估机器遗忘后中间表示中的残余信息，不属于模型指纹、神经网络形式化验证或可验证推理，候选不合适。"
+      },
+      "2606.01066|Model Verification": {
+        "decision": "drop",
+        "reason": "论文通过模糊测试发现RLVR奖励验证器的程序缺陷，验证对象并非模型身份、神经网络性质或推理执行，候选不合适。"
+      },
+      "2510.16028|Model Verification": {
+        "decision": "Verifiable Inference",
+        "reason": "论文设计容忍浮点数值误差的协议来验证机器学习服务返回的推理结果，核心属于可验证推理。"
+      },
+      "2505.17623|Model Verification": {
+        "decision": "Verifiable Inference",
+        "reason": "论文利用sum-check协议和范围证明验证不可信方执行的深度神经网络推理，直接属于可验证推理。"
+      },
+      "2407.10887|Model Verification": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文通过密码学绑定的提示与响应构造可抵抗模型变换的所有权标识，直接属于模型指纹。"
+      },
+      "2608.02774|Model Verification": {
+        "decision": "drop",
+        "reason": "论文研究验证证据的最小信息披露与隐私认证，摘要未表明其针对模型指纹、神经网络形式化性质或推理执行正确性，候选不合适。"
+      },
+      "2608.03489|Model Verification": {
+        "decision": "drop",
+        "reason": "论文通过系统级观测学习概率模型的转移参数以开展定量验证，研究对象并非神经网络且不涉及模型指纹或推理执行证明，候选不合适。"
+      },
+      "2604.17602|Science Policy": {
+        "decision": "Science of Science",
+        "reason": "论文利用科学出版物的合作与引用数据分析全球AI研究的极化和整合格局，属于对科研活动本身的计量研究。"
+      },
+      "2601.15485|Science Policy": {
+        "decision": "Science of Science",
+        "reason": "论文实证分析LLM使用与科研资助申请的独特性、获资助概率及后续引用表现之间的关系，核心属于科研过程与影响的科学计量研究。"
+      },
+      "2605.06033|Science Policy": {
+        "decision": "Science of Science",
+        "reason": "论文分析AI在各学科中的采用及其与研究主题多样性、引用和撤稿的关系，属于对科学研究结构与产出的计量分析。"
+      }
+    },
+    "at": "2026-11-30T17:48:44+08:00"
+  }
 }
