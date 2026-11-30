@@ -1,5 +1,7 @@
 """Tests for tag_review.py: batches of off-list tags, reviewed in independent rounds."""
 import json
+import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -174,7 +176,7 @@ def test_model_runs_only_after_the_reviewer_agent(site, monkeypatch):
     monkeypatch.setattr(arxiv_daily, "call_llm", lambda *a, **k: pytest.fail("model must wait"))
 
     with pytest.raises(tag_review.ReviewError, match="has not filled 3 row"):
-        tag_review.propose(1, tags, todos, todos)
+        tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
 
 def _propose(site, monkeypatch, model_decisions):
@@ -191,7 +193,7 @@ def _propose(site, monkeypatch, model_decisions):
         return validate(raw), {}
 
     monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
     return prompts
 
 
@@ -310,7 +312,7 @@ def test_invalid_decisions_are_asked_again(site, monkeypatch):
         return {"Image Synthesis": "map:Image Generation"}
 
     calls = _scripted_model(monkeypatch, answers)
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
     assert [c[0] for c in calls] == ["tag_review_01_row001", "tag_review_01_row001_repair1"]
     decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
@@ -327,7 +329,7 @@ def test_a_repeated_whole_answer_only_fixes_the_invalid_names(site, monkeypatch)
         first if call == 1 else {**ALL_VALID, "LLM Pruning": "drop"}
     ))
 
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
     assert len(calls) == 2
     decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
@@ -346,10 +348,10 @@ def test_a_crash_while_asking_again_keeps_the_first_answer(site, monkeypatch):
 
     _scripted_model(monkeypatch, crash_on_repair)
     with pytest.raises(tag_review.ReviewError, match="3 answers are saved"):
-        tag_review.propose(1, tags, todos, todos)
+        tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
     calls = _scripted_model(monkeypatch, lambda call, content: {"Image Synthesis": "map:Image Generation"})
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
     # The rerun asks only for the name that was still invalid.
     assert [c[0] for c in calls] == ["tag_review_01_row001"]
@@ -366,7 +368,7 @@ def test_decisions_still_invalid_go_to_the_review_table(site, monkeypatch):
         {**ALL_VALID, "Computer Vision": "map:Vision"} if call == 1 else {"Computer Vision": "map:Vision"}
     ))
 
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
     review_path, counts = tag_review.merge(1, tags, todos)
 
     assert len(calls) == 1 + tag_review.REPAIR_ROUNDS
@@ -389,11 +391,11 @@ def test_a_failed_run_keeps_its_decisions_and_resumes(site, monkeypatch):
 
     _scripted_model(monkeypatch, first_run)
     with pytest.raises(tag_review.ReviewError, match="2 answers are saved, run it again"):
-        tag_review.propose(1, tags, todos, todos)
+        tag_review.propose(1, tags, todos, todos, engine="pipeline")
     assert json.loads(state_path.read_text(encoding="utf-8"))["status"] == "exported"
 
     calls = _scripted_model(monkeypatch, lambda call, content: {"LLM Pruning": "keep"})
-    tag_review.propose(1, tags, todos, todos)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
 
     assert [c[0] for c in calls] == ["tag_review_01_row003"]
     state = json.loads(state_path.read_text(encoding="utf-8"))
@@ -665,13 +667,13 @@ def test_split_rounds_are_compared(splitting, monkeypatch):
     _, _, todos = splitting
     _, agent_path = _split_export(splitting)
     with pytest.raises(tag_review.ReviewError, match="has not filled 2 row"):
-        tag_review.split_propose(1, todos, todos)
+        tag_review.split_propose(1, todos, todos, engine="pipeline")
     _fill_split(agent_path, {"2605.00004": "feature attribution", "2606.00002": "drop"})
     calls = _split_model(monkeypatch, lambda call, prompt: (
         {1: "Feature Attribution", 2: "Credit Assignment"} if call == 1 else {2: "Data Attribution"}
     ))
 
-    tag_review.split_propose(1, todos, todos)
+    tag_review.split_propose(1, todos, todos, engine="pipeline")
     review_path, counts = tag_review.split_merge(1, todos)
 
     prompt = calls[0][1]
@@ -692,7 +694,7 @@ def test_split_merge_sends_invalid_choices_back(splitting, monkeypatch):
     _, agent_path = _split_export(splitting)
     _fill_split(agent_path, {"2605.00004": "Credit Assignment", "2606.00002": "drop"})
     _split_model(monkeypatch, lambda call, prompt: {1: "drop", 2: "drop"})
-    tag_review.split_propose(1, todos, todos)
+    tag_review.split_propose(1, todos, todos, engine="pipeline")
 
     with pytest.raises(tag_review.ReviewError, match="2605.00004 \\(Attribution\\): 'Credit Assignment' is not a candidate"):
         tag_review.split_merge(1, todos)
@@ -719,7 +721,7 @@ def split_reviewed(splitting, monkeypatch):
     # A third paper whose only other tag is not listed, so dropping the name is not done.
     _fill_split(agent_path, {"2605.00004": "Feature Attribution", "2606.00002": "drop"})
     _split_model(monkeypatch, lambda call, prompt: {1: "Feature Attribution", 2: "Data Attribution"})
-    tag_review.split_propose(1, todos, todos)
+    tag_review.split_propose(1, todos, todos, engine="pipeline")
     tag_review.split_merge(1, todos)
     return posts, tags, todos
 
@@ -891,7 +893,7 @@ def test_mapping_rounds_are_compared(mapped, monkeypatch):
         return validate({"decisions": [{"row": r, "decision": d, "reason": "r"} for r, d in answer.items()]}), {}
 
     monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
-    tag_review.mapping_propose(todos, todos)
+    tag_review.mapping_propose(todos, todos, engine="pipeline")
     review_path, counts = tag_review.mapping_merge(todos)
 
     assert tag_review.guide_mapping_rules(tag_review.DEFAULT_GUIDE) in prompts[0]
@@ -928,7 +930,7 @@ def _mapping_reviewed(mapped, monkeypatch, decisions):
     monkeypatch.setenv("ARXIV_UPDATE_MODEL", "test-model")
     monkeypatch.setattr(arxiv_daily, "call_llm", lambda messages, *a, validate=None, **k: (validate(
         {"decisions": [{"row": i, "decision": "map", "reason": "r"} for i in range(1, 5)]}), {}))
-    tag_review.mapping_propose(todos, todos)
+    tag_review.mapping_propose(todos, todos, engine="pipeline")
     review_path, _ = tag_review.mapping_merge(todos)
     rows = tag_review._read_tsv(review_path)
     for row in rows:
@@ -967,4 +969,107 @@ def test_mapping_change_is_checked():
         tag_review.check_mapping_change(old, {"A": "X"}, set(), {"x", "y", "a"})
     with pytest.raises(tag_review.ReviewError, match="'C' -> 'X' is new"):
         tag_review.check_mapping_change(old, {"A": "X", "C": "X"}, {"B"}, {"x", "y", "a"})
+
+
+# ---------------------------------------------------------------------------
+# Codex as the model round
+# ---------------------------------------------------------------------------
+
+def _fake_codex(monkeypatch, answers):
+    """answers(prompt) -> the JSON Codex writes; returns the codex exec calls."""
+    calls = []
+
+    def fake_run(cmd, input=None, capture_output=False, text=False, timeout=None, check=False):
+        if cmd[:2] == ["codex", "--version"]:
+            return subprocess.CompletedProcess(cmd, 0, "codex-cli 9.9.9\n", "")
+        calls.append((cmd, input))
+        out = Path(cmd[cmd.index("-o") + 1])
+        out.write_text(json.dumps(answers(input)), encoding="utf-8")
+        return subprocess.CompletedProcess(cmd, 0, "", "log")
+
+    monkeypatch.setattr(tag_review.subprocess, "run", fake_run)
+    return calls
+
+
+def test_codex_answers_the_model_round_read_only(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    calls = _fake_codex(monkeypatch, lambda prompt: {"decisions": [
+        {"tag": t, "decision": d, "reason": "r"} for t, d in ALL_VALID.items()]})
+
+    tag_review.propose(1, tags, todos, todos)
+
+    cmd, prompt = calls[0]
+    assert cmd[:6] == ["codex", "exec", "-s", "read-only", "--ephemeral", "-C"] and cmd[-1] == "-"
+    schema = json.loads(Path(cmd[cmd.index("--output-schema") + 1]).read_text(encoding="utf-8"))
+    assert schema["required"] == ["decisions"]
+    assert "Do not open any file under pipeline/docs/todos/ whose name contains 'offlist-tag-review-01'" in prompt
+    assert tag_review.guide_rules(tag_review.DEFAULT_GUIDE) in prompt
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert state["model"]["name"] == "codex (codex-cli 9.9.9)" and state["status"] == "proposed"
+    assert {t: d["decision"] for t, d in state["model"]["decisions"].items()} == ALL_VALID
+
+
+def test_codex_is_asked_again_with_the_errors(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    calls = _fake_codex(monkeypatch, lambda prompt: {"decisions": [
+        {"tag": t, "decision": ("map:Nope" if t == "Image Synthesis" and "invalid" not in prompt else d), "reason": "r"}
+        for t, d in ALL_VALID.items()]})
+
+    tag_review.propose(1, tags, todos, todos)
+
+    assert len(calls) == 2 and "Image Synthesis: you answered 'map:Nope'" in calls[1][1]
+    decisions = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
+    assert decisions["Image Synthesis"]["decision"] == "map:Image Generation"
+
+
+def test_again_keeps_the_earlier_model_round(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    _scripted_model(monkeypatch, lambda call, content: ALL_VALID)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
+    tag_review.merge(1, tags, todos)
+    _fake_codex(monkeypatch, lambda prompt: {"decisions": [
+        {"tag": t, "decision": "drop", "reason": "r"} for t in ALL_VALID]})
+    with pytest.raises(tag_review.ReviewError, match="finished model round"):
+        tag_review._restart_model_round(state_path, {"status": "exported"}, todos / "none.tsv")
+
+    tag_review.propose(1, tags, todos, todos, again=True)
+
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    assert state["model_runs"][0]["name"] == "test-model" and state["model"]["name"].startswith("codex")
+    _, counts = tag_review.merge(1, tags, todos)
+    assert counts == {"conflict": 2, "agree": 1}
+
+
+def test_again_refuses_once_decisions_are_filled(site, monkeypatch):
+    _, tags, todos = site
+    _, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    _scripted_model(monkeypatch, lambda call, content: ALL_VALID)
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
+    review_path, _ = tag_review.merge(1, tags, todos)
+    rows = tag_review._read_tsv(review_path)
+    rows[0]["decision"] = "ok"
+    tag_review._write_tsv(review_path, tag_review.REVIEW_COLUMNS, rows)
+
+    with pytest.raises(tag_review.ReviewError, match="already has final decisions"):
+        tag_review.propose(1, tags, todos, todos, again=True)
+
+
+def test_a_resumed_round_keeps_its_engine(site, monkeypatch):
+    _, tags, todos = site
+    state_path, agent_path = _export(site)
+    _fill_agent(agent_path, ALL_VALID)
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    state["model"] = {"name": "test-model", "decisions": {"Image Synthesis": {"decision": "drop", "reason": "r"}}}
+    state_path.write_text(json.dumps(state), encoding="utf-8")
+    _fake_codex(monkeypatch, lambda prompt: {"decisions": []})
+
+    with pytest.raises(tag_review.ReviewError, match="saved answers come from 'test-model'"):
+        tag_review.propose(1, tags, todos, todos)
 
