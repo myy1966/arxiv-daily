@@ -5269,7 +5269,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：2篇野火运营风险论文已有Risk Analysis，分流到Wildfire Prediction能保留野火领域而非重复标签，另4篇监测检测归Disaster Response。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Workload Characterization": {
       "decision": "keep",
@@ -5291,7 +5292,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：MADS论文已有Audio Classification，其核心是物理声学描述符，2路拆分为Acoustics | Speech Recognition比重复标Audio Classification更有信息量。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Analog Circuit": {
       "decision": "map:Circuit Design",
@@ -5327,7 +5329,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：2605.11889为贝叶斯学习中的数据真实性激励与Shapley估值而非联邦学习，Data Valuation更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Community Detection": {
       "decision": "map:Clustering",
@@ -5370,7 +5373,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：拆分既能为缺少其他tag的iCost补上Class Imbalance，又把不平衡代价加权与工具停止/失败代价决策清晰分开。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Cross-Domain Recommendation": {
       "decision": "map:Recommender System",
@@ -5420,7 +5424,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：3篇运行时容错归Fault Tolerance，CUADebug与ORDDAR共占2/5分别属Agent Debugging和Self-Correction，3路拆分更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Evaluation": {
       "decision": "map:Evaluation Methodology",
@@ -5442,7 +5447,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：5篇均为神经网络特征交互架构块而非手工/自动Feature Engineering，按推荐系统（3）与表格学习（2）拆分更贴切。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Flow Control": {
       "decision": "split:AI Governance | Air Traffic Management | Fluid Dynamics | Network Traffic Analysis",
@@ -5450,7 +5456,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：HPC互连拥塞论文已有High Performance Computing，分流到Network Traffic Analysis能补充流量拥塞分析维度。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "GEMM": {
       "decision": "alias:Matrix Multiplication",
@@ -5472,7 +5479,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：Surprise-Guided MergeSort（2/5）本质为主动成对比较调度，拆分到Active Learning与Human-AI Collaboration更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Interaction Design": {
       "decision": "map:Human-AI Interaction",
@@ -5487,7 +5495,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：3/5篇为AutoPET V医学PET/CT交互分割，与Video Segmentation保持同一拆分口径并可为其中2篇补上Medical Image Segmentation。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Knowledge Base": {
       "decision": "split:Knowledge Representation | LLM Memory | RAG",
@@ -5495,7 +5504,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：Knowledge Management偏企业知识管理，难以准确描述RAG文档库、形式化理论库与解存储器，3路拆分更贴切。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "MDP": {
       "decision": "split:Formal Methods | Reinforcement Learning",
@@ -5503,7 +5513,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：2607.26787（2/5）聚焦因子化MDP的形式化属性因果抽象而非RL训练，拆分到Formal Methods | Reinforcement Learning更严谨。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Multi-Document Reasoning": {
       "decision": "map:RAG",
@@ -5518,7 +5529,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：3次为多保真模拟/MCMC贝叶斯推断（非典型代理模型）、2次为多保真贝叶斯优化，2路拆分100%贴合。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Nonvolatile Memory": {
       "decision": "add",
@@ -5568,7 +5580,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：3篇为降水/预测性维护多分位数预测（Probabilistic Forecasting），2篇为U过程成对分位数统计理论（Statistical Estimation），拆分更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Refusal": {
       "decision": "map:Safety Alignment",
@@ -5632,7 +5645,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：2篇（SIRNA规则一致性、SOVER优化改写认证）属形式化验证而非约束规划，拆分为Constraint Programming | Formal Methods更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Social Engineering": {
       "decision": "map:Cybersecurity",
@@ -5661,7 +5675,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：2605.03149为纯人类双人团队心智模型（无AI协作者），2606.18836为人机救援，3路拆分避免误标Human-AI Collaboration。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Text Compression": {
       "decision": "split:Context Compression | Data Compression",
@@ -5669,7 +5684,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：BabelTele紧凑LLM通信表示与RAGP提示压缩（2/5）更贴近Context Compression，其余3篇无损/有损文本压缩归Data Compression。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Text Segmentation": {
       "decision": "split:Change Point Detection | Fuzzy Logic | RAG",
@@ -5677,7 +5693,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：避免将模糊字符串算法与RAG分块基准泛化归入Natural Language Understanding，3路拆分精准匹配各篇任务。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Text Simplification": {
       "decision": "map:Text Generation",
@@ -5692,7 +5709,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳model：既避免将ThreatCore言论威胁审核误归网络安全，又为安全事件检测与威胁情报论文提供比Cybersecurity更具体的标签。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Tool Poisoning": {
       "decision": "map:Agent Security",
@@ -5721,7 +5739,8 @@
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
       "notes": "采纳agent：3篇智能体零信任运行时/技能链/MCP密钥库与2篇晶圆厂/XAI审计零信任均缺对应安全标签，2路拆分比keep更能让论文进入标签页。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Whole-Body Control": {
       "decision": "map:Humanoid Robot",
@@ -5806,7 +5825,8 @@
       "batch": 5,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Compressed Sensing": {
       "decision": "map:Inverse Problem",
@@ -6059,7 +6079,8 @@
       "batch": 5,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Model Watermarking": {
       "decision": "map:Watermarking",
@@ -6180,7 +6201,8 @@
       "batch": 5,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Representation Intervention": {
       "decision": "map:Activation Steering",
@@ -6283,7 +6305,8 @@
       "batch": 5,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Video Captioning": {
       "decision": "map:Video Understanding",
@@ -6296,7 +6319,8 @@
       "batch": 5,
       "date": "2026-11-30",
       "source": "pipeline/docs/todos/2026-11-30-offlist-tag-review-05.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv"
     },
     "Visual Planning": {
       "decision": "map:Automated Planning",
@@ -6856,6 +6880,21 @@
           "tag": "Neural Network"
         }
       ],
+      "pending": []
+    },
+    {
+      "batch": 5,
+      "kind": "split",
+      "applied_at": "2026-12-01T11:16:58+08:00",
+      "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-05-split.tsv",
+      "counts": {
+        "one": 111,
+        "drop": 2,
+        "several": 1
+      },
+      "rewrites": 121,
+      "posts": 62,
+      "drop_blocked": [],
       "pending": []
     }
   ],

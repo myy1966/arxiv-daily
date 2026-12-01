@@ -2,7 +2,7 @@
   "batch": 5,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Wildfire Detection",
@@ -1492,5 +1492,10 @@
       }
     },
     "at": "2026-12-01T11:06:50+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T11:16:58+08:00",
+    "rewrites": 121,
+    "posts": 62
   }
 }
