@@ -1,7 +1,7 @@
 {
   "consolidated_from": "tags_full.json",
   "min_frequency": 20,
-  "updated_at": "2026-12-01T10:47:47+08:00",
+  "updated_at": "2026-12-01T14:45:07+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1074,7 +1074,11 @@
     "ReRAM",
     "VLSI Physical Design",
     "Interconnection Network",
-    "Systolic Array"
+    "Systolic Array",
+    "Instruction Set Architecture",
+    "Vector Processor",
+    "In-Network Computing",
+    "Timing Analysis"
   ],
   "probation": {
     "History of Computing": "2026-10-28",

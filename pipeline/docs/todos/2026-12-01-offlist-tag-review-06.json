@@ -1,7 +1,7 @@
 {
   "batch": 6,
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "3D Scene Generation",
@@ -10712,5 +10712,10 @@
       }
     },
     "at": "2026-12-01T13:19:35+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T14:45:07+08:00",
+    "rewrites": 1357,
+    "posts": 166
   }
 }
