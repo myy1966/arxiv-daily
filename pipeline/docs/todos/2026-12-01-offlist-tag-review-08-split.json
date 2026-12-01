@@ -1,0 +1,80 @@
+{
+  "batch": 8,
+  "kind": "split",
+  "created": "2026-12-01",
+  "status": "exported",
+  "rows": [
+    {
+      "tag": "Vector Graphics Generation",
+      "candidates": "Controllable Generation | Image Generation",
+      "paper": "2609.14657",
+      "posts": "2026-09-15-cs.AI.md",
+      "title": "Compositional SVG Generation via VLM-Driven Hierarchical Semantic Parsing",
+      "summary": "现有SVG生成流程多产出扁平、无语义的路径集合，编辑单个对象需手工定位其组成路径。本文提出VLM驱动的智能体框架，通过自顶向下分解、视觉定位与提示驱动的非模态遮挡恢复，递归解析出语义与几何层级。作者同时发布Semantic SVG Benchmark及语义召回/精确率、PERE等指标，实验显示其原生预测结构在分组质量与可编辑性上超越扁平生成方法的上界，并保持SOTA视觉保真度。",
+      "other_tags": "Vision-Language Model"
+    },
+    {
+      "tag": "Vector Graphics Generation",
+      "candidates": "Controllable Generation | Image Generation",
+      "paper": "2606.05261",
+      "posts": "2026-11-03-cs.AI.md",
+      "title": "NIV: Neural Axis Variations for Variable Font Generation",
+      "summary": "从静态字体构建可变字体需要专家排版设计与手工标注字形变化数据，过程繁琐。作者提出NIV方法，直接在矢量字形几何上预测逐点位移，并用新颖的属性嵌入机制建模多轴交互，自动将静态字体转换为可变字体；同时构建了超百万变化元组的Google Fonts数据集。模型可泛化到未见码位、字体风格、高复杂度CJK字形乃至手写输入，并输出标准可变字体文件。",
+      "other_tags": "Generative Model"
+    },
+    {
+      "tag": "Visual Programming",
+      "candidates": "Code Generation | Workflow Automation",
+      "paper": "2606.03626",
+      "posts": "2026-06-03-cs.AI.md",
+      "title": "TurtleAI: Benchmarking Multimodal Models for Visual Programming in Turtle Graphics",
+      "summary": "当前VLM在教育型视觉编程任务上的性能尚不明确。本文构建TurtleAI基准（823个任务），评估20+模型发现成功率普遍低于30%。提出基于少量种子样本的数据生成技术，微调Qwen2-VL-72B后在真实任务上提升约20%。",
+      "other_tags": "Vision-Language Model, Benchmark"
+    },
+    {
+      "tag": "Visual Programming",
+      "candidates": "Code Generation | Workflow Automation",
+      "paper": "2609.00714",
+      "posts": "2026-09-02-cs.AI.md",
+      "title": "ChatDev 2.0: A No-Code Multi-Agent Platform for Developing Everything",
+      "summary": "针对LLM多智能体系统开发中代码框架高表达力但高工程成本、无代码工具简化但限制交互的取舍，提出ChatDev 2.0/DevAll：用声明式可执行图抽象与循环感知执行引擎支持异构、动态和循环的智能体交互，并配可视化界面支持无代码搭建、运行、监控与人工介入。在三个代表性任务上以无需任务专用编排代码的通用方式取得与现有先进MAS相当的性能。",
+      "other_tags": "Multi-Agent System, Agent Architecture"
+    },
+    {
+      "tag": "Visual Token Engineering",
+      "candidates": "Semantic Communication | VLM Hallucination",
+      "paper": "2607.04163",
+      "posts": "2026-07-07-cs.AI.md",
+      "title": "SeeMe: Mitigating Hallucinations in Large Vision-Language Models through Effective Visual Token Engineering",
+      "summary": "针对LVLMs中由无关或噪声视觉token导致的幻觉问题，提出SeeMe训练无关框架，将特征工程引入LVLMs，通过三阶段token工程抑制幻觉源。在多个基准上减少幻觉，提高输出一致性。",
+      "other_tags": "Vision-Language Model, LLM Hallucination"
+    },
+    {
+      "tag": "Visual Token Engineering",
+      "candidates": "Semantic Communication | VLM Hallucination",
+      "paper": "2608.16192",
+      "posts": "2026-08-18-cs.AI.md",
+      "title": "Baseline-Relative Counterfactual Refinement for Bit-Aware Visual Token Communication",
+      "summary": "针对现有视觉Token通信中基于局部不确定性/重要性的选择准则无法直接判定当前选择是否改善重建质量的问题，提出GCR-C（Gated Counterfactual Refinement for Communication），在Local-MDL上叠加基于rollout的修正层：构建紧凑候选集，用完整预算对比反事实收益，仅当有正收益时替换基线动作。在CIFAR-10、STL-10、5G-LDPC链路及Kodak高分辨率等实验中，GCR-C在低/中速率工作点稳定提升重建质量且不增加实际码率，同时存在质量-计算权衡。",
+      "other_tags": "Token Selection"
+    },
+    {
+      "tag": "VLSI",
+      "candidates": "Circuit Design | VLSI Physical Design",
+      "paper": "2605.17720",
+      "posts": "2026-05-28-cs.AR.md",
+      "title": "ROA-Based Subharmonic Injection Locking for Oscillator-Based Ising Machines",
+      "summary": "片上实现亚谐波注入锁定(SHIL)面临频率和相位变化挑战，阻碍OIM扩展。提出基于旋转行波振荡器阵列(ROA)的SHIL结构。在PVT变化下，提供稳定的2.31 GHz SHIL信号，在324节点最大割问题中保持93%-97%准确度，对理想SHIL信号的准确度影响很小。",
+      "other_tags": "Ising Machine"
+    },
+    {
+      "tag": "VLSI",
+      "candidates": "Circuit Design | VLSI Physical Design",
+      "paper": "2607.11294",
+      "posts": "2026-07-15-cs.AR.md",
+      "title": "From Tool Invocation to Source-Mechanism Exploration: Protected White-Box DSE for Open-Source EDA",
+      "summary": "开源EDA设计空间探索局限于公开参数，忽略源代码级机制。提出ReviewDSE，保护性白盒DSE框架，探索OpenROAD详细布局的源代码修改。平均减少HPWL 1.78%，而黑盒仅0.38%；运行时感知选择保持1.68%减少。",
+      "other_tags": "Design Space Exploration, Open-Source EDA"
+    }
+  ]
+}
