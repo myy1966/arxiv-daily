@@ -1,7 +1,7 @@
 {
   "batch": 5,
   "created": "2026-11-30",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Whole-Body Control",
@@ -3715,5 +3715,10 @@
       }
     },
     "at": "2026-12-01T10:09:49+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T10:47:47+08:00",
+    "rewrites": 580,
+    "posts": 115
   }
 }

@@ -1,7 +1,7 @@
 {
   "consolidated_from": "tags_full.json",
   "min_frequency": 20,
-  "updated_at": "2026-11-30T23:39:22.727138+08:00",
+  "updated_at": "2026-12-01T10:47:47+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1069,7 +1069,12 @@
     "Scenario-Based Programming",
     "Air Traffic Management",
     "Occupational Coding",
-    "Normalization"
+    "Normalization",
+    "Nonvolatile Memory",
+    "ReRAM",
+    "VLSI Physical Design",
+    "Interconnection Network",
+    "Systolic Array"
   ],
   "probation": {
     "History of Computing": "2026-10-28",
