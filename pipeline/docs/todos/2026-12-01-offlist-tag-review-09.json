@@ -1,7 +1,7 @@
 {
   "batch": 9,
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Floor Plan Generation",
@@ -9009,5 +9009,10 @@
       }
     },
     "at": "2026-12-01T23:30:08+08:00"
+  },
+  "applied": {
+    "at": "2026-12-02T00:05:54+08:00",
+    "rewrites": 469,
+    "posts": 110
   }
 }
