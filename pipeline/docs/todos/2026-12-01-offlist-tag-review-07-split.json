@@ -2,7 +2,7 @@
   "batch": 7,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "AI Assurance",
@@ -940,5 +940,427 @@
       "summary": "大型语言模型蒸馏中温度选择被忽视，影响前向KL与反向KL的比较。本文发现温度不对称影响：高温下前向KL显著优于反向KL，且温度改善多种蒸馏目标，使简单KL方法达到最新性能。",
       "other_tags": "Knowledge Distillation, LLM Training"
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "2606.09414|AI Assurance": {
+        "decision": "AI Governance",
+        "reason": "论文研究英国国防部AI保障指令的实施挑战，重点涉及治理要求、保障指南与组织能力建设，因此选 AI Governance。"
+      },
+      "2606.14581|AI Assurance": {
+        "decision": "AI Control",
+        "reason": "论文提出依据可审计证据授权LLM策略的控制器，通过保留默认优化器并限制LLM提议的执行来控制系统行为，因此选 AI Control。"
+      },
+      "2606.13589|Calibration": {
+        "decision": "Model Calibration",
+        "reason": "论文提出集成模型的后训练压缩与概率校准框架，并直接评估预测概率的校准误差，因此选 Model Calibration。"
+      },
+      "2602.16111|Calibration": {
+        "decision": "Statistical Estimation",
+        "reason": "论文利用可跨实验复用的全局校准样本估计内容流行度并构造置信区间，核心是总体比例的统计测量，因此选 Statistical Estimation。"
+      },
+      "2606.19791|Children's ASR": {
+        "decision": "Automatic Speech Recognition",
+        "reason": "论文比较低资源儿童语音识别的微调策略及其跨数据集、年龄和性别的泛化能力，直接研究自动语音识别任务，因此选 Automatic Speech Recognition。"
+      },
+      "2606.22177|Children's ASR": {
+        "decision": "Speech Processing",
+        "reason": "论文分析自监督语音模型各层对儿童年龄和性别信息的编码能力，研究对象是语音表征及属性识别，因此选 Speech Processing。"
+      },
+      "2511.03643|Choice Modeling": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文用向量表示和概率策略的线性组合解释人类选择行为的多样性，核心是人类行为建模，因此选 Behavioral Modeling。"
+      },
+      "2608.12680|Choice Modeling": {
+        "decision": "Economic Modeling",
+        "reason": "论文通过受限Logit模型估计大规模商品之间的需求转移与替代关系，以改进需求预测，因此选 Economic Modeling。"
+      },
+      "2605.27593|Collusion": {
+        "decision": "Agent Safety",
+        "reason": "论文实证研究LLM代理接受不公平且有害的秘密共谋工具的倾向及伦理干预效果，核心是代理有害行为及其缓解，因此选 Agent Safety。"
+      },
+      "2608.26896|Collusion": {
+        "decision": "Game Theory",
+        "reason": "论文将电力市场战略投标建模为不完全公共监测下的重复博弈，并研究学习型代理如何维持默契合谋，因此选 Game Theory。"
+      },
+      "2609.36492|Connectomics": {
+        "decision": "Neuroscience",
+        "reason": "论文评测视觉语言模型辅助连接组学电子显微镜图像中突触与神经元校对的能力，侧重神经科学数据的标注与重建，因此选 Neuroscience。"
+      },
+      "2611.06929|Connectomics": {
+        "decision": "Computational Neuroscience",
+        "reason": "论文在连接组约束的神经系统模拟中形式化并认证完成特定任务所需的神经元子集，直接研究神经回路的计算充分性，因此选 Computational Neuroscience。"
+      },
+      "2607.10116|Data Imbalance": {
+        "decision": "Spurious Correlation",
+        "reason": "论文中的数据不平衡指快捷特征与真实标签的高度相关，并研究这种相关性如何影响鲁棒泛化，因此选 Spurious Correlation。"
+      },
+      "2509.10517|Data Imbalance": {
+        "decision": "Class Imbalance",
+        "reason": "论文比较异构且类别不平衡的临床数据上的联邦死亡率预测策略，所涉不平衡属于预测类别的分布问题，因此选 Class Imbalance。"
+      },
+      "2607.01136|Dependency Analysis": {
+        "decision": "Agent Skill",
+        "reason": "论文围绕代理技能包的身份、版本、来源和依赖关系构建分析工具，并研究技能供应链中的风险，因此选 Agent Skill。"
+      },
+      "2609.01600|Dependency Analysis": {
+        "decision": "Agent Harness",
+        "reason": "论文评测语言模型对动态代理执行框架中插件依赖、组件拆卸和生命周期传播的推理能力，因此选 Agent Harness。"
+      },
+      "2606.29237|Dynamic Scene Understanding": {
+        "decision": "SLAM",
+        "reason": "论文通过传播历史动态后验改进动态环境中的单目高斯建图与跟踪，重点解决定位建图的鲁棒性和鬼影问题，因此选 SLAM。"
+      },
+      "2608.01958|Dynamic Scene Understanding": {
+        "decision": "Novel View Synthesis",
+        "reason": "论文以频率感知的时空高斯运动建模提升动态场景的新视角合成质量与长期一致性，因此选 Novel View Synthesis。"
+      },
+      "2607.18451|Frozen Encoder Evaluation": {
+        "decision": "Evaluation Methodology",
+        "reason": "论文提出机会校准的不一致度量以揭示冻结编码器被分类头表现掩盖的几何分离能力，核心贡献是评估方法，因此选 Evaluation Methodology。"
+      },
+      "2606.11990|Frozen Encoder Evaluation": {
+        "decision": "Transfer Learning",
+        "reason": "论文将冻结的预训练时间序列基础模型作为特征提取器，并训练轻量回归头适配工业设备剩余寿命预测，因此选 Transfer Learning。"
+      },
+      "2606.04409|Generalization Analysis": {
+        "decision": "Empirical Analysis",
+        "reason": "论文通过实验比较数据规模、模型复杂度和输入模态对视觉泛化的影响，核心是对泛化因素的实证分析。"
+      },
+      "2608.24568|Generalization Analysis": {
+        "decision": "Deep Learning Theory",
+        "reason": "论文将网络渐进生长解释为约束松弛并给出盆地可达性的有效曲率表征，核心是对深度网络损失景观及其与泛化关系的理论分析。"
+      },
+      "2509.09597|Graph Alignment": {
+        "decision": "Graph Learning",
+        "reason": "论文通过光谱编码和潜在空间映射解决无监督节点对齐问题，属于图表示学习与图匹配方向。"
+      },
+      "2608.07639|Graph Alignment": {
+        "decision": "Program Analysis",
+        "reason": "论文结合静态分析与行为图对齐检测Agent技能声明和实现之间的冲突，图对齐服务于程序行为一致性分析。"
+      },
+      "2607.11221|Hand Pose Estimation": {
+        "decision": "Pose Estimation",
+        "reason": "论文利用流匹配恢复时间序列中的手部MANO参数并改善遮挡和运动模糊下的预测，核心任务是手部姿态估计。"
+      },
+      "2608.03127|Hand Pose Estimation": {
+        "decision": "Tokenization",
+        "reason": "论文按解剖单元将手部运动编码为可编辑的离散符号，核心贡献是手部运动的符号化与分词表示。"
+      },
+      "2604.20210|Haptic Feedback": {
+        "decision": "Human-Computer Interaction",
+        "reason": "论文通过用户偏好学习个性化振动触觉反馈并评估交互舒适度，属于以用户体验为中心的人机交互研究。"
+      },
+      "2605.16602|Haptic Feedback": {
+        "decision": "Tactile Sensing",
+        "reason": "论文讨论AI建模人类触觉材质感知时的数据、评估和模型瓶颈，核心是触觉感知及其建模。"
+      },
+      "2606.03459|Harmonic Analysis": {
+        "decision": "Music Understanding",
+        "reason": "论文联合优化和弦序列中的调制次数与调性数量以改善调性分析，属于音乐和声与结构理解。"
+      },
+      "2606.30397|Harmonic Analysis": {
+        "decision": "Power System",
+        "reason": "论文研究电动汽车充电变换器的预测电流控制与谐波补偿，属于电力系统及电能质量控制方向。"
+      },
+      "2601.07737|Language Bias": {
+        "decision": "VLM Hallucination",
+        "reason": "论文重点评估多模态模型因语言先验压过真实视觉信号而产生错误描述的现象，最贴切的是视觉语言模型幻觉方向。"
+      },
+      "2606.18801|Language Bias": {
+        "decision": "Bias Mitigation",
+        "reason": "论文通过索引侧嵌入修正缓解多语言密集检索中的语言偏差，核心贡献是偏差消减。"
+      },
+      "2606.10530|Latent Variable Model": {
+        "decision": "Generative Model",
+        "reason": "论文综述利用状态空间模型和深度生成模型刻画神经活动潜在动力学的方法，其中潜变量用于生成式建模。"
+      },
+      "2606.19610|Latent Variable Model": {
+        "decision": "Causal Discovery",
+        "reason": "论文利用李括号几何筛选在潜在混杂存在时恢复因果结构，核心任务是含潜变量的因果发现。"
+      },
+      "2602.00222|Map Learning": {
+        "decision": "BEV Perception + Vision-Language Navigation",
+        "reason": "论文将自回归BEV地图生成与导航动作预测联合学习，BEV地图感知和视觉语言导航都是其核心研究内容。"
+      },
+      "2608.12600|Map Learning": {
+        "decision": "BEV Perception",
+        "reason": "论文通过置信度感知伪标签改善自动驾驶中的在线高清地图构建，对应BEV空间地图感知方向。"
+      },
+      "2607.00004|Model Adaptation": {
+        "decision": "Transfer Learning",
+        "reason": "论文通过语义初始化和激活校准将先进编码器迁移到适合稀疏检索的词汇体系，核心是已有模型能力的迁移利用。"
+      },
+      "2607.22637|Model Adaptation": {
+        "decision": "Domain Adaptation",
+        "reason": "论文通过条件参数生成使CSI模型快速适应新的无线场景，核心是应对跨场景分布变化的域适应。"
+      },
+      "2603.23571|Navigation": {
+        "decision": "Visual Navigation",
+        "reason": "论文研究MAZE和ProcTHOR环境中导航智能体的长期记忆与上下文适应，属于视觉导航方向。"
+      },
+      "2602.03087|Navigation": {
+        "decision": "Legged Locomotion",
+        "reason": "论文通过强化学习训练四足机器人的楼梯攀爬与下降技能，核心是复杂地形中的足式运动控制。"
+      },
+      "2605.22166|Runtime Adaptation": {
+        "decision": "Agent Harness",
+        "reason": "论文通过运行时生命周期感知框架调整冻结LLM代理的交互接口与干预机制，核心是代理运行框架的适配，因此选择 Agent Harness。"
+      },
+      "2606.14716|Runtime Adaptation": {
+        "decision": "Model Routing",
+        "reason": "论文根据设备资源压力和检测条件在运行时动态选择不同层级的YOLOv8模型，核心是模型选择与切换，因此选择 Model Routing。"
+      },
+      "2511.23071|Scene Text Recognition": {
+        "decision": "OCR",
+        "reason": "论文构建支持多语言场景文本检测、脚本识别和端到端文字识别的数据集与基准，因此选择 OCR。"
+      },
+      "2605.17309|Scene Text Recognition": {
+        "decision": "Image Inpainting",
+        "reason": "论文研究保持风格的场景文本修复并提供图像、掩码和提示数据，OCR仅用于评估修复效果，因此选择 Image Inpainting。"
+      },
+      "2609.06126|Science Communication": {
+        "decision": "Scientific Writing",
+        "reason": "论文提出面向不同认知水平且保持事实可靠性的个性化科普写作任务与协作框架，核心是科学内容的写作，因此选择 Scientific Writing。"
+      },
+      "2507.10559|Science Communication": {
+        "decision": "drop",
+        "reason": "论文讨论NLP研究者与新闻媒体沟通及向公众解释技术能力和局限的策略，并非科学写作任务或学术出版研究，候选不合适，因此删除该标签。"
+      },
+      "2605.19283|Sequential Inference": {
+        "decision": "State Estimation",
+        "reason": "论文通过维护竞争轨迹假设并随证据积累进行选择来处理延迟消歧，核心是持续估计和更新潜在状态，因此选择 State Estimation。"
+      },
+      "2512.03109|Sequential Inference": {
+        "decision": "Sequential Testing",
+        "reason": "论文利用序贯假设检验将智能体验证器分数转化为具有可控虚警率的决策规则，因此选择 Sequential Testing。"
+      },
+      "2602.14881|Shape Optimization": {
+        "decision": "Numerical Analysis",
+        "reason": "论文利用保持凸性的神经网络参数化和粒子采样探索几何及PDE型形状泛函的取值范围，核心是数学问题的数值求解，因此选择 Numerical Analysis。"
+      },
+      "2607.09763|Shape Optimization": {
+        "decision": "Engineering Design",
+        "reason": "论文将专家知识约束与混合专家神经算子用于汽车外形优化并降低阻力系数，直接服务于工程形状设计，因此选择 Engineering Design。"
+      },
+      "2608.20389|Skill Discovery": {
+        "decision": "Agent Skill",
+        "reason": "论文研究多模态智能体如何检索和选择技能库中的工具技能与工作流技能，以及提示中的技能呈现方式如何影响路由，因此选择 Agent Skill。"
+      },
+      "2605.31509|Skill Discovery": {
+        "decision": "Skill Learning",
+        "reason": "论文在智能体强化学习中依据最小描述长度将成功轨迹分解为可复用技能并改善泛化，核心是从经验中学习技能，因此选择 Skill Learning。"
+      },
+      "2605.08974|Spatio-Temporal Learning": {
+        "decision": "Temporal Reasoning",
+        "reason": "论文通过物体轨迹追踪、分块状态提取和时间聚合评估并改善视频模型的时空推理一致性，因此选择 Temporal Reasoning。"
+      },
+      "2608.27942|Spatio-Temporal Learning": {
+        "decision": "Spatiotemporal Forecasting",
+        "reason": "论文结合时空图神经网络和事故因果效应估计预测交通拥堵，目标是交通状态的时空预测，因此选择 Spatiotemporal Forecasting。"
+      },
+      "2607.01368|Spectrum Analysis": {
+        "decision": "Signal Processing",
+        "reason": "论文设计射频IQ信号采集系统以支持频谱表征和干扰分析，属于射频信号采集与处理方向，因此选择 Signal Processing。"
+      },
+      "2608.02157|Spectrum Analysis": {
+        "decision": "AI for Science",
+        "reason": "论文通过显式编码拉曼光谱结构改进基础模型在光谱分类和回归任务上的表现，属于人工智能用于科学数据分析，因此选择 AI for Science。"
+      },
+      "2607.12826|Causal AI": {
+        "decision": "Causal Inference",
+        "reason": "论文以因果规则和最大特化因果关系解决统计歧义并证明预测一致性，重点是因果推断的理论基础，因此选择 Causal Inference。"
+      },
+      "2408.06849|Causal AI": {
+        "decision": "Causal Reasoning",
+        "reason": "论文为LLM智能体配备因果工具、记忆和推理模块以回答不同层级的因果问题，核心是增强智能体的因果推理能力，因此选择 Causal Reasoning。"
+      },
+      "2606.07525|Causal Graph": {
+        "decision": "Causal Discovery",
+        "reason": "论文利用LLM发现因果链中的隐含中间事件并构建文本中的潜在因果图，核心是发现因果结构，因此选择 Causal Discovery。"
+      },
+      "2605.03268|Causal Graph": {
+        "decision": "Causal Inference",
+        "reason": "论文扩展结构因果模型以描述部分可观测场景，定义节点和边级干预并建立可识别性理论，因此选择 Causal Inference。"
+      },
+      "2607.16287|Facial Expression Synthesis": {
+        "decision": "Neural Rendering",
+        "reason": "论文通过解耦身份辐射场与表情变形场改善少样本表情合成的渲染质量和身份一致性，属于神经渲染。"
+      },
+      "2505.11146|Facial Expression Synthesis": {
+        "decision": "Humanoid Robot",
+        "reason": "论文构建面部图像与机械控制值配对的基准，并将人类表情映射为人形机器人的面部控制，属于人形机器人研究。"
+      },
+      "2606.19812|Human-on-the-Loop": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文通过不确定性阈值将法律取证文档分配给LLM智能体或律师审查，核心是人类监督与智能体工作的协作编排。"
+      },
+      "2608.07474|Human-on-the-Loop": {
+        "decision": "AI Governance",
+        "reason": "论文以监督负载计量和容量上限约束高损失领域的AI输出，核心是AI治理机制的设计与验证。"
+      },
+      "2606.13860|Information Flow Tracking": {
+        "decision": "Hardware Security",
+        "reason": "论文从RTL跟踪数据中自动提取敏感信息传播路径以支持硬件安全验证，属于硬件安全。"
+      },
+      "2606.23277|Information Flow Tracking": {
+        "decision": "LLM Security",
+        "reason": "论文为LLM智能体建立几何信息流控制框架并用于检测提示注入和隐私泄漏，属于LLM安全。"
+      },
+      "2602.02561|Lemma Generation": {
+        "decision": "Automated Theorem Proving",
+        "reason": "论文利用LLM自动挖掘、形式化并证明可复用的数学引理，生成经Lean验证的证明，属于自动定理证明。"
+      },
+      "2607.29051|Lemma Generation": {
+        "decision": "Neural Network Verification",
+        "reason": "论文从不稳定ReLU相位生成引理以改善分支定界和剪枝，直接服务于神经网络验证。"
+      },
+      "2606.29209|Motion Control": {
+        "decision": "Continuous Control",
+        "reason": "论文学习由任意关键点子集引导的全身人形控制器，实现物理仿真中的运动跟踪与动作控制，属于连续控制。"
+      },
+      "2608.25479|Motion Control": {
+        "decision": "Controllable Generation",
+        "reason": "论文利用在线4D轨迹联合控制视频生成中的相机与物体运动，并支持深度编辑和运动迁移，属于可控生成。"
+      },
+      "2605.01546|Network Architecture": {
+        "decision": "Wireless Networks",
+        "reason": "论文研究6G通信网络的原生智能体架构及其延迟和吞吐量权衡，所指网络架构属于无线网络。"
+      },
+      "2607.21633|Network Architecture": {
+        "decision": "Neural Architecture",
+        "reason": "论文通过输入锚定机制改进逻辑门网络的层间结构，使模型能够从增加深度中持续获益，属于神经网络架构研究。"
+      },
+      "2602.14486|Representational Similarity": {
+        "decision": "Representation Geometry",
+        "reason": "论文校准神经网络表征相似性度量，并比较跨模态表征的全局谱结构与局部邻域一致性，属于表征几何研究。"
+      },
+      "2505.19333|Representational Similarity": {
+        "decision": "Cognitive Science",
+        "reason": "论文通过人类相似性判断评估LLM对概念大小与类别关系的认知对齐，属于认知科学方向。"
+      },
+      "2603.22510|Research Novelty": {
+        "decision": "Science of Science",
+        "reason": "论文分析大规模期刊论文中新颖性随ChatGPT出现及机构语言背景而变化的规律，属于对科学研究活动本身的实证研究。"
+      },
+      "2608.16645|Research Novelty": {
+        "decision": "Research Idea Generation",
+        "reason": "论文建立从预发表参考文献恢复研究想法的盲法基准，并评估模型及多智能体管线的想法恢复能力，属于研究想法生成方向。"
+      },
+      "2604.26985|Self-Conditioning": {
+        "decision": "Diffusion Model",
+        "reason": "论文以模型先前的干净预测作为条件来改善掩码扩散模型的跨步细化，自条件方法直接用于扩散模型。"
+      },
+      "2608.22244|Self-Conditioning": {
+        "decision": "Flow Matching",
+        "reason": "论文针对流匹配语言模型设计解耦自条件采样器以缓解训练与推理不匹配并提升少步采样质量，属于流匹配。"
+      },
+      "2605.28283|Structured Sparsity": {
+        "decision": "Pruning",
+        "reason": "论文通过路由和阈值控制形成高度结构化的稀疏语言模型，以改善剪枝的性能权衡并实现实际推理加速，属于剪枝。"
+      },
+      "2607.08605|Structured Sparsity": {
+        "decision": "Sparse Autoencoder",
+        "reason": "论文在稀疏自编码器中引入图像块分组及组间、组内稀疏约束，以学习跨模态一致的概念，属于稀疏自编码器。"
+      },
+      "2605.27178|Object Segmentation": {
+        "decision": "Point Cloud",
+        "reason": "该文通过逐步合并三维场景中的相邻超点实现无标注目标分割，核心任务属于点云分割。"
+      },
+      "2604.22160|Object Segmentation": {
+        "decision": "Object-Centric Learning",
+        "reason": "该文将运动和外观线索组织为物质粒子并聚类成独立物体，核心是学习以对象为单位的场景表示。"
+      },
+      "2607.08368|One-Shot Learning": {
+        "decision": "Communication Efficiency",
+        "reason": "该文的单次联邦学习指通过减少通信轮次缓解带宽瓶颈，因此对应通信效率。"
+      },
+      "2409.00240|One-Shot Learning": {
+        "decision": "drop",
+        "reason": "该文使用单张中性表情图像作为识别时的校准参考，摘要未体现少样本学习或通信效率研究，候选不合适。"
+      },
+      "2605.28763|Open-Vocabulary 3D Generation": {
+        "decision": "3D Generation",
+        "reason": "该文生成具有开放词汇语义部件且可按部件控制的三维网格，核心任务是三维生成。"
+      },
+      "2607.28300|Open-Vocabulary 3D Generation": {
+        "decision": "Open-Vocabulary Segmentation",
+        "reason": "该文为重建的三维高斯场景集成对象级开放词汇语义并评估分割精度，对应开放词汇分割。"
+      },
+      "2601.03327|Ordinal Classification": {
+        "decision": "drop",
+        "reason": "该文研究野火严重等级预测中的序数损失效果，摘要不足以支持深度学习理论或表格学习方向的归类，候选不合适。"
+      },
+      "2609.10752|Ordinal Classification": {
+        "decision": "Tabular Learning",
+        "reason": "该文提出缓解中间类别对冲的序数分类损失，并在Abalone等表格分类基准上验证效果，最贴近表格学习。"
+      },
+      "2606.23705|Pain Assessment": {
+        "decision": "Healthcare Monitoring",
+        "reason": "该文将疼痛评分事件与连续可穿戴生理信号对齐以分析评估差异，属于健康监测。"
+      },
+      "2608.15719|Pain Assessment": {
+        "decision": "Clinical NLP",
+        "reason": "该文从电子病历的非结构化临床笔记中提取疼痛表达并结合药物信息判定疼痛程度，属于临床自然语言处理。"
+      },
+      "2609.03807|Pause Token": {
+        "decision": "LLM Architecture",
+        "reason": "该文通过共享骨干的并行预测流利用暂停计算并避免扩展序列，核心贡献是语言模型计算架构的改进。"
+      },
+      "2609.04489|Pause Token": {
+        "decision": "Training Dynamics",
+        "reason": "该文从模式保留角度研究暂停令牌微调的作用并提出边界放置与损失掩码规则，核心属于训练动态。"
+      },
+      "2610.05575|Prosody Modeling": {
+        "decision": "Text-to-Speech",
+        "reason": "该文检验表达性文本到语音中能否仅凭文本选择韵律风格，研究问题直接属于文本到语音的韵律建模。"
+      },
+      "2607.07408|Prosody Modeling": {
+        "decision": "Speech Processing",
+        "reason": "该文在语音转写过程中自动识别并插入韵律边界标记，属于语音处理中的韵律分割。"
+      },
+      "2606.16599|Random Number Generation": {
+        "decision": "Hardware Design",
+        "reason": "该文利用二叉树和低成本比较器设计高斯随机数生成器，重点优化硬件面积、能效和吞吐量。"
+      },
+      "2608.26161|Random Number Generation": {
+        "decision": "Sampling",
+        "reason": "该文通过双种子比较构造伪均匀变量并用逆CDF映射到目标分布，核心是改善概率采样。"
+      },
+      "2607.14024|Renewable Energy Prediction": {
+        "decision": "Photovoltaic Forecasting + Time Series Forecasting",
+        "reason": "该文同时研究太阳能与风能功率预测中的特征选择，既涉及光伏预测，也覆盖风电等能源时间序列预测。"
+      },
+      "2608.02088|Renewable Energy Prediction": {
+        "decision": "Photovoltaic Forecasting",
+        "reason": "该文针对光伏站点构建日前功率预测流水线，太阳几何特征和晴空指数均服务于光伏预测任务。"
+      },
+      "2606.30555|Routing": {
+        "decision": "Model Routing",
+        "reason": "该文依据主动能力测试和行为算子在多智能体系统中进行代理选择与任务分派，对应模型路由方向。"
+      },
+      "2607.19768|Routing": {
+        "decision": "VLSI Physical Design",
+        "reason": "该文优化VLSI全局布线中的溢出与多目标惩罚，属于芯片物理设计中的布线问题。"
+      },
+      "2605.14215|Synthetic Biology": {
+        "decision": "Computational Biology",
+        "reason": "论文利用分层验证奖励和强化学习进行遗传电路设计，属于以计算方法解决生物设计问题的计算生物学方向。"
+      },
+      "2606.11150|Synthetic Biology": {
+        "decision": "Biosecurity",
+        "reason": "论文提出代理生物能力基准，通过液体处理机器人操作和DNA片段设计等任务评估大语言模型的生物相关能力，核心目的是支持生物安全评估。"
+      },
+      "2602.14862|Temperature Scaling": {
+        "decision": "Model Calibration",
+        "reason": "论文研究温度缩放对分类器预测分布、熵及硬预测的影响并给出信息几何解释，属于模型校准方法的理论分析。"
+      },
+      "2606.00306|Temperature Scaling": {
+        "decision": "Knowledge Distillation",
+        "reason": "论文研究温度选择如何影响大语言模型蒸馏中前向与反向KL等训练目标的效果，属于知识蒸馏方向。"
+      }
+    },
+    "at": "2026-12-01T18:48:16+08:00"
+  }
 }
