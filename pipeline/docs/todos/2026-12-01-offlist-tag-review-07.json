@@ -1,7 +1,7 @@
 {
   "batch": 7,
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Video Retrieval",
@@ -10023,5 +10023,10 @@
       }
     },
     "at": "2026-12-01T17:18:26+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T17:49:37+08:00",
+    "rewrites": 836,
+    "posts": 154
   }
 }
