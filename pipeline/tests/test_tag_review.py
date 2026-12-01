@@ -70,7 +70,7 @@ def test_export_lists_unlisted_names_by_use(site):
     # "LLM Agents" is a spelling of a listed tag; "image synthesis" is the same name.
     assert [r["tag"] for r in rows] == ["Image Synthesis", "Computer Vision", "LLM Pruning"]
     synth = rows[0]
-    assert (synth["uses"], synth["cs_ai"], synth["cs_ar"]) == ("4", "3", "1")
+    assert (synth["uses"], synth["paper_count"], synth["cs_ai"], synth["cs_ar"]) == ("4", "4", "3", "1")
     assert (synth["first_used"], synth["last_used"]) == ("2026-05-01", "2026-07-01")
     assert synth["prior"] == "2026-11-28 剪枝时从列表删除；notes：可用 Image Generation"
     assert synth["example_1"] == "2026-05-01 cs.AI 2605.00001: Old & New（其他 tag：LLM Agents）"
@@ -256,7 +256,7 @@ def test_reviewer_may_only_change_its_own_columns(site, monkeypatch):
     _, tags, todos = site
     _, agent_path = _export(site)
     _fill_agent(agent_path, {"Image Synthesis": "drop", "Computer Vision": "drop", "LLM Pruning": "keep"})
-    agent_path.write_text(agent_path.read_text(encoding="utf-8").replace("\t4\t3\t1\t", "\t5\t3\t1\t"), encoding="utf-8")
+    agent_path.write_text(agent_path.read_text(encoding="utf-8").replace("Image Synthesis\t4\t", "Image Synthesis\t5\t"), encoding="utf-8")
 
     with pytest.raises(tag_review.ReviewError, match="'Image Synthesis' has changed input columns: uses"):
         _propose(site, monkeypatch, {})
@@ -455,7 +455,9 @@ def reviewed(tmp_path):
     _post(posts, "2026-06-01-cs.AI.md", [("2606.00001", "E", "Old Topic, Undecided")])
     state = {"batch": 1, "status": "merged", "rows": [{"tag": t} for t in DECIDED]}
     (todos / "2026-11-29-offlist-tag-review-01.json").write_text(json.dumps(state), encoding="utf-8")
-    rows = [{"tag": t, "decision": d, "suggestion": "alias:Image Generation" if t == "Image Synthesis" else "",
+    # paper_count only matters to split, which needs two papers.
+    rows = [{"tag": t, "paper_count": "2", "decision": d,
+             "suggestion": "alias:Image Generation" if t == "Image Synthesis" else "",
              "notes": "n" if t == "New Topic" else ""} for t, d in DECIDED.items()]
     tag_review._write_tsv(todos / "2026-11-29-offlist-tag-review-01.tsv", tag_review.REVIEW_COLUMNS, rows)
     return posts, tags, todos
@@ -1096,18 +1098,32 @@ def test_a_codex_round_that_saw_the_review_files_is_not_used(site, monkeypatch):
 
 
 def test_a_name_on_one_paper_cannot_split(site, monkeypatch):
-    _, tags, todos = site
-    _, agent_path = _export(site)
-    # Computer Vision is used once in the fixture.
-    _fill_agent(agent_path, {**ALL_VALID, "Computer Vision": "split:LLM Agent | Pruning"})
+    posts, tags, todos = site
+    # Computer Vision is used once; LLM Pruning twice, but both times on the same paper.
+    _post(posts, "2026-07-03-cs.AI.md", [("2607.00002", "E", "LLM Pruning")])
+    state_path, agent_path = _export(site)
+    counts = {r["tag"]: (r["uses"], r["paper_count"]) for r in _rows(agent_path)}
+    assert counts["Computer Vision"] == ("1", "1") and counts["LLM Pruning"] == ("2", "1")
+    prompt = tag_review._model_messages(
+        json.loads(state_path.read_text(encoding="utf-8"))["rows"], ["LLM Agent"], "rules", "examples")[1]["content"]
+    assert "uses: 2 (cs.AI 2, cs.AR 0) on 1 paper(s)" in prompt
+    splits = {"Computer Vision": "split:LLM Agent | Pruning", "LLM Pruning": "split:LLM Agent | Pruning"}
+    _fill_agent(agent_path, {**ALL_VALID, **splits})
     _scripted_model(monkeypatch, lambda call, content: (
-        {**ALL_VALID, "Computer Vision": "split:LLM Agent | Pruning"} if call == 1 else {"Computer Vision": "drop"}))
+        {**ALL_VALID, **splits} if call == 1 else {"Computer Vision": "drop", "LLM Pruning": "keep"}))
     tag_review.propose(1, tags, todos, todos, engine="pipeline")
-    decided = json.loads(next(todos.glob("*-01.json")).read_text(encoding="utf-8"))["model"]["decisions"]
-    assert decided["Computer Vision"]["decision"] == "drop"   # asked again
-    with pytest.raises(tag_review.ReviewError, match="Computer Vision: split needs two or more papers"):
+    decided = json.loads(state_path.read_text(encoding="utf-8"))["model"]["decisions"]
+    # Asked again.
+    assert (decided["Computer Vision"]["decision"], decided["LLM Pruning"]["decision"]) == ("drop", "keep")
+    with pytest.raises(tag_review.ReviewError, match="(?s)LLM Pruning: split needs two or more papers.*"
+                                                     "Computer Vision: split needs two or more papers"):
         tag_review.merge(1, tags, todos)
-    with pytest.raises(tag_review.ReviewError, match="Computer Vision: split needs two or more papers"):
-        tag_review.final_decisions([{"tag": "Computer Vision", "uses": "1", "decision": "split:LLM Agent | Pruning"}],
-                                   ["LLM Agent", "Pruning"])
-
+    with pytest.raises(tag_review.ReviewError, match="LLM Pruning: split needs two or more papers"):
+        tag_review.final_decisions(
+            [{"tag": "LLM Pruning", "uses": "2", "paper_count": "1", "decision": "split:LLM Agent | Pruning"}],
+            ["LLM Agent", "Pruning"])
+    # Two papers can split, however few the uses.
+    decisions, _ = tag_review.final_decisions(
+        [{"tag": "LLM Pruning", "uses": "2", "paper_count": "2", "decision": "split:LLM Agent | Pruning"}],
+        ["LLM Agent", "Pruning"])
+    assert decisions == {"LLM Pruning": "split:LLM Agent | Pruning"}

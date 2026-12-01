@@ -28,6 +28,7 @@ date: "2026-11-28"
 |---|---|
 | `tag` | 列表外的名字 |
 | `uses` | 所有 post 里的使用次数 |
+| `paper_count` | 用到它的论文篇数。同一篇论文可能出现在几个 post 里，这时它比 `uses` 小 |
 | `cs_ai` / `cs_ar` | 其中 cs.AI、cs.AR 的次数 |
 | `first_used` / `last_used` | 第一次和最近一次使用的 post 日期 |
 | `prior` | 站长以前对这个名字的决定，没有就是空的 |
@@ -59,7 +60,7 @@ date: "2026-11-28"
 - `map:<tag>`：细分方向，或相近的方向，列表里有一个 tag 能**准确**描述这些论文。最常用。模型以后再造出这个名字，会照常进试用期。
 - `map:<tag1> + <tag2>`（AND）：这个名字是复合概念，单个 tag 只能描述一半，而且**每一篇**论文都同时属于这几个方向。例如 Tool-Augmented Agent → `map:LLM Agent + Tool Learning`，Personalized Federated Learning → `map:Federated Learning + Personalization`，Multi-Agent Path Finding → `map:Multi-Agent System + Path Planning`。目标一般两个，最多三个。论文已有的 tag 会保留，和新目标去重，所以有的论文会变成 4 个 tag，这是允许的。只改写历史 post，以后模型再输出这个名字不会自动展开。
 - `alias:<tag>`：**只给真正的同义词**：缩写和全称（BIM → Building Information Modeling）、换个说法的同一概念（Confidence Calibration → Model Calibration）。细分方向一律用 `map`，因为它以后可能长成独立的方向，`alias` 会挡住它。
-- `split:<tag1> | <tag2> | ...`（OR）：这个名字一词多义，或者横跨几个不相容的子方向，不同的论文落在不同的 tag 上，而且可能的落点能列举出来。例如 Attribution → `split:Data Attribution | Feature Attribution | Authorship Attribution | Credit Assignment`，Change Detection → `split:Remote Sensing | Anomaly Detection | Image Segmentation`，Social Network Analysis → `split:Social Media Analysis | Social Simulation | Graph Learning`，Spatiotemporal Reasoning → `split:Spatial Reasoning | Temporal Reasoning | Spatiotemporal Forecasting`。候选一般 2–5 个，要覆盖这些论文的主要落点。只用过 1 次的名字不能 `split`：它只有一篇论文，名字一级的决定就是这篇论文的决定，直接选 `map`、AND、`drop` 或 `keep`。执行时逐篇读标题、摘要和已有 tag，在候选里选一个或几个；某篇哪个候选都不合适时，只删掉这个名字。
+- `split:<tag1> | <tag2> | ...`（OR）：这个名字一词多义，或者横跨几个不相容的子方向，不同的论文落在不同的 tag 上，而且可能的落点能列举出来。例如 Attribution → `split:Data Attribution | Feature Attribution | Authorship Attribution | Credit Assignment`，Change Detection → `split:Remote Sensing | Anomaly Detection | Image Segmentation`，Social Network Analysis → `split:Social Media Analysis | Social Simulation | Graph Learning`，Spatiotemporal Reasoning → `split:Spatial Reasoning | Temporal Reasoning | Spatiotemporal Forecasting`。候选一般 2–5 个，要覆盖这些论文的主要落点。只有一篇论文的名字不能 `split`：名字一级的决定就是这篇论文的决定，直接选 `map`、AND、`drop` 或 `keep`。看论文篇数，不看使用次数：同一篇论文出现在几个 post 里，仍然只算一篇。执行时逐篇读标题、摘要和已有 tag，在候选里选一个或几个；某篇哪个候选都不合适时，只删掉这个名字。
 - `add`：学界认可的独立方向，用得多（一般 10 次以上：10 次以下的名字，在列表里时平均每 21 个更新日用不到 3 次，达不到新 tag 的试用期标准；次数只用来排除少见的名字，主要看前后两个条件），列表里又没有能准确描述它的 tag。列表里最接近的 tag 只覆盖它的一部分、或者换了视角，也算没有，例如 Token Reduction 之于 Token Pruning / Token Compression，Certified Robustness 之于 Certified Defense，EEG Decoding 之于 EEG Analysis，Trust Calibration（人机信任校准）之于 Trustworthy AI。和列表里同类的 tag 并列的名字也加，例如 Graph Foundation Model 之于 Vision Foundation Model、Earth Foundation Model。本身就是成形方向的复合名字用 `add`，不用 AND，例如 Audio Deepfake Detection、Graph Foundation Model。加进去的 tag 不经试用期，直接留在列表里、进每天的 prompt。
 - `drop`：名字太宽泛或没有信息量，硬并到具体的 tag 会不对，例如 Computer Vision、Deep Learning、Machine Learning、Efficiency、Verification；而且论文的其他 tag 已经覆盖了主题。论文删掉它之后如果没有列表内的 tag，会另外重新打 tag，判断时不用考虑这一点。
 - `keep`：以上都不合适时才用。
