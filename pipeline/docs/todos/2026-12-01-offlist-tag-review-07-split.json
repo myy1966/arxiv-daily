@@ -2,7 +2,7 @@
   "batch": 7,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "AI Assurance",
@@ -1362,5 +1362,10 @@
       }
     },
     "at": "2026-12-01T18:48:16+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T19:01:02+08:00",
+    "rewrites": 104,
+    "posts": 62
   }
 }
