@@ -6360,7 +6360,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "2篇基准测试人工设计的机器人动作空间与SO(3)参数化（非Representation Learning且1篇缺RL标签），另2篇研究潜在动作表征与内部映射，按50/50拆分更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Agentic Workflow": {
       "decision": "map:Agent Harness",
@@ -6382,7 +6383,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "遵循站长剪枝备注的三路候选，避免将单图建筑程序化3D重建误归Engineering Design，同时用CAD Generation更具体承接可编辑平面图DSL论文。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Automated Alignment": {
       "decision": "map:Automated Research + LLM Alignment",
@@ -6404,7 +6406,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前2篇为零样本强化学习行为基础模型（第2篇缺RL标签），后2篇为人类行为模拟数字孪生与认知模型，拆分为Behavioral Modeling与Reinforcement Learning比重叠的Foundation Model界限更清晰。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Belief State": {
       "decision": "map:Belief Revision",
@@ -6587,7 +6590,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "遵循剪枝备注，2篇频域时间序列预测归Signal Processing，另2条3D视觉两视图对应Mamba频域门控特征过滤记录归Representation Learning，避免将3D视觉论文误标Signal Processing。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Generative Model Alignment": {
       "decision": "map:AI Alignment",
@@ -6602,7 +6606,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "4篇中仅1篇为HTN规划，其余3篇分属非公理逻辑、离线目标条件强化学习与轨迹在线目标识别（同批前序Goal Inference已并入Intent Recognition），单并Automated Planning会误标多数论文。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Graph Matching": {
       "decision": "keep",
@@ -6694,7 +6699,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "SSR 两篇记录将词元嵌入转为高维稀疏表示并走倒排索引，归入 Dense Retrieval 并不准确，与另两篇稠密多向量晚期交互检索各占一半，按 1/3 准则拆分更合理。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Multimodal Deception Detection": {
       "decision": "map:Deception Detection + Multimodal Learning",
@@ -6821,7 +6827,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇纯数学谱图论归入 Graph Theory，一篇谱图卷积网络归入 Graph Neural Network，另一篇 TimeES 为非图的时间序列演化谱论文（误标），二选一拆分既避免误标为 Graph Theory 也不必用无关的 Time Series Forecasting 污染候选。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Speech Tokenization": {
       "decision": "map:Neural Speech Codec",
@@ -6871,7 +6878,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两条金丝雀令牌追踪爬虫与模型数据关联的记录归入 Data Provenance，另两篇确定性网页数据提取框架均属 Information Extraction，二分法比三路拆分更精准紧凑。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Weight Space Learning": {
       "decision": "keep",
@@ -6900,7 +6908,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "首篇 AgentFlow 通过 Flow-GRPO 在线强化学习训练 7B 智能体，归入 Agentic RL 比 Agent Harness 更准确；另两条 ReASearch 记录将智能体作为通用优化器，归入 Optimization。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "AI Dependency": {
       "decision": "keep",
@@ -6929,7 +6938,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "首篇通过学习注意力头标量权重实现极低参数微调属 Parameter-Efficient Fine-Tuning，后两篇在推理期干预安全/隐私注意力头属 Activation Steering，统一归入 Attention Mechanism 会丢失实际方法。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Behavioral Consistency": {
       "decision": "keep",
@@ -6958,7 +6968,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "三篇落点互不相容，第二篇中文歇后语理解与生成已有 LLM Reasoning，归入 Natural Language Understanding 既准确又避免与已有标签重复。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Classical Chinese Poetry": {
       "decision": "map:Digital Humanities",
@@ -6973,7 +6984,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "参照指南中 Self-Evolution 的划分先例，RQGM 与 CoMAP 两篇属于自进化智能体归入更具体的 Self-Evolving Agent，DecoEvo 求解器与出题器技能共演化归入 Self-Improvement。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Complex Query Answering": {
       "decision": "map:Graph Reasoning",
@@ -7023,7 +7035,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前两篇为纯加密货币组合管理与现货择时交易审计，不涉及区块链底层技术，硬并入 Blockchain 会误标三分之二论文，与第三篇综述拆分为两类更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Data Interoperability": {
       "decision": "split:Agent Protocol | Data Integration",
@@ -7031,7 +7044,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第三篇 memorywire 为供应商中立的智能体记忆线协议，比照站长 Agent Interoperability 归入 Agent Protocol；前两篇跨学科知识模型与网络 EHR 互操作归入 Data Integration。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Data Standardization": {
       "decision": "map:Data Curation",
@@ -7081,7 +7095,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前两篇研究构音障碍严重度评估、第三篇研究语音识别且占三分之一，拆分为两个具体任务标签比宽泛的 Speech Processing 更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Efficient Inference": {
       "decision": "alias:Inference Optimization",
@@ -7096,7 +7111,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "一篇研究跨模型嵌入局部等距几何、两篇微调文本与元数据嵌入，按三分之一规则拆分为更具体的两个方向优于笼统并入 Representation Learning。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Emotional TTS": {
       "decision": "map:Affective Computing + Text-to-Speech",
@@ -7118,7 +7134,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "后两次研究大模型外置哈希记忆归入 LLM Memory，第一篇是 SSD 外存 A* 启发式搜索，归入 Heuristic Search 比仅边缘相关的 Storage Systems 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Extreme Event Detection": {
       "decision": "drop",
@@ -7133,7 +7150,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇研究摘要忠实于原文证据归入 Faithfulness，另一篇研究 LLM 跨语言参数事实一致性且占三分之一，按站长口径归入 LLM Hallucination 更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Fashion AI": {
       "decision": "keep",
@@ -7169,7 +7187,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇研究流域与沿海洪水动力学建模归入 Hydrological Modeling，另一篇是卫星影像洪水测绘可解释性分析，单并入水文建模会误标三分之一论文。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Food AI": {
       "decision": "alias:Food Computing",
@@ -7191,7 +7210,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前两篇学习视觉与移动地理嵌入归入 Representation Learning，第三篇将海图矢量变更手工编码为表格特征供 GBDT 分类，拆分至 Feature Engineering 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Global Optimization": {
       "decision": "map:Optimization",
@@ -7213,7 +7233,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇 cs.AI 用 LLM/RL 自动生成优化 GPU 内核应归入更具体的 Kernel Generation，一篇 cs.AR 手工融合 MoE 超级内核归入 GPU Computing，优于遗漏 Kernel Generation 的组合映射。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Haptic Rendering": {
       "decision": "map:Human-Computer Interaction",
@@ -7305,7 +7326,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇聚焦系统综述筛选与基准归入 Systematic Review，另一篇专门从演化文献生成科学假设且已有 Automated Research，拆到更具体的 Research Idea Generation 更佳。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Lithium-Ion Battery": {
       "decision": "split:Materials Science | Predictive Maintenance",
@@ -7313,7 +7335,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前两篇聚焦电极放电与电解液电子结构归入 Materials Science，第三篇研究电池健康状态估计归入 Predictive Maintenance，避免将领域词拆向方法词 Surrogate Model。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Local Search": {
       "decision": "map:Combinatorial Search",
@@ -7335,7 +7358,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "后两篇研究文献荟萃综合归入 Systematic Review，第一篇形式化验证假设检验与元分析统计程序且已有 Program Verification，拆入 Statistical Testing 更能保留统计主题。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Meta-Analysis Automation": {
       "decision": "map:Automated Research + Systematic Review",
@@ -7364,7 +7388,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "两篇聚焦流式生产 MLOps 与全栈云 MLOps 工程流程归入 Software Engineering，另一篇 NPU 神经网络数据流部署归入 DNN Deployment，避免将全栈 MLOps 误标为 DNN Deployment。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Model Certification": {
       "decision": "split:Neural Network Verification | Trustworthy AI",
@@ -7372,7 +7397,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "航空安全网认证属 Neural Network Verification，而预测与解释联合能力包络及合并弃权认证属 Trustworthy AI，避免用 Formal Methods 误标统计可信认证论文。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Modular Arithmetic": {
       "decision": "map:Mathematical Reasoning",
@@ -7387,7 +7413,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "三篇分别对应静力学物理推理、乐高空间推理与知识编辑多跳推理，拆分为三个更具体的推理标签优于笼统归入大类 LLM Reasoning。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Multi-Token Prediction": {
       "decision": "split:Generative Recommendation | Language Modeling",
@@ -7395,7 +7422,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第三篇多物品预测归入 Generative Recommendation，前两篇研究相对下一词预测的多令牌建模机制与训练范式，Language Modeling 比泛指 LLM Training 更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Mutual Information Estimation": {
       "decision": "map:Information Theory + Statistical Estimation",
@@ -7410,7 +7438,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "前两篇为网络控制回路语义决策与知识平面（Network Automation），第3篇提出基于 DSCP 标记与 DiffServ 对比的路由器级可验证流量类机制，归入 Network Protocol 比 Resource Allocation 更贴切。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Neural Wavefunction": {
       "decision": "map:Neural Quantum States",
@@ -7453,7 +7482,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第2篇专门研究可训练物理储备池的记忆与稳定性三重困境（占三分之一），拆出 Reservoir Computing 比全并入 Neural Architecture 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "P&ID Autocorrection": {
       "decision": "split:CAD Generation | Document Understanding | Graph Repair",
@@ -7461,7 +7491,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1篇在 pyDEXPI 图上执行规则纠错（Graph Repair）、第2篇自动生成工艺图纸（CAD Generation）、第3篇恢复图纸证据图做视觉问答（Document Understanding），三路分流比笼统并入 Document Understanding/Engineering Design 更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Patent Classification": {
       "decision": "map:Patent Analysis",
@@ -7504,7 +7535,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第3篇研究预训练语料的标记、边界与格式完整性，属于 Data Quality 而非数据配比（Data Mixing），占三分之一应拆分避免误标。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Program-of-Thought": {
       "decision": "map:LLM Reasoning",
@@ -7526,7 +7558,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1篇研究海上风电塔架结构疲劳损伤预测，属于结构可靠性（Reliability Engineering）而非电力电网系统（Power System），其余两篇分归 AI Sustainability 与 Photovoltaic Forecasting。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "SAR Imaging": {
       "decision": "split:Remote Sensing | Signal Processing",
@@ -7534,7 +7567,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1篇（cs.AR）聚焦 Apple Silicon 上的块浮点 FP16 FFT 与雷达信号处理流水线，归入 Signal Processing 比强并入地球观测类 Remote Sensing 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Sarcasm Detection": {
       "decision": "map:Affective Computing",
@@ -7556,7 +7590,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1篇已有 AI Sustainability 标签，将其中的半导体量测制造与 ESG 综述连同第3篇晶圆厂调度归入 Manufacturing AI 可保留半导体制造领域语义，第2篇封装热机械可靠性归 Hardware Reliability。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Similarity Search": {
       "decision": "split:Information Retrieval | Vector Search",
@@ -7564,7 +7599,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第3篇基于罕见项集规则与加权 Jaccard 进行稀疏集合检索，并非向量嵌入检索（Vector Search），占三分之一应拆归 Information Retrieval。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Social Robot Navigation": {
       "decision": "map:Human-Robot Interaction + Motion Planning",
@@ -7586,7 +7622,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第3篇为物理引导潜扩散可控空间音频生成（占三分之一），列表中已有同级 Audio Generation 标签，拆出比并入 Audio Processing 更精准。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Spatial Prediction": {
       "decision": "drop",
@@ -7622,7 +7659,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第2篇专门研究半线性高斯贝叶斯网络及其结构学习算法，列表中已有精确的 Bayesian Network 标签，比旧剪枝备注里的 Graph Learning 准确得多。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Subspace Learning": {
       "decision": "map:Representation Geometry",
@@ -7637,7 +7675,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1、3篇为 Transformer 句法可解释性系统综述（Interpretability），第2篇为注入句法先验的位置编码预训练（Language Modeling），分流比宽泛的 Natural Language Understanding 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Test-Time Alignment": {
       "decision": "map:AI Alignment",
@@ -7708,7 +7747,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第3篇为高速公路帧级交通冲突风险二分类（占三分之一），与宏观交通流量预测（Traffic Forecasting）不相容，应拆归 Risk Analysis 而非整体设 alias。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Traffic State Estimation": {
       "decision": "map:State Estimation",
@@ -7723,7 +7763,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
       "notes": "第1、3篇聚焦跨厂商工具信任状态机与角色权限/哈希链审计（属 Agent Security 而非 Agent Safety），第2篇以演化博弈分析用户信任与监管安全激励，归 Trustworthy AI 更贴切。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "User Behavior Analysis": {
       "decision": "map:Human-AI Interaction",
@@ -7835,7 +7876,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Citation Faithfulness": {
       "decision": "map:Faithfulness",
@@ -8658,14 +8700,16 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Automotive": {
       "decision": "split:Engineering Design | Physics Simulation",
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Autoscaling": {
       "decision": "map:Resource Allocation",
@@ -8888,7 +8932,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "ECG Classification": {
       "decision": "map:ECG Analysis",
@@ -8937,7 +8982,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "fNIRS Classification": {
       "decision": "map:Neuroimaging",
@@ -8998,7 +9044,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Hybrid Language Model": {
       "decision": "map:LLM Architecture",
@@ -9029,7 +9076,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Job-Shop Scheduling": {
       "decision": "map:Scheduling",
@@ -9156,7 +9204,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Multi-Modal Learning": {
       "decision": "alias:Multimodal Learning",
@@ -9265,7 +9314,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Personality Recognition": {
       "decision": "map:Psychometrics",
@@ -9284,7 +9334,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Procedural Generation": {
       "decision": "alias:Procedural Content Generation",
@@ -9369,7 +9420,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "SAT": {
       "decision": "map:SAT Solving",
@@ -9491,7 +9543,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Student Behavior Analysis": {
       "decision": "map:Learning Analytics",
@@ -9528,7 +9581,8 @@
       "batch": 6,
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06.tsv",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv"
     },
     "Tensor Completion": {
       "decision": "map:Tensor Recovery",
@@ -10175,6 +10229,20 @@
           "tag": "Domain-Specific AI"
         }
       ],
+      "pending": []
+    },
+    {
+      "batch": 6,
+      "kind": "split",
+      "applied_at": "2026-12-01T15:38:37+08:00",
+      "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-06-split.tsv",
+      "counts": {
+        "one": 160,
+        "drop": 1
+      },
+      "rewrites": 171,
+      "posts": 92,
+      "drop_blocked": [],
       "pending": []
     }
   ],

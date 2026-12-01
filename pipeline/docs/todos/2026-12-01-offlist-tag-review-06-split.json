@@ -2,7 +2,7 @@
   "batch": 6,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Action Representation",
@@ -2103,5 +2103,10 @@
       }
     },
     "at": "2026-12-01T15:27:39+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T15:38:37+08:00",
+    "rewrites": 171,
+    "posts": 92
   }
 }
