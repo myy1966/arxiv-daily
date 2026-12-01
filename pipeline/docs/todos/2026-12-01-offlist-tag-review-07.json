@@ -6,6 +6,7 @@
     {
       "tag": "Video Retrieval",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -23,6 +24,7 @@
     {
       "tag": "Video Super-Resolution",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-06-12",
@@ -40,6 +42,7 @@
     {
       "tag": "Vulnerability Repair",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -57,6 +60,7 @@
     {
       "tag": "Wireless Foundation Model",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -74,6 +78,7 @@
     {
       "tag": "Word Sense Disambiguation",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -91,6 +96,7 @@
     {
       "tag": "Yield Analysis",
       "uses": "3",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "3",
       "first_used": "2026-06-08",
@@ -108,6 +114,7 @@
     {
       "tag": "Zero-Shot TTS",
       "uses": "3",
+      "paper_count": "3",
       "cs_ai": "3",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -125,6 +132,7 @@
     {
       "tag": "2D Gaussian Splatting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-09",
@@ -140,6 +148,7 @@
     {
       "tag": "3D World Synthesis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -155,6 +164,7 @@
     {
       "tag": "Accent Normalization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -170,6 +180,7 @@
     {
       "tag": "Activation Sparsity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-03",
@@ -185,6 +196,7 @@
     {
       "tag": "Aerial Navigation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -200,6 +212,7 @@
     {
       "tag": "Age of Information",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -215,6 +228,7 @@
     {
       "tag": "Agent",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -230,6 +244,7 @@
     {
       "tag": "Agent Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -245,6 +260,7 @@
     {
       "tag": "Agent Identity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -260,6 +276,7 @@
     {
       "tag": "Agentic E-Commerce",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-24",
@@ -275,6 +292,7 @@
     {
       "tag": "AI Anthropomorphism",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -290,6 +308,7 @@
     {
       "tag": "AI Assurance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -305,6 +324,7 @@
     {
       "tag": "AI Industry Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-09",
@@ -320,6 +340,7 @@
     {
       "tag": "AI Personalization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -335,6 +356,7 @@
     {
       "tag": "AI-Generated Music Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -350,6 +372,7 @@
     {
       "tag": "Algorithm Audit",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -365,6 +388,7 @@
     {
       "tag": "Algorithmic Trading",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -380,6 +404,7 @@
     {
       "tag": "Ambiguity Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-05",
@@ -395,6 +420,7 @@
     {
       "tag": "Analog Circuit Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-07",
@@ -410,6 +436,7 @@
     {
       "tag": "Analytic Hierarchy Process",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -425,6 +452,7 @@
     {
       "tag": "Aneurysm Detection",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -440,6 +468,7 @@
     {
       "tag": "Animal Communication",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -455,6 +484,7 @@
     {
       "tag": "Ant Colony Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -470,6 +500,7 @@
     {
       "tag": "Anti-Money Laundering",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -485,6 +516,7 @@
     {
       "tag": "API Integration",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -500,6 +532,7 @@
     {
       "tag": "Appearance Estimation",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-09",
@@ -515,6 +548,7 @@
     {
       "tag": "Arabic LLM",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-17",
@@ -530,6 +564,7 @@
     {
       "tag": "Argument Collapse",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -545,6 +580,7 @@
     {
       "tag": "Arithmetic Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -560,6 +596,7 @@
     {
       "tag": "Asynchronous Circuits",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-23",
@@ -575,6 +612,7 @@
     {
       "tag": "Asynchronous Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -590,6 +628,7 @@
     {
       "tag": "Asynchronous Reinforcement Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-27",
@@ -605,6 +644,7 @@
     {
       "tag": "Attack Graph",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-27",
@@ -620,6 +660,7 @@
     {
       "tag": "Attention Dilution",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -635,6 +676,7 @@
     {
       "tag": "Attribution Patching",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -650,6 +692,7 @@
     {
       "tag": "Audio Captioning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -665,6 +708,7 @@
     {
       "tag": "Audio Compression",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-08",
@@ -680,6 +724,7 @@
     {
       "tag": "Audio Deepfake Attribution",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -695,6 +740,7 @@
     {
       "tag": "Audio Grounding",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-24",
@@ -710,6 +756,7 @@
     {
       "tag": "Audio-to-Score Transcription",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -725,6 +772,7 @@
     {
       "tag": "Audio-Video Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -740,6 +788,7 @@
     {
       "tag": "Audio-Visual Segmentation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -755,6 +804,7 @@
     {
       "tag": "Auditory Attention Decoding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-15",
@@ -770,6 +820,7 @@
     {
       "tag": "Auto-Bidding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -785,6 +836,7 @@
     {
       "tag": "Automated Journalism",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -800,6 +852,7 @@
     {
       "tag": "Automated Programming Assessment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-25",
@@ -815,6 +868,7 @@
     {
       "tag": "Automated Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-20",
@@ -830,6 +884,7 @@
     {
       "tag": "Automation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -845,6 +900,7 @@
     {
       "tag": "Autonomous AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -860,6 +916,7 @@
     {
       "tag": "Autonomous Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-27",
@@ -875,6 +932,7 @@
     {
       "tag": "AutoRL",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -890,6 +948,7 @@
     {
       "tag": "Batch Normalization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -905,6 +964,7 @@
     {
       "tag": "Bayesian RL",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-03",
@@ -920,6 +980,7 @@
     {
       "tag": "Behavior Foundation Model",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -935,6 +996,7 @@
     {
       "tag": "Benchmark Alignment",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -950,6 +1012,7 @@
     {
       "tag": "Bias Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -965,6 +1028,7 @@
     {
       "tag": "Bidirectional Search",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -980,6 +1044,7 @@
     {
       "tag": "Biological Reasoning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -995,6 +1060,7 @@
     {
       "tag": "Biomedical NLP",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -1010,6 +1076,7 @@
     {
       "tag": "Bit Manipulation Puzzles",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -1025,6 +1092,7 @@
     {
       "tag": "Block-Floating-Point",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-05-28",
@@ -1040,6 +1108,7 @@
     {
       "tag": "Brain-Machine Interface",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -1055,6 +1124,7 @@
     {
       "tag": "Bug Triaging",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-20",
@@ -1070,6 +1140,7 @@
     {
       "tag": "Built-In Self-Test",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-22",
@@ -1085,6 +1156,7 @@
     {
       "tag": "Business Analytics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -1100,6 +1172,7 @@
     {
       "tag": "Cache Pruning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -1115,6 +1188,7 @@
     {
       "tag": "CAD Program Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -1130,6 +1204,7 @@
     {
       "tag": "Calibration",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -1145,6 +1220,7 @@
     {
       "tag": "Carbon Accounting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -1160,6 +1236,7 @@
     {
       "tag": "Career Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-24",
@@ -1175,6 +1252,7 @@
     {
       "tag": "Case-Based Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-15",
@@ -1190,6 +1268,7 @@
     {
       "tag": "Catalyst Design",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-07",
@@ -1205,6 +1284,7 @@
     {
       "tag": "Causal AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -1220,6 +1300,7 @@
     {
       "tag": "Causal Graph",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -1235,6 +1316,7 @@
     {
       "tag": "Censorship Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-04",
@@ -1250,6 +1332,7 @@
     {
       "tag": "Change Captioning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -1265,6 +1348,7 @@
     {
       "tag": "Chemical Reaction Representation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-27",
@@ -1280,6 +1364,7 @@
     {
       "tag": "Chest X-Ray Classification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -1295,6 +1380,7 @@
     {
       "tag": "Children's ASR",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -1310,6 +1396,7 @@
     {
       "tag": "Choice Modeling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -1325,6 +1412,7 @@
     {
       "tag": "Churn Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -1340,6 +1428,7 @@
     {
       "tag": "Circuit Representation Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-08-31",
@@ -1355,6 +1444,7 @@
     {
       "tag": "Civic Deliberation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -1370,6 +1460,7 @@
     {
       "tag": "Claim Provenance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -1385,6 +1476,7 @@
     {
       "tag": "Cloud Security",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-23",
@@ -1400,6 +1492,7 @@
     {
       "tag": "Co-Design",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -1415,6 +1508,7 @@
     {
       "tag": "Code Summarization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -1430,6 +1524,7 @@
     {
       "tag": "Collusion",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -1445,6 +1540,7 @@
     {
       "tag": "Collusion Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -1460,6 +1556,7 @@
     {
       "tag": "Column Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-16",
@@ -1475,6 +1572,7 @@
     {
       "tag": "Combinatorics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -1490,6 +1588,7 @@
     {
       "tag": "Compiler",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-10",
@@ -1505,6 +1604,7 @@
     {
       "tag": "Compliant Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -1520,6 +1620,7 @@
     {
       "tag": "Composable Behaviors",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -1535,6 +1636,7 @@
     {
       "tag": "Compression Theory",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -1550,6 +1652,7 @@
     {
       "tag": "Computational Lithography",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-14",
@@ -1565,6 +1668,7 @@
     {
       "tag": "Compute Governance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -1580,6 +1684,7 @@
     {
       "tag": "Computer Graphics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-05-27",
@@ -1595,6 +1700,7 @@
     {
       "tag": "Computer History",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-16",
@@ -1610,6 +1716,7 @@
     {
       "tag": "Concurrency Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -1625,6 +1732,7 @@
     {
       "tag": "Conditional Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -1640,6 +1748,7 @@
     {
       "tag": "Configuration Tuning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -1655,6 +1764,7 @@
     {
       "tag": "Connectomics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-26",
@@ -1670,6 +1780,7 @@
     {
       "tag": "Consensus Algorithm",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-24",
@@ -1685,6 +1796,7 @@
     {
       "tag": "Constitutive Modeling",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-07",
@@ -1700,6 +1812,7 @@
     {
       "tag": "Constrained Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-19",
@@ -1715,6 +1828,7 @@
     {
       "tag": "Construct Validity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-26",
@@ -1730,6 +1844,7 @@
     {
       "tag": "Content Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -1745,6 +1860,7 @@
     {
       "tag": "Content-Addressable Memory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-01",
@@ -1760,6 +1876,7 @@
     {
       "tag": "Contextual Contradiction Detection",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -1775,6 +1892,7 @@
     {
       "tag": "Contextual Reinforcement Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-19",
@@ -1790,6 +1908,7 @@
     {
       "tag": "Continuous Optimization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-25",
@@ -1805,6 +1924,7 @@
     {
       "tag": "Continuous Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -1820,6 +1940,7 @@
     {
       "tag": "Controllability",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-16",
@@ -1835,6 +1956,7 @@
     {
       "tag": "Criminal Investigation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-15",
@@ -1850,6 +1972,7 @@
     {
       "tag": "Cross-Attention",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-29",
@@ -1865,6 +1988,7 @@
     {
       "tag": "Cross-Domain Transfer",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -1880,6 +2004,7 @@
     {
       "tag": "Cross-Embodiment Transfer",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -1895,6 +2020,7 @@
     {
       "tag": "Cross-Modal Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-12",
@@ -1910,6 +2036,7 @@
     {
       "tag": "Cross-Scale Reasoning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -1925,6 +2052,7 @@
     {
       "tag": "Cross-Task Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -1940,6 +2068,7 @@
     {
       "tag": "Cryogenic Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-01",
@@ -1955,6 +2084,7 @@
     {
       "tag": "Cultural Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-25",
@@ -1970,6 +2100,7 @@
     {
       "tag": "Customer Experience AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -1985,6 +2116,7 @@
     {
       "tag": "Data Assetization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -2000,6 +2132,7 @@
     {
       "tag": "Data Engineering Agent",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -2015,6 +2148,7 @@
     {
       "tag": "Data Imbalance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -2030,6 +2164,7 @@
     {
       "tag": "Data Scheduling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -2045,6 +2180,7 @@
     {
       "tag": "Data Unlearning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -2060,6 +2196,7 @@
     {
       "tag": "Data-Centric AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-29",
@@ -2075,6 +2212,7 @@
     {
       "tag": "Debate",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -2090,6 +2228,7 @@
     {
       "tag": "Decentralization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-11",
@@ -2105,6 +2244,7 @@
     {
       "tag": "Deep Learning Framework",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-07",
@@ -2120,6 +2260,7 @@
     {
       "tag": "Delayed Feedback",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -2135,6 +2276,7 @@
     {
       "tag": "Dense Captioning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-12",
@@ -2150,6 +2292,7 @@
     {
       "tag": "Dense Video Captioning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -2165,6 +2308,7 @@
     {
       "tag": "Dependency Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -2180,6 +2324,7 @@
     {
       "tag": "Dependency Parsing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -2195,6 +2340,7 @@
     {
       "tag": "Design Structure Matrix",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-08",
@@ -2210,6 +2356,7 @@
     {
       "tag": "Diabetic Retinopathy",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-23",
@@ -2225,6 +2372,7 @@
     {
       "tag": "Diacritic Restoration",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -2240,6 +2388,7 @@
     {
       "tag": "Dialogue State Tracking",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-20",
@@ -2255,6 +2404,7 @@
     {
       "tag": "Differential Diagnosis",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-03",
@@ -2270,6 +2420,7 @@
     {
       "tag": "Digital Biomarker",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-02",
@@ -2285,6 +2436,7 @@
     {
       "tag": "Digital Health",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -2300,6 +2452,7 @@
     {
       "tag": "Direction of Arrival",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -2315,6 +2468,7 @@
     {
       "tag": "Direction-of-Arrival Estimation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-12",
@@ -2330,6 +2484,7 @@
     {
       "tag": "Disaggregated Memory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-05-29",
@@ -2345,6 +2500,7 @@
     {
       "tag": "Disentangled Representation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -2360,6 +2516,7 @@
     {
       "tag": "Distractor Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -2375,6 +2532,7 @@
     {
       "tag": "Distributed Constraint Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-29",
@@ -2390,6 +2548,7 @@
     {
       "tag": "Distributed LLM Inference",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-23",
@@ -2405,6 +2564,7 @@
     {
       "tag": "Diversity Metric",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -2420,6 +2580,7 @@
     {
       "tag": "DMA",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-04-13",
@@ -2435,6 +2596,7 @@
     {
       "tag": "Document Deduplication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -2450,6 +2612,7 @@
     {
       "tag": "Drug-Target Interaction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-03",
@@ -2465,6 +2628,7 @@
     {
       "tag": "Dynamic Programming",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-16",
@@ -2480,6 +2644,7 @@
     {
       "tag": "Dynamic Scene Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -2495,6 +2660,7 @@
     {
       "tag": "Earthquake Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -2510,6 +2676,7 @@
     {
       "tag": "Edge AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-16",
@@ -2525,6 +2692,7 @@
     {
       "tag": "Efficiency",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -2540,6 +2708,7 @@
     {
       "tag": "Efficient Training",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-03",
@@ -2555,6 +2724,7 @@
     {
       "tag": "Embedding-Based Retrieval",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -2570,6 +2740,7 @@
     {
       "tag": "Embodied Conversational Agent",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -2585,6 +2756,7 @@
     {
       "tag": "Emergency Response",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-14",
@@ -2600,6 +2772,7 @@
     {
       "tag": "Emotional Speech Synthesis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -2615,6 +2788,7 @@
     {
       "tag": "Energy Attribution",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-16",
@@ -2630,6 +2804,7 @@
     {
       "tag": "Entropy-Guided Sampling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -2645,6 +2820,7 @@
     {
       "tag": "Epidemiology",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -2660,6 +2836,7 @@
     {
       "tag": "Equilibrium Propagation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -2675,6 +2852,7 @@
     {
       "tag": "Equilibrium Selection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -2690,6 +2868,7 @@
     {
       "tag": "Evidence Graph",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-06",
@@ -2705,6 +2884,7 @@
     {
       "tag": "Evidential Deep Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -2720,6 +2900,7 @@
     {
       "tag": "Experimental Economics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-26",
@@ -2735,6 +2916,7 @@
     {
       "tag": "Exploration Noise",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -2750,6 +2932,7 @@
     {
       "tag": "Exposure Bias",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -2765,6 +2948,7 @@
     {
       "tag": "Face Aging",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -2780,6 +2964,7 @@
     {
       "tag": "Face Anti-Spoofing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -2795,6 +2980,7 @@
     {
       "tag": "Facial Expression Synthesis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -2810,6 +2996,7 @@
     {
       "tag": "Factor Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -2825,6 +3012,7 @@
     {
       "tag": "Factual Knowledge",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -2840,6 +3028,7 @@
     {
       "tag": "Failure Localization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -2855,6 +3044,7 @@
     {
       "tag": "Fair Division",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -2870,6 +3060,7 @@
     {
       "tag": "Fatigue Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -2885,6 +3076,7 @@
     {
       "tag": "FeFET",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-03",
@@ -2900,6 +3092,7 @@
     {
       "tag": "Finite Element Method",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -2915,6 +3108,7 @@
     {
       "tag": "FlashAttention",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -2930,6 +3124,7 @@
     {
       "tag": "Floor Plan Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-17",
@@ -2945,6 +3140,7 @@
     {
       "tag": "Focal Loss",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -2960,6 +3156,7 @@
     {
       "tag": "Force Estimation",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -2975,6 +3172,7 @@
     {
       "tag": "Forestry AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -2990,6 +3188,7 @@
     {
       "tag": "Forward-Forward Algorithm",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-03",
@@ -3005,6 +3204,7 @@
     {
       "tag": "FPGA Routing",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-05",
@@ -3020,6 +3220,7 @@
     {
       "tag": "Frozen Encoder Evaluation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -3035,6 +3236,7 @@
     {
       "tag": "Fully Homomorphic Encryption",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-29",
@@ -3050,6 +3252,7 @@
     {
       "tag": "Fuzzy Cognitive Map",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -3065,6 +3268,7 @@
     {
       "tag": "Gait Recognition",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -3080,6 +3284,7 @@
     {
       "tag": "Game Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -3095,6 +3300,7 @@
     {
       "tag": "Generalization Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -3110,6 +3316,7 @@
     {
       "tag": "Genetic Search",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-24",
@@ -3125,6 +3332,7 @@
     {
       "tag": "Geographic Information Retrieval",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -3140,6 +3348,7 @@
     {
       "tag": "Goal Recognition",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-11",
@@ -3155,6 +3364,7 @@
     {
       "tag": "Gossip Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -3170,6 +3380,7 @@
     {
       "tag": "Gossip Protocol",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -3185,6 +3396,7 @@
     {
       "tag": "Governance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-20",
@@ -3200,6 +3412,7 @@
     {
       "tag": "Graph Alignment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -3215,6 +3428,7 @@
     {
       "tag": "Graph Classification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-05-19",
@@ -3230,6 +3444,7 @@
     {
       "tag": "Graph Convolutional Network",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -3245,6 +3460,7 @@
     {
       "tag": "Graph Regularization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -3260,6 +3476,7 @@
     {
       "tag": "Graph Retrieval",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -3275,6 +3492,7 @@
     {
       "tag": "Group Recommendation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -3290,6 +3508,7 @@
     {
       "tag": "Hand Pose Estimation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -3305,6 +3524,7 @@
     {
       "tag": "Handwritten OCR",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-20",
@@ -3320,6 +3540,7 @@
     {
       "tag": "Haptic Feedback",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-24",
@@ -3335,6 +3556,7 @@
     {
       "tag": "Hardware-Aware NAS",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-14",
@@ -3350,6 +3572,7 @@
     {
       "tag": "Harmonic Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-03",
@@ -3365,6 +3588,7 @@
     {
       "tag": "HDL Question Answering",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -3380,6 +3604,7 @@
     {
       "tag": "Heart Disease Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -3395,6 +3620,7 @@
     {
       "tag": "Heterophilic Graph",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -3410,6 +3636,7 @@
     {
       "tag": "Homotopy Type Theory",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-17",
@@ -3425,6 +3652,7 @@
     {
       "tag": "Honesty Evaluation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-17",
@@ -3440,6 +3668,7 @@
     {
       "tag": "HTN Planning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-04",
@@ -3455,6 +3684,7 @@
     {
       "tag": "Human Value Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -3470,6 +3700,7 @@
     {
       "tag": "Human-on-the-Loop",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -3485,6 +3716,7 @@
     {
       "tag": "Hybrid ANN-SNN",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -3500,6 +3732,7 @@
     {
       "tag": "Hypergraph Isomorphism",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -3515,6 +3748,7 @@
     {
       "tag": "Idiom Comprehension",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -3530,6 +3764,7 @@
     {
       "tag": "Image Colorization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-12",
@@ -3545,6 +3780,7 @@
     {
       "tag": "Image Relighting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-09",
@@ -3560,6 +3796,7 @@
     {
       "tag": "Implicit Reasoning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -3575,6 +3812,7 @@
     {
       "tag": "In-Cabin Dynamics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-29",
@@ -3590,6 +3828,7 @@
     {
       "tag": "Individual Fairness",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -3605,6 +3844,7 @@
     {
       "tag": "Indoor Scene Synthesis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -3620,6 +3860,7 @@
     {
       "tag": "Influence Maximization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-12",
@@ -3635,6 +3876,7 @@
     {
       "tag": "Information Flow Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -3650,6 +3892,7 @@
     {
       "tag": "Information Flow Tracking",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-15",
@@ -3665,6 +3908,7 @@
     {
       "tag": "Instrumental Convergence",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -3680,6 +3924,7 @@
     {
       "tag": "Interactive Proofs",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -3695,6 +3940,7 @@
     {
       "tag": "Interactive World Model",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -3710,6 +3956,7 @@
     {
       "tag": "Interatomic Potentials",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -3725,6 +3972,7 @@
     {
       "tag": "Intermittent Computing",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-28",
@@ -3740,6 +3988,7 @@
     {
       "tag": "Inverse Dynamics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -3755,6 +4004,7 @@
     {
       "tag": "Inverse Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-27",
@@ -3770,6 +4020,7 @@
     {
       "tag": "Irregular Time Series",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-19",
@@ -3785,6 +4036,7 @@
     {
       "tag": "Jailbreak Evaluation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-02",
@@ -3800,6 +4052,7 @@
     {
       "tag": "JAX",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -3815,6 +4068,7 @@
     {
       "tag": "K-Nearest Neighbors",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -3830,6 +4084,7 @@
     {
       "tag": "Kernel Selection",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-29",
@@ -3845,6 +4100,7 @@
     {
       "tag": "Keyframe Extraction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -3860,6 +4116,7 @@
     {
       "tag": "Knowledge Boundary",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -3875,6 +4132,7 @@
     {
       "tag": "Knowledge Graph Query",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-15",
@@ -3890,6 +4148,7 @@
     {
       "tag": "Kolmogorov Complexity",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-06",
@@ -3905,6 +4164,7 @@
     {
       "tag": "Korean Toxicity Detection",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-29",
@@ -3920,6 +4180,7 @@
     {
       "tag": "Kubernetes",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -3935,6 +4196,7 @@
     {
       "tag": "KVCache",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-16",
@@ -3950,6 +4212,7 @@
     {
       "tag": "Lane Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-11",
@@ -3965,6 +4228,7 @@
     {
       "tag": "Lane-Level Map Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-17",
@@ -3980,6 +4244,7 @@
     {
       "tag": "Language Bias",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-27",
@@ -3995,6 +4260,7 @@
     {
       "tag": "Large Action Space",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-12",
@@ -4010,6 +4276,7 @@
     {
       "tag": "Latent Space Collaboration",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -4025,6 +4292,7 @@
     {
       "tag": "Latent Space Communication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -4040,6 +4308,7 @@
     {
       "tag": "Latent State Internalization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-02",
@@ -4055,6 +4324,7 @@
     {
       "tag": "Latent Variable Model",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -4070,6 +4340,7 @@
     {
       "tag": "Learning to Optimize",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -4085,6 +4356,7 @@
     {
       "tag": "Lemma Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -4100,6 +4372,7 @@
     {
       "tag": "LiDAR Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -4115,6 +4388,7 @@
     {
       "tag": "Life Cycle Assessment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -4130,6 +4404,7 @@
     {
       "tag": "Limit Order Book",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-26",
@@ -4145,6 +4420,7 @@
     {
       "tag": "Linear Recurrent Network",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -4160,6 +4436,7 @@
     {
       "tag": "Linguistic Features",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -4175,6 +4452,7 @@
     {
       "tag": "Logic Synthesis",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-09-04",
@@ -4190,6 +4468,7 @@
     {
       "tag": "LSTM",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -4205,6 +4484,7 @@
     {
       "tag": "LTLf Synthesis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -4220,6 +4500,7 @@
     {
       "tag": "LUT-Based Neural Network",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-16",
@@ -4235,6 +4516,7 @@
     {
       "tag": "Machine Learning Application",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -4250,6 +4532,7 @@
     {
       "tag": "Machine Learning Interatomic Potentials",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -4265,6 +4548,7 @@
     {
       "tag": "Machine Learning Theory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -4280,6 +4564,7 @@
     {
       "tag": "Map Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -4295,6 +4580,7 @@
     {
       "tag": "Map Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -4310,6 +4596,7 @@
     {
       "tag": "Markov Blanket Discovery",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -4325,6 +4612,7 @@
     {
       "tag": "Markov Chain Monte Carlo",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -4340,6 +4628,7 @@
     {
       "tag": "Massive MIMO Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-07",
@@ -4355,6 +4644,7 @@
     {
       "tag": "Material Modeling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -4370,6 +4660,7 @@
     {
       "tag": "Mean-Field Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -4385,6 +4676,7 @@
     {
       "tag": "Mean-Field Game",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -4400,6 +4692,7 @@
     {
       "tag": "Medical Robotics",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-24",
@@ -4415,6 +4708,7 @@
     {
       "tag": "Memorization Mitigation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -4430,6 +4724,7 @@
     {
       "tag": "Memory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -4445,6 +4740,7 @@
     {
       "tag": "Memory Poisoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-05",
@@ -4460,6 +4756,7 @@
     {
       "tag": "Metamaterial",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-24",
@@ -4475,6 +4772,7 @@
     {
       "tag": "Metamorphic Testing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -4490,6 +4788,7 @@
     {
       "tag": "Mobility Modeling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -4505,6 +4804,7 @@
     {
       "tag": "Modal Logic",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -4520,6 +4820,7 @@
     {
       "tag": "Mode Connectivity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -4535,6 +4836,7 @@
     {
       "tag": "Model Adaptation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -4550,6 +4852,7 @@
     {
       "tag": "Model Counting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -4565,6 +4868,7 @@
     {
       "tag": "Model Forensics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-29",
@@ -4580,6 +4884,7 @@
     {
       "tag": "Model Plasticity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -4595,6 +4900,7 @@
     {
       "tag": "Model Specialization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-01",
@@ -4610,6 +4916,7 @@
     {
       "tag": "Model Stitching",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-29",
@@ -4625,6 +4932,7 @@
     {
       "tag": "Model-Driven Engineering",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -4640,6 +4948,7 @@
     {
       "tag": "MoE Communication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-08",
@@ -4655,6 +4964,7 @@
     {
       "tag": "Molecular Docking",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -4670,6 +4980,7 @@
     {
       "tag": "Molecular Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-22",
@@ -4685,6 +4996,7 @@
     {
       "tag": "Moral Foundation Analysis",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-24",
@@ -4700,6 +5012,7 @@
     {
       "tag": "Moral Judgment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-29",
@@ -4715,6 +5028,7 @@
     {
       "tag": "Morphology",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -4730,6 +5044,7 @@
     {
       "tag": "Motion Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -4745,6 +5060,7 @@
     {
       "tag": "Multi-Domain Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -4760,6 +5076,7 @@
     {
       "tag": "Multi-Resolution Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -4775,6 +5092,7 @@
     {
       "tag": "Multi-Tenant LLM",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -4790,6 +5108,7 @@
     {
       "tag": "Music Education",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-07",
@@ -4805,6 +5124,7 @@
     {
       "tag": "Narrative Theory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -4820,6 +5140,7 @@
     {
       "tag": "Natural Language Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-24",
@@ -4835,6 +5156,7 @@
     {
       "tag": "Natural Language Processing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-15",
@@ -4850,6 +5172,7 @@
     {
       "tag": "Naturalistic Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-22",
@@ -4865,6 +5188,7 @@
     {
       "tag": "Navigation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -4880,6 +5204,7 @@
     {
       "tag": "Negation Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -4895,6 +5220,7 @@
     {
       "tag": "Negative Results",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -4910,6 +5236,7 @@
     {
       "tag": "Neoantigen Prediction",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -4925,6 +5252,7 @@
     {
       "tag": "Network Architecture",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-05",
@@ -4940,6 +5268,7 @@
     {
       "tag": "Network Configuration",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -4955,6 +5284,7 @@
     {
       "tag": "Network Fingerprinting",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -4970,6 +5300,7 @@
     {
       "tag": "Network Initialization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -4985,6 +5316,7 @@
     {
       "tag": "Network Troubleshooting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-13",
@@ -5000,6 +5332,7 @@
     {
       "tag": "Neural Additive Models",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-19",
@@ -5015,6 +5348,7 @@
     {
       "tag": "Neural Decoder",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-13",
@@ -5030,6 +5364,7 @@
     {
       "tag": "NLP",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -5045,6 +5380,7 @@
     {
       "tag": "Non-Convex Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-02",
@@ -5060,6 +5396,7 @@
     {
       "tag": "Non-Smooth Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -5075,6 +5412,7 @@
     {
       "tag": "Normal Estimation",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -5090,6 +5428,7 @@
     {
       "tag": "Object Segmentation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-27",
@@ -5105,6 +5444,7 @@
     {
       "tag": "Ocean Forecasting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -5120,6 +5460,7 @@
     {
       "tag": "ODE Discovery",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -5135,6 +5476,7 @@
     {
       "tag": "Offensive Security",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -5150,6 +5492,7 @@
     {
       "tag": "Offline Reinforcement Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-11",
@@ -5165,6 +5508,7 @@
     {
       "tag": "One-Shot Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -5180,6 +5524,7 @@
     {
       "tag": "Online Fair Division",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-29",
@@ -5195,6 +5540,7 @@
     {
       "tag": "Online Video Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-08",
@@ -5210,6 +5556,7 @@
     {
       "tag": "Open-Vocabulary 3D Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -5225,6 +5572,7 @@
     {
       "tag": "Operator Scheduling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-16",
@@ -5240,6 +5588,7 @@
     {
       "tag": "Opinion Mining",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -5255,6 +5604,7 @@
     {
       "tag": "Optical Memory",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-10",
@@ -5270,6 +5620,7 @@
     {
       "tag": "Optimal Stopping",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-12",
@@ -5285,6 +5636,7 @@
     {
       "tag": "Ordinal Classification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-26",
@@ -5300,6 +5652,7 @@
     {
       "tag": "Outcome-Supervised RL",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -5315,6 +5668,7 @@
     {
       "tag": "PAC-Bayes",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-13",
@@ -5330,6 +5684,7 @@
     {
       "tag": "Pain Assessment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-24",
@@ -5345,6 +5700,7 @@
     {
       "tag": "Paraconsistent Logic",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -5360,6 +5716,7 @@
     {
       "tag": "Parallel Algorithm",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-01",
@@ -5375,6 +5732,7 @@
     {
       "tag": "Parameter Vulnerability Factor",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-25",
@@ -5390,6 +5748,7 @@
     {
       "tag": "Partial Identification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -5405,6 +5764,7 @@
     {
       "tag": "Participatory Budgeting",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-27",
@@ -5420,6 +5780,7 @@
     {
       "tag": "Particle Filter",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -5435,6 +5796,7 @@
     {
       "tag": "Pathology Foundation Model",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-29",
@@ -5450,6 +5812,7 @@
     {
       "tag": "Patient Simulator",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -5465,6 +5828,7 @@
     {
       "tag": "Pause Token",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-07",
@@ -5480,6 +5844,7 @@
     {
       "tag": "Peptide Design",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-29",
@@ -5495,6 +5860,7 @@
     {
       "tag": "Perplexity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -5510,6 +5876,7 @@
     {
       "tag": "Persona Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -5525,6 +5892,7 @@
     {
       "tag": "Personalized Multimodal Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -5540,6 +5908,7 @@
     {
       "tag": "Philosophy of Logic",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-11",
@@ -5555,6 +5924,7 @@
     {
       "tag": "Phoneme Recognition",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -5570,6 +5940,7 @@
     {
       "tag": "Photonic Quantum Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-23",
@@ -5585,6 +5956,7 @@
     {
       "tag": "Photoplethysmography",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
@@ -5600,6 +5972,7 @@
     {
       "tag": "PHY Modeling",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-28",
@@ -5615,6 +5988,7 @@
     {
       "tag": "Physical Consistency",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -5630,6 +6004,7 @@
     {
       "tag": "Physical Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -5645,6 +6020,7 @@
     {
       "tag": "Physical Reservoir Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -5660,6 +6036,7 @@
     {
       "tag": "Plasticity Loss",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -5675,6 +6052,7 @@
     {
       "tag": "PLC Verification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-16",
@@ -5690,6 +6068,7 @@
     {
       "tag": "POI Recommendation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-31",
@@ -5705,6 +6084,7 @@
     {
       "tag": "Political Simulation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-20",
@@ -5720,6 +6100,7 @@
     {
       "tag": "Polymer Classification",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-08",
@@ -5735,6 +6116,7 @@
     {
       "tag": "Post-Quantum Security",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-09",
@@ -5750,6 +6132,7 @@
     {
       "tag": "Preconditioning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -5765,6 +6148,7 @@
     {
       "tag": "Predictive Policing",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-22",
@@ -5780,6 +6164,7 @@
     {
       "tag": "Pretraining",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-17",
@@ -5795,6 +6180,7 @@
     {
       "tag": "Probabilistic Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-05-08",
@@ -5810,6 +6196,7 @@
     {
       "tag": "Process Variation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-07",
@@ -5825,6 +6212,7 @@
     {
       "tag": "Prosody Modeling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-06",
@@ -5840,6 +6228,7 @@
     {
       "tag": "Prospective Memory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -5855,6 +6244,7 @@
     {
       "tag": "Public Health AI",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -5870,6 +6260,7 @@
     {
       "tag": "qLDPC Codes",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-08-05",
@@ -5885,6 +6276,7 @@
     {
       "tag": "Qualitative Coding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-03",
@@ -5900,6 +6292,7 @@
     {
       "tag": "Query Answering",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-22",
@@ -5915,6 +6308,7 @@
     {
       "tag": "Random Matrix Theory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -5930,6 +6324,7 @@
     {
       "tag": "Random Number Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-16",
@@ -5945,6 +6340,7 @@
     {
       "tag": "Ransomware Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -5960,6 +6356,7 @@
     {
       "tag": "Rare Event Sampling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -5975,6 +6372,7 @@
     {
       "tag": "Rare-Event Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-29",
@@ -5990,6 +6388,7 @@
     {
       "tag": "Reaction Optimization",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -6005,6 +6404,7 @@
     {
       "tag": "Reaction Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-28",
@@ -6020,6 +6420,7 @@
     {
       "tag": "Real-Time Analytics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -6035,6 +6436,7 @@
     {
       "tag": "Real-Time Interaction",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-16",
@@ -6050,6 +6452,7 @@
     {
       "tag": "Real-World RL",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-15",
@@ -6065,6 +6468,7 @@
     {
       "tag": "Reasoning Tree",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -6080,6 +6484,7 @@
     {
       "tag": "Recursive Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -6095,6 +6500,7 @@
     {
       "tag": "Reduced-Order Modeling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -6110,6 +6516,7 @@
     {
       "tag": "Referential Communication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -6125,6 +6532,7 @@
     {
       "tag": "Regression Test Selection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -6140,6 +6548,7 @@
     {
       "tag": "Relation Set Completion",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-01",
@@ -6155,6 +6564,7 @@
     {
       "tag": "Renewable Energy Prediction",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-16",
@@ -6170,6 +6580,7 @@
     {
       "tag": "Representational Similarity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-26",
@@ -6185,6 +6596,7 @@
     {
       "tag": "Reproducibility",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -6200,6 +6612,7 @@
     {
       "tag": "Research Novelty",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -6215,6 +6628,7 @@
     {
       "tag": "Residual Networks",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-16",
@@ -6230,6 +6644,7 @@
     {
       "tag": "Resource-Aware Evaluation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-28",
@@ -6245,6 +6660,7 @@
     {
       "tag": "Retrieval-Augmented",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-26",
@@ -6260,6 +6676,7 @@
     {
       "tag": "Risk Taxonomy",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-03",
@@ -6275,6 +6692,7 @@
     {
       "tag": "RL Foundation Model",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -6290,6 +6708,7 @@
     {
       "tag": "RNA Design",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -6305,6 +6724,7 @@
     {
       "tag": "Road Safety",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-25",
@@ -6320,6 +6740,7 @@
     {
       "tag": "Robot Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -6335,6 +6756,7 @@
     {
       "tag": "Robot Memory",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-29",
@@ -6350,6 +6772,7 @@
     {
       "tag": "Routing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-30",
@@ -6365,6 +6788,7 @@
     {
       "tag": "RTL Semantic Lifting",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-07-14",
@@ -6380,6 +6804,7 @@
     {
       "tag": "Runtime Adaptation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -6395,6 +6820,7 @@
     {
       "tag": "Satellite Scheduling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-29",
@@ -6410,6 +6836,7 @@
     {
       "tag": "Scene Text Recognition",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-13",
@@ -6425,6 +6852,7 @@
     {
       "tag": "Schema Reasoning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -6440,6 +6868,7 @@
     {
       "tag": "Schrödinger Bridge",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-14",
@@ -6455,6 +6884,7 @@
     {
       "tag": "Science Communication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-09",
@@ -6470,6 +6900,7 @@
     {
       "tag": "Scientific Figure Assessment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -6485,6 +6916,7 @@
     {
       "tag": "Search",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-08",
@@ -6500,6 +6932,7 @@
     {
       "tag": "Search and Rescue",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-11",
@@ -6515,6 +6948,7 @@
     {
       "tag": "Search Relevance",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -6530,6 +6964,7 @@
     {
       "tag": "Seismic Imaging",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -6545,6 +6980,7 @@
     {
       "tag": "Self-Conditioning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -6560,6 +6996,7 @@
     {
       "tag": "Self-Modification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-09",
@@ -6575,6 +7012,7 @@
     {
       "tag": "Sensitivity Analysis",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-19",
@@ -6590,6 +7028,7 @@
     {
       "tag": "Sensor Selection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-22",
@@ -6605,6 +7044,7 @@
     {
       "tag": "Sequential Inference",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-20",
@@ -6620,6 +7060,7 @@
     {
       "tag": "Serverless Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -6635,6 +7076,7 @@
     {
       "tag": "Service-Oriented Computing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-15",
@@ -6650,6 +7092,7 @@
     {
       "tag": "Set Function Learning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-03",
@@ -6665,6 +7108,7 @@
     {
       "tag": "Shape Optimization",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-15",
@@ -6680,6 +7124,7 @@
     {
       "tag": "Shape-Texture Bias",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-30",
@@ -6695,6 +7140,7 @@
     {
       "tag": "Shared Control",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-21",
@@ -6710,6 +7156,7 @@
     {
       "tag": "Sheaf Cohomology",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-04",
@@ -6725,6 +7172,7 @@
     {
       "tag": "Signal Temporal Logic",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-17",
@@ -6740,6 +7188,7 @@
     {
       "tag": "Skill Assessment",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-17",
@@ -6755,6 +7204,7 @@
     {
       "tag": "Skill Discovery",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-24",
@@ -6770,6 +7220,7 @@
     {
       "tag": "Skill Leakage",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -6785,6 +7236,7 @@
     {
       "tag": "Sleep Stage Classification",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-14",
@@ -6800,6 +7252,7 @@
     {
       "tag": "Slot Filling",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-20",
@@ -6815,6 +7268,7 @@
     {
       "tag": "Smart Contract Vulnerability Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -6830,6 +7284,7 @@
     {
       "tag": "Smart Home Assistant",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -6845,6 +7300,7 @@
     {
       "tag": "Social Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-11",
@@ -6860,6 +7316,7 @@
     {
       "tag": "Soft-Label Training",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-31",
@@ -6875,6 +7332,7 @@
     {
       "tag": "Software Evolution",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-05",
@@ -6890,6 +7348,7 @@
     {
       "tag": "Song Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-08",
@@ -6905,6 +7364,7 @@
     {
       "tag": "Sound Effect Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-14",
@@ -6920,6 +7380,7 @@
     {
       "tag": "Space Operations",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -6935,6 +7396,7 @@
     {
       "tag": "SPARQL Query Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-21",
@@ -6950,6 +7412,7 @@
     {
       "tag": "Sparse Linear Algebra",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-06-10",
@@ -6965,6 +7428,7 @@
     {
       "tag": "Sparse Matrix Multiplication",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-23",
@@ -6980,6 +7444,7 @@
     {
       "tag": "Spatial Biology",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -6995,6 +7460,7 @@
     {
       "tag": "Spatial Proteomics",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-05",
@@ -7010,6 +7476,7 @@
     {
       "tag": "Spatio-Temporal Learning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -7025,6 +7492,7 @@
     {
       "tag": "Spectral Foundation Model",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-17",
@@ -7040,6 +7508,7 @@
     {
       "tag": "Spectrum Analysis",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "1",
       "cs_ar": "1",
       "first_used": "2026-07-03",
@@ -7055,6 +7524,7 @@
     {
       "tag": "Speech Editing",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-04",
@@ -7070,6 +7540,7 @@
     {
       "tag": "Sponsored Search",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -7085,6 +7556,7 @@
     {
       "tag": "SRAM",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-09",
@@ -7100,6 +7572,7 @@
     {
       "tag": "State Machine",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-26",
@@ -7115,6 +7588,7 @@
     {
       "tag": "Statistical Problem Formulation",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-03",
@@ -7130,6 +7604,7 @@
     {
       "tag": "Strategic Behavior",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-08",
@@ -7145,6 +7620,7 @@
     {
       "tag": "Streaming Multimodal",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-11",
@@ -7160,6 +7636,7 @@
     {
       "tag": "Streaming TTS",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-23",
@@ -7175,6 +7652,7 @@
     {
       "tag": "Structured Pruning",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-30",
@@ -7190,6 +7668,7 @@
     {
       "tag": "Structured Reasoning",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-31",
@@ -7205,6 +7684,7 @@
     {
       "tag": "Structured Sparsity",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -7220,6 +7700,7 @@
     {
       "tag": "Subject-Driven Image Generation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-10",
@@ -7235,6 +7716,7 @@
     {
       "tag": "Successor Features",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-27",
@@ -7250,6 +7732,7 @@
     {
       "tag": "Successor Representation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-20",
@@ -7265,6 +7748,7 @@
     {
       "tag": "Symmetry",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-10-22",
@@ -7280,6 +7764,7 @@
     {
       "tag": "Synthetic Biology",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-15",
@@ -7295,6 +7780,7 @@
     {
       "tag": "Table Structure Recognition",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-02",
@@ -7310,6 +7796,7 @@
     {
       "tag": "Table-to-Text",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-04-30",
@@ -7325,6 +7812,7 @@
     {
       "tag": "Telecommunications",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-20",
@@ -7340,6 +7828,7 @@
     {
       "tag": "Temperature Scaling",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-05-28",
@@ -7355,6 +7844,7 @@
     {
       "tag": "Temporal Logic",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-09-02",
@@ -7370,6 +7860,7 @@
     {
       "tag": "Temporal Retrieval",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -7385,6 +7876,7 @@
     {
       "tag": "Temporal Understanding",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-02",
@@ -7400,6 +7892,7 @@
     {
       "tag": "Tensor Core",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-16",
@@ -7415,6 +7908,7 @@
     {
       "tag": "Test Oracle",
       "uses": "2",
+      "paper_count": "1",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-07",
@@ -7430,6 +7924,7 @@
     {
       "tag": "Test-Time Augmentation",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-18",
@@ -7445,6 +7940,7 @@
     {
       "tag": "Time Series Event Detection",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-10",
@@ -7460,6 +7956,7 @@
     {
       "tag": "Time-Sensitive Networking",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-08-07",
@@ -7475,6 +7972,7 @@
     {
       "tag": "Time-Series QA",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-06-18",
@@ -7490,6 +7988,7 @@
     {
       "tag": "TLB",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "0",
       "cs_ar": "2",
       "first_used": "2026-06-03",
@@ -7505,6 +8004,7 @@
     {
       "tag": "Topological Mapping",
       "uses": "2",
+      "paper_count": "2",
       "cs_ai": "2",
       "cs_ar": "0",
       "first_used": "2026-07-10",
