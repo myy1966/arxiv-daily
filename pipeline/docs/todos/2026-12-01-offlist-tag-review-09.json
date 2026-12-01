@@ -1,7 +1,7 @@
 {
   "batch": 9,
   "created": "2026-12-01",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "Floor Plan Generation",
@@ -7003,5 +7003,2011 @@
         "2026-07-27 cs.AI 2507.01551: Self-Guided Process Reward Optimization with Redefined Step-wise Advantage for Process Reinforcement Learning（其他 tag：Process Reward Model, Reinforcement Learning）"
       ]
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "Floor Plan Generation": {
+        "decision": "map:Layout Generation",
+        "reason": "论文从单张自我中心视角图像生成并补全室内地面布局图，Layout Generation 能准确涵盖这一布局生成任务。"
+      },
+      "Floorplanning": {
+        "decision": "map:Chip Placement",
+        "reason": "论文优化固定轮廓内芯片模块的空间布局以缩短互连线长，Chip Placement 已涵盖宏模块布局，比 EDA 或 VLSI Physical Design 更具体贴切。"
+      },
+      "Flow Field": {
+        "decision": "map:Motion Planning",
+        "reason": "此处流场用于将语言条件转化为机器人局部连续运动轨迹，属于 Motion Planning，而非流体物理中的流场研究。"
+      },
+      "Fluid Antenna": {
+        "decision": "map:Wireless Networks",
+        "reason": "论文研究低空无线网络中的流体天线重构与波束成形，Wireless Networks 能准确覆盖其通信应用方向。"
+      },
+      "Fluid Intelligence": {
+        "decision": "map:Psychometrics",
+        "reason": "该论文通过人类样本检验 ARC-AGI 作为流体智力测量工具的效度与相关性，最贴切的已有方向是 Psychometrics。"
+      },
+      "Football Forecasting": {
+        "decision": "map:Forecasting + Sports Analytics",
+        "reason": "论文评估足球比赛结果及细节的实时预测，同时具有体育分析与预测两个明确且不可缺少的主题。"
+      },
+      "Force Feedback": {
+        "decision": "map:Human-Robot Interaction",
+        "reason": "论文通过外骨骼向操作者提供实时力矩反馈以支持机器人遥操作，属于 Human-Robot Interaction 中的力觉交互。"
+      },
+      "Forensic Attribution": {
+        "decision": "map:Data Attribution",
+        "reason": "CodeTracer 将异常代码补全行为追溯到特定后门训练数据，归因对象是数据，因此 Data Attribution 比模型指纹或一般取证标签更准确。"
+      },
+      "Forgetting": {
+        "decision": "drop",
+        "reason": "此处指决策中的自适应遗忘而非灾难性遗忘或机器遗忘，名称本身过于宽泛，论文主题已有 Decision Making 和 Cognitive Science 覆盖。"
+      },
+      "Formal Proof": {
+        "decision": "map:Autoformalization",
+        "reason": "论文专门研究非形式证明转换为 Lean 4 形式证明时的鲁棒性，Autoformalization 是比一般形式证明更具体的已有标签。"
+      },
+      "FP8 Arithmetic": {
+        "decision": "map:FP8 Computing",
+        "reason": "论文利用 FP8 张量核算术构建高精度科学计算内核，FP8 Computing 能准确保留这一低精度计算方向。"
+      },
+      "Frame Selection": {
+        "decision": "map:Visual Question Answering",
+        "reason": "该论文依据问题筛选长视频中的相关帧以提高视频问答准确率，Visual Question Answering 比一般 Video Understanding 更具体贴切。"
+      },
+      "Frequency Estimation": {
+        "decision": "map:Signal Processing",
+        "reason": "论文研究噪声条件下多音信号的音调数量与频率估计，是 Signal Processing 中明确的信号参数估计任务。"
+      },
+      "Frontier AI": {
+        "decision": "drop",
+        "reason": "Frontier AI 仅泛指所评估模型的能力层级，未增加明确研究方向，论文的评估与推断主题已有 AI Evaluation 和 Bayesian Inference 覆盖。"
+      },
+      "Function Secret Sharing": {
+        "decision": "map:Cryptography",
+        "reason": "函数秘密共享是论文实现两方安全推理的密码学机制，Cryptography 能准确补充现有推理与隐私标签。"
+      },
+      "Galaxy Morphology Classification": {
+        "decision": "map:Astronomy + Image Classification",
+        "reason": "论文对星系形态图像分类进行不确定性估计，Astronomy 与 Image Classification 分别保留其天文学对象和视觉分类任务。"
+      },
+      "Game Development": {
+        "decision": "map:Software Engineering",
+        "reason": "GameDevBench 通过多模态游戏开发任务评估编码智能体的软件开发能力，Software Engineering 能准确描述其任务领域。"
+      },
+      "Game Matchmaking": {
+        "decision": "map:Game AI",
+        "reason": "论文利用跨域学习与胜率预测改善多人在线游戏的玩家匹配，属于 Game AI 的具体应用方向。"
+      },
+      "Game-Based Learning": {
+        "decision": "map:Education Technology",
+        "reason": "论文以交互游戏、即时反馈和脚手架提示教授 LLM 工程概念，属于 Education Technology 中的游戏化教学。"
+      },
+      "Gamified Experiment": {
+        "decision": "map:User Study",
+        "reason": "论文通过包含 74 名参与者的游戏化写作实验研究 AI 辅助创作中的用户自主性，User Study 能准确描述其研究形式。"
+      },
+      "Graph Compression": {
+        "decision": "map:Context Compression",
+        "reason": "该论文通过保留契约与依赖关系的图压缩缩减智能体技能库的上下文表示，以提高有限上下文预算下的技能复用能力，适合归入 Context Compression。"
+      },
+      "Graph Data Management": {
+        "decision": "map:Database",
+        "reason": "该论文研究图数据的统一表示、Cypher 查询与动态操作，属于 Database 中的图数据管理方向。"
+      },
+      "Graph Embedding": {
+        "decision": "map:Knowledge Graph",
+        "reason": "唯一论文研究知识图谱嵌入的图间语义相似性评估，符合站长此前将 Knowledge Graph Embedding 并入 Knowledge Graph 的决定。"
+      },
+      "Graph Engineering": {
+        "decision": "map:Agent Architecture",
+        "reason": "该论文用显式动态图组织任务、智能体与系统状态，提出智能体系统的整体架构框架，最贴切的已有标签是 Agent Architecture。"
+      },
+      "Graph Functional Dependency": {
+        "decision": "map:Database",
+        "reason": "该论文研究图数据库中函数依赖约束的高效验证算法，列表中能准确承接这一数据库约束管理方向的标签是 Database。"
+      },
+      "Graph Language Model": {
+        "decision": "map:GraphRAG",
+        "reason": "该论文将图语言模型用作知识图谱检索增强生成的检索器，直接属于已有的 GraphRAG 方向。"
+      },
+      "Graph Pooling": {
+        "decision": "map:Graph Neural Network",
+        "reason": "该论文提出拓扑保持的自适应图池化与多粒度图网络，用于图分类，属于 Graph Neural Network 的结构与表示聚合方法。"
+      },
+      "Graph Summarization": {
+        "decision": "map:Data Compression",
+        "reason": "该论文通过合并公共邻域节点压缩图结构，并控制重建与查询误差，属于具有有界损失保证的 Data Compression。"
+      },
+      "Graph World Model": {
+        "decision": "map:Graph Neural Network + World Model",
+        "reason": "该论文同时研究图神经网络形式的动力学建模与世界模型的长期预测误差，两个标签分别保留其图网络方法和世界模型主题。"
+      },
+      "Grid Cell Modeling": {
+        "decision": "map:Computational Neuroscience",
+        "reason": "该论文建立网格细胞与海马位置细胞的计算模型来解释空间混叠的减少，属于 Computational Neuroscience 的细分研究。"
+      },
+      "Grounded Theory": {
+        "decision": "map:Qualitative Analysis",
+        "reason": "该论文通过扎根理论的开放编码、轴编码和理论编码归纳智能体行为模式，属于 Qualitative Analysis 的具体方法。"
+      },
+      "Group Decision Making": {
+        "decision": "map:Decision Making",
+        "reason": "该论文研究模糊偏好聚合与多准则群体决策模型，列表中准确覆盖这一决策任务的标签是 Decision Making。"
+      },
+      "GUI Test Migration": {
+        "decision": "map:Software Testing",
+        "reason": "该论文研究跨操作系统迁移 GUI 测试用例并评估迁移成功率，属于 Software Testing 的测试迁移方向。"
+      },
+      "Guidance": {
+        "decision": "map:Controllable Generation",
+        "reason": "该论文利用 Jeffrey 引导在扩散采样时控制目标分布和生成属性，具体对应 Controllable Generation。"
+      },
+      "Hallucination": {
+        "decision": "map:VLM Hallucination",
+        "reason": "唯一论文研究大型视觉语言模型因解码偏离视觉证据而产生的幻觉及其干预方法，最具体的对应标签是 VLM Hallucination。"
+      },
+      "Hallucination Detection": {
+        "decision": "map:LLM Hallucination",
+        "reason": "该论文利用多轮生成的行为特征检测黑盒大语言模型幻觉，属于 LLM Hallucination 的检测分支。"
+      },
+      "Hamiltonian Learning": {
+        "decision": "map:Experimental Design",
+        "reason": "该论文的核心是学习后验条件采集策略以加速自适应哈密顿学习中的贝叶斯实验选择，最贴切的已有标签是 Experimental Design。"
+      },
+      "Hamiltonian Simulation": {
+        "decision": "map:Quantum Compiler",
+        "reason": "该论文针对离子阱硬件提出整体脉冲综合策略，将量子算法转化为低开销的复合脉冲执行方案，具体属于 Quantum Compiler。"
+      },
+      "Hand Gesture Recognition": {
+        "decision": "map:Human Activity Recognition",
+        "reason": "该论文从表面肌电与惯性信号识别人类手部动作，属于 Human Activity Recognition 的手势识别细分任务。"
+      },
+      "Hand-Object Interaction": {
+        "decision": "map:Human-Object Interaction",
+        "reason": "该论文生成满足语义与物理接触约束的手部和物体交互网格，属于 Human-Object Interaction 的手部交互分支。"
+      },
+      "Gated Delta Network": {
+        "decision": "map:Linear Attention",
+        "reason": "门控 Delta 网络属于线性注意力架构，该文研究其门控与循环状态的参数化缩放规律，映射到 Linear Attention 最贴切。"
+      },
+      "Gaze Trajectory Generation": {
+        "decision": "map:Eye Tracking + Time Series Generation",
+        "reason": "该文为眼动研究合成注视位置和速度序列，两个标签共同保留眼动数据这一研究对象与时间序列生成这一任务。"
+      },
+      "GD-RTB Allocation": {
+        "decision": "map:Online Advertising + Resource Allocation",
+        "reason": "该文研究保证交付合同与实时竞价共存时的广告位分配，两个标签分别准确表达在线广告场景和资源分配任务。"
+      },
+      "Gene Essentiality Prediction": {
+        "decision": "map:Genomic AI",
+        "reason": "该文融合基因表达、直系同源和蛋白质网络信息预测基因必需性，属于 Genomic AI 的基因功能预测应用。"
+      },
+      "Generalist Agent": {
+        "decision": "map:Agent Memory",
+        "reason": "唯一论文具体研究通用智能体跨环境实现近优行动所必须保留的记忆信息，Agent Memory 能准确表达其研究主题。"
+      },
+      "Generalizability Theory": {
+        "decision": "map:Psychometrics",
+        "reason": "该文通过条件概化理论分析自动作文评分在不同测量条件下的信度，属于 Psychometrics 中的测量可靠性研究。"
+      },
+      "Generative Adversarial Network": {
+        "decision": "alias:GAN",
+        "reason": "Generative Adversarial Network 是 GAN 的英文全称，两者为同一概念，适合建立永久别名。"
+      },
+      "Generative Reranking": {
+        "decision": "map:Reranking",
+        "reason": "该文用单次解码加速候选项的生成式重排序，属于 Reranking 的具体实现方向。"
+      },
+      "Generative Social Robot": {
+        "decision": "map:Human-Robot Interaction",
+        "reason": "该文通过师生访谈提炼教育社交机器人的知识与交互设计需求，核心属于 Human-Robot Interaction。"
+      },
+      "Geodesic Segmentation": {
+        "decision": "map:Image Segmentation",
+        "reason": "该文以测地最小路径生成掩膜候选并投票完成图像分割，属于 Image Segmentation 的方法分支。"
+      },
+      "Geology": {
+        "decision": "map:Geoscience",
+        "reason": "该文耦合地下流动、热输运和反应过程进行矿产潜力建模，Geoscience 能准确覆盖其地质研究主题。"
+      },
+      "Geometric Planning": {
+        "decision": "map:Path Planning",
+        "reason": "该文的几何规划器根据三维目标位置生成无人机无碰撞路径，Path Planning 能准确表达这一规划任务。"
+      },
+      "Geospatial Reconstruction": {
+        "decision": "map:GIS",
+        "reason": "该文从规划记录中提取证据并通过地理定位和地图配准重建地理边界，属于 GIS 的空间数据构建任务。"
+      },
+      "Glaucoma Detection": {
+        "decision": "map:Medical Imaging",
+        "reason": "该文在计算机视觉领域利用多模态混合专家模型检测青光眼，Medical Imaging 比 Medical AI 更具体地承接其医学视觉诊断应用。"
+      },
+      "Global Explanation": {
+        "decision": "map:Explainable AI",
+        "reason": "该文聚合局部解释形成时间序列分类的类级全局解释，属于 Explainable AI 的全局解释方法。"
+      },
+      "GNSS Positioning": {
+        "decision": "map:State Estimation",
+        "reason": "该文利用可微因子图联合改进 GNSS 位置估计及其协方差可信度，State Estimation 能准确覆盖其定位估计任务。"
+      },
+      "GPU Attestation": {
+        "decision": "keep",
+        "reason": "该文研究云 GPU 的拓扑证书与硬件身份认证，列表缺少对应的认证方向，且按 cs.AR 从宽原则应保留这一细分主题而不并入宽泛的 Hardware Security。"
+      },
+      "GPU Power Modeling": {
+        "decision": "map:GPU Computing + Power Estimation",
+        "reason": "该文专门建立并评估架构级 GPU 功耗预测模型，两个标签共同表达 GPU 研究对象与功耗估计任务。"
+      },
+      "Granular Computing": {
+        "decision": "keep",
+        "reason": "粒计算是涵盖多粒度表示与计算机制的独立范式，Representation Learning 和 Interpretability 均只覆盖部分内容，而当前仅一次使用不足以新增标签。"
+      },
+      "Graph Clustering": {
+        "decision": "map:Clustering + Graph Learning",
+        "reason": "该文通过社区感知采样、结构熵约束和结构对比学习实现图聚类，同时属于聚类任务与图学习方向。"
+      },
+      "Handwriting Analysis": {
+        "decision": "map:Medical AI",
+        "reason": "唯一论文利用在线笔迹的运动信号和时频表征检测书写困难，属于医学辅助诊断，适合归入 Medical AI。"
+      },
+      "Handwritten Text Generation": {
+        "decision": "map:Image Generation",
+        "reason": "该论文生成的是具有指定书写风格的乌克兰语手写图像，Image Generation 能准确描述其生成任务。"
+      },
+      "Hard Example Mining": {
+        "decision": "map:Data Selection",
+        "reason": "该论文通过双阈值从无标注语料中筛选难例用于跨平台适应，属于 Data Selection 的具体方法。"
+      },
+      "Hardware Construction Language": {
+        "decision": "map:Hardware Design",
+        "reason": "遵循站长此前的剪枝意见，该论文比较多种硬件语言实现同一微架构的设计质量，Hardware Design 比仅涵盖部分实现方式的 High-Level Synthesis 更贴切。"
+      },
+      "Harness Scaling": {
+        "decision": "map:Agent Harness",
+        "reason": "论文通过持久状态、阶段上下文、检查转换和可恢复运行流程改进智能体执行系统，属于 Agent Harness 的优化方向。"
+      },
+      "Hazard Detection": {
+        "decision": "map:Text Classification",
+        "reason": "唯一论文基于标注的社交媒体帖子训练模型判断文本是否包含危害信息，具体任务属于 Text Classification。"
+      },
+      "Head-Aware": {
+        "decision": "drop",
+        "reason": "该名称只是按注意力头处理的修饰语，缺少独立研究主题，论文的 KV Cache 和 LLM Inference 已覆盖其缓存管理与推理内容。"
+      },
+      "Health Advice": {
+        "decision": "map:Medical AI",
+        "reason": "论文评估营养推理及面向糖尿病等高风险人群的健康建议，Medical AI 能准确覆盖其中的健康应用维度。"
+      },
+      "Healthcare Dialogue": {
+        "decision": "map:Dialogue System + Medical AI",
+        "reason": "该论文同时研究医疗分诊场景与患者对话建模，Medical AI 和 Dialogue System 分别覆盖这一复合概念的医疗与对话两部分。"
+      },
+      "Hearing Aids": {
+        "decision": "map:Assistive Technology",
+        "reason": "论文研究满足助听器临床延迟与功耗要求的嵌入式语音增强，助听器属于 Assistive Technology 的明确应用分支。"
+      },
+      "Heavy-Tailed Generation": {
+        "decision": "map:Variational Autoencoder",
+        "reason": "唯一论文通过替换变分自编码器的高斯解码器改善重尾分布生成，Variational Autoencoder 是比 Generative Model 更具体的准确落点。"
+      },
+      "Heavy-Tailed Self-Regularization": {
+        "decision": "map:Hyperparameter Optimization",
+        "reason": "该论文实际利用重尾谱特征为不同层分配学习率，核心贡献是训练超参数的自适应配置，适合归入 Hyperparameter Optimization。"
+      },
+      "Helmholtz Equation": {
+        "decision": "map:PDE Solver",
+        "reason": "论文提出用于高频 Helmholtz 方程的学习型多重网格预条件子，直接研究偏微分方程的高效数值求解，属于 PDE Solver。"
+      },
+      "Hepatocellular Carcinoma": {
+        "decision": "map:Clinical Decision Support",
+        "reason": "唯一论文利用临床语言模型为肝癌患者提供风险分层、分期、生存估计和治疗建议，Clinical Decision Support 能统一覆盖其临床决策用途。"
+      },
+      "Hessian Conditioning": {
+        "decision": "map:Post-Training Quantization",
+        "reason": "该论文调整 Hessian 条件以缓解低比特后训练量化中的损失敏感性，属于 Post-Training Quantization 的具体改进方法。"
+      },
+      "Hessian-Vector Product": {
+        "decision": "map:Mechanistic Interpretability",
+        "reason": "唯一论文用 Hessian 向量积校正归因修补误差并提高电路恢复保真度，其研究问题直接属于 Mechanistic Interpretability。"
+      },
+      "Heterogeneous Information Fusion": {
+        "decision": "map:Information Fusion",
+        "reason": "异构信息融合是 Information Fusion 的细分方向，论文的多路网络、专用编码器和大间隔融合机制均在该标签范围内。"
+      },
+      "Heuristic Optimization": {
+        "decision": "map:Route Planning",
+        "reason": "唯一论文用奖励密度启发式求解动态多车辆路径问题，Route Planning 能直接描述其具体研究任务。"
+      },
+      "Hidden Markov Model": {
+        "decision": "map:State Space Model",
+        "reason": "隐马尔可夫模型属于离散隐状态的状态空间模型，该论文用它从权重序列恢复数据漂移阶段，适合归入 State Space Model。"
+      },
+      "Hierarchical Classification": {
+        "decision": "keep",
+        "reason": "论文的核心是按 HPO 标签父子结构组织级联分类，现有图像分类、多标签学习或本体标签均不能准确替代这一方法方向，且仅一篇不足以新增。"
+      },
+      "Hierarchical Multi-Label Learning": {
+        "decision": "map:Multi-Label Learning",
+        "reason": "该论文研究带标签层次结构的多标签分类及稀有节点检测，属于Multi-Label Learning的细分方向，类别不平衡问题已由Class Imbalance覆盖。"
+      },
+      "Hierarchical Policy": {
+        "decision": "map:Vision-Language-Action",
+        "reason": "该论文的层次策略具体用于VLA动作建模中的轨迹锚点预测与残差修正，可准确归入Vision-Language-Action，摘要未体现层次强化学习。"
+      },
+      "High Bandwidth Memory": {
+        "decision": "keep",
+        "reason": "HBM是明确的硬件细分方向，DRAM过宽而Hardware Reliability仅描述其可靠性研究视角，按cs.AR从宽原则保留，当前仅一篇也不足以直接新增。"
+      },
+      "High-Level Semantics": {
+        "decision": "map:Pragmatics",
+        "reason": "该综述聚焦幽默、讽刺和隐喻等超越字面含义的语言理解与生成，Pragmatics比泛化的语言理解标签更贴切。"
+      },
+      "High-Resolution Image Generation": {
+        "decision": "map:Text-to-Image",
+        "reason": "唯一论文研究原生4K文本到图像生成，Text-to-Image能准确描述其具体任务，比Image Generation更具体。"
+      },
+      "Higher Inductive Types": {
+        "decision": "map:Type Theory",
+        "reason": "高阶归纳类型属于类型论中的具体构造，该论文将其规范编译为神经架构，因此归入Type Theory。"
+      },
+      "Histopathology Image Generation": {
+        "decision": "map:Computational Pathology + Image Generation",
+        "reason": "该论文同时研究数字组织病理领域和图像生成方法，需要Computational Pathology与Image Generation共同保留这一复合概念的两部分信息。"
+      },
+      "HLS Code Repair": {
+        "decision": "map:High-Level Synthesis + Program Repair",
+        "reason": "该论文修复不符合HLS可综合子集的C程序，同时属于高层次综合和程序修复，两个标签共同准确描述其任务。"
+      },
+      "HLS Design": {
+        "decision": "map:High-Level Synthesis",
+        "reason": "该论文围绕HLS设计流程引入合约对齐与硬件反馈，属于High-Level Synthesis已有方向。"
+      },
+      "Human Motion Capture": {
+        "decision": "map:Pose Estimation",
+        "reason": "该论文利用IMU与运动学模型恢复全身运动姿态，人体动作捕捉部分可准确归入Pose Estimation，惯性状态跟踪已由State Estimation覆盖。"
+      },
+      "Human Pose Estimation": {
+        "decision": "map:Pose Estimation",
+        "reason": "人体姿态估计是Pose Estimation的细分任务，该论文的实时体育动作分析与此直接对应。"
+      },
+      "Human-Centric AI": {
+        "decision": "drop",
+        "reason": "该名称在此表示宽泛的人本AI理念，论文关于伦理取向与企业特质风险的主题已由AI Ethics和Risk Analysis覆盖。"
+      },
+      "Human-Human Interaction": {
+        "decision": "map:Text-to-Motion",
+        "reason": "唯一论文研究由文本驱动的双人三维交互动作生成，Text-to-Motion能够准确描述其具体任务。"
+      },
+      "Humanoid": {
+        "decision": "alias:Humanoid Robot",
+        "reason": "Humanoid在此具身机器人规划与关节控制语境中是Humanoid Robot的简称，可统一为已有标签。"
+      },
+      "HVAC Operations": {
+        "decision": "map:Energy Management",
+        "reason": "该综述讨论建筑能源系统中的暖通空调运维与能耗建模，属于Energy Management覆盖的具体应用方向。"
+      },
+      "Hybrid Decision Framework": {
+        "decision": "drop",
+        "reason": "该名称只是混合决策框架的泛化描述，论文的心理健康评估、临床决策支持与可解释性已由现有其他标签覆盖。"
+      },
+      "Hybrid Forecasting": {
+        "decision": "map:Time Series Forecasting",
+        "reason": "该论文针对Lorenz时间序列采用按指标组合预测器的混合方案，属于Time Series Forecasting的具体方法。"
+      },
+      "Hybrid Mamba-Attention": {
+        "decision": "map:Attention Mechanism + Mamba",
+        "reason": "该架构明确结合Mamba与注意力机制，两个已有标签共同保留其混合结构的完整含义。"
+      },
+      "Hybrid MKNF": {
+        "decision": "map:Description Logic + Logic Programming",
+        "reason": "混合MKNF结合描述逻辑与逻辑程序规则，该论文扩展其规则中的经典否定语义，因此同时归入Description Logic和Logic Programming。"
+      },
+      "Hyper-Epoch Pretraining": {
+        "decision": "map:Pre-Training",
+        "reason": "该名称指通过循环调度和链式蒸馏构建模型群体的具体预训练方案，可归入Pre-Training，其集成属性已有Ensemble Learning覆盖。"
+      },
+      "Isometry Pursuit": {
+        "decision": "map:Manifold Learning",
+        "reason": "论文从候选坐标函数的雅可比矩阵中选择等距嵌入，核心涉及保持几何结构的坐标学习，Manifold Learning比现有的Representation Learning更具体。"
+      },
+      "Issue Localization": {
+        "decision": "map:Fault Localization",
+        "reason": "论文利用问题描述和视觉证据定位仓库中相关的文件与函数，属于Fault Localization所覆盖的软件问题定位任务。"
+      },
+      "Join Discovery": {
+        "decision": "map:Data Integration",
+        "reason": "论文发现数据湖中可进行语义连接的列以支持跨表整合，属于Data Integration的具体子任务。"
+      },
+      "Joint Source-Channel Coding": {
+        "decision": "map:Semantic Communication",
+        "reason": "该文以接收端生成模型恢复无线传输内容并优化语义与感知质量，Semantic Communication能准确覆盖这篇论文的通信目标。"
+      },
+      "Kernel Attention": {
+        "decision": "map:Linear Attention",
+        "reason": "论文学习随机核特征以线性化Transformer注意力，并明确保持线性推理复杂度，因此Linear Attention是最贴切的已有标签。"
+      },
+      "Kernel Discovery": {
+        "decision": "map:Kernel Methods",
+        "reason": "论文自动发现用于高维贝叶斯优化的数学核函数，属于Kernel Methods中的核函数设计与学习方向。"
+      },
+      "Kernel Library": {
+        "decision": "keep",
+        "reason": "该文研究面向NPU的融合混合精度算子库，现有标签缺少准确对应的库实现方向，依照cs.AR细分方向从宽原则保留。"
+      },
+      "Key Information Extraction": {
+        "decision": "map:Information Extraction",
+        "reason": "论文围绕文档关键字段抽取构建自动标注数据集，关键信息抽取是Information Extraction的明确子任务。"
+      },
+      "Key-Value Store": {
+        "decision": "drop",
+        "reason": "该文的键值结构只是RAG语义索引的组织方式，摘要未体现独立的键值存储系统研究，已有RAG和Information Retrieval足以覆盖主题。"
+      },
+      "Keyframe Conditioning": {
+        "decision": "map:Controllable Generation",
+        "reason": "论文利用多关键帧控制视频叙事情节、时间节奏及细节恢复，属于Controllable Generation的具体条件控制方法。"
+      },
+      "Kinship Verification": {
+        "decision": "keep",
+        "reason": "亲属关系验证判断人脸之间的亲缘关系，与Face Recognition的身份识别任务不同，现有标签无法准确替代且仅一篇不足以新增。"
+      },
+      "Knowledge Attribution": {
+        "decision": "map:Data Attribution",
+        "reason": "论文将模型生成的事实追溯至预训练源文档，符合站长先前给出的Data Attribution落点。"
+      },
+      "Knowledge Augmentation": {
+        "decision": "map:Metacognition",
+        "reason": "该文通过内部认知信号划分知识空间、协调知识与置信度并区分已知和未知，Metacognition能准确描述其核心机制。"
+      },
+      "Knowledge Compilation": {
+        "decision": "map:Knowledge Representation",
+        "reason": "论文研究d-DNNF编译表示的保模型计数预处理与查询效率，属于Knowledge Representation中的知识表示及高效访问方向。"
+      },
+      "Knowledge Consistency": {
+        "decision": "map:Cross-Lingual",
+        "reason": "该文具体优化同一知识在不同语言中的一致性，Cross-Lingual能准确描述其跨语言研究范围。"
+      },
+      "Knowledge Economics": {
+        "decision": "map:Economic Modeling",
+        "reason": "论文构建知识资本及其生成、转化、部署和价值衡量的形式化经济理论，Economic Modeling能准确覆盖其核心主题。"
+      },
+      "Knowledge Entanglement": {
+        "decision": "map:Machine Unlearning",
+        "reason": "该文研究知识纠缠如何影响不同遗忘算法执行后的事实泄露与回忆，属于Machine Unlearning的效果分析方向。"
+      },
+      "Knowledge Expression": {
+        "decision": "map:LLM Evaluation",
+        "reason": "该文提出开放式知识表达评估范式与BeQu基准，研究重点属于LLM Evaluation中的知识能力评估。"
+      },
+      "Knowledge Externalization": {
+        "decision": "map:Knowledge Management",
+        "reason": "论文通过显式技术规范和验证关卡将科学文献中的隐性计算知识外化，属于Knowledge Management中的知识显式化与转移过程。"
+      },
+      "Knowledge Interoperability": {
+        "decision": "map:Data Integration",
+        "reason": "MMM通过统一数据模型与规范约束支持跨学科、跨应用的知识互操作，Data Integration能准确覆盖这一整合目标。"
+      },
+      "Intent Discovery": {
+        "decision": "map:Intent Recognition",
+        "reason": "该文通过语义聚类发现新的用户意图类别，属于Intent Recognition中的新意图发现方向，聚类方法已由原有Clustering标签覆盖。"
+      },
+      "Inter-Layer Scheduling": {
+        "decision": "keep",
+        "reason": "该文专门研究DNN层间分区与映射的联合调度，现有Scheduling过宽而Compiler Optimization不能保留这一层次差异，按cs.AR细分方向从宽保留。"
+      },
+      "Interactive Agent": {
+        "decision": "map:Agent Evaluation",
+        "reason": "唯一论文提出由评估代理主动引发交互情境的智能体评测框架，Agent Evaluation准确覆盖其研究主题。"
+      },
+      "Interactive Evaluation": {
+        "decision": "map:Agent Benchmark",
+        "reason": "唯一论文构建IDRBench来衡量深度研究智能体的交互收益与开销，最贴切的已有标签是Agent Benchmark。"
+      },
+      "Interactive Model Generation": {
+        "decision": "keep",
+        "reason": "该文从自然语言生成交互式生态学习模型，现有标签只能覆盖教育应用等侧面，摘要不足以支持归入代码生成或仿真且使用量不足以新增，暂时保留。"
+      },
+      "Interactive Storytelling": {
+        "decision": "map:Story Generation",
+        "reason": "该文通过LLM预测世界状态变化来推进交互式叙事，属于Story Generation中的交互叙事方向。"
+      },
+      "Interactive Visualization": {
+        "decision": "map:Data Visualization",
+        "reason": "该文将LLM采样结果组织成可交互探索的短语树，Data Visualization准确描述其可视化方法。"
+      },
+      "Interdependent Privacy": {
+        "decision": "map:Data Privacy",
+        "reason": "该文评估涉及多人共同所有权的个人信息分享与保护问题，属于Data Privacy中的相互依赖隐私方向。"
+      },
+      "Internet of Things": {
+        "decision": "alias:IoT",
+        "reason": "Internet of Things是IoT的完整名称，两者是同一概念，适合建立永久别名。"
+      },
+      "Interpretable AI": {
+        "decision": "alias:Interpretability",
+        "reason": "Interpretable AI是人工智能可解释性方向的另一种表述，该文生成可理解的调度策略程序也符合Interpretability的含义。"
+      },
+      "Interpretable Clustering": {
+        "decision": "map:Clustering + Interpretability",
+        "reason": "该名称同时限定聚类任务与可解释性要求，唯一论文也系统综述二者的交叉方法，应同时映射到Interpretability和Clustering。"
+      },
+      "Intervention Bias": {
+        "decision": "map:Bias Mitigation",
+        "reason": "该文针对LLM过度推荐干预的决策偏差提出监督策略学习消偏方案，Bias Mitigation准确覆盖其核心贡献。"
+      },
+      "Intrinsic Dimensionality": {
+        "decision": "map:Representation Geometry",
+        "reason": "该文以内在维度分析有效推理链的几何特征及其与泛化性能的关系，最贴切的已有方向是Representation Geometry。"
+      },
+      "Invariant Synthesis": {
+        "decision": "map:Program Verification",
+        "reason": "该文生成并验证循环不变量以证明程序目标断言，属于Program Verification中的不变量合成方法。"
+      },
+      "Inverse Materials Design": {
+        "decision": "map:Inverse Design + Material Discovery",
+        "reason": "该文通过逆向结构设计与第一性原理验证反馈实现闭环材料发现，同时属于Inverse Design和Material Discovery。"
+      },
+      "Inverse Planning": {
+        "decision": "map:Personalization",
+        "reason": "唯一论文以逆规划学习用户隐式设计意图来实现幻灯片页面个性化，Personalization准确描述其实际研究任务。"
+      },
+      "IP Geolocation": {
+        "decision": "keep",
+        "reason": "该文从IP子网结构与AS语义预测城市位置，现有GIS或Geographic Reasoning无法准确表达这一网络地址定位任务，且仅一篇不足以新增标签，暂时保留。"
+      },
+      "Iris Recognition": {
+        "decision": "map:Biometric Security",
+        "reason": "该文检测影响虹膜身份识别的隐形眼镜并评估识别错误率，属于Biometric Security中的虹膜生物识别安全方向。"
+      },
+      "Irony Detection": {
+        "decision": "map:Pragmatics",
+        "reason": "该文解决默认字面解读导致的讽刺识别困难，核心是理解非字面语用含义，适合归入Pragmatics。"
+      },
+      "Irregular Memory Access": {
+        "decision": "keep",
+        "reason": "不规则访存是明确的体系结构研究问题，Prefetching和Cache Management仅覆盖本文的解决手段，按cs.AR细分方向从宽保留这一问题标签。"
+      },
+      "Industrial Design": {
+        "decision": "map:CAD Generation",
+        "reason": "该文研究用于曲面孔填充的参数化生成方法，CAD Generation 能比笼统的工业设计名称更具体地描述其技术主题。"
+      },
+      "Inference": {
+        "decision": "drop",
+        "reason": "Inference 含义过于宽泛，未说明具体推理方法，而该文的长文本生成与幻觉抑制主题已由 Long Context 和 LLM Hallucination 覆盖。"
+      },
+      "Inference Acceleration": {
+        "decision": "map:Inference Optimization",
+        "reason": "该文通过截断跳跃采样减少扩散与流匹配模型的推理计算量，属于 Inference Optimization 中的加速方向，适合映射而非设为同义词。"
+      },
+      "Inference Cascade": {
+        "decision": "map:LLM Routing",
+        "reason": "该文的级联依据验证结果将查询从廉价模型升级至更强模型，核心是不同语言模型之间的请求分配，最贴切的是 LLM Routing。"
+      },
+      "Inference Cost": {
+        "decision": "map:Cost Optimization",
+        "reason": "该文以语言规则压缩提示并省去模型评分开销，明确研究在保持任务表现的同时降低推理成本，符合 Cost Optimization。"
+      },
+      "Inference Scaling": {
+        "decision": "alias:Inference-Time Scaling",
+        "reason": "此处 Inference Scaling 指通过扩展推理阶段的顺序、并行及聚合计算提升表现，是 Inference-Time Scaling 的简写。"
+      },
+      "Inference-Time Controllers": {
+        "decision": "map:Decoding Strategy",
+        "reason": "该文研究模型如何配合推理阶段控制生成流程的不同策略，并通过控制器感知训练提高适配能力，可归入 Decoding Strategy。"
+      },
+      "Information Pooling": {
+        "decision": "map:Multi-Agent Coordination",
+        "reason": "该文研究共享信息排名与共识协议如何影响群体搜索覆盖，并通过协调搜索恢复发现率，核心属于 Multi-Agent Coordination。"
+      },
+      "Information Systems": {
+        "decision": "drop",
+        "reason": "Information Systems 是宽泛的学科名称，该文关于美学视角、认知基础和诠释学分析的主题已由 Research Methodology 与 Philosophy of AI 覆盖。"
+      },
+      "Ink Interaction": {
+        "decision": "map:Human-AI Interaction",
+        "reason": "该文设计并评估用户通过手写文字与草图同 LLM 交互的界面，Human-AI Interaction 能准确描述这一具体交互场景。"
+      },
+      "Innovation Ecosystem": {
+        "decision": "keep",
+        "reason": "该文研究创新生态系统的空间结构、发展阶段与 AI 作用，AI Economics 或 Science of Science 只能覆盖部分视角，且仅一篇不足以新增标签。"
+      },
+      "Innovation Forecasting": {
+        "decision": "map:Forecasting",
+        "reason": "该文利用专利技术代码预测未来技术组合与创新，Forecasting 能准确保留其预测任务属性，也符合站长将 LLM 预测应用归入 Forecasting 的既有决定。"
+      },
+      "Inquiry-Based Modeling": {
+        "decision": "map:Education Technology",
+        "reason": "该文利用 LLM 将自然语言请求转化为交互式模型以支持生态建模学习，属于 Education Technology 中的探究式学习支持方法。"
+      },
+      "Insertion Model": {
+        "decision": "map:Sequence Modeling",
+        "reason": "该文联合学习插入位置、内容与终止条件以生成变长序列，插入式生成属于 Sequence Modeling 的具体方法。"
+      },
+      "Insider Threat Detection": {
+        "decision": "map:Intrusion Detection",
+        "reason": "该文通过邮件、认证事件和分层 SIEM 关联检测企业内部恶意活动，属于 Intrusion Detection 中针对内部威胁的检测场景。"
+      },
+      "Instruction Prefetching": {
+        "decision": "map:Prefetching",
+        "reason": "该文通过缓存与 TLB 管理增强指令预取，Prefetching 能直接承接这一明确的硬件预取细分方向。"
+      },
+      "Instruction-Guided": {
+        "decision": "drop",
+        "reason": "Instruction-Guided 只是描述输入引导方式的修饰语，缺少独立主题信息，而音频编辑任务和模型架构已由 Audio Editing 与 Diffusion Transformer 覆盖。"
+      },
+      "Instrument Grounding": {
+        "decision": "map:Music Understanding",
+        "reason": "该文评估音乐音频语言模型对乐器存在性、混淆辨别与时间定位的理解能力，属于 Music Understanding 的乐器感知方向。"
+      },
+      "Integrated Sensing and Communication": {
+        "decision": "map:Wireless Networks",
+        "reason": "该文综述智能体在通感一体化无线系统中的应用与评估，Wireless Networks 能准确承接这一无线网络技术方向。"
+      },
+      "Intent Detection": {
+        "decision": "alias:Intent Recognition",
+        "reason": "Intent Detection 与 Intent Recognition 都指识别用户表达的意图，该文进一步研究少样本域外意图检测，可将这一同义名称统一。"
+      },
+      "Hypergame Theory": {
+        "decision": "map:Game Theory",
+        "reason": "超博弈理论研究参与者感知不一致和嵌套信念下的博弈，属于 Game Theory 的明确细分方向，当前仅一篇不足以独立新增。"
+      },
+      "Hypergradient": {
+        "decision": "map:Bilevel Optimization",
+        "reason": "该文估计领导者目标对跟随者优化过程的超梯度，核心是去中心化双层优化，Bilevel Optimization 能准确覆盖。"
+      },
+      "Hypergraph Reasoning": {
+        "decision": "map:Graph Reasoning",
+        "reason": "该文在查询感知的证据超图上执行置信度传播和证据链组装，属于 Graph Reasoning 中利用高阶关系进行推理的细分方向。"
+      },
+      "Hypothesis-Driven Learning": {
+        "decision": "map:Agent Skill",
+        "reason": "该文通过可证伪假设和对照执行筛选、优化智能体的外部技能，Agent Skill 比泛指学习方式更准确地表达其研究对象。"
+      },
+      "Idea Reliability Audit": {
+        "decision": "map:Evaluation Methodology",
+        "reason": "该方法通过固定想法并比较多次独立实现来评估想法可靠性，核心贡献是评估程序设计，适合归入 Evaluation Methodology。"
+      },
+      "Identity Management": {
+        "decision": "map:Cryptography",
+        "reason": "唯一论文利用量子随机数提取器生成身份签名，涉及密码学随机性与身份标识构造，Cryptography 能准确描述这一技术方向。"
+      },
+      "Identity Preservation": {
+        "decision": "map:Controllable Generation",
+        "reason": "遵循站长此前给出的候选方向，该文通过身份对齐和不变性约束控制生成视频中的面部身份一致性，最贴近 Controllable Generation。"
+      },
+      "Ill-Posed Question Detection": {
+        "decision": "map:Question Answering",
+        "reason": "唯一论文检测问答输入中的歧义和矛盾并引导模型改善回答，属于 Question Answering 中的问题有效性处理。"
+      },
+      "Image Authentication": {
+        "decision": "map:Image Forensics",
+        "reason": "该文利用签名水印验证图像来源与完整性并检测、定位篡改，Image Forensics 能准确覆盖这些图像真实性验证任务。"
+      },
+      "Image Dehazing": {
+        "decision": "map:Image Restoration",
+        "reason": "去雾旨在消除雾霾退化并恢复图像颜色与结构，是 Image Restoration 的明确细分任务。"
+      },
+      "Image Recognition": {
+        "decision": "map:OCR",
+        "reason": "唯一论文实际研究车牌字符识别及其解码器，OCR 比泛称图像识别或图像分类更具体贴切。"
+      },
+      "Image Set Classification": {
+        "decision": "map:Image Classification",
+        "reason": "该文联合利用多帧图像特征为图像集合判定类别，属于 Image Classification 的集合输入场景。"
+      },
+      "Image Signal Processing": {
+        "decision": "map:Computational Photography",
+        "reason": "该文通过逆向与前向 ISP、RAW 域处理和传感器噪声模拟物理成像特征，Computational Photography 比一般信号处理更贴近这一成像管线方法。"
+      },
+      "Image Vectorization": {
+        "decision": "keep",
+        "reason": "栅格图像到矢量几何的转换是明确任务，现有 Image Generation 等标签未能准确表达这一表示转换，且仅一篇不足以新增，因此暂时保留。"
+      },
+      "Implementation Lottery": {
+        "decision": "map:Research Reproducibility",
+        "reason": "该文揭示同一研究想法在不同实现下结论不稳定的问题，并通过独立重实现检验可靠性，直接属于 Research Reproducibility。"
+      },
+      "Importance Weighting": {
+        "decision": "map:Domain Adaptation",
+        "reason": "该文通过矩匹配和重要性重加权对齐分布，以估计并改善分布偏移后的模型表现，属于 Domain Adaptation 的具体方法。"
+      },
+      "Incremental Learning": {
+        "decision": "map:Continual Learning",
+        "reason": "该文随新任务按需扩展模型并通过蒸馏减少遗忘，属于 Continual Learning 的增量学习场景，适合映射而非设为永久同义词。"
+      },
+      "Independent Component Analysis": {
+        "decision": "map:Representation Learning",
+        "reason": "唯一论文利用 FastICA 从语言模型激活中提取可解释的非高斯特征方向，属于 Representation Learning 中的表征分解与特征提取。"
+      },
+      "Indic Language Processing": {
+        "decision": "map:Multilingual Learning",
+        "reason": "该文为多种印度语言提出共享语法基础和统一计算架构，并强调跨语言可迁移性，Multilingual Learning 能准确覆盖。"
+      },
+      "Indoor Safety": {
+        "decision": "map:Risk Analysis",
+        "reason": "唯一论文通过人体行为与建筑环境的耦合表示分析老年人浴室安全风险，最贴近 Risk Analysis。"
+      },
+      "Knowledge Memorization": {
+        "decision": "map:LLM Memorization",
+        "reason": "该文研究大语言模型微调中事实知识的记忆及其无法迁移到推理的机制，LLM Memorization准确覆盖这一主题。"
+      },
+      "Knowledge-Intensive Video Generation": {
+        "decision": "map:Text-to-Video",
+        "reason": "该文以信息寻求文本提示生成视频并评估事实性，属于Text-to-Video的细分任务。"
+      },
+      "Label Leakage": {
+        "decision": "map:Data Quality",
+        "reason": "遵循站长剪枝意见，该文处理输入嵌入意外暴露答案造成的数据质量问题，适合Data Quality而非隐私保护标签。"
+      },
+      "Label Space Geometry": {
+        "decision": "map:Multi-Label Learning",
+        "reason": "该文利用Schwartz价值标签之间的几何关系约束多标签预测结果，属于Multi-Label Learning中的标签依赖建模与解码。"
+      },
+      "Lambda Calculus": {
+        "decision": "keep",
+        "reason": "λ演算及其最优归约是明确的独立主题，现有Parallel Computing仅覆盖并行实现这一侧面，且按cs.AR从宽原则不宜因低频强行合并。"
+      },
+      "Language Generation": {
+        "decision": "map:Learning Theory",
+        "reason": "该文研究有界记忆下形式语言的极限生成、密度与可识别性，属于Learning Theory中的理论问题。"
+      },
+      "Language Neuron Steering": {
+        "decision": "map:Activation Steering",
+        "reason": "该方法定位语言相关神经元并施加激活偏移来控制目标语言输出，是Activation Steering的具体应用。"
+      },
+      "Language Variation": {
+        "decision": "map:Multilingual Learning",
+        "reason": "遵循站长剪枝意见，该文围绕八种母语背景的语言信号识别及其随写作工具变化的差异展开，可归入Multilingual Learning。"
+      },
+      "Large-Scale Reconstruction": {
+        "decision": "map:3D Reconstruction",
+        "reason": "该文从多视角图像重建城市尺度三维网格，大规模只是任务尺度限定，3D Reconstruction已准确覆盖。"
+      },
+      "Laser Speckle Classification": {
+        "decision": "map:Image Classification",
+        "reason": "该文通过激光散斑图像识别材料类别，属于Image Classification在特定成像数据上的应用。"
+      },
+      "Latency Estimation": {
+        "decision": "map:Performance Modeling",
+        "reason": "该文建模内存时钟、尾延迟和频率切换对边缘推理执行时间的影响，准确属于Performance Modeling。"
+      },
+      "Latency Prediction": {
+        "decision": "map:Performance Modeling",
+        "reason": "该文为硬件感知架构搜索构建带置信度的执行延迟预测器，核心任务属于Performance Modeling。"
+      },
+      "Lattice-Based Cryptography": {
+        "decision": "map:Post-Quantum Cryptography",
+        "reason": "该文改进整数格和模格上的最短向量问题求解方法，研究背景与用途明确属于Post-Quantum Cryptography。"
+      },
+      "Law Enforcement": {
+        "decision": "drop",
+        "reason": "该名仅标示宽泛的执法应用场景，论文的随身摄像头视频分析与活动识别主题已由Video Understanding和Action Recognition覆盖。"
+      },
+      "Layer Dropout": {
+        "decision": "map:Regularization",
+        "reason": "层dropout通过训练中随机跳过网络层实施正则化，该文研究这一方法的使用策略及效率收益，适合归入Regularization。"
+      },
+      "Layer Selection": {
+        "decision": "map:Sparse Attention",
+        "reason": "该文选择少量层保留全注意力并将其余层改为滑动窗口注意力，具体研究的是Sparse Attention配置。"
+      },
+      "Layer-Wise Modeling": {
+        "decision": "map:Power Estimation",
+        "reason": "该文的逐层建模专门用于预测神经网络推理能耗，Power Estimation准确表达其研究目标。"
+      },
+      "Layout Analysis": {
+        "decision": "map:Document Understanding",
+        "reason": "该文利用科学文档的布局与异构元素结构完成跨版本对齐和差异推理，属于Document Understanding的细分任务。"
+      },
+      "Layout-to-Image": {
+        "decision": "map:Controllable Generation + Image Generation",
+        "reason": "该任务同时要求生成图像并按给定布局控制内容与空间组织，因此需要Image Generation和Controllable Generation共同描述。"
+      },
+      "Learned Data Structure": {
+        "decision": "map:Algorithm Discovery",
+        "reason": "该文通过端到端学习自动发现数据结构及相应查询算法，涵盖最近邻搜索和频率估计，Algorithm Discovery能覆盖其核心贡献。"
+      },
+      "Lexical Normalization": {
+        "decision": "keep",
+        "reason": "词汇规范化是明确的语言处理任务，现有 Multilingual Learning 只描述训练设置而 Normalization 指向模型归一化，暂无准确对应且仅有一篇，故保留。"
+      },
+      "License Compliance": {
+        "decision": "map:AI Audit",
+        "reason": "该文系统审计数据集、模型及下游应用之间的许可证漂移，并通过规则引擎识别和解决合规冲突，AI Audit 能准确描述其研究工作。"
+      },
+      "License Plate Recognition": {
+        "decision": "map:Image Restoration",
+        "reason": "唯一论文研究极端视角下车牌图像的可恢复边界和恢复模型表现，Image Restoration 准确覆盖其实际主题。"
+      },
+      "LiDAR": {
+        "decision": "map:Point Cloud",
+        "reason": "该文通过 LiDAR 点云分割实现环境感知，Point Cloud 准确承接这一标签所描述的输入数据与处理方向。"
+      },
+      "Lie Group Normalization": {
+        "decision": "map:Geometric Deep Learning + Normalization",
+        "reason": "LieBN 同时研究李群几何上的学习方法和批归一化机制，两个标签分别保留几何结构与归一化这两个组成方向。"
+      },
+      "Linear Probe": {
+        "decision": "map:Probing",
+        "reason": "该文使用线性探针分析概念表示并支持激活引导，线性探针属于 Probing 的具体方法而非其同义词。"
+      },
+      "Linear Programming": {
+        "decision": "map:Constrained Optimization",
+        "reason": "该文将反事实部分识别转化为带线性约束的优化问题，Constrained Optimization 是列表中准确覆盖线性规划的具体方向。"
+      },
+      "Linguistic Annotation": {
+        "decision": "map:Data Annotation",
+        "reason": "该文自动化隐喻识别等语言数据标注任务，属于 Data Annotation 的语言学细分应用。"
+      },
+      "Linguistic Rules": {
+        "decision": "map:Context Compression",
+        "reason": "该文将词汇、句法、语义和篇章规则组合成提示压缩器，Context Compression 准确描述这些规则在论文中的核心用途。"
+      },
+      "Linguistic Steganalysis": {
+        "decision": "map:Steganography",
+        "reason": "该文研究跨域文本隐写检测，属于隐写研究的分析与检测分支，且站内 Steganography 已覆盖隐写分析论文。"
+      },
+      "Lipschitz Continuity": {
+        "decision": "map:Deep Learning Theory",
+        "reason": "该文从训练动态和信号传播角度研究神经网络的 Lipschitz 连续性及其对鲁棒性和泛化的作用，属于 Deep Learning Theory。"
+      },
+      "LLM as Estimator": {
+        "decision": "keep",
+        "reason": "站长已撤销其与 LLM Application 的合并，而本文专门研究 LLM 作为人类响应统计估计器的风险等价性，故保留这一低频专门方向。"
+      },
+      "LLM Communication": {
+        "decision": "keep",
+        "reason": "遵循站长撤销合并的决定，保留模型间通过非人类可读表示传递语义这一研究主题，现有 Context Compression 只覆盖其中的压缩方面。"
+      },
+      "Local Differential Privacy": {
+        "decision": "map:Differential Privacy",
+        "reason": "该文研究用户端扰动数据的本地差分隐私收集机制，属于 Differential Privacy 的明确细分方向。"
+      },
+      "Localization": {
+        "decision": "map:State Estimation",
+        "reason": "该文通过可微 GNSS 因子图优化估计位置及其协方差，State Estimation 准确覆盖该定位任务。"
+      },
+      "Logic and Optimization": {
+        "decision": "map:Optimization + Symbolic Reasoning",
+        "reason": "该文系统研究规则逻辑推理与优化方法的结合，两个标签共同保留其逻辑和优化两个核心组成方向。"
+      },
+      "Logic Encryption": {
+        "decision": "keep",
+        "reason": "逻辑加密是针对电路知识产权保护的明确硬件安全细分方向，Hardware Security 过宽且 Cryptography Hardware 侧重密码运算实现，按 cs.AR 从宽原则保留。"
+      },
+      "Logic Equivalence Checking": {
+        "decision": "keep",
+        "reason": "该文专门改进电路逻辑等价检查，Hardware Verification 范围更宽而 SAT Solving 只描述求解方法，按 cs.AR 从宽原则保留这一细分方向。"
+      },
+      "Logic-Structured Instruction Following": {
+        "decision": "map:Instruction Following",
+        "reason": "该文通过组织并行、顺序和条件约束提升指令遵循能力，属于 Instruction Following 的逻辑结构约束细分任务。"
+      },
+      "Logical Expressiveness": {
+        "decision": "map:Deep Learning Theory",
+        "reason": "该文利用模态逻辑片段刻画 GNN 分类器的表达能力，核心是神经网络表达力的理论研究，适合归入 Deep Learning Theory。"
+      },
+      "Long Prompt Generation": {
+        "decision": "map:Text-to-Image",
+        "reason": "该文评测长复杂提示条件下的文本到图像生成能力，研究对象可由 Text-to-Image 准确覆盖，并非独立的提示文本生成任务。"
+      },
+      "Long-Tail": {
+        "decision": "map:Long-Tailed Learning",
+        "reason": "该文明确研究情绪类别长尾分布导致的头部类别偏差和罕见类别识别困难，对应 Long-Tailed Learning。"
+      },
+      "Longitudinal Modeling": {
+        "decision": "map:Time Series Forecasting",
+        "reason": "该文利用稀疏且不规则的纵向观测预测未来生物标志物轨迹，具体任务属于 Time Series Forecasting。"
+      },
+      "Low-Level Control": {
+        "decision": "map:Continuous Control",
+        "reason": "该文以语言条件流场生成连续导航轨迹并进行闭环执行，其底层动作控制可由 Continuous Control 准确描述。"
+      },
+      "Low-Resource Learning": {
+        "decision": "map:Domain Adaptation",
+        "reason": "该文具体分析数据受限实体匹配中的领域感知分布对齐，现有 Domain Adaptation 能准确覆盖其研究主题。"
+      },
+      "Lung CT": {
+        "decision": "map:Medical Imaging",
+        "reason": "该文比较肺部 CT 上不同维度影像模型的性能与资源代价，Lung CT 是 Medical Imaging 的具体影像应用。"
+      },
+      "LUT Mapping": {
+        "decision": "keep",
+        "reason": "LUT 映射是明确的 FPGA 技术映射细分方向，现有 FPGA 和 EDA 标签无法保留其专门含义，按 cs.AR 从宽原则保留且暂不新增。"
+      },
+      "MAC Protocol": {
+        "decision": "map:Network Protocol",
+        "reason": "该文研究介质访问控制协议的自适应合成，MAC 协议属于 Network Protocol 的具体子类。"
+      },
+      "Machine Teaching": {
+        "decision": "map:Inverse Reinforcement Learning",
+        "reason": "该文通过选择教学环境和反馈来学习可跨环境泛化的奖励函数，其具体研究任务属于 Inverse Reinforcement Learning。"
+      },
+      "Macro Placement": {
+        "decision": "map:Chip Placement",
+        "reason": "该文优化芯片宏单元的位置布局，Macro Placement 是 Chip Placement 的直接细分任务。"
+      },
+      "Macroeconomic Welfare": {
+        "decision": "map:Economic Modeling",
+        "reason": "该文构建结合收入分配和物价水平的宏观福利指标并分析跨年变化，属于 Economic Modeling。"
+      },
+      "Magnetic Tunnel Junctions": {
+        "decision": "keep",
+        "reason": "该文利用磁隧道结的随机保持损失实现断电计时，现有存储或嵌入式系统标签不能准确保留这一器件方向，按 cs.AR 从宽原则保留且暂不新增。"
+      },
+      "Magnon-Phonon Coupling": {
+        "decision": "keep",
+        "reason": "该文研究磁振子与声子耦合诱导的拓扑相，列表中没有准确对应这一物理机制的标签，且仅一篇不足以新增。"
+      },
+      "Malware Generation": {
+        "decision": "map:Network Security",
+        "reason": "该文研究借助被攻陷机器上的语言模型生成攻击策略的自适应网络蠕虫，Network Security 能准确覆盖这一网络攻击主题。"
+      },
+      "Manga Understanding": {
+        "decision": "map:Document Understanding",
+        "reason": "该文修订漫画页面中的对话标注以支持 OCR 和多模态理解，属于漫画这一文档类型上的 Document Understanding。"
+      },
+      "Manifold Optimization": {
+        "decision": "map:Constrained Optimization",
+        "reason": "该文研究带正交约束的 Stiefel 流形二阶优化，Constrained Optimization 比一般 Optimization 更具体且准确。"
+      },
+      "Manipulation": {
+        "decision": "map:Dexterous Manipulation",
+        "reason": "该文提出能够完成多种接触丰富抓取任务的肌腱驱动机器人手，Dexterous Manipulation 比一般机器人操作更贴切。"
+      },
+      "Many-Valued Logic": {
+        "decision": "map:Fuzzy Logic",
+        "reason": "该文采用的 Łukasiewicz 多值逻辑属于模糊逻辑体系，因此可映射到 Fuzzy Logic，但不将所有多值逻辑名称设为永久同义词。"
+      },
+      "Maritime Accident Analysis": {
+        "decision": "map:Maritime AI + Root Cause Analysis",
+        "reason": "该文利用 RAG 分析海事事故裁决报告并支持事故根因分析，同时属于 Maritime AI 和 Root Cause Analysis。"
+      },
+      "Maritime Anomaly Detection": {
+        "decision": "map:Maritime AI + Time Series Anomaly Detection",
+        "reason": "该文面向海事 AIS 时序数据构建异常分类、合成和评测流程，同时属于 Maritime AI 和 Time Series Anomaly Detection。"
+      },
+      "Markerless Motion Capture": {
+        "decision": "map:Pose Estimation",
+        "reason": "该论文从单视角视频恢复人体关节运动并量化膝踝指标，无标记运动捕捉的方法层面可准确归入 Pose Estimation。"
+      },
+      "Markov Logic Network": {
+        "decision": "map:Statistical Relational AI",
+        "reason": "马尔可夫逻辑网络是统计关系人工智能的具体模型，该论文研究其域大小渐近分布，归入 Statistical Relational AI 比一般概率推断更贴切。"
+      },
+      "Masked Autoencoder": {
+        "decision": "map:Self-Supervised Learning",
+        "reason": "该论文将通过掩码重建学习表征的视觉 MAE 迁移到时间序列异常检测，其方法来源属于 Self-Supervised Learning。"
+      },
+      "Massive MIMO": {
+        "decision": "map:MIMO",
+        "reason": "该论文研究大规模多输入多输出系统中的协调波束赋形与调度预测，Massive MIMO 是已有 MIMO 的细分方向。"
+      },
+      "Matching Dependency": {
+        "decision": "map:Entity Resolution",
+        "reason": "该论文优化用于识别匹配记录的匹配依赖发现算法，可归入与这一约束技术直接对应的 Entity Resolution。"
+      },
+      "Matching Market": {
+        "decision": "map:Mechanism Design",
+        "reason": "该论文为面试受限的双边匹配市场设计战略延迟机制及集中式、分散式算法，其市场匹配部分可准确归入 Mechanism Design。"
+      },
+      "Materialized View": {
+        "decision": "map:Database",
+        "reason": "该论文围绕物化视图维护、一致性契约、事务式补偿和数据溯源展开，属于 Database 中的数据管理问题。"
+      },
+      "Materials Ontology": {
+        "decision": "map:Materials Science + Ontology",
+        "reason": "该论文构建材料领域的模块化本体并实现陶瓷本体，Materials Science 与 Ontology 分别保留其领域和知识建模方法。"
+      },
+      "Math Reasoning": {
+        "decision": "alias:Mathematical Reasoning",
+        "reason": "Math Reasoning 与 Mathematical Reasoning 是同一概念的简写和完整写法，适合建立永久别名。"
+      },
+      "Mathematical Discovery": {
+        "decision": "map:Concept Learning",
+        "reason": "唯一论文具体研究语言模型能否发现并通过示例学会零这一新概念，Concept Learning 能准确描述其核心实验问题。"
+      },
+      "Mathematical Formalization": {
+        "decision": "map:Formal Methods",
+        "reason": "该论文对齐数学文献与形式化证明工件并评估形式化覆盖率，适合归入 Formal Methods，摘要并未表明其提出自动形式化方法。"
+      },
+      "Mathematical Programming": {
+        "decision": "map:Optimization",
+        "reason": "该论文统一梳理线性、整数、锥、双层等多种数学规划范式，Optimization 能完整覆盖其内容而无需偏向某一种求解范式。"
+      },
+      "Mathematical Retrieval": {
+        "decision": "map:Information Retrieval",
+        "reason": "该论文构建数学领域的检索评估基准并比较检索模型，数学只是应用领域，核心任务属于 Information Retrieval。"
+      },
+      "Matrix Factorization": {
+        "decision": "map:Optimization",
+        "reason": "唯一论文将低秩矩阵分解作为受控问题比较 Muon 与 AdamW，其核心贡献是优化器评估，可准确归入 Optimization。"
+      },
+      "Matrix Optimization": {
+        "decision": "map:Optimization",
+        "reason": "该论文利用矩阵范数构造线性最小化预言机并扩展 Muon 优化器，属于 Optimization 的具体研究问题。"
+      },
+      "Maximal Update Parametrization": {
+        "decision": "map:Scaling Laws",
+        "reason": "该论文推导门控 Delta 网络中参数和状态随宽度变化的缩放规则，并验证学习率跨宽度迁移，Scaling Laws 能准确承接这一主题。"
+      },
+      "Maximum Clique Problem": {
+        "decision": "map:Combinatorial Optimization",
+        "reason": "最大团是明确的组合优化问题，该综述覆盖其经典、神经网络和量子求解方法，统一归入 Combinatorial Optimization 最贴切。"
+      },
+      "Maximum Independent Set": {
+        "decision": "map:Combinatorial Optimization",
+        "reason": "该论文为最大独立集实例提供最优性证书并评估搜索算法，属于 Combinatorial Optimization 的具体问题。"
+      },
+      "MaxSAT": {
+        "decision": "map:SAT Solving",
+        "reason": "该论文研究从文献构建最大可满足性求解器，MaxSAT 是可满足性求解的优化扩展，适合映射到 SAT Solving 而非建立同义别名。"
+      },
+      "Measurement Standardization": {
+        "decision": "map:Evaluation Methodology",
+        "reason": "该论文通过统一交互字段、语义定义及统计协议规范 AI 风险测量，核心贡献属于 Evaluation Methodology。"
+      },
+      "Measurement-Induced Entanglement": {
+        "decision": "map:Quantum Computing",
+        "reason": "论文研究随机量子电路中的测量诱导纠缠、可学习性转变及经典模拟难度，属于 Quantum Computing 的具体研究问题。"
+      },
+      "Mechanism Synthesis": {
+        "decision": "map:Inverse Design",
+        "reason": "论文从目标路径曲线反向生成能够实现该路径的机械机构，准确对应 Inverse Design。"
+      },
+      "Media Chapterization": {
+        "decision": "map:Audio Processing",
+        "reason": "该论文实际研究依据语义和编辑判断划分音频章节，列表中最贴切的任务归属是 Audio Processing。"
+      },
+      "Medical Image Classification": {
+        "decision": "map:Image Classification + Medical Imaging",
+        "reason": "论文同时涉及医学影像应用和图像分类任务，两个标签共同保留这个复合概念的领域与任务信息。"
+      },
+      "Medical Image Denoising": {
+        "decision": "map:Image Restoration + Medical Imaging",
+        "reason": "论文通过去噪恢复低剂量 CT 图像质量，同时属于 Medical Imaging 和 Image Restoration。"
+      },
+      "Medical Image Imputation": {
+        "decision": "map:Medical Imaging + Missing Modality",
+        "reason": "论文针对脑 MRI 的缺失图像模态进行插补并联合开展理解任务，两个标签准确覆盖医学影像领域及模态缺失问题。"
+      },
+      "Memory Compression": {
+        "decision": "map:Context Compression",
+        "reason": "论文研究智能体文本记忆压缩时如何保留认识立场等限定信息，属于 Context Compression 的具体问题。"
+      },
+      "Memory Consistency": {
+        "decision": "keep",
+        "reason": "论文核心是 ISA 级存储一致性模型及其执行语义，现有形式化验证标签不能替代这一明确的硬件细分主题，按 cs.AR 从宽原则保留。"
+      },
+      "Memory Hierarchy": {
+        "decision": "keep",
+        "reason": "论文涉及主机与加速器间的存储组织和零拷贝数据移动，Memory Architecture 粒度更宽，按 cs.AR 细分方向从宽原则暂予保留。"
+      },
+      "Memory Injection Defense": {
+        "decision": "map:Agent Security",
+        "reason": "论文检测并防御智能体记忆注入攻击，且站长已将 Agent Memory Security 并入 Agent Security，因此沿用这一归属。"
+      },
+      "Memory Layer": {
+        "decision": "map:Agent Memory",
+        "reason": "PROJECTMEM 为编程智能体提供持久事件记忆及历史失败经验，准确属于 Agent Memory。"
+      },
+      "Memory Management": {
+        "decision": "keep",
+        "reason": "论文研究操作系统内存分配与投机地址转换，现有 Memory Architecture 和 Operating Systems 都过宽，按 cs.AR 细分方向从宽原则保留。"
+      },
+      "Memory Protection": {
+        "decision": "map:Fault Tolerance",
+        "reason": "该论文中的保护具体指依据位故障敏感性实施选择性 ECC 错误保护，准确属于 Fault Tolerance。"
+      },
+      "Memory System": {
+        "decision": "map:DRAM",
+        "reason": "该论文专门构建支持多种现代 DRAM 标准的存储系统模拟器，已有 DRAM 比泛称 Memory System 更具体贴切。"
+      },
+      "Memory-Augmented Neural Network": {
+        "decision": "map:Memory Architecture",
+        "reason": "论文采用带记忆机制的神经网络进行船舶轨迹预测，其架构特点可由 Memory Architecture 准确覆盖。"
+      },
+      "Memristive": {
+        "decision": "alias:Memristor",
+        "reason": "Memristive 在该标签语境中是忆阻器技术的形容词写法，与列表中的 Memristor 表达同一概念。"
+      },
+      "Mesh-Texture Modeling": {
+        "decision": "map:3D Generation",
+        "reason": "论文将网格与纹理联合建模用于端到端三维场景生成，属于 3D Generation 的具体技术路线。"
+      },
+      "Meta-Ethics": {
+        "decision": "map:AI Ethics",
+        "reason": "论文讨论 AI 道德主体性对元伦理理论的影响，属于 AI Ethics 中的伦理基础研究。"
+      },
+      "Meta-Prompting": {
+        "decision": "map:Prompt Engineering",
+        "reason": "论文通过元提示生成遥感类别描述并研究文本提示设计的影响，是 Prompt Engineering 的具体方法。"
+      },
+      "Metalens": {
+        "decision": "keep",
+        "reason": "超透镜是明确的纳米光学器件方向，Computational Photography 仅描述其应用视角，单篇使用尚不足以新增标签，按硬件细分方向从宽保留。"
+      },
+      "Metaprogramming": {
+        "decision": "map:Code Generation",
+        "reason": "该文的元编程策略是编写能够生成目标语言代码的程序，属于 Code Generation 的具体方法。"
+      },
+      "Metric Distortion": {
+        "decision": "map:Computational Social Choice",
+        "reason": "该文研究度量空间中随机投票规则的失真界，是 Computational Social Choice 中明确的细分问题。"
+      },
+      "Metric Specification": {
+        "decision": "map:Evaluation Methodology",
+        "reason": "该文从代码和评估意图中自动构建指标组合，核心是评估指标的设计方法，适合归入 Evaluation Methodology。"
+      },
+      "Micro-Expression Recognition": {
+        "decision": "map:Emotion Recognition",
+        "reason": "该文通过面部动作单元和时空特征识别微表情，属于 Emotion Recognition，比现有的 Affective Computing 更具体。"
+      },
+      "MIMO Radar": {
+        "decision": "map:MIMO",
+        "reason": "该文直接优化多输入多输出雷达的阵列采样设计，MIMO 能保留其核心技术主题，自动驾驶和传感器融合场景已由其他标签覆盖。"
+      },
+      "Min-Max Optimization": {
+        "decision": "map:Optimization",
+        "reason": "该文研究重尾噪声下随机极小极大算法的收敛性质，属于 Optimization，摘要不足以将其限定为 Robust Optimization 或其他更窄方向。"
+      },
+      "Minimum Bayes Risk Decoding": {
+        "decision": "map:Decoding Strategy",
+        "reason": "最小贝叶斯风险解码是一类具体解码策略，该文对其噪声信道分解和权重进行改进，适合归入 Decoding Strategy。"
+      },
+      "Minimum Description Length": {
+        "decision": "map:Model Selection",
+        "reason": "该文以最小描述长度作为准则寻找紧凑的描述性模式模型，Model Selection 能准确表达这一模型选择方法。"
+      },
+      "MinMax RNN": {
+        "decision": "map:Recurrent Neural Network",
+        "reason": "MinMax RNN 是基于 MinMax 代数构建的特定循环神经网络架构，应归入 Recurrent Neural Network 而非作为同义词永久合并。"
+      },
+      "Mixed Data Clustering": {
+        "decision": "map:Clustering",
+        "reason": "该文研究同时包含数值变量和类别变量的数据聚类，是 Clustering 的细分任务。"
+      },
+      "Mixed-Precision": {
+        "decision": "map:FP8 Computing",
+        "reason": "该文的硬件设计统一支持 FP8-INT4 和 FP8-FP8 GEMM，FP8 Computing 能具体覆盖其计算格式主题，无需并入宽泛的硬件大类。"
+      },
+      "Mixture Model": {
+        "decision": "map:Statistical Estimation",
+        "reason": "该文的核心是从排序数据中估计 Plackett-Luce 混合模型，并研究可识别性和估计算法，适合归入 Statistical Estimation。"
+      },
+      "Mixture-of-Depths": {
+        "decision": "map:Adaptive Computation",
+        "reason": "该文通过自适应深度机制跳过部分网络层并减少计算量，Adaptive Computation 比 Neural Architecture 更具体且准确。"
+      },
+      "Mixture-of-Modality": {
+        "decision": "map:Model Routing",
+        "reason": "该文实际研究多模态模型部署中的请求路由与决策规则，Model Routing 能准确覆盖其核心贡献。"
+      },
+      "MLOps": {
+        "decision": "map:Data Science Automation",
+        "reason": "该文将数据处理、训练、评估、部署和漂移监控串联为自动化生命周期，Data Science Automation 能覆盖其超出 AutoML 的主要贡献。"
+      },
+      "Mobility Management": {
+        "decision": "map:Telecom AI",
+        "reason": "该文利用多模态模型学习无线信道容量地图并进行主动切换决策，属于 Telecom AI 中的移动通信管理应用。"
+      },
+      "Modality Bias": {
+        "decision": "map:Bias Detection",
+        "reason": "该文通过跨模态证据冲突检测并分析模型对视觉和音频的系统性偏好，Bias Detection 能准确表达其研究任务。"
+      },
+      "Modality Switching": {
+        "decision": "map:Multimodal Reasoning",
+        "reason": "该文研究在自然语言与网格等结构化表示之间选择和切换以改善推理，属于 Multimodal Reasoning。"
+      },
+      "Model Architecture Inference": {
+        "decision": "map:Reverse Engineering",
+        "reason": "该文从受限黑盒接口的输出和时延反推模型隐藏维度、深度及参数量，属于模型内部结构的 Reverse Engineering。"
+      },
+      "Model Card Generation": {
+        "decision": "map:Software Documentation",
+        "reason": "该文从模型仓库自动生成模型卡并将现有模型卡规范化为标准模板，属于 Software Documentation 中的模型文档生成与维护。"
+      },
+      "Motion Hallucination": {
+        "decision": "map:VLM Hallucination",
+        "reason": "该论文评估多模态模型在视频运动比较中生成不符合真实运动学差异的指令，属于 VLM Hallucination 的具体类型。"
+      },
+      "Motion Perception": {
+        "decision": "map:Object-Centric Learning",
+        "reason": "该论文将运动线索与外观特征分层组织为物质粒子并聚类成独立运动实体，核心是以物体为单位的表示学习，适合归入 Object-Centric Learning。"
+      },
+      "Motion Retargeting": {
+        "decision": "map:Imitation Learning",
+        "reason": "该论文以参考舞蹈动作为目标训练人形机器人的运动跟踪策略，使机器人复现示范运动，适合归入 Imitation Learning。"
+      },
+      "Motor Imagery": {
+        "decision": "map:EEG Decoding",
+        "reason": "该论文研究左右手运动想象脑电信号到轮椅控制意图的解码，EEG Decoding 能准确覆盖这一具体任务。"
+      },
+      "Multi-Agent Argumentation": {
+        "decision": "map:Computational Argumentation + Multi-Agent System",
+        "reason": "该论文同时研究多智能体交互架构与辩论中的论点质量和逻辑退化，两个目标共同保留多智能体论证这一复合概念。"
+      },
+      "Multi-Camera Tracking": {
+        "decision": "map:Object Tracking",
+        "reason": "遵循站长此前给出的候选方向，该论文通过在线单应性标定实现跨摄像头几何一致的目标跟踪，摘要未体现行人重识别方法，故归入 Object Tracking。"
+      },
+      "Multi-Device Inference": {
+        "decision": "map:Distributed Inference",
+        "reason": "该论文通过序列并行和低比特通信在多个设备间协同执行 Transformer 推理，属于 Distributed Inference 的具体实现。"
+      },
+      "Multi-Encoder Fusion": {
+        "decision": "map:Information Fusion",
+        "reason": "该论文研究多个视觉编码器的互补特征及其组合效果，属于同一模态内的多源表示融合，Information Fusion 能准确描述。"
+      },
+      "Multi-Label Recognition": {
+        "decision": "map:Multi-Label Learning",
+        "reason": "该论文处理联邦图像识别中的多个标签及其依赖关系，是 Multi-Label Learning 在视觉识别中的具体应用。"
+      },
+      "Multi-Objective Learning": {
+        "decision": "map:Representation Learning",
+        "reason": "该论文通过句子嵌入与多标签分类网络学习多目标指令的表示，其核心方法可准确归入 Representation Learning。"
+      },
+      "Multi-Objective RL": {
+        "decision": "alias:Multi-Objective Reinforcement Learning",
+        "reason": "RL 是 Reinforcement Learning 的缩写，两个名称指同一方向，且该论文确实研究多奖励目标之间的冲突与策略组合。"
+      },
+      "Multi-Party Loyalty": {
+        "decision": "map:Agent Safety",
+        "reason": "该论文评估智能体面对多方主体时的委托人忠诚、信息泄漏与过度拒绝问题，属于 Agent Safety 中的行为安全与委托边界问题。"
+      },
+      "Multi-Sample Aggregation": {
+        "decision": "map:Self-Consistency",
+        "reason": "该论文聚合同一问题的多个 LLM 推理样本以形成共识答案，并用委托投票改进多数投票，适合归入 Self-Consistency。"
+      },
+      "Multi-Tenant Training": {
+        "decision": "map:Training Efficiency",
+        "reason": "该论文通过服务解耦和跨租户组批处理降低 VLA 后训练的 GPU 时间，核心贡献属于 Training Efficiency。"
+      },
+      "Multi-Turn Reasoning": {
+        "decision": "map:LLM Reasoning + Multi-Turn Interaction",
+        "reason": "该论文在 LLM 多轮搜索推理中按交互回合估计贡献并生成过程奖励，同时涉及多轮交互与语言模型推理。"
+      },
+      "Multigrid": {
+        "decision": "map:PDE Solver",
+        "reason": "该论文设计学习型多重网格预条件子以加速 Helmholtz 偏微分方程求解，PDE Solver 是列表中准确且具体的归属。"
+      },
+      "Multimodal Diffusion Transformer": {
+        "decision": "map:Diffusion Transformer + Multimodal Learning",
+        "reason": "该论文采用多模态扩散 Transformer 统一歌曲生成与歌声转换，两个目标分别保留多模态学习和扩散 Transformer 架构信息。"
+      },
+      "Multimodal Fairness": {
+        "decision": "map:Fairness + Multimodal Learning",
+        "reason": "该论文同时解决模态学习不均衡与人口群体间的不公平，两个已有标签准确表达这一复合方向并可与原标签去重。"
+      },
+      "Multimodal Large Language Model": {
+        "decision": "alias:Multimodal LLM",
+        "reason": "Large Language Model 与 LLM 是全称和缩写关系，两个名称指同一类多模态大语言模型。"
+      },
+      "Multimodal Reinforcement Learning": {
+        "decision": "map:Multimodal Reasoning + Reinforcement Learning",
+        "reason": "该论文将交织文本与图像推理建模为统一决策过程并通过强化学习联合优化，两项目标共同准确描述其研究方向。"
+      },
+      "Multiplane Image": {
+        "decision": "map:Novel View Synthesis",
+        "reason": "该论文以多平面图像表示实现轻量新视角合成，Novel View Synthesis 能准确覆盖其研究任务。"
+      },
+      "Multiscale Modeling": {
+        "decision": "map:Computational Biology",
+        "reason": "该论文通过算子图统一人体生命系统的多尺度表示、状态推断与机制建模，属于 Computational Biology。"
+      },
+      "Multistate Reliability": {
+        "decision": "keep",
+        "reason": "多态可靠性专门刻画HBM降带宽等部分失效状态，现有 Hardware Reliability 只提供上位分类，按 cs.AR 细分方向从宽原则保留。"
+      },
+      "Multiview Learning": {
+        "decision": "alias:Multi-View Learning",
+        "reason": "Multiview Learning 与 Multi-View Learning 只是连字符写法不同，均指多视图学习。"
+      },
+      "Music Editing": {
+        "decision": "map:Audio Editing",
+        "reason": "该论文评估音乐编辑过程中的上下文保持能力，音乐编辑是 Audio Editing 在音乐内容上的细分任务。"
+      },
+      "Music Notation Processing": {
+        "decision": "map:Music Understanding",
+        "reason": "该论文研究多种乐谱表示的识别、结构一致性与音乐理论应用，Music Understanding 能覆盖其核心音乐语义与结构理解任务。"
+      },
+      "Music Restoration": {
+        "decision": "map:Audio Editing",
+        "reason": "该论文通过生成模型修复音乐录音中的混响、失真和削波并进行母带处理，属于 Audio Editing 的修复与加工任务。"
+      },
+      "Music Retrieval": {
+        "decision": "map:Music Information Retrieval",
+        "reason": "该论文研究基于细粒度音乐属性的检索，属于 Music Information Retrieval 中的音乐搜索任务，而非与整个方向完全同义。"
+      },
+      "Mutation Testing": {
+        "decision": "map:RTL Verification",
+        "reason": "该论文通过注入RTL语义突变体检验测试台的缺陷检出能力，最贴切的现有方向是 RTL Verification。"
+      },
+      "Nanophotonics": {
+        "decision": "keep",
+        "reason": "该论文研究纳米光子吸收器，现有 Inverse Design 和 Materials Science 未保留其具体光子器件方向，且它不属于光计算，仅一次使用也不足以直接新增。"
+      },
+      "Narrative Priors": {
+        "decision": "map:Prompt Engineering",
+        "reason": "该论文通过改变任务叙述框架与锚定词考察LLM行为变化，Prompt Engineering 能准确承接其提示表述影响研究。"
+      },
+      "Negation Comprehension": {
+        "decision": "map:Natural Language Understanding",
+        "reason": "该论文评估并增强模型对遥感任务中否定表达的语义理解，属于 Natural Language Understanding 的具体语言理解能力。"
+      },
+      "Negative Transfer": {
+        "decision": "map:Transfer Learning",
+        "reason": "该论文研究预训练小模型迁移到数学推理任务时因微调产生的性能退化，负迁移是 Transfer Learning 中的明确研究问题。"
+      },
+      "Negative-Constraint Retrieval": {
+        "decision": "map:Reranking",
+        "reason": "该论文通过排除概念的相似度惩罚重新排列检索结果，Reranking 比已有的泛检索标签更准确地描述其核心方法。"
+      },
+      "Neighborhood Adaptation": {
+        "decision": "map:Manifold Learning",
+        "reason": "该论文估计内在维度与主曲率并据此调整近邻范围，其核心是利用数据局部流形几何改进分类，适合归入 Manifold Learning。"
+      },
+      "NEMS": {
+        "decision": "keep",
+        "reason": "NEMS 指纳机电系统这一具体器件技术，Hardware Security 仅描述本篇应用而非技术本身，列表无对应方向且应对 cs.AR 细分方向从宽保留。"
+      },
+      "Network AI": {
+        "decision": "map:Telecom AI",
+        "reason": "该论文在光通信网络的传输质量估计中应用可解释AI与LLM，Telecom AI 能准确描述其通信网络应用领域。"
+      },
+      "Network Anomaly Detection": {
+        "decision": "map:Intrusion Detection",
+        "reason": "该论文明确针对网络入侵检测的标签依赖问题提出无监督图异常检测方法，Intrusion Detection 比一般异常检测更贴切。"
+      },
+      "Network Operations": {
+        "decision": "map:Network Automation",
+        "reason": "该论文综述LLM驱动的自主网络运维架构、工具使用与运行保障，属于 Network Automation。"
+      },
+      "Network Traffic Generation": {
+        "decision": "map:Network Traffic Analysis + Synthetic Data Generation",
+        "reason": "该论文同时研究网络流量数据的合成及其时序特征、保真度和分类效用，两个目标分别覆盖数据生成与网络流量分析这两个组成方向。"
+      },
+      "Network-Aware Scheduling": {
+        "decision": "map:Scheduling",
+        "reason": "该文依据网络距离和拥塞选择解码实例，属于网络代价感知的调度方法，可由 Scheduling 准确承接。"
+      },
+      "Networked Systems": {
+        "decision": "map:Control Theory",
+        "reason": "该文研究网络化动力系统的分层控制、拓扑协同设计及鲁棒性保证，实际主题属于 Control Theory。"
+      },
+      "Neural Algorithmic Reasoning": {
+        "decision": "map:Algorithmic Reasoning",
+        "reason": "该文通过辅助重建改善神经网络执行算法推理的表征，属于 Algorithmic Reasoning 的神经实现方向。"
+      },
+      "Neural Network Accelerator": {
+        "decision": "map:Hardware Accelerator",
+        "reason": "该文的核心贡献是面向神经网络射频识别任务的专用异构加速器，Hardware Accelerator 能准确保留其硬件研究主题。"
+      },
+      "Neural Network Dynamics": {
+        "decision": "map:Training Dynamics",
+        "reason": "该文分析无限深度残差网络训练中的特征演化、前后向耦合和动力学收敛，最贴切的已有标签是 Training Dynamics。"
+      },
+      "Neural Network Equivalence": {
+        "decision": "map:Neural Network Verification",
+        "reason": "该文以逻辑演算和完备性定理刻画两个 ReLU 网络的函数等价性，属于 Neural Network Verification 中的等价性验证。"
+      },
+      "Neural Network Theory": {
+        "decision": "map:Deep Learning Theory",
+        "reason": "该文用希尔伯特空间和低秩投影建立深度网络表示及压缩的数学框架，属于 Deep Learning Theory。"
+      },
+      "Neural Ray Tracing": {
+        "decision": "map:Physics Simulation",
+        "reason": "该文利用几何、散射和 Fresnel 极化约束模拟无线电传播与信道响应，属于 Physics Simulation 中的电磁传播建模。"
+      },
+      "Neural Sampling": {
+        "decision": "map:Path Planning",
+        "reason": "该文比较神经引导与传统 RRT* 方法生成导航路径的长度和平滑度，实际研究任务是 Path Planning。"
+      },
+      "NeuroAI": {
+        "decision": "map:Neural Architecture",
+        "reason": "该文借鉴生物神经元多样性设计任务特定的人工神经元，其具体贡献属于 Neural Architecture。"
+      },
+      "Neurofeedback": {
+        "decision": "map:Computational Neuroscience",
+        "reason": "该文通过生成模型模拟参与者的解码神经反馈学习并复现经验现象，属于 Computational Neuroscience 的计算建模研究。"
+      },
+      "Neurological Disorder Detection": {
+        "decision": "map:Neuroimaging",
+        "reason": "该文通过脑部 MRI 识别阿尔茨海默病、脑肿瘤等神经疾病，Neuroimaging 比 Medical Imaging 更具体且准确。"
+      },
+      "Newton Method": {
+        "decision": "map:Optimization",
+        "reason": "该文研究凸函数最小化中的加速牛顿法及其全局收敛率，列表中的 Optimization 能准确承接这一优化算法方向。"
+      },
+      "Next-Best-View": {
+        "decision": "map:Active Perception",
+        "reason": "该文主动选择后续观察方向以提高船舶三维重建的完整度和效率，属于 Active Perception。"
+      },
+      "Next-Query Prediction": {
+        "decision": "map:Intent Recognition",
+        "reason": "该文通过递归意图记忆跟踪用户意图并预测下一轮查询，Intent Recognition 是最贴近其预测内容的已有标签。"
+      },
+      "NISQ": {
+        "decision": "map:Quantum Machine Learning",
+        "reason": "该文针对噪声中等规模量子设备设计可扩展的量子序列学习模型，Quantum Machine Learning 比 Quantum Computing 更贴切。"
+      },
+      "NL2SQL": {
+        "decision": "alias:Text-to-SQL",
+        "reason": "NL2SQL 与 Text-to-SQL 都指将自然语言查询转换为 SQL，是同一任务的不同名称，可设为永久别名。"
+      },
+      "Non-Axiomatic Logic": {
+        "decision": "map:Logical Reasoning",
+        "reason": "该文扩展非公理逻辑中的目标、反目标及预防操作推理规则，属于 Logical Reasoning 的具体逻辑体系。"
+      },
+      "Non-Contrastive Learning": {
+        "decision": "map:JEPA",
+        "reason": "该文的 LeVLJEPA 通过跨模态预测和分布正则化开展非对比学习，JEPA 比 Self-Supervised Learning 更具体地描述其方法。"
+      },
+      "Non-Stationary MDP": {
+        "decision": "map:Reinforcement Learning",
+        "reason": "该文统一研究切换非平稳 MDP 中的 TD 学习和 Q-learning 收敛性，Reinforcement Learning 能覆盖其完整研究范围。"
+      },
+      "Model Complexity": {
+        "decision": "map:Regularization",
+        "reason": "该文通过谱有效秩熵衡量评论家复杂度，并以谱熵惩罚直接控制复杂度，准确对应 Regularization 中的复杂度约束。"
+      },
+      "Model Efficiency": {
+        "decision": "drop",
+        "reason": "该名字只表达宽泛的效率目标，而论文的流式安全检测与隐藏状态探针主题已由 LLM Safety 和 Probing 覆盖。"
+      },
+      "Model Heterogeneity": {
+        "decision": "map:Federated Learning",
+        "reason": "这里专指根据客户端异质性分配子网宽度的模型异构联邦学习，属于 Federated Learning 的细分设置。"
+      },
+      "Model Inversion": {
+        "decision": "map:Synthetic Data Generation",
+        "reason": "该文从预训练视觉模型反演生成可迁移的稀疏合成图像，准确对应 Synthetic Data Generation，而摘要没有表明其研究隐私攻击。"
+      },
+      "Model Learning": {
+        "decision": "map:Automated Planning",
+        "reason": "该文学习的是部分可观测轨迹中的 STRIPS+ 动作域，属于 Automated Planning 中的规划动作模型学习。"
+      },
+      "Model Pruning": {
+        "decision": "alias:Pruning",
+        "reason": "Model Pruning 与列表中的 Pruning 在模型剪枝语境下是同一概念，该文也明确通过剪枝消除 MoE 冗余。"
+      },
+      "Model Repair": {
+        "decision": "map:Model Editing",
+        "reason": "该文定位 Transformer 的可疑权重并通过差分进化修改权重以修复错误，属于 Model Editing 的定向行为修正。"
+      },
+      "Model Representation": {
+        "decision": "map:Representation Learning",
+        "reason": "该文利用梯度归因与词级对齐构建模型嵌入，属于 Representation Learning，也符合站长此前对 LLM Representation 的归并方向。"
+      },
+      "Model Retirement": {
+        "decision": "map:Research Reproducibility",
+        "reason": "该文研究商业模型退役对生物医学论文复现与模型保存造成的影响，核心问题准确落在 Research Reproducibility。"
+      },
+      "Model Welfare": {
+        "decision": "map:AI Ethics",
+        "reason": "该文检验用于推断模型福利的偏好测量是否可靠，属于 AI Ethics 中对人工智能自身福利的研究。"
+      },
+      "Model-Native Computing": {
+        "decision": "map:Agent Architecture",
+        "reason": "该文为 LLM 操作系统、记忆管理与智能体框架提出分层及双平面系统架构，其系统组织主题可由 Agent Architecture 准确承接。"
+      },
+      "Modular Multiplication": {
+        "decision": "map:Arithmetic Unit Design",
+        "reason": "该文设计基于 twit 表示的 RNS 模乘法器并评估面积、延迟与功耗，Arithmetic Unit Design 能具体覆盖这一算术硬件方向。"
+      },
+      "MoE": {
+        "decision": "alias:Mixture-of-Experts",
+        "reason": "MoE 是 Mixture-of-Experts 的标准缩写，该文中的稀疏专家架构也明确使用这一含义。"
+      },
+      "MoE Upcycling": {
+        "decision": "map:Mixture-of-Experts",
+        "reason": "该文研究将预训练稠密模型升级为混合专家模型时的专家初始化，属于 Mixture-of-Experts 的细分训练方向。"
+      },
+      "MOF": {
+        "decision": "map:Materials Science",
+        "reason": "MOF 在此指金属有机框架，论文讨论其集水应用、吸附性能与材料设计原则，属于 Materials Science 的具体材料类别。"
+      },
+      "Molecular Language Model": {
+        "decision": "map:Molecular Representation",
+        "reason": "该文比较领域适配后的分子语言模型编码器在虚拟库搜索中的表示性能，其核心贡献准确对应 Molecular Representation。"
+      },
+      "Molecular Machine Learning": {
+        "decision": "map:Computational Chemistry",
+        "reason": "该文研究具有化学有效性约束的分子图学习管道及其后门攻击，Computational Chemistry 能承接其分子计算应用领域。"
+      },
+      "Molecular Thermodynamics": {
+        "decision": "map:Computational Chemistry",
+        "reason": "该文利用分子扩散模型与作用算符框架计算分子体系的自由能差，属于 Computational Chemistry 中的热力学计算。"
+      },
+      "Monadic Second-Order Logic": {
+        "decision": "map:Automated Theorem Proving",
+        "reason": "该文在 Isabelle/HOL 中机械化证明一元二阶逻辑定理并自动验证不同嵌入的保真度，Automated Theorem Proving 比已有的 Formal Methods 更具体。"
+      },
+      "Moral Hazard": {
+        "decision": "map:Mechanism Design",
+        "reason": "该文研究隐藏行动下局部激励与团队合作的冲突并检验激励边界，属于 Mechanism Design 中的道德风险问题。"
+      },
+      "Non-Terrestrial Networks": {
+        "decision": "map:Satellite Systems",
+        "reason": "该论文研究面向卫星具身任务的非地面网络记忆架构，Satellite Systems 能准确覆盖其具体网络场景。"
+      },
+      "Normalization Method": {
+        "decision": "alias:Normalization",
+        "reason": "Normalization Method 与 Normalization 表达同一归一化概念，论文提出的 MRSNorm 也直接属于该方向。"
+      },
+      "NoSQL": {
+        "decision": "map:Database",
+        "reason": "NoSQL 是非关系型数据库这一细分方向，论文研究 MongoDB 的自然语言查询接口，可准确归入 Database。"
+      },
+      "Novel Category Discovery": {
+        "decision": "map:Clustering",
+        "reason": "论文通过语义概念空间中的表示学习和伪标签分配发现未知类别，核心任务是具有可解释性的聚类。"
+      },
+      "Null Calibration": {
+        "decision": "map:Statistical Testing",
+        "reason": "论文利用排列构造零假设参照并校准表征相似性的统计显著性，属于 Statistical Testing。"
+      },
+      "Numerical Embedding": {
+        "decision": "map:Representation Learning",
+        "reason": "论文提出保留加法和乘法结构的数字嵌入，属于 Representation Learning 中的数值表征细分方向。"
+      },
+      "Numerical Intelligence": {
+        "decision": "map:Neural Operator",
+        "reason": "唯一论文提出统一上下文算子网络 UNICON，从数值上下文推断跨系统的预测关系，可准确归入 Neural Operator。"
+      },
+      "Numerical Verification": {
+        "decision": "map:Numerical Analysis",
+        "reason": "论文使用 Krawczyk-Brouwer 包含法认证特征值计算结果，其数值误差控制与认证计算属于 Numerical Analysis。"
+      },
+      "Object Association": {
+        "decision": "map:Multi-View Learning",
+        "reason": "该论文研究跨视角物体的一对一对应及其评价指标，属于 Multi-View Learning 中的对象关联问题。"
+      },
+      "Ocean Modeling": {
+        "decision": "map:Geoscience",
+        "reason": "论文从稀疏海洋观测学习海洋状态重建与演化预测模型，海洋系统建模属于 Geoscience 的明确细分方向。"
+      },
+      "OD Matrix Estimation": {
+        "decision": "map:Urban Mobility",
+        "reason": "论文估计起讫点交通需求的动态时空分布，Urban Mobility 能准确描述其出行流量建模主题。"
+      },
+      "ODD Coverage": {
+        "decision": "map:Safety Evaluation",
+        "reason": "论文量化安全关键 AI 系统运行设计域的覆盖程度并支持安全合规验证，属于 Safety Evaluation。"
+      },
+      "OFDM": {
+        "decision": "keep",
+        "reason": "OFDM 是有明确技术含义的多载波调制方向，MIMO 和 ASIC 均不能替代它，且按 cs.AR 细分方向从宽原则保留这一低频名字。"
+      },
+      "Offline Compilation": {
+        "decision": "drop",
+        "reason": "这里仅指将 KV 缓存保留策略离线制成查找表的实现步骤，论文主题已由 KV Cache、LLM Inference 和 Model Compression 覆盖。"
+      },
+      "Online Assessment Security": {
+        "decision": "map:Cybersecurity + Educational Assessment",
+        "reason": "论文通过上下文伪装抵御在线考试内容提取攻击，同时涉及 Educational Assessment 的考试场景与 Cybersecurity 的攻击防护。"
+      },
+      "Online Feedback": {
+        "decision": "map:Reward Model",
+        "reason": "该论文将在线自然语言反馈用于迭代改进代理奖励信号，Reward Model 能准确描述这一反馈机制的技术落点。"
+      },
+      "Ontology Evolution": {
+        "decision": "map:Ontology",
+        "reason": "论文通过生成本体编辑候选与解释来实现本体的持续维护和演化，属于 Ontology 的细分任务。"
+      },
+      "Ontology Extension": {
+        "decision": "map:Ontology",
+        "reason": "论文利用需求和胜任力问题驱动本体扩展，Ontology 比已有的 Knowledge Graph 更直接地描述其研究对象。"
+      },
+      "OOD Detection": {
+        "decision": "alias:Out-of-Distribution Detection",
+        "reason": "OOD Detection 是 Out-of-Distribution Detection 的标准缩写，论文也明确使用分布外检测评分。"
+      },
+      "Open Agent Systems": {
+        "decision": "map:Multi-Agent Reinforcement Learning",
+        "reason": "唯一论文研究智能体和任务集合动态变化时的多智能体强化学习，Multi-Agent Reinforcement Learning 是准确且具体的现有归类。"
+      },
+      "Periodicity Modeling": {
+        "decision": "map:Time Series Forecasting",
+        "reason": "该文通过周期门控与结构化分解改进长期时间序列预测，Time Series Forecasting 能准确覆盖这一周期建模方法的研究任务。"
+      },
+      "Permutation Learning": {
+        "decision": "map:Neural Combinatorial Optimization",
+        "reason": "该文学习置换分布以解决视觉排序与线性分配等离散组合任务，适合归入 Neural Combinatorial Optimization。"
+      },
+      "Permutation Puzzle": {
+        "decision": "map:Combinatorial Search",
+        "reason": "该文通过 Cayley 图上的迭代双向搜索求解 TopSpin 排列谜题，Combinatorial Search 比泛化的游戏标签更贴切。"
+      },
+      "Persistent Memory": {
+        "decision": "keep",
+        "reason": "该文研究 CXL 内存池的持久性语义与分布式持久域，Nonvolatile Memory 不能完整表达这一系统层面的方向，按 cs.AR 从宽原则保留。"
+      },
+      "Persona Discovery": {
+        "decision": "map:Persona",
+        "reason": "该文利用桥梁推理识别 LLM 的 persona，属于 Persona 的发现与分析子方向，也符合站长此前将相关人格建模标签归入 Persona 的取向。"
+      },
+      "Personality Prompting": {
+        "decision": "map:Persona + Prompt Engineering",
+        "reason": "该文研究通过提示设定人格及其对多智能体团队表现的影响，Persona 与 Prompt Engineering 分别覆盖人格内容和提示干预方法。"
+      },
+      "Petri Nets": {
+        "decision": "map:Process Mining",
+        "reason": "该文从事件数据中自动发现 Petri 网流程模型，研究任务明确属于 Process Mining 中的流程发现。"
+      },
+      "Phase Mask": {
+        "decision": "map:Photonic Computing",
+        "reason": "该文的相位掩模是被动衍射光学预测核心的计算部件，Photonic Computing 能准确描述其实现的计算方向。"
+      },
+      "Phasor Computing": {
+        "decision": "keep",
+        "reason": "该文提出基于单位圆与相量电路的计算范式，现有神经形态计算或具体应用标签只能覆盖部分内容，且仅一篇不足以新增正式标签。"
+      },
+      "Phenotype Annotation": {
+        "decision": "map:Data Annotation",
+        "reason": "该文评估 LLM 智能体替代专家完成表型本体注释的能力，Data Annotation 准确覆盖这一标注任务且已有 Ontology 保留其本体背景。"
+      },
+      "Phone Recognition": {
+        "decision": "map:Speech Recognition",
+        "reason": "这里的 Phone 指语音中的音素，论文研究声学模型的音素识别错误，属于 Speech Recognition 的细分任务。"
+      },
+      "Phone Secretary": {
+        "decision": "map:Voice Agent",
+        "reason": "该文评估替机主接听陌生来电并进行通话处理与记录的智能体，电话秘书是 Voice Agent 的具体应用。"
+      },
+      "Phonetic Forced Alignment": {
+        "decision": "map:Speech Processing",
+        "reason": "该文训练和评估成都普通话的音素强制对齐器，Speech Processing 能准确涵盖语音边界对齐任务，列表中没有更具体的对应标签。"
+      },
+      "Photonic Crystal": {
+        "decision": "map:Material Property Prediction",
+        "reason": "该文以光子晶体为对象预测其性质，Material Property Prediction 准确对应研究任务，而光子晶体在此并非用于执行光学计算。"
+      },
+      "Phylogenetics": {
+        "decision": "keep",
+        "reason": "该文借助系统发育方法重建恶意软件演化关系，这一方法信息无法由 Malware Detection 准确替代，也不宜因方法来源而归入生物学标签。"
+      },
+      "Physical Attack": {
+        "decision": "map:Adversarial Attack",
+        "reason": "该文利用红外光和预生成对抗样本在物理世界攻击光流估计网络，属于 Adversarial Attack 的物理实现子方向。"
+      },
+      "Physical Intelligence": {
+        "decision": "map:Energy Efficiency",
+        "reason": "该文围绕每焦耳比特度量和热力学极限比较智能系统的效率，Energy Efficiency 比按名称联想到具身或机器人方向更准确。"
+      },
+      "Physical-Layer Security": {
+        "decision": "map:Cybersecurity + Wireless Networks",
+        "reason": "遵循站长此前给出的候选，该文同时研究非地面无线网络的部署通信与物理层认证及防窃听，因此应同时归入 Wireless Networks 和 Cybersecurity。"
+      },
+      "Physics-Informed Neural Network": {
+        "decision": "map:Physics-Informed Learning",
+        "reason": "该文通过融合额外知识改进物理信息神经网络，属于 Physics-Informed Learning 的具体模型方向而非与其完全同义。"
+      },
+      "PID Tuning": {
+        "decision": "map:Control Theory",
+        "reason": "该文针对化学过程的 PID 反馈控制器进行参数整定，Control Theory 能准确覆盖其控制设计任务。"
+      },
+      "Pipeline Synthesis": {
+        "decision": "map:Algorithm Design",
+        "reason": "论文通过模块化算法库自动组合并评估仓库优化流水线，核心是算法流程的自动设计，适合归入 Algorithm Design。"
+      },
+      "Place Recognition": {
+        "decision": "keep",
+        "reason": "论文研究激光雷达地点识别，现有 Point Cloud 和 Sensor Fusion 仅覆盖技术手段，SLAM 等标签也不能准确替代这一定位任务，且仅一篇不足以新增。"
+      },
+      "Plan Optimization": {
+        "decision": "map:Automated Planning",
+        "reason": "论文研究保留层次分解约束的 HTN 计划去排序，属于 Automated Planning 中的计划优化。"
+      },
+      "Planning Task Shielding": {
+        "decision": "map:Automated Planning",
+        "reason": "论文通过最小修改动作使指定规划任务不可解来检测和修复任务缺陷，属于 Automated Planning 的任务建模与修复方向。"
+      },
+      "Plasma Shape Control": {
+        "decision": "map:Control Theory",
+        "reason": "论文利用神经网络仿真器实时更新虚拟电路以控制托卡马克等离子体形状，属于 Control Theory 的具体应用。"
+      },
+      "Policy Acceleration": {
+        "decision": "map:Policy Optimization",
+        "reason": "论文通过强化学习微调提高机器人策略的动作执行速度，核心是以执行效率为目标的 Policy Optimization。"
+      },
+      "Policy Ambiguity": {
+        "decision": "map:Decision Making",
+        "reason": "论文评测智能体在零售规则存在多种合理解释时如何作出决策，Decision Making 准确覆盖这一研究主题。"
+      },
+      "Policy Compression": {
+        "decision": "map:Manifold Learning",
+        "reason": "论文通过状态占据分布匹配学习低维策略流形，Manifold Learning 比一般的模型压缩更准确地描述其行为表示方法。"
+      },
+      "Policy Improvement": {
+        "decision": "map:Policy Optimization",
+        "reason": "论文将潜在递归推理形式化为策略改进算子并据此设计训练方案，适合归入 Policy Optimization。"
+      },
+      "Political Audit": {
+        "decision": "map:Political Bias",
+        "reason": "论文测量 LLM 的政治立场及其在意识形态人设提示下的偏移与饱和，属于 Political Bias 的测量与审计。"
+      },
+      "Political Evasion": {
+        "decision": "map:Pragmatics",
+        "reason": "论文研究政治问答中依赖语用线索的回避回答分类，属于 Pragmatics 的具体任务。"
+      },
+      "Political Measurement": {
+        "decision": "map:Political Analysis",
+        "reason": "论文利用语言模型评分小组测量政治行动者的立场，Political Analysis 比一般的计算社会科学标签更贴切。"
+      },
+      "Polysemy": {
+        "decision": "map:Natural Language Understanding",
+        "reason": "论文通过图像与文本生成中的词义分布考察模型如何解释多义词，属于 Natural Language Understanding 中的词汇语义理解。"
+      },
+      "Population Synthesis": {
+        "decision": "map:Data Synthesis",
+        "reason": "论文以 LLM 生成的调查记录和迭代比例拟合合成具有人口统计特征的数据，属于 Data Synthesis 的具体应用。"
+      },
+      "Positive-Unlabeled Learning": {
+        "decision": "map:Semi-Supervised Learning",
+        "reason": "论文在仅有正例标注与未标注数据的条件下进行海洋物种检测，属于 Semi-Supervised Learning 的特定监督设置。"
+      },
+      "Possibility Theory": {
+        "decision": "keep",
+        "reason": "论文提出现实事件可能性的独立形式化概念，Fuzzy Logic 或 Probabilistic Inference 都不能准确替代，且仅一篇不足以新增。"
+      },
+      "Post-Hoc Explanation": {
+        "decision": "map:Feature Attribution",
+        "reason": "论文研究分割方式如何影响 LIME 对文档区域贡献的局部解释，Feature Attribution 是比一般 Explainable AI 更具体的落点。"
+      },
+      "Posterior Collapse": {
+        "decision": "map:Training Stability",
+        "reason": "论文针对 VAE 编码器退化为输入无关常数的训练失效提出检测证书与逃逸方向，适合归入 Training Stability。"
+      },
+      "Potential Theory": {
+        "decision": "keep",
+        "reason": "论文研究容量、调和测度与紧集性质的纯数学势论问题，列表没有准确对应的方向，且仅一篇不足以新增。"
+      },
+      "Power Delivery Network": {
+        "decision": "keep",
+        "reason": "论文专门研究三维芯片电源分配网络的有效电阻分析，现有标签缺少准确对应项，按 cs.AR 从宽原则保留该细分方向而不并入 EDA 或 Power Management。"
+      },
+      "Open Information Extraction": {
+        "decision": "map:Information Extraction",
+        "reason": "论文研究从文本中抽取开放关系三元组，属于 Information Extraction 的具体任务，应映射而非设为同义词。"
+      },
+      "Open Source": {
+        "decision": "drop",
+        "reason": "该名称只说明框架的开放发布属性，缺乏独立研究主题信息，论文内容已有 LLM Agent 和 Code Generation 覆盖。"
+      },
+      "Open-Ended AI": {
+        "decision": "map:Open-Ended Evolution",
+        "reason": "论文讨论持续发明新表征及评价其价值的开放式创新问题，与站内 Open-Ended Evolution 已覆盖的开放式发现及其理论障碍相符。"
+      },
+      "Open-Ended Generation": {
+        "decision": "drop",
+        "reason": "该名称在此泛指问题解决、研究构思和创意写作等开放任务，论文的实质贡献已由 LLM Evaluation、Creativity Assessment 和 Output Diversity 准确覆盖。"
+      },
+      "Open-Source EDA": {
+        "decision": "keep",
+        "reason": "源码可访问性是论文开展白盒机制探索的关键前提，合并到 EDA 会丢失这一工具生态与方法适用范围的区别，按 cs.AR 细分方向从宽规则暂留。"
+      },
+      "Open-Source Silicon": {
+        "decision": "keep",
+        "reason": "论文关注包含开放工具、PDK及实际流片的端到端开源硅设计流程，现有标签不能完整表达这一硬件细分主题，按 cs.AR 从宽规则保留。"
+      },
+      "Opinion Summarization": {
+        "decision": "map:Summarization",
+        "reason": "论文对评论和社交帖子中的观点进行语义保持的摘要生成，属于 Summarization 的明确子方向。"
+      },
+      "Opponent Modeling": {
+        "decision": "map:Behavioral Modeling",
+        "reason": "论文以对手策略的历史快照刻画行为变化并评估技能收益，Behavioral Modeling 比泛化的多智能体或博弈标签更贴切。"
+      },
+      "Optical Music Recognition": {
+        "decision": "map:Music Information Retrieval",
+        "reason": "论文从手写乐谱图像中识别符号音乐信息，与站内 Music Information Retrieval 已覆盖的乐谱识别和符号转录任务一致。"
+      },
+      "Optical Scattering": {
+        "decision": "map:Image Reconstruction",
+        "reason": "论文利用变分自编码器研究散射观测中的图像恢复及其鲁棒性，Image Reconstruction 能准确承接其核心成像任务。"
+      },
+      "Optimization Modeling": {
+        "decision": "map:Optimization",
+        "reason": "论文研究数学优化模型及其求解结果的可靠准入，Optimization 能准确描述该建模领域，现有摘要不足以限定到更具体的优化类别。"
+      },
+      "Option-Critic": {
+        "decision": "map:Hierarchical RL",
+        "reason": "论文通过内在奖励和终止目标改善时间抽象选项的学习，属于 Hierarchical RL 中的具体框架。"
+      },
+      "Order Dependency Discovery": {
+        "decision": "map:Database",
+        "reason": "论文优化关系数据中顺序依赖的发现算法，属于数据库依赖发现任务，列表中没有更贴切的专门标签。"
+      },
+      "Organizational Design": {
+        "decision": "map:AI and Labor",
+        "reason": "该论文具体研究组织层级、技能和风险如何决定人类雇员被 AI 替代的条件，AI and Labor 准确覆盖其主要问题。"
+      },
+      "Origami": {
+        "decision": "map:Engineering Design",
+        "reason": "论文生成满足可折叠几何约束和视觉目标的折纸结构，属于 Engineering Design 的具体应用。"
+      },
+      "Oscillatory Neural Network": {
+        "decision": "keep",
+        "reason": "振荡耦合神经网络具有明确的动力学与硬件实现特征，现有 Neural Architecture 或 Neuromorphic Computing 过宽，按 cs.AR 细分方向从宽规则保留。"
+      },
+      "Out-of-Scope Detection": {
+        "decision": "map:Open-Set Recognition",
+        "reason": "论文通过学习已知意图类别的边界拒绝未知意图，属于 Open-Set Recognition 的具体应用，比一般的分布外检测更贴切。"
+      },
+      "PAC-Bayesian": {
+        "decision": "map:Generalization Bound",
+        "reason": "论文的核心是建立处理马尔可夫依赖的 PAC-Bayes 泛化界并在策略训练中优化该界，Generalization Bound 准确对应其理论贡献。"
+      },
+      "Parallax Consistency": {
+        "decision": "map:Controllable Generation",
+        "reason": "视差一致性在该论文中用于校准跨尺度场景的相机运动迁移，属于视频可控生成中的具体控制机制。"
+      },
+      "Parallel RL Sampling": {
+        "decision": "map:Parallel Computing + Reinforcement Learning",
+        "reason": "该名称同时包含强化学习轨迹采样与并行执行两个方向，论文也同时研究强化学习采样的统计性质和并行同步瓶颈，因此采用双标签映射。"
+      },
+      "Parameter Importance": {
+        "decision": "map:Mechanistic Interpretability",
+        "reason": "该文通过权重与梯度分析识别影响模型行为及失效的关键参数，属于 Mechanistic Interpretability 所覆盖的模型内部机制研究。"
+      },
+      "Parameter Initialization": {
+        "decision": "map:Training Dynamics",
+        "reason": "该文研究初始化如何影响量子电路的频率梯度与训练可达范围，并以网格初始化缓解梯度抑制，最贴切的已有方向是 Training Dynamics。"
+      },
+      "Pareto Optimality": {
+        "decision": "map:Computational Social Choice",
+        "reason": "该文讨论公平分配中 EF1 与帕累托最优的兼容性及存在阈值，属于 Computational Social Choice，而不是一般的多目标优化算法研究。"
+      },
+      "Part-of-Speech Tagging": {
+        "decision": "keep",
+        "reason": "词性标注是明确的独立任务，现有 Low-Resource NLP 和 Transfer Learning 只描述资源条件与学习方式，列表缺少贴切的任务标签且仅使用一次。"
+      },
+      "Particle Methods": {
+        "decision": "map:Optimal Transport",
+        "reason": "该文的粒子方法用于学习 Wasserstein 梯度流并降低 JKO 方案的计算成本，其具体研究内容可由 Optimal Transport 准确覆盖。"
+      },
+      "Partner Diversity": {
+        "decision": "map:Multi-Agent Coordination",
+        "reason": "该文通过自适应生成和选择训练伙伴提升临时团队协作能力，伙伴多样性服务于 Multi-Agent Coordination 这一明确主题。"
+      },
+      "Patent Generation": {
+        "decision": "map:Legal AI + Text Generation",
+        "reason": "该文将科学论文转化为满足专利法律结构要求的描述文本，同时属于 Legal AI 与 Text Generation，两个标签共同保留其领域和生成任务。"
+      },
+      "Patent Valuation": {
+        "decision": "map:Patent Analysis",
+        "reason": "该文利用知识图和 Shapley 值量化专利贡献与价值，属于 Patent Analysis 中的专利价值分析。"
+      },
+      "Path Signature": {
+        "decision": "map:Feature Engineering",
+        "reason": "该文利用路径签名将轨迹编码为紧凑的语义特征以支持目标识别，这一特征构造方法可由 Feature Engineering 准确描述。"
+      },
+      "Path-Based Gradient Boosting": {
+        "decision": "map:Ensemble Learning + Graph Learning",
+        "reason": "该文在图上发现预测性标记路径并以梯度提升完成图级预测，同时包含 Graph Learning 的图学习任务和 Ensemble Learning 的提升方法。"
+      },
+      "Pattern Mining": {
+        "decision": "keep",
+        "reason": "该文的描述性模式挖掘是明确任务，Federated Learning 只覆盖分布式学习方式，列表中没有准确对应模式发现的标签且仅使用一次。"
+      },
+      "Pattern Sampling": {
+        "decision": "map:Sampling",
+        "reason": "该文研究按频率对满足约束的区间模式进行精确采样，属于 Sampling 的具体应用，约束部分已有 Constraint Programming 覆盖。"
+      },
+      "Pattern-Aware": {
+        "decision": "drop",
+        "reason": "Pattern-Aware 只是描述方法特征的修饰语，未指明独立研究方向，论文的时间序列与问答主题已由其他标签表达。"
+      },
+      "PCB Routing": {
+        "decision": "map:EDA",
+        "reason": "该文围绕 KiCad 引擎、设计规则检查与自动布线构建 PCB 设计环境，属于 EDA 中的布线自动化任务。"
+      },
+      "PCM (Phase Change Memory)": {
+        "decision": "keep",
+        "reason": "相变存储器是明确的硬件技术，Nonvolatile Memory 过宽而 ReRAM 并非同一器件类型，按 cs.AR 细分方向从宽原则保留这一仅使用一次的名字。"
+      },
+      "Pediatric Imaging": {
+        "decision": "map:Medical Imaging",
+        "reason": "该文研究儿科颅骨 CT 的低剂量重建，Pediatric Imaging 是 Medical Imaging 按患者群体划分的细分应用。"
+      },
+      "People Search": {
+        "decision": "map:Information Retrieval",
+        "reason": "该文评测依据查询条件检索人物并验证结果相关性的搜索平台，Information Retrieval 能准确覆盖其检索任务。"
+      },
+      "Performance Evaluation": {
+        "decision": "drop",
+        "reason": "Performance Evaluation 是泛化的评估活动描述，该文的 CPU 基准表征与跨套件比较主题已由 Benchmark 和 Computer Architecture 覆盖。"
+      },
+      "Performance Verification": {
+        "decision": "keep",
+        "reason": "该文聚焦 RTL 与性能模型一致性的片前性能验证，属于有明确工程边界的 cs.AR 细分方向，现有硬件验证和性能建模标签不能完整替代且仅使用一次。"
+      },
+      "Performativity": {
+        "decision": "keep",
+        "reason": "该文研究预测报告本身改变被预测事件概率的反馈现象，Decision Theory 和 Uncertainty Estimation 未准确表达这一主题，而仅一次使用不足以新增标签。"
+      },
+      "Power Measurement": {
+        "decision": "keep",
+        "reason": "论文研究实际功耗测量平台，Power Estimation 指功耗估计而非实测，其他现有标签也无法准确保留这一硬件细分主题，按 cs.AR 从宽原则暂留。"
+      },
+      "Preference Coupling": {
+        "decision": "map:Bias Mitigation",
+        "reason": "论文通过概率校准抑制评估器偏好向智能体策略传播，研究核心是缓解评估反馈造成的偏差。"
+      },
+      "Prefix Adder": {
+        "decision": "map:Arithmetic Unit Design",
+        "reason": "论文优化前缀加法器的结构与面积，属于算术运算单元设计，Arithmetic Unit Design 比通用硬件设计标签更具体贴切。"
+      },
+      "Preprocessing": {
+        "decision": "drop",
+        "reason": "Preprocessing 只是泛指处理阶段，论文的具体主题已由 Knowledge Compilation 和 Model Counting 表达，保留它没有明确的跨论文筛选价值。"
+      },
+      "Prerequisite Relation Learning": {
+        "decision": "map:Knowledge Graph",
+        "reason": "论文学习教育知识图谱中的有向先修关系，属于图谱关系预测，与站长将知识图谱补全并入 Knowledge Graph 的既有决定一致。"
+      },
+      "Presentation Attack Detection": {
+        "decision": "map:Biometric Security",
+        "reason": "论文检测手掌生物识别中的展示攻击，是生物识别防伪安全的具体任务，Biometric Security 能准确覆盖。"
+      },
+      "Pricing Optimization": {
+        "decision": "map:Economic Modeling",
+        "reason": "论文通过虚拟消费者建模购买概率与需求分布来支持产品定价，Economic Modeling 能准确概括其需求与价格建模主题。"
+      },
+      "Priority Queue": {
+        "decision": "keep",
+        "reason": "论文专门比较硬件优先级队列架构，Hardware Architecture 和 FPGA 仅说明宽泛领域与实现平台，按 cs.AR 从宽原则保留这一具体研究对象。"
+      },
+      "Privacy Alignment": {
+        "decision": "map:LLM Alignment + Privacy",
+        "reason": "论文通过奖励建模和强化学习使语言模型智能体遵守人类隐私规范，同时包含隐私保护与大模型对齐两个组成方向。"
+      },
+      "Privilege Escalation": {
+        "decision": "map:Penetration Testing",
+        "reason": "论文训练安全智能体在 Linux 环境执行并验证提权，属于渗透测试中的本地权限提升任务。"
+      },
+      "Privileged Information": {
+        "decision": "map:On-Policy Distillation",
+        "reason": "该论文中的特权信息用于双重在线策略蒸馏及令牌级监督路由，On-Policy Distillation 是准确描述其实际研究内容的最具体已有标签。"
+      },
+      "Proactive Recommendation": {
+        "decision": "map:Recommender System",
+        "reason": "主动推荐是推荐系统的细分任务，该论文通过改进策略梯度估计提升推荐效果，可准确归入 Recommender System。"
+      },
+      "Probabilistic Functional Dependency": {
+        "decision": "keep",
+        "reason": "论文研究概率函数依赖的发现算法，Database 过于宽泛而摘要未将其限定为数据清洗或质量评估，现有标签缺少贴切目标且仅使用一次，暂留。"
+      },
+      "Probabilistic Memory": {
+        "decision": "keep",
+        "reason": "论文提出直接存储分布参数并支持高速采样的概率存储器，通用存储架构或随机计算标签无法保留这一具体硬件方向，按 cs.AR 从宽原则暂留。"
+      },
+      "Probabilistic Model Blending": {
+        "decision": "map:Ensemble Learning",
+        "reason": "论文在推理时按可靠性对多个模型的贡献进行概率加权混合，属于模型集成而非参数层面的模型合并。"
+      },
+      "Probability Calibration": {
+        "decision": "alias:Model Calibration",
+        "reason": "这里的概率校准就是使模型输出概率与实际正确率相匹配的模型校准，属于 Model Calibration 的同义表述。"
+      },
+      "Probability Matching": {
+        "decision": "map:Behavioral Modeling",
+        "reason": "论文用概率匹配、最大化及其向量组合解释人类选择概率，属于具体的选择行为建模。"
+      },
+      "Procedural Knowledge": {
+        "decision": "map:Knowledge Graph",
+        "reason": "论文将程序性知识表示为过程与关系的三元组图，并以局部子图指导智能体执行，Knowledge Graph 能具体描述这种结构化知识表示。"
+      },
+      "Procedural Mistake Detection": {
+        "decision": "map:Video Anomaly Detection",
+        "reason": "论文从操作视频中识别程序执行错误，属于以操作流程偏差为检测对象的视频异常检测，比 Video Understanding 更具体。"
+      },
+      "Process Reinforcement Learning": {
+        "decision": "map:Process Supervision + Reinforcement Learning",
+        "reason": "论文利用逐步骤过程奖励和优势估计优化策略，同时属于过程监督与强化学习，单个标签只能表达其中一个组成方向。"
+      }
+    },
+    "at": "2026-12-01T23:30:08+08:00"
+  }
 }
