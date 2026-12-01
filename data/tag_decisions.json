@@ -12970,7 +12970,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08.tsv",
       "notes": "遵循剪枝备注，层级语义 SVG 矢量图生成归入 Image Generation，多轴属性控制的可变字体矢量字形生成归入 Controllable Generation，两篇各占一半。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08-split.tsv"
     },
     "Vehicle Intention Prediction": {
       "decision": "map:Trajectory Prediction",
@@ -12992,7 +12993,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08.tsv",
       "notes": "一词多义：TurtleAI 评测多模态模型生成海龟绘图代码（属 Code Generation），ChatDev 2.0 为无代码可视化多智能体工作流编排平台且已有 Agent Architecture，归入 Workflow Automation 更准确。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08-split.tsv"
     },
     "Visual Token Engineering": {
       "decision": "split:Semantic Communication | VLM Hallucination",
@@ -13000,7 +13002,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08.tsv",
       "notes": "两篇方向不同：SeeMe 通过视觉 token 处理抑制视觉语言模型幻觉，归入 VLM Hallucination 比传统表格语境的 Feature Engineering 更准确；GCR-C 面向无线链路做视觉 token 传输重建，属 Semantic Communication。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08-split.tsv"
     },
     "Visual Verification": {
       "decision": "keep",
@@ -13015,7 +13018,8 @@
       "date": "2026-12-01",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08.tsv",
       "notes": "两篇 cs.AR 论文落点明确不同：前一篇设计片上振荡器阵列锁相电路（属 Circuit Design），后一篇优化 OpenROAD 详细布局与线长（属 VLSI Physical Design），且各自原有列表内标签均未覆盖该维度。",
-      "status": "split pending"
+      "status": "split done",
+      "split_source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08-split.tsv"
     },
     "Weight Space Generation": {
       "decision": "keep",
@@ -16771,6 +16775,19 @@
           "tag": "Combinatorial Structures"
         }
       ],
+      "pending": []
+    },
+    {
+      "batch": 8,
+      "kind": "split",
+      "applied_at": "2026-12-01T22:23:18+08:00",
+      "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-08-split.tsv",
+      "counts": {
+        "one": 8
+      },
+      "rewrites": 8,
+      "posts": 8,
+      "drop_blocked": [],
       "pending": []
     }
   ],

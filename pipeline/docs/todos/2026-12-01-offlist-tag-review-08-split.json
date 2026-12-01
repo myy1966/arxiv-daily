@@ -2,7 +2,7 @@
   "batch": 8,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Vector Graphics Generation",
@@ -114,5 +114,10 @@
       }
     },
     "at": "2026-12-01T22:16:26+08:00"
+  },
+  "applied": {
+    "at": "2026-12-01T22:23:18+08:00",
+    "rewrites": 8,
+    "posts": 8
   }
 }
