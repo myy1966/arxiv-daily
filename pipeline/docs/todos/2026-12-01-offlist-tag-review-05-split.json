@@ -2,7 +2,7 @@
   "batch": 5,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "Wildfire Detection",
@@ -1030,5 +1030,467 @@
       "summary": "针对事件相机与图像融合在移动实例分割中难以处理小实例以及事件特征纠缠外观和运动信息的问题，论文提出双解纠缠特征提取框架分离外观和运动信息，并引入多粒度跨模态对齐。实验表明该方法在多模态移动实例分割中达到SOTA，尤其在快速运动和低光等挑战性条件下表现优异。",
       "other_tags": "Event-Based Vision, Multi-Modal Fusion"
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "2605.23311|Error Recovery": {
+        "decision": "Fault Tolerance",
+        "reason": "论文通过认证语义可恢复边界和选择恢复点，处理工具智能体执行失败后的历史与已提交状态不一致问题，属于运行时容错与恢复。"
+      },
+      "2604.10842|Error Recovery": {
+        "decision": "Fault Tolerance",
+        "reason": "论文在编码智能体与文件系统之间加入包含预检和事务性原子写入的持久写入层，以应对工具写入失败，核心属于容错机制。"
+      },
+      "2608.02643|Error Recovery": {
+        "decision": "Agent Debugging",
+        "reason": "论文通过错误分类、失败基准和工具增强调试器诊断并修复计算机使用智能体的失败，直接属于智能体调试。"
+      },
+      "2608.14380|Error Recovery": {
+        "decision": "Fault Tolerance",
+        "reason": "论文利用智能体上下文与环境的一致性检查点支持回退和恢复执行，核心是长期任务中的运行时容错。"
+      },
+      "2608.28704|Error Recovery": {
+        "decision": "Self-Correction",
+        "reason": "论文检测推理过程中的局部失真并利用既有经验修复受影响的认知状态，属于推理过程的自我纠正。"
+      },
+      "2606.06861|Feature Interaction": {
+        "decision": "drop",
+        "reason": "论文研究通用乘积单元残差网络对非线性特征交互的显式建模，标题和摘要未明确指向推荐系统或表格学习，候选不合适。"
+      },
+      "2606.07582|Feature Interaction": {
+        "decision": "Tabular Learning",
+        "reason": "论文结合FT-Transformer与梯度提升树处理银行客户结构化数据中的异构特征和高阶交互，属于表格学习。"
+      },
+      "2607.17017|Feature Interaction": {
+        "decision": "Recommender System",
+        "reason": "论文通过融合Wukong与HSTU联合建模推荐场景的非序列特征和长序列行为，特征交互服务于推荐系统。"
+      },
+      "2608.16797|Feature Interaction": {
+        "decision": "Recommender System",
+        "reason": "论文将特征交互与序列建模统一到大规模工业推荐网络中，属于推荐系统方向。"
+      },
+      "2609.01655|Feature Interaction": {
+        "decision": "Recommender System",
+        "reason": "论文提出控制推荐模型跨层表示演化的特征传输块，并在广告推荐竞赛中验证，属于推荐系统。"
+      },
+      "2604.09434|Flow Control": {
+        "decision": "Fluid Dynamics",
+        "reason": "论文研究湍流控制策略从通道流向翼型的迁移以降低摩擦阻力和总阻力，此处流动控制属于流体动力学。"
+      },
+      "2604.16088|Flow Control": {
+        "decision": "Network Traffic Analysis",
+        "reason": "论文表征和模拟高性能计算应用的通信模式并分析互连网络拥塞，属于网络流量分析。"
+      },
+      "2604.21044|Flow Control": {
+        "decision": "Air Traffic Management",
+        "reason": "论文将主动数据方法用于空中交通流量管理，此处流量控制对应空中交通管理。"
+      },
+      "2605.11981|Flow Control": {
+        "decision": "Fluid Dynamics",
+        "reason": "论文比较贝叶斯优化与深度强化学习在高升力机翼主动流动及分离控制中的效果，属于流体动力学。"
+      },
+      "2608.07474|Flow Control": {
+        "decision": "AI Governance",
+        "reason": "论文通过监督负载计价和容量上限约束高损失领域的AI输出，研究的是AI治理机制。"
+      },
+      "2605.28666|Human-in-the-Loop": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文利用LLM为工业规划提供自然语言交互、解释和模型适应支持，体现人类与AI辅助系统的协作。"
+      },
+      "2606.18413|Human-in-the-Loop": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文研究共享工作空间中人类与AI团队的协调和协同表现，并用共享记忆及人在环机制改善合作，属于人机协作。"
+      },
+      "2606.15623|Human-in-the-Loop": {
+        "decision": "Active Learning",
+        "reason": "论文依据VLM置信度等信息自适应选择值得向人类询问的成对比较，以减少排序所需的人工判断，属于主动学习式查询选择。"
+      },
+      "2607.02230|Human-in-the-Loop": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文通过置信度阈值在自动垃圾分类与人工审核之间分配工作，以平衡误分类和审核成本，属于人机协作。"
+      },
+      "2607.20705|Interactive Segmentation": {
+        "decision": "Image Segmentation",
+        "reason": "论文通过不确定性引导的伪点击与级联细化改进通用交互式图像分割，未涉及医学影像，因此选择图像分割。"
+      },
+      "2609.07533|Quantile Regression": {
+        "decision": "Statistical Estimation",
+        "reason": "论文利用分位回归估计各通道的条件分布，并提取中尾分位特征用于预测性维护，因此对应统计估计。"
+      },
+      "2607.13344|SMT": {
+        "decision": "Constraint Programming",
+        "reason": "论文提出基于SMT的约束回答集编程框架，支持混合数值域约束与弱约束优化，因此属于约束编程。"
+      },
+      "2608.00396|SMT": {
+        "decision": "Formal Methods",
+        "reason": "论文将业务规则文档与实现转换为SMT表示，并验证转换及规则一致性，因此属于形式化方法。"
+      },
+      "2604.08849|SMT": {
+        "decision": "Constraint Programming",
+        "reason": "论文把临床试验匹配建模为硬约束满足问题，并利用SMT约束实现准确高效的检索，因此对应约束编程。"
+      },
+      "2608.18921|SMT": {
+        "decision": "Constraint Programming",
+        "reason": "论文利用SMT求解器的冲突次数指导生成高推理成本的约束满足实例，因此该名字对应约束编程方向。"
+      },
+      "2609.00728|SMT": {
+        "decision": "Formal Methods",
+        "reason": "论文利用SMT求解器检验优化问题改写的等价性并提供形式化认证，因此属于形式化方法。"
+      },
+      "2605.03149|Team Collaboration": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文从团队对话中识别心智模型差异，并利用这些模式预测后续认知不一致，因此属于行为建模。"
+      },
+      "2511.07667|Team Collaboration": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文设计由大语言模型分析团队贡献证据并提供可解释咨询判断的辅助工具，支持人类开展贡献评估与争议调查，因此对应人类与AI协作。"
+      },
+      "2606.18413|Team Collaboration": {
+        "decision": "Human-AI Collaboration",
+        "reason": "论文直接研究共享工作空间中的人类与AI团队，并通过共享记忆和人在环协调机制提升协作表现，因此属于人类与AI协作。"
+      },
+      "2606.18836|Team Collaboration": {
+        "decision": "Human-Robot Interaction",
+        "reason": "论文通过先前协作的情景记忆改善城市搜救中的人类与机器人配合，并以参与者实验评估效果，因此属于人机交互中的人类与机器人交互方向。"
+      },
+      "2608.06926|Team Collaboration": {
+        "decision": "Behavioral Modeling",
+        "reason": "论文依据团队沟通行为划分行为群体并预测团队绩效，核心是对团队行为模式及其演化进行建模。"
+      },
+      "2605.24541|Text Compression": {
+        "decision": "Data Compression",
+        "reason": "论文将文本编码为紧凑表示并由大语言模型恢复语义内容，研究有损编码的压缩率与可恢复性，因此属于数据压缩。"
+      },
+      "2604.02343|Text Compression": {
+        "decision": "Data Compression",
+        "reason": "论文研究生成文本的无损与有损压缩，通过LoRA、算术编码和交互协议降低编码长度，因此属于数据压缩。"
+      },
+      "2606.19857|Text Compression": {
+        "decision": "Data Compression",
+        "reason": "论文研究可跨模型传输的紧凑文本表示，并评估文本长度缩减与语义保真度，因此对应数据压缩。"
+      },
+      "2607.01241|Text Compression": {
+        "decision": "Context Compression",
+        "reason": "论文通过多重图剪枝压缩模型提示，并在LongBench上评估压缩后的任务表现，因此属于上下文压缩。"
+      },
+      "2608.11249|Text Compression": {
+        "decision": "Data Compression",
+        "reason": "论文利用扩散语言模型实现无损文本编码，并比较压缩比与推理吞吐量，因此属于数据压缩。"
+      },
+      "2605.27156|Text Segmentation": {
+        "decision": "RAG",
+        "reason": "论文面向文学检索增强生成设计叙事感知的文档切分方法，以提升文本块连贯性、检索准确率与下游问答表现，因此属于RAG。"
+      },
+      "2607.01852|Text Segmentation": {
+        "decision": "RAG",
+        "reason": "论文比较学术文本在检索增强生成系统中的分块策略，并评估其检索与生成质量，因此属于RAG。"
+      },
+      "2605.03723|Text Segmentation": {
+        "decision": "Change Point Detection",
+        "reason": "论文将变化点检测方法用于定位人类与大语言模型合著文本的作者切换边界，并提供算法与最优性分析，因此属于变化点检测。"
+      },
+      "2201.13427|Text Segmentation": {
+        "decision": "Fuzzy Logic",
+        "reason": "论文研究文本段到模糊属性的映射及模糊模式匹配，并据此求解字符串分割问题，因此对应模糊逻辑。"
+      },
+      "2607.29134|Quantum Simulation": {
+        "decision": "Quantum Computing",
+        "reason": "论文研究量子电路模拟的数据库执行基准与性能预测，属于量子计算中的电路模拟方向。"
+      },
+      "2602.03927|Quantum Simulation": {
+        "decision": "Neural Quantum States",
+        "reason": "论文通过自注意力神经网络变分波函数表示并优化强关联量子多体基态，核心属于神经量子态方向。"
+      },
+      "2609.01771|Quantum Simulation": {
+        "decision": "Quantum Computing",
+        "reason": "论文研究量子多体模拟的编译优化，将物理模型综合为硬件原生量子程序，属于量子计算方向。"
+      },
+      "2609.07591|Quantum Simulation": {
+        "decision": "Neural Quantum States",
+        "reason": "论文分析纯态神经量子态表示基态波函数时的拓扑阻碍，并提出算子值表示作为解决途径，直接属于神经量子态方向。"
+      },
+      "2505.17623|Verifiable Computing": {
+        "decision": "Verifiable Inference",
+        "reason": "论文利用算术化、sum-check协议和范围证明验证不可信参与方的深度神经网络推理结果，核心属于可验证推理方向。"
+      },
+      "2605.06738|Verifiable Computing": {
+        "decision": "drop",
+        "reason": "论文通过锚定数据重算和数字凭证验证智能体规则执行，摘要未体现形式化验证、模型推理验证或零知识证明，候选不合适。"
+      },
+      "2606.16352|Verifiable Computing": {
+        "decision": "Verifiable Inference",
+        "reason": "论文利用TEE验证GPU执行的LLM注意力计算并优化通信开销，直接属于可验证推理方向。"
+      },
+      "2511.06701|Verifiable Computing": {
+        "decision": "Formal Methods",
+        "reason": "论文以Lean4形式化在线FDR控制，并通过领域特定语言与沙箱强制执行统计约束，属于形式化方法方向。"
+      },
+      "2606.05433|Verifiable Computing": {
+        "decision": "Zero-Knowledge Proof",
+        "reason": "论文使用zkVM验证前沿AI训练中的实际浮点计算并保护模型架构机密，核心属于零知识证明方向。"
+      },
+      "2605.18013|Video Segmentation": {
+        "decision": "Image Segmentation",
+        "reason": "论文压缩通用视频分割模型的时空记忆以提高像素级目标分割效率，在候选中最贴切的是图像分割。"
+      },
+      "2605.25944|Video Segmentation": {
+        "decision": "Medical Image Segmentation",
+        "reason": "论文面向超声视频中的医学目标分割，结合语义提示与可靠性门控记忆，最贴切的是医学图像分割。"
+      },
+      "2606.26994|Video Segmentation": {
+        "decision": "Image Segmentation",
+        "reason": "论文通过事件分解与像素特征融合实现指代视频中的目标分割，在候选中属于通用图像分割方向。"
+      },
+      "2606.31198|Video Segmentation": {
+        "decision": "Medical Image Segmentation",
+        "reason": "论文将时间一致性蒸馏到二维网络以实现经直肠超声前列腺视频分割，明确属于医学图像分割方向。"
+      },
+      "2606.12826|Video Segmentation": {
+        "decision": "Image Segmentation",
+        "reason": "论文融合事件相机与图像特征进行移动物体的实例级分割，在候选中最贴切的是图像分割。"
+      },
+      "2606.17824|Interactive Segmentation": {
+        "decision": "Image Segmentation",
+        "reason": "论文通过SAM2分割多视角图像并反投影生成3D资产的UV分割图集，属于通用图像分割方向。"
+      },
+      "2608.28461|Interactive Segmentation": {
+        "decision": "Medical Image Segmentation",
+        "reason": "论文针对PET/CT全身病灶提出结合器官监督与在线交互训练的可提示分割模型，属于医学图像分割。"
+      },
+      "2608.30844|Interactive Segmentation": {
+        "decision": "Medical Image Segmentation",
+        "reason": "论文面向不同示踪剂的PET/CT病变交互分割，结合器官分割、课程训练和模型集成，属于医学图像分割。"
+      },
+      "2609.01554|Interactive Segmentation": {
+        "decision": "Medical Image Segmentation",
+        "reason": "论文利用前景与背景涂鸦提示改进全身PET/CT病灶分割，研究对象和任务均明确属于医学图像分割。"
+      },
+      "2607.07707|Knowledge Base": {
+        "decision": "LLM Memory",
+        "reason": "论文将语言模型的事实知识外化到连续键与文本值构成的可查询存储中，核心是语言模型外部知识记忆机制。"
+      },
+      "2602.09616|Knowledge Base": {
+        "decision": "RAG",
+        "reason": "论文通过不确定性评分识别知识库检索盲点并增强文档以改善检索覆盖，最贴近RAG中的检索改进方向。"
+      },
+      "2607.13292|Knowledge Base": {
+        "decision": "Knowledge Representation",
+        "reason": "论文主张将完整理论及其相互依赖形式化为统一的结构化知识库，核心是知识的形式化表示与组织。"
+      },
+      "2607.23806|Knowledge Base": {
+        "decision": "LLM Memory",
+        "reason": "论文为冻结语言模型构建持久的已验证解决方案存储器以支持后续精确复用，属于语言模型的长期记忆机制。"
+      },
+      "2608.21829|Knowledge Base": {
+        "decision": "RAG",
+        "reason": "论文利用问答监督和策展代理训练文档库结构以提升检索增强问答表现，知识库在此承担RAG的外部文档存储功能。"
+      },
+      "2607.10201|MDP": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文将可再生能源预算分配建模为MDP并通过值迭代比较决策策略，最贴近强化学习中的序贯决策与策略优化。"
+      },
+      "2607.18077|MDP": {
+        "decision": "Reinforcement Learning",
+        "reason": "论文研究贝尔曼递归成立的条件以及恢复价值函数可处理性的方法，属于强化学习的价值函数与序贯决策理论。"
+      },
+      "2511.19849|MDP": {
+        "decision": "Formal Methods + Reinforcement Learning",
+        "reason": "论文针对无限次访问目标区域及概率约束构成的形式化目标，利用最大端部组件分解设计具有样本复杂度保证的强化学习算法，同时涉及形式化方法与强化学习。"
+      },
+      "2607.26787|MDP": {
+        "decision": "Formal Methods",
+        "reason": "论文依据状态满足或违反属性的因果关系构造MDP抽象以支持属性分析和策略计算，属于形式化方法中的模型抽象。"
+      },
+      "2606.23346|Multi-Fidelity Learning": {
+        "decision": "Bayesian Inference",
+        "reason": "论文结合不同保真度的宇宙学模拟获得校准良好的参数后验，多保真技术服务于贝叶斯推断。"
+      },
+      "2607.07289|Multi-Fidelity Learning": {
+        "decision": "Bayesian Optimization",
+        "reason": "论文结合多保真代理模型与采集函数优化遗传算法超参数，明确属于贝叶斯优化。"
+      },
+      "2608.04113|Multi-Fidelity Learning": {
+        "decision": "Bayesian Optimization",
+        "reason": "论文利用历史高保真数据和任务描述符改进无法在线调用最高保真函数的优化流程，属于多保真贝叶斯优化。"
+      },
+      "2608.13774|Multi-Fidelity Learning": {
+        "decision": "Bayesian Inference",
+        "reason": "论文通过低保真似然近似构造分层MCMC提议以提高采样效率，多保真机制服务于贝叶斯推断。"
+      },
+      "2605.30122|Quantile Regression": {
+        "decision": "Probabilistic Forecasting",
+        "reason": "论文通过多分位数回归预测降水并提供上分位数输出，以不同分位数刻画未来降水分布，属于概率预测。"
+      },
+      "2607.04431|Quantile Regression": {
+        "decision": "Statistical Estimation",
+        "reason": "论文研究成对相似性得分的分位数估计，并证明经验风险最小化估计器的泛化界与学习速率，属于统计估计。"
+      },
+      "2609.04840|Quantile Regression": {
+        "decision": "Statistical Estimation",
+        "reason": "论文以双阶段分位数回归估计工况的分布特征并用于后续故障分类，分位数回归在此主要承担统计估计与特征提取功能。"
+      },
+      "2605.10563|Threat Detection": {
+        "decision": "Content Moderation",
+        "reason": "论文研究文本中显性威胁、隐性威胁与非威胁的识别，属于有害内容审核，因此选择Content Moderation。"
+      },
+      "2605.20896|Threat Detection": {
+        "decision": "Intrusion Detection",
+        "reason": "论文通过持续调查安全事件发现隐藏恶意活动并生成可解释检测，核心是对实际攻击活动的识别，因此选择Intrusion Detection。"
+      },
+      "2509.23573|Threat Detection": {
+        "decision": "Cyber Threat Intelligence",
+        "reason": "论文分析并缓解LLM在网络威胁情报推理中的领域特定认知失败，直接属于Cyber Threat Intelligence。"
+      },
+      "2608.19011|Threat Detection": {
+        "decision": "Cyber Threat Intelligence + Intrusion Detection",
+        "reason": "论文同时研究威胁情报的知识补全与Sigma攻击检测规则的自动生成，实质涵盖Cyber Threat Intelligence和Intrusion Detection两个方向。"
+      },
+      "2605.27575|Zero Trust": {
+        "decision": "Agent Security",
+        "reason": "论文以运行隔离和零信任访问机制解决AI智能体生产部署中的安全与权限问题，因此选择Agent Security。"
+      },
+      "2606.09227|Zero Trust": {
+        "decision": "Cybersecurity",
+        "reason": "论文利用零信任框架、硬件隔离信任区和加密合规令牌保护工业数据与工作流，主要属于Cybersecurity。"
+      },
+      "2608.00104|Zero Trust": {
+        "decision": "Agent Security",
+        "reason": "论文通过技能审计和区块链验证解决智能体能力虚报与不可信协作问题，直接针对多智能体系统的安全，因此选择Agent Security。"
+      },
+      "2608.06130|Zero Trust": {
+        "decision": "Agent Security",
+        "reason": "论文通过硬件密钥库和零信任MCP执行架构保护AI智能体签名流程，防范密钥泄露与注入攻击，因此选择Agent Security。"
+      },
+      "2608.21803|Zero Trust": {
+        "decision": "Cybersecurity",
+        "reason": "论文针对恶意审计者操纵XAI解释的攻击，以零信任策略保障解释资产完整性和验证过程安全，因此选择Cybersecurity。"
+      },
+      "2603.21610|Compliance Monitoring": {
+        "decision": "Legal AI",
+        "reason": "论文将形式化监管规则用于贝叶斯合规状态推断，并应用于财政系统的合规监测，属于法律与监管领域的智能分析，因此选择Legal AI。"
+      },
+      "2605.23297|Compliance Monitoring": {
+        "decision": "AI Governance",
+        "reason": "论文将监管义务编译为可执行的证据图约束，用于可信AI系统的治理配置与合规验证，因此选择AI Governance。"
+      },
+      "2606.16292|Compliance Monitoring": {
+        "decision": "AI Governance",
+        "reason": "论文围绕AI模型供应链开展依赖溯源、许可证风险识别与合规审计，核心是AI资产及其衍生关系的治理，因此选择AI Governance。"
+      },
+      "2606.03326|Compliance Monitoring": {
+        "decision": "Legal AI",
+        "reason": "论文在法律知识图谱和公共合同场景中持久表示合规违规及其审计生命周期，属于法律合规知识建模，因此选择Legal AI。"
+      },
+      "2608.12323|Compliance Monitoring": {
+        "decision": "AI Governance",
+        "reason": "论文研究AI代理在环境法规下的合规行为及其影响因素，为模型选择和治理决策提供依据，因此选择AI Governance。"
+      },
+      "2605.24383|Model Provenance": {
+        "decision": "AI Governance",
+        "reason": "论文审计开放权重模型衍生链中伦理使用约束与治理证据的衰减，研究的是模型生态的治理有效性，因此选择AI Governance。"
+      },
+      "2607.25880|Model Provenance": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文利用诱导决策区域构建LLM行为指纹以识别模型来源，直接属于Model Fingerprinting。"
+      },
+      "2606.10794|Model Provenance": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文从异构且增量到达的交互响应中提取模型特征并累积来源归因证据，属于黑盒Model Fingerprinting。"
+      },
+      "2608.07786|Model Provenance": {
+        "decision": "Model Fingerprinting",
+        "reason": "论文利用权重矩阵的谱能量与子空间对齐构建几何指纹，识别模型谱系和共享基座关系，因此选择Model Fingerprinting。"
+      },
+      "2609.02268|Model Provenance": {
+        "decision": "Image Forensics",
+        "reason": "论文通过图像编码解码与往返一致性验证追踪合成图像来源，提供生成内容的可解释取证证据，因此选择Image Forensics。"
+      },
+      "2607.07338|Quantum Simulation": {
+        "decision": "Quantum Computing",
+        "reason": "论文通过量子Koopman方法和超导量子电路模拟真实非线性动力学，属于量子算法与硬件计算应用，因此选择Quantum Computing。"
+      },
+      "2412.02831|Wildfire Detection": {
+        "decision": "Disaster Response",
+        "reason": "论文发布支持野火检测、分割与火情评估的无人机热成像数据集，服务于灾害监测和应对，适合归入灾害响应。"
+      },
+      "2607.21597|Wildfire Detection": {
+        "decision": "Wildfire Prediction",
+        "reason": "论文评估野火风险预测分数与火灾次数及干预负荷之间的单调关系，研究的是野火风险预测系统的评价方法。"
+      },
+      "2603.02465|Wildfire Detection": {
+        "decision": "Disaster Response",
+        "reason": "论文通过特征变换和域适应提高野火及泥炭地火灾的检测能力，属于支撑灾害响应的火情监测。"
+      },
+      "2609.00875|Wildfire Detection": {
+        "decision": "Disaster Response",
+        "reason": "论文以卫星星座中的野火检测和分层态势感知验证异构联邦学习方法，该名字对应的是灾害监测与响应应用。"
+      },
+      "2609.07350|Wildfire Detection": {
+        "decision": "Disaster Response",
+        "reason": "论文通过多机器人分布式感知、共享态势和协调动作实现限时野火检测，直接属于灾害响应系统。"
+      },
+      "2604.21119|Acoustic Modeling": {
+        "decision": "Acoustics",
+        "reason": "论文研究材料配置对房间脉冲响应的影响并生成相应声学响应，核心是空间与材料的物理声学建模。"
+      },
+      "2606.07030|Acoustic Modeling": {
+        "decision": "Speech Recognition",
+        "reason": "论文分析原始波形声学模型在音素识别中的错误模式及迁移学习收益，属于语音识别研究。"
+      },
+      "2606.19793|Acoustic Modeling": {
+        "decision": "Speech Recognition",
+        "reason": "论文比较谱特征与声学模型对构音障碍语音的单词和句子识别性能的影响，明确属于语音识别。"
+      },
+      "2608.22273|Acoustic Modeling": {
+        "decision": "Speech Recognition",
+        "reason": "论文将非规范语音的音素预测分解为调音特征并进行多任务训练，目标是改善音素识别，属于语音识别。"
+      },
+      "2609.00792|Acoustic Modeling": {
+        "decision": "Acoustics",
+        "reason": "论文构建描述声音频谱、时间、机械和随机结构的物理信息特征，研究的是声音的声学表征。"
+      },
+      "2605.02703|Collaborative Learning": {
+        "decision": "Education Technology",
+        "reason": "论文为结对编程学习者建立协作状态模型并提供自适应教学支架，属于支持协作学习的教育技术。"
+      },
+      "2605.11889|Collaborative Learning": {
+        "decision": "Data Valuation",
+        "reason": "论文结合半值与验证集估值函数衡量数据贡献并激励真实提交，协作学习在此对应数据估值及其公平机制。"
+      },
+      "2607.21603|Collaborative Learning": {
+        "decision": "Education Technology",
+        "reason": "论文分析中学生协作开发聊天机器人时的对话、行为及知识学习成果，属于教育场景中的协作学习研究。"
+      },
+      "2601.21600|Collaborative Learning": {
+        "decision": "Multi-Agent System",
+        "reason": "论文通过多个语言模型之间的交叉教学和成功信号共享改善推理，协作主体是相互学习的模型，最贴近多智能体系统。"
+      },
+      "2608.05171|Collaborative Learning": {
+        "decision": "Education Technology",
+        "reason": "论文通过学生准实验研究生成式AI对协作问题解决和互动过程的影响，核心是教育中的协作学习支持。"
+      },
+      "2409.13007|Cost-Sensitive Learning": {
+        "decision": "Class Imbalance",
+        "reason": "论文针对类别不平衡为少数类样本分配随实例复杂度变化的惩罚权重，代价敏感学习直接用于改善不平衡分类。"
+      },
+      "2607.11983|Cost-Sensitive Learning": {
+        "decision": "Decision Making",
+        "reason": "论文分析保留设计缺陷及通过补偿通道移除缺陷的盈利条件，核心是基于成本收益决定是否移除缺陷。"
+      },
+      "2607.27083|Cost-Sensitive Learning": {
+        "decision": "Decision Making",
+        "reason": "论文学习LLM代理何时停止获取工具以权衡成本与任务收益，直接研究成本感知的停止决策。"
+      },
+      "2607.27143|Cost-Sensitive Learning": {
+        "decision": "Class Imbalance + Decision Making",
+        "reason": "论文既改善稀有类别的保形预测覆盖率，又通过审查预算下的成本控制弃权机制降低期望损失，同时涉及类别不平衡与决策。"
+      },
+      "2609.05593|Cost-Sensitive Learning": {
+        "decision": "Decision Making",
+        "reason": "论文依据碰撞严重度和机器人状态设定错误代价，使导航失败判断反映不同错误的实际后果，最贴近风险与代价驱动的决策。"
+      }
+    },
+    "at": "2026-12-01T11:06:50+08:00"
+  }
 }
