@@ -2,7 +2,7 @@
   "batch": 8,
   "kind": "split",
   "created": "2026-12-01",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "tag": "Vector Graphics Generation",
@@ -76,5 +76,43 @@
       "summary": "开源EDA设计空间探索局限于公开参数，忽略源代码级机制。提出ReviewDSE，保护性白盒DSE框架，探索OpenROAD详细布局的源代码修改。平均减少HPWL 1.78%，而黑盒仅0.38%；运行时感知选择保持1.68%减少。",
       "other_tags": "Design Space Exploration, Open-Source EDA"
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "2609.14657|Vector Graphics Generation": {
+        "decision": "Image Generation",
+        "reason": "论文通过层级语义解析生成具有对象分组与可编辑结构的SVG视觉内容，核心任务是矢量图像生成，因此选择Image Generation。"
+      },
+      "2606.05261|Vector Graphics Generation": {
+        "decision": "Controllable Generation",
+        "reason": "论文通过属性嵌入建模字体变化轴之间的交互并预测字形位移，实现沿多个属性轴调节字形的可变字体生成，因此选择Controllable Generation。"
+      },
+      "2606.03626|Visual Programming": {
+        "decision": "Code Generation",
+        "reason": "论文评测并提升多模态模型完成Turtle图形编程任务的能力，生成目标是绘图程序，因此选择Code Generation。"
+      },
+      "2609.00714|Visual Programming": {
+        "decision": "Workflow Automation",
+        "reason": "论文以声明式可执行图和可视化界面支持多智能体流程的无代码搭建、执行与监控，核心是交互流程的编排和自动化，因此选择Workflow Automation。"
+      },
+      "2607.04163|Visual Token Engineering": {
+        "decision": "VLM Hallucination",
+        "reason": "论文通过视觉token工程抑制无关或噪声视觉信息引起的大型视觉语言模型幻觉，因此选择VLM Hallucination。"
+      },
+      "2608.16192|Visual Token Engineering": {
+        "decision": "Semantic Communication",
+        "reason": "论文在码率预算约束下通过反事实收益优化视觉token的传输选择，以提高接收端重建质量，因此选择Semantic Communication。"
+      },
+      "2605.17720|VLSI": {
+        "decision": "Circuit Design",
+        "reason": "论文设计基于旋转行波振荡器阵列的片上亚谐波注入锁定结构，以提升振荡器伊辛机在工艺、电压与温度变化下的稳定性，因此选择Circuit Design。"
+      },
+      "2607.11294|VLSI": {
+        "decision": "VLSI Physical Design",
+        "reason": "论文通过探索OpenROAD详细布局模块的源代码修改来降低布局线长并权衡运行时间，属于芯片物理设计优化，因此选择VLSI Physical Design。"
+      }
+    },
+    "at": "2026-12-01T22:16:26+08:00"
+  }
 }
