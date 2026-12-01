@@ -1,0 +1,1457 @@
+{
+  "batch": 6,
+  "kind": "split",
+  "created": "2026-12-01",
+  "status": "exported",
+  "rows": [
+    {
+      "tag": "Action Representation",
+      "candidates": "Reinforcement Learning | Representation Learning",
+      "paper": "2605.18597",
+      "posts": "2026-05-19-cs.AI.md",
+      "title": "Latent Action Reparameterization for Efficient Agent Inference",
+      "summary": "本文提出LAR（潜在动作重参数化）框架，通过学习紧凑的潜在动作空间来降低LLM代理的有效决策视野。每个潜在动作对应多步语义行为，显著减少了动作token数量和推理时间，同时保持任务成功率。",
+      "other_tags": "LLM Agent, LLM Inference"
+    },
+    {
+      "tag": "Action Representation",
+      "candidates": "Reinforcement Learning | Representation Learning",
+      "paper": "2606.18594",
+      "posts": "2026-06-18-cs.AI.md",
+      "title": "Benchmarking Action Spaces in Reinforcement Learning for Vision-based Robotic Manipulation",
+      "summary": "针对机器人操作中动作空间选择对sim-to-real性能的影响，评估了四种动作空间（位姿增量等）在拾取和推送任务中的表现。实验发现关节速度动作空间在平滑度和任务性能上最优，并给出了实践指导。",
+      "other_tags": "Robotic Manipulation, Sim-to-Real"
+    },
+    {
+      "tag": "Action Representation",
+      "candidates": "Reinforcement Learning | Representation Learning",
+      "paper": "2510.11103",
+      "posts": "2026-06-29-cs.AI.md",
+      "title": "A Primer on SO(3) Action Representations in Deep Reinforcement Learning",
+      "summary": "机器人强化学习中SO(3)动作表示的选择影响探索与优化。系统评估了欧拉角、四元数、旋转矩阵等表示在PPO、SAC、TD3下的效果，发现局部帧的切向量表示最为可靠，并给出实用指南。",
+      "other_tags": "Reinforcement Learning, Robotics"
+    },
+    {
+      "tag": "Action Representation",
+      "candidates": "Reinforcement Learning | Representation Learning",
+      "paper": "2608.13626",
+      "posts": "2026-08-17-cs.AI.md",
+      "title": "A Calibrated Test of Internal Action Maps: State Signals Without Global Affine Closure",
+      "summary": "本文探究隐状态信号是否支持可复用的动作映射，设计证据格测试结构。在Qwen/Qwen3-4B上的实验显示，冻结的最终token的仿射映射的持出实体误差为0.519，且没有任何重构能通过组合门，表明状态可用性、因果使用、局部几何和可复用闭包可分离。",
+      "other_tags": "Mechanistic Interpretability, Representation Learning"
+    },
+    {
+      "tag": "Architectural Design",
+      "candidates": "3D Generation | CAD Generation | Engineering Design",
+      "paper": "2609.36064",
+      "posts": "2026-09-30-cs.AI.md",
+      "title": "FLOORA: A Human-Aligned Domain-Specific Language Model for Architectural Design",
+      "summary": "该论文针对通用基础模型难以处理建筑布局等结构化工程表示的问题，提出FLOORA系列小规模领域专用语言模型。方法结合token高效DSL、自定义分词、领域预训练、SFT以及带人类偏好和可验证奖励的RL对齐。0.6B模型在分布外真实建筑上VLM评委胜率达92.0%、合成建筑达96.0%，人类评估中89.3%选为最佳，表明领域专用配方可推广至其他结构化可验证输出的工程领域。",
+      "other_tags": "Domain-Specific Language Model"
+    },
+    {
+      "tag": "Architectural Design",
+      "candidates": "3D Generation | CAD Generation | Engineering Design",
+      "paper": "2606.10953",
+      "posts": "2026-10-02-cs.AI.md",
+      "title": "Architect-Ant: Editable Automatic Furnishing of Architectural Floor Plans",
+      "summary": "自动家具布置受限于真实数据稀缺及几何与功能约束的交互，难以直接生成合规布局。本文构建AntPlan数据集（505张真实专业建筑平面图、92类家具、10类住宅房间），并提出Architect-Ant框架，用可编辑坐标DSL表示布局，先监督微调学习专业布置模式，再用GRPO和布局规则评分优化。相比多种先进基线，该方法几何违规率低、功能完整度高，布局可对象级编辑并转为3D场景。",
+      "other_tags": "Layout Generation"
+    },
+    {
+      "tag": "Architectural Design",
+      "candidates": "3D Generation | CAD Generation | Engineering Design",
+      "paper": "2610.15885",
+      "posts": "2026-10-14-cs.AI.md",
+      "title": "Comparative Study of Canvas- and Coordinate-Based Geometry-Conditioned Neural Networks for Real-Time Prediction of Indoor Environments with Varying Room Dimensions",
+      "summary": "该论文针对CFD在迭代式建筑设计中的高计算成本问题，比较了两种几何条件神经网络代理模型在房间尺寸变化下的室内气流与温度场实时预测能力。基于画布的CaNN通过固定画布中保留不同占用区域显式编码房间尺寸，而基于坐标的CoNN使用归一化坐标通道，二者均采用U-Net自编码器分别预测流场与温度场。结果显示CaNN与CFD结果的一致性高于CoNN，有望支持性能驱动的建筑设计。",
+      "other_tags": "Surrogate Model"
+    },
+    {
+      "tag": "Architectural Design",
+      "candidates": "3D Generation | CAD Generation | Engineering Design",
+      "paper": "2611.03143",
+      "posts": "2026-11-03-cs.AI.md",
+      "title": "Visual-to-Executable Procedural Reconstruction of Buildings",
+      "summary": "该论文研究从野外单张图像重建可执行的建筑程序化模型，以缓解程序化建模高度依赖人工编写语法的问题。方法将任务分解为两阶段结构化预测：先用微调布局模型配合渲染引导的视觉-符号反思恢复立面尺度分割-重复结构的全局布局树，再用组件参数化模式将代表性立面瓦片映射为结构化属性，并确定性编译为可执行的CGA程序。实验表明该框架在规则立面和挑战性野外图像上均保持较高的结构一致性、程序可执行性与细粒度建筑细节，可生成可控、可复用的3D建筑资产。",
+      "other_tags": "3D Generation"
+    },
+    {
+      "tag": "Behavioral Foundation Model",
+      "candidates": "Behavioral Modeling | Reinforcement Learning",
+      "paper": "2606.29980",
+      "posts": "2026-06-30-cs.AI.md",
+      "title": "Exploration and Online Transfer with Behavioral Foundation Models",
+      "summary": "针对零样本RL迁移中假设离线奖励数据集与实际在线交互不匹配的问题，该论文提出一种在线迁移框架，利用行为基础模型（BFM）生成探索策略，将在线学习建模为类似bandit的探索-利用问题。在简单环境中，基于UCB的公式通过最小化不确定性矩阵特征值实现了有效探索。",
+      "other_tags": "Reinforcement Learning, Transfer Learning"
+    },
+    {
+      "tag": "Behavioral Foundation Model",
+      "candidates": "Behavioral Modeling | Reinforcement Learning",
+      "paper": "2603.15857",
+      "posts": "2026-08-27-cs.AI.md",
+      "title": "Regularized Latent Dynamics Prediction is a Strong Baseline For Behavioral Foundation Models",
+      "summary": "该论文指出行为基础模型（BFM）依赖预定义状态特征，其表达能力受限。提出正则化潜在动力学预测（RLDP），在潜在空间中进行自监督下一状态预测并添加正交正则化以保持特征多样性，从而在不依赖复杂表示学习目标的情况下实现零样本强化学习。实验表明RLDP在低数据覆盖场景下优于现有复杂方法。",
+      "other_tags": "World Model, Self-Supervised Learning"
+    },
+    {
+      "tag": "Behavioral Foundation Model",
+      "candidates": "Behavioral Modeling | Reinforcement Learning",
+      "paper": "2609.07987",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "When Can LLM Digital Twins Reduce Human Measurement? From Behavioral Fidelity to Statistical Substitutability",
+      "summary": "针对LLM数字孪生能否在减少人类测量的同时保持有效推断缺乏验证的问题，引入统计可替代性标准，结合混合对象和预测驱动推断，评估聚合保真度、配对信号、有限样本恢复和跨群稳定性。结果表明数字孪生能复现平均效应但无法捕捉个体差异，行为保真度既非充分也非必要条件。",
+      "other_tags": "LLM Evaluation"
+    },
+    {
+      "tag": "Behavioral Foundation Model",
+      "candidates": "Behavioral Modeling | Reinforcement Learning",
+      "paper": "2609.08003",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "Sparks of In Silico Cognitive Science: Theories from Simulated Data Can Generalize to Humans",
+      "summary": "为探究行为基础模型上发现的理论能否泛化到人类，运行自动化认知科学家AutoCog在Centaur模拟行为上闭环发现理论。结果显示在Centaur上发现的理论在十个保留人类实验中优于经典理论，与直接在人类上运行相当，表明不完美模拟器也可扩展理论搜索。",
+      "other_tags": "Automated Scientific Discovery"
+    },
+    {
+      "tag": "Frequency Domain Learning",
+      "candidates": "Representation Learning | Signal Processing",
+      "paper": "2402.02399",
+      "posts": "2026-10-07-cs.AI.md",
+      "title": "FreDF: Learning to Forecast in the Frequency Domain",
+      "summary": "时间序列建模中历史数据与未来序列均存在自相关，但现有研究多关注历史自相关，而直接预测（DF）范式独立生成多步预测，忽略了未来标签之间的相关性。本文证明在标签自相关存在时 DF 的学习目标是有偏的，并提出频率增强直接预测（FreDF），通过在频域中学习预测来缓解标签自相关、降低估计偏差。实验表明 FreDF 显著优于现有最先进方法，且可与多种预测模型兼容。",
+      "other_tags": "Time Series Forecasting"
+    },
+    {
+      "tag": "Frequency Domain Learning",
+      "candidates": "Representation Learning | Signal Processing",
+      "paper": "2501.19065",
+      "posts": "2026-10-09-cs.AI.md",
+      "title": "BEAT: Balanced Frequency Adaptive Tuning for Long-Term Time-Series Forecasting",
+      "summary": "长期时间序列预测中，频域方法将观测分解为不同尺度的时间变化分量，但各分量在共享预测目标下误差水平不同，缺乏显式调整训练重心的机制。本文提出BEAT（Balanced frEquency Adaptive Tuning），结合频率特定误差监测与自适应梯度调制：频率特定监测器在归一化空间中比较预测与目标小波系数，动态梯度平衡器将误差比率转为有界正系数，使相对误差大的分量获得更大梯度权重。在七个真实数据集上，BEAT取得了与当前最优预测方法相当的性能。",
+      "other_tags": "Time Series Forecasting"
+    },
+    {
+      "tag": "Frequency Domain Learning",
+      "candidates": "Representation Learning | Signal Processing",
+      "paper": "2606.04493",
+      "posts": "2026-11-18-cs.AI.md, 2026-11-24-cs.AI.md",
+      "title": "Smooth Inliers, Erratic Outliers: Frequency-Aware Mamba for Two-View Correspondence Learning",
+      "summary": "两视图对应学习需要从大量错误匹配中判别正确匹配，而现有Mamba剪枝器将匹配视为普通序列，难以捕捉邻域一致性。本文提出SFMambaNet，按簇扫描匹配使正确匹配沿序列缓慢变化、错误匹配保持 erratic，并在前向与后向传递之间用可学习频域门过滤特征。在相机位姿估计、外点去除和单应估计任务上，该模型以约两百万参数优于空间域Mamba基线，且发现无参数低通滤波器比同等规模逐点层更有效，学习到的门控自发转为低通并降低对匹配打乱顺序的敏感性。",
+      "other_tags": "3D Vision"
+    },
+    {
+      "tag": "Goal Reasoning",
+      "candidates": "Goal-Conditioned RL | Intent Recognition | Logical Reasoning | Task Planning",
+      "paper": "2607.20902",
+      "posts": "2026-07-24-cs.AI.md",
+      "title": "Anti-Goal Reasoning: Rethinking the Theory of Goal Reasoning in Non-Axiomatic Logic",
+      "summary": "本文针对非公理逻辑中目标推理的回避表示存在歧义的问题。扩展了非公理逻辑中目标和反目标的定义，引入反目标推理和预防操作。通过四个案例区分了追求、被动回避、主动预防和保留动作。",
+      "other_tags": "Non-Axiomatic Logic, Logical Reasoning"
+    },
+    {
+      "tag": "Goal Reasoning",
+      "candidates": "Goal-Conditioned RL | Intent Recognition | Logical Reasoning | Task Planning",
+      "paper": "2610.34668",
+      "posts": "2026-10-27-cs.AI.md",
+      "title": "Hierarchical Task Network planning in the Goal Lifecycle",
+      "summary": "目标推理（GR）中目标生命周期缺乏统一实现，本文提出一种新的GR智能体架构，将分层任务网络（HTN）规划统一用于formulate、expand和re-expand等策略，并利用增强的HTN动作表示处理预期与实际结果差异。实验表明，该架构使模拟自动驾驶车辆能在动态环境中自适应执行任务。",
+      "other_tags": "Automated Planning"
+    },
+    {
+      "tag": "Goal Reasoning",
+      "candidates": "Goal-Conditioned RL | Intent Recognition | Logical Reasoning | Task Planning",
+      "paper": "2610.40130",
+      "posts": "2026-10-30-cs.AI.md",
+      "title": "Escaping Path Mirages in Offline Goal-Conditioned Reinforcement Learning",
+      "summary": "论文针对离线目标条件强化学习在随机长时程环境中因价值估计误差累积和路径海市蜃楼（过度承诺虚假成功轨迹）导致目标到达不可靠的问题，提出分支感知图规划（BGP）。该方法通过识别高变异性点作为图节点并设计分段学习的目标条件边来捕捉随机分支结构，避免不可靠分支。在OGBench多项任务上，BGP显著优于先前最先进的离线目标条件RL方法。",
+      "other_tags": "Offline RL"
+    },
+    {
+      "tag": "Goal Reasoning",
+      "candidates": "Goal-Conditioned RL | Intent Recognition | Logical Reasoning | Task Planning",
+      "paper": "2611.23192",
+      "posts": "2026-11-18-cs.AI.md",
+      "title": "WoRD: Diffusion-Based Posterior Inference for Online Goal Recognition",
+      "summary": "现有目标识别方法多停留在符号层面或依赖难以获取的显式动力学模型，难以在模糊轨迹前缀上准确推断目标。论文提出WoRD，利用学习到的轨迹先验，对每个候选目标运行热启动去噪链，通过闭式对数似然梯度引导并以贝叶斯规则重加权得到校准的后验。在机器人、行人和车辆轨迹三类场景中，该方法在模糊前缀下仍保持校准的多模态信念，而滤波和分类器方法会坍缩为单模态或过度自信。",
+      "other_tags": "Diffusion Model"
+    },
+    {
+      "tag": "Multi-Vector Retrieval",
+      "candidates": "Dense Retrieval | Sparse Retrieval",
+      "paper": "2605.30120",
+      "posts": "2026-06-01-cs.AI.md, 2026-06-04-cs.AI.md",
+      "title": "No More K-means: Single-Stage Sparse Coding for Efficient Multi-Vector Retrieval",
+      "summary": "针对多向量检索中存储和效率瓶颈（依赖于降维和K-means聚类），提出单阶段稀疏检索（SSR），利用稀疏自编码器将token嵌入投影到高维稀疏表示，从而无需向量聚类并利用倒排索引。在BEIR基准上，SSR相比ColBERTv2减少15倍索引时间，检索延迟减半，同时提升检索性能。",
+      "other_tags": "Sparse Autoencoder"
+    },
+    {
+      "tag": "Multi-Vector Retrieval",
+      "candidates": "Dense Retrieval | Sparse Retrieval",
+      "paper": "2608.00065",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "H+ Embedding: Harmonizing Global and Token-Level Retrieval with Context-Dependent Phrases",
+      "summary": "针对术语密集型检索中单向量检索过压缩和token级交互成本高的问题，提出H+ Embedding，一种预测可变长度短语分区的多粒度检索器，结合重要性引导的单元选择和加权MaxSim交互。在16个科学、医学和双语任务中，短语检索分支比全局检索分支nDCG@10平均高6.91，同时比token级方法少13.7%的文档向量。",
+      "other_tags": "Information Retrieval, Text Embedding"
+    },
+    {
+      "tag": "Multi-Vector Retrieval",
+      "candidates": "Dense Retrieval | Sparse Retrieval",
+      "paper": "2608.29951",
+      "posts": "2026-09-01-cs.AI.md",
+      "title": "Spatial Matryoshka Training for Multi-Granularity Visual Document Retrieval",
+      "summary": "多模态晚期交互检索器存储成本高，现有压缩方法在索引时固定单一压缩级别。提出ColSNAP空间嵌套平均池化训练，从骨干补丁网格生成嵌套压缩层级并同时训练所有层，单次编码即可获得全部层级。模型在较大压缩下保持近全分辨率检索性能，且可迁移到多个晚期交互骨干。",
+      "other_tags": "Dense Retrieval, Visual Document Retrieval"
+    },
+    {
+      "tag": "Spectral Graph Theory",
+      "candidates": "Graph Neural Network | Graph Theory",
+      "paper": "2609.13476",
+      "posts": "2026-09-15-cs.AI.md",
+      "title": "Edge-addition monotonicity of positive p-energy fails for every p >= 1",
+      "summary": "论文针对Guo（2021）关于正平方能量应继承谱半径加边单调性的猜想，以及Tang、Liu、Wang对p≥3时单调性成立的猜想，彻底证伪了高指数扩展：对每个实数p>2都存在无穷多连通图G与非边uv使E+_p(G+uv)<E+_p(G)，结合p<3的反例表明没有任何p≥1能恢复谱半径式的单调性。构造是一串由正则二部图连接的团块链，其等值商收敛到Q=I+cA(P_k)；非整数p通过I−cA(P_k)分数次幂的二项级数符号论证得到所需的负端点元素，整数指数则选取c越过首个谱阈值后仅剩一个负特征值、并由路径局部性迫使正谱贡献取负号。论文还给出p=4的38顶点全有理证书，并确定p=3时固定17顶点反例的完整失效区间。",
+      "other_tags": "无"
+    },
+    {
+      "tag": "Spectral Graph Theory",
+      "candidates": "Graph Neural Network | Graph Theory",
+      "paper": "2609.32940",
+      "posts": "2026-09-29-cs.AI.md",
+      "title": "TwinS-GCN: Spectral conjugate for Spectral Graph Convolutional Networks",
+      "summary": "图卷积网络通过图移位算子的重复局部聚合传播信息，深层网络虽能覆盖远距离依赖却易导致过平滑，而对称算子无法区分信息流动方向。本文利用谱共轭（算子经τ:z↦z̄的像）构造与移位可交换的分解，得到耗散与非耗散两部分，并由此提出和滤波器与比值滤波器两族非全纯核滤波器。在定向环上比值滤波器成为具有全局脉冲响应的IIR滤波器，作者证明其相对任意K次多项式滤波器存在长程可达性差距，并通过Chebyshev重参数化得到TwinS-GCN，在更浅深度下解决图迁移任务，在节点分类基准上具有竞争力。",
+      "other_tags": "Graph Neural Network"
+    },
+    {
+      "tag": "Spectral Graph Theory",
+      "candidates": "Graph Neural Network | Graph Theory",
+      "paper": "2609.32384",
+      "posts": "2026-10-15-cs.AI.md",
+      "title": "TimeES: Probabilistic and Deterministic Time Series Forecasting via Evolutionary Spectra",
+      "summary": "真实时间序列本质非平稳，趋势、周期和不确定性随时间演化，而现有深度学习方法未显式建模傅里叶谱的演化与随机性，限制了对非平稳序列期望轨迹及不确定性的预测能力。受演化谱理论启发，本文提出TimeES框架，推导可参数化的演化谱公式，将非平稳随机过程建模转化为学习受随机变量调制的演化表示，并利用厄米对称性和谱能量稀疏性将谱估计复杂度从O(NM)降至O(NK)。基于简单线性骨干，TimeES在确定性和概率预测任务上均取得一致的最先进性能，兼具高效性与可解释性。",
+      "other_tags": "Time Series Forecasting"
+    },
+    {
+      "tag": "Spectral Graph Theory",
+      "candidates": "Graph Neural Network | Graph Theory",
+      "paper": "2611.29381",
+      "posts": "2026-11-24-cs.AI.md",
+      "title": "Gaussian Belief Propagation and Periodic Jacobi Matrices on Trees: Spectral Curve, Antibound Poles, and Fixed Points",
+      "summary": "论文研究周期Jacobi算子在树状图上的谱性质与高斯置信传播协方差方程之间的联系，此前Christiansen–Simon–Zinchenko等人关于反束缚极点的猜想尚未被证明。作者证明在环秩至少为2时Green函数在两端Perron值处延拓为简单反束缚极点，并给出协方差曲线的不可约性、度数公式与亏格公式，同时反驳了Avni–Breuer–Simon关于谱隙全开参数密度的猜想。部分标量理论已在Lean 4与Mathlib中形式化验证。",
+      "other_tags": "Formal Methods"
+    },
+    {
+      "tag": "Web Scraping",
+      "candidates": "Data Provenance | Information Extraction",
+      "paper": "2605.13706",
+      "posts": "2026-05-14-cs.AI.md, 2026-09-04-cs.AI.md",
+      "title": "Identifying AI Web Scrapers Using Canary Tokens",
+      "summary": "该论文提出一种利用金丝雀令牌推断AI网络爬虫来源的方法：向每个访问的爬虫发放唯一令牌，再通过询问各LLM关于托管网站的信息，若其输出包含特定令牌则可识别喂给该LLM的爬虫。在22个生产LLM系统上的实验表明，该方法能可靠识别多个未公开的爬虫来源，为网站所有者提供有效的反爬控制依据。",
+      "other_tags": "Honeypot, Data Provenance"
+    },
+    {
+      "tag": "Web Scraping",
+      "candidates": "Data Provenance | Information Extraction",
+      "paper": "2606.14821",
+      "posts": "2026-06-16-cs.AI.md",
+      "title": "Co-Scraper: query-aware DOM Pruning and Reusable Scraper Synthesis for Lightweight Web Data Extraction",
+      "summary": "针对网络内容异构、需自动化可重用数据提取的问题，提出Co-Scraper两阶段框架，集成DOM剪枝和策略归纳，使用微调LLM生成包装器。在SWDE测试集上F1 94.78%，重用成功率90.39%。",
+      "other_tags": "LLM Application, Code Generation"
+    },
+    {
+      "tag": "Web Scraping",
+      "candidates": "Data Provenance | Information Extraction",
+      "paper": "2607.00035",
+      "posts": "2026-07-02-cs.AI.md",
+      "title": "Making Failure Safe: A Constrained, Verifiable Agent Framework for Open-Web Data Collection",
+      "summary": "LLM生成的网页爬虫因依赖错误、选择器失效等不可靠。本文提出一个约束可验证的智能体框架，将LLM输出从自由代码转为类型化JSON配置，结合静态执行和规则化质量检查。在80个独立验证任务上实现零执行阶段LLM令牌消耗和最低平均耗时，提供可重用、确定性的执行路径。",
+      "other_tags": "LLM Agent"
+    },
+    {
+      "tag": "Agentic Optimization",
+      "candidates": "Agentic RL | Optimization",
+      "paper": "2510.05592",
+      "posts": "2026-07-23-cs.AI.md",
+      "title": "In-the-Flow Agentic System Optimization for Effective Planning and Tool Use",
+      "summary": "当前工具增强方法在长视野和多样化工具场景下扩展性差、泛化弱。本文提出AgentFlow，一个可训练的流程内智能体框架，协调四个模块并通过Flow-GRPO算法在实时环境中在线优化。在十个基准测试中，7B规模模型平均准确率提升14.9%（搜索）、14.0%（智能体）、14.5%（数学）和4.1%（科学），甚至超越GPT-4o等大型专有模型。",
+      "other_tags": "Tool Learning, Reinforcement Learning"
+    },
+    {
+      "tag": "Agentic Optimization",
+      "candidates": "Agentic RL | Optimization",
+      "paper": "2608.06714",
+      "posts": "2026-08-10-cs.AI.md, 2026-09-01-cs.AI.md",
+      "title": "The Optimizer Is the Agent: Reasoning-Driven Search across Prompts, Programs, and ML Workflows",
+      "summary": "现有提示、程序和ML工作流优化系统依赖显式外层控制器，如进化搜索或bandit。提出ReASearch统一框架，使单个工具使用智能体自主决定评估、诊断、编辑和验证。在14个任务上优于或匹敌专用优化系统，提升2%-40%，并涌现出复杂的搜索行为。",
+      "other_tags": "LLM Agent, Automated Planning"
+    },
+    {
+      "tag": "Attention Head Reweighting",
+      "candidates": "Activation Steering | Parameter-Efficient Fine-Tuning",
+      "paper": "2607.13425",
+      "posts": "2026-07-16-cs.AI.md",
+      "title": "Data-Efficient Adaptation of LLMs via Attention Head Reweighting",
+      "summary": "针对LLM在少样本文本分类任务中表现不佳的问题，提出了注意力头重加权（AHR）方法，仅学习每个注意力头的一个标量，大幅减少参数。在多个数据集上，AHR以比LoRA少200-1000倍的参数（仅修改约0.0001%参数）取得更优性能。",
+      "other_tags": "Few-Shot Learning, Text Classification"
+    },
+    {
+      "tag": "Attention Head Reweighting",
+      "candidates": "Activation Steering | Parameter-Efficient Fine-Tuning",
+      "paper": "2608.03201",
+      "posts": "2026-08-05-cs.AI.md",
+      "title": "When Refusal Looks Safe: The Refusal-Cue Shortcut in Safety Guard Models",
+      "summary": "安全护栏模型存在拒绝线索捷径，插入拒绝线索可翻转判决。通过审计数据集发现该捷径，并提出稀疏互补掩码干预，抑制相关注意力头/神经元。干预使响应初始检测失败减少约79%，同时保持标准检测性能。",
+      "other_tags": "LLM Safety, Mechanistic Interpretability"
+    },
+    {
+      "tag": "Attention Head Reweighting",
+      "candidates": "Activation Steering | Parameter-Efficient Fine-Tuning",
+      "paper": "2608.21209",
+      "posts": "2026-08-24-cs.AI.md",
+      "title": "Personalized Privacy Control in LLMs via Attention Head Intervention",
+      "summary": "上下文隐私未考虑用户特定披露偏好。提出个性化隐私和P3Bench基准，以及Repair注意力头干预方法。基于提示的策略失败（Qwen2.5-7B和Gemma3-4B的忽视率分别为51.25%和74.28%）；Repair显著改善策略遵守。",
+      "other_tags": "LLM Personalization, Privacy"
+    },
+    {
+      "tag": "Chinese Language Modeling",
+      "candidates": "EEG Decoding | Language Modeling | Natural Language Understanding",
+      "paper": "2607.03994",
+      "posts": "2026-07-07-cs.AI.md",
+      "title": "Full Glyph Images Beat Token Embeddings: A Controlled Study for Transformers",
+      "summary": "针对中文语言模型中离散token嵌入可能非最优的问题，提出用字符序列的栅格化图像替代token嵌入，通过视觉编码器处理，与索引基线共享解码器。视觉模型准确率0.429 vs 0.355（相对提升21%），收敛更快，对字符损坏鲁棒，但优势依赖中文特性。",
+      "other_tags": "Tokenization, Vision Transformer"
+    },
+    {
+      "tag": "Chinese Language Modeling",
+      "candidates": "EEG Decoding | Language Modeling | Natural Language Understanding",
+      "paper": "2607.23440",
+      "posts": "2026-07-28-cs.AI.md",
+      "title": "Reasoning or Memorization: Can LLMs Understand and Generate Chinese Xiehouyu Riddles?",
+      "summary": "该论文使用专家创作的新颖歇后语测试LLM推理与创造力，避免数据污染。中文模型多项选择准确率差（Δ_acc=23.6%）表明依赖记忆，英文模型Δ_acc=5.1%。Gemini Pro对新颖歇后语准确率92.6%超人类，但LLM创作质量远低于人类。需重新审视LLM推理能力。",
+      "other_tags": "LLM Reasoning, Benchmark Contamination"
+    },
+    {
+      "tag": "Chinese Language Modeling",
+      "candidates": "EEG Decoding | Language Modeling | Natural Language Understanding",
+      "paper": "2607.25626",
+      "posts": "2026-07-29-cs.AI.md",
+      "title": "Joint Text-Audio Alignment for EEG-to-Text Decoding in Chinese Speech Production and Perception",
+      "summary": "该论文提出了EEGAlign，一种从头皮EEG解码中文句子的框架。它通过对比学习和CTC解码联合对齐EEG与文本嵌入（BGE-M3）和音频特征（wav2vec 2.0）。在101个候选句子中，朗读EEG的Top-1准确率达到82.37%，被动听达到41.43%。",
+      "other_tags": "Brain-Computer Interface, EEG Classification"
+    },
+    {
+      "tag": "Co-Evolution",
+      "candidates": "Self-Evolving Agent | Self-Improvement",
+      "paper": "2606.26294",
+      "posts": "2026-06-26-cs.AI.md",
+      "title": "The Red Queen Gödel Machine: Co-Evolving Agents and Their Evaluators",
+      "summary": "该论文针对自改进智能体在非平稳评估标准下的局限性，提出了红皇后哥德尔机器(RQGM)，一种进化框架，通过受控效用演化实现递归自改进。在编码任务上，通过代码审稿信号提升了测试通过率，且使用更少的token。在科学论文写作和奥林匹克证明中，共进化写手的接收率提升1.78-1.86倍，评分器准确率提升9%，并纠正了AI论文过度接受的偏见。",
+      "other_tags": "Multi-Agent System, Self-Improvement"
+    },
+    {
+      "tag": "Co-Evolution",
+      "candidates": "Self-Evolving Agent | Self-Improvement",
+      "paper": "2607.25675",
+      "posts": "2026-07-29-cs.AI.md",
+      "title": "DecoEvo: Score-Decoupled Co-Evolution of Solver and Rubric-Generator Skills in Text Space",
+      "summary": "该论文提出了DecoEvo，一种在文本空间中共同进化求解器和出题器技能的方法。它通过解耦目标避免出题器适应求解器弱点。在五个基准上，DecoEvo比SkillOpt平均提升2.8-5.0%。",
+      "other_tags": "LLM Optimization, Skill Learning"
+    },
+    {
+      "tag": "Co-Evolution",
+      "candidates": "Self-Evolving Agent | Self-Improvement",
+      "paper": "2606.02372",
+      "posts": "2026-09-04-cs.AI.md",
+      "title": "CoMAP: Co-Evolving World Models and Agent Policies for LLM Agents",
+      "summary": "现有文本世界模型在训练后固定不变，无法适应不断进化的智能体策略分布，而智能体改进方法又依赖外部奖励。论文提出COMAP，在闭环交互中协同进化文本世界模型和智能体策略，通过自蒸馏更新世界模型并进行面向未来的反射。在具身任务规划、Web导航和工具使用基准上优于基线，Qwen3-4B相对改进+16.75%。",
+      "other_tags": "World Model, LLM Agent"
+    },
+    {
+      "tag": "Cryptocurrency",
+      "candidates": "Blockchain | Quantitative Finance",
+      "paper": "2501.00826",
+      "posts": "2026-06-17-cs.AI.md",
+      "title": "LLM-Powered Multi-Agent System for Automated Crypto Portfolio Management",
+      "summary": "加密货币投资组合管理需融合多模态信号，单LLM代理难以处理多样输入。提出多智能体系统框架，包含价格、新闻和交易三个专业代理，采用层级、协作和辩论三种通信架构。在52周回测中最佳配置实现133.52%累计收益和1.502夏普比率，消融实验表明价格代理最关键。",
+      "other_tags": "Multi-Agent System, LLM Agent, Financial AI"
+    },
+    {
+      "tag": "Cryptocurrency",
+      "candidates": "Blockchain | Quantitative Finance",
+      "paper": "2607.19453",
+      "posts": "2026-07-23-cs.AI.md",
+      "title": "Predictive Extrema, Unprofitable Policies: An AI-Assisted Audit of Candle-Based Binance Spot Timing Models",
+      "summary": "针对基于蜡烛图的机器学习模型能否在考虑成本后实现正向加密货币交易策略的问题，通过脚本固定种子模型和确定性模拟器进行审计。最强策略在19个周期内亏损6.72%，多数模型跑输买入持有。经证据完整性修订后，所有评估结果均不支持正向可执行策略价值，最终操作决策为不交易。",
+      "other_tags": "Financial AI, Time Series Forecasting, Quantitative Finance"
+    },
+    {
+      "tag": "Cryptocurrency",
+      "candidates": "Blockchain | Quantitative Finance",
+      "paper": "2606.13892",
+      "posts": "2026-08-24-cs.AI.md",
+      "title": "Crypto x AI, AI x Crypto: A Survey",
+      "summary": "针对加密×AI交叉领域被炒作掩盖、缺乏系统性理解的问题，提供一篇综述，系统化现有工作，总结关键要点，突出开放研究问题，并讨论行业常见误解。结论是AI和加密货币仍处于有意义整合的早期阶段。",
+      "other_tags": "Survey, Blockchain"
+    },
+    {
+      "tag": "Data Interoperability",
+      "candidates": "Agent Protocol | Data Integration",
+      "paper": "2607.00032",
+      "posts": "2026-07-03-cs.AI.md",
+      "title": "The MMM Data Model -- A Normative Specification for Knowledge Interoperability in a Decentralisable Knowledge Commons",
+      "summary": "本文提出MMM数据模型，用于知识文档的规范表示，支持跨学科互操作性。模型结合少量规范性约束和自由文本标签的灵活性，无需语义收敛。参考实现和试点部署数据证明了可实现性。",
+      "other_tags": "Knowledge Representation"
+    },
+    {
+      "tag": "Data Interoperability",
+      "candidates": "Agent Protocol | Data Integration",
+      "paper": "2608.10300",
+      "posts": "2026-08-12-cs.AI.md",
+      "title": "Logit-Boundary Geometric Belief Interfaces and Sparse Sheaf-Enclave Protocols: A Self-Contained Substrate for Secure Network Electronic Health Record (EHR) Interoperability",
+      "summary": "针对电子健康记录互操作性的边界问题，该论文提出Logit Boundary与几何信念接口（GBI）结合有限边界语义、Dirichlet证据、细胞sheaf和映射锥诊断，以及去中心化加密sheaf-enclave协议，用于模型到系统的安全准入判定。在GBI BoundaryBench v0.1上，Qwen3-4B模型的768次执行全部被拒绝（369解析拒绝、399模式验证拒绝），零覆盖率，突显了准入边界的关键作用。",
+      "other_tags": "Medical AI, Formal Methods"
+    },
+    {
+      "tag": "Data Interoperability",
+      "candidates": "Agent Protocol | Data Integration",
+      "paper": "2606.01138",
+      "posts": "2026-08-13-cs.AI.md",
+      "title": "memorywire: A Vendor-Neutral Wire Format for Agent Memory Operations",
+      "summary": "本文提出memorywire，一个供应商中立的智能体记忆操作线上格式，支持五种记忆操作和四种记忆类型，并包含人机协同治理通道。在基准上实现召回@5=1.000，摄入p50=37.8ms，并验证了对融合和记忆投毒恢复的鲁棒性。其贡献在于将已有组件封装成可组合的协议，而非新算法。",
+      "other_tags": "LLM Agent, Memory Architecture"
+    },
+    {
+      "tag": "Dysarthria",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2606.18645",
+      "posts": "2026-06-18-cs.AI.md",
+      "title": "Augmenting Dysarthric Speech Severity Assessment with MOS Supervision",
+      "summary": "针对构音障碍语音评估标注稀缺的问题，提出利用语音合成评估中的MOS标注进行数据增强。联合训练可提高自然度预测性能，表明合成伪影与构音障碍语音有感知共性。",
+      "other_tags": "Speech Evaluation, Data Augmentation"
+    },
+    {
+      "tag": "Dysarthria",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2606.21306",
+      "posts": "2026-06-23-cs.AI.md",
+      "title": "Towards Dys-XAI: Influence-Based Explanations for Dysarthria Severity Assessment",
+      "summary": "本文针对构音障碍严重程度评估中手动评估耗时且不一致，以及深度学习模型黑盒难以临床采用的问题，提出一种基于影响力的实例级可解释性框架，利用梯度近似计算影响力分数，识别支持性和竞争性训练样本。验证实验表明，移除高影响力样本会系统性改变预测，提供可审计的解释。",
+      "other_tags": "Explainable AI"
+    },
+    {
+      "tag": "Dysarthria",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2605.02782",
+      "posts": "2026-08-20-cs.AI.md",
+      "title": "When Audio-Language Models Fail to Leverage Multimodal Context for Dysarthric Speech Recognition",
+      "summary": "构音障碍语音识别仍脆弱，音频-语言模型能否利用临床上下文尚不清楚。基于SAP数据集构建基准，测试诊断标签、临床评分和详细描述对转写的影响，并进行上下文相关微调（LoRA）。当前模型未有效利用上下文；LoRA混合临床提示格式的微调将WER降至0.066，相对降低52%，对唐氏综合征和轻度患者有显著提升。",
+      "other_tags": "Automatic Speech Recognition, Audio-Language Model"
+    },
+    {
+      "tag": "Embedding Alignment",
+      "candidates": "Representation Geometry | Text Embedding",
+      "paper": "2605.31100",
+      "posts": "2026-06-01-cs.AI.md",
+      "title": "Vector Linking via Cross-Model Local Isometric Consistency",
+      "summary": "针对不同黑盒编码器输出的嵌入云，本文研究向量链接问题，发现对比学习编码器保持局部几何一致性。提出基于迭代参考的几何嵌入哈希方法，利用贝塔-伯努利后验引导锚点挖掘。实验在不同重叠度和种子预算下均实现准确鲁棒的链接。",
+      "other_tags": "Representation Learning, Vector Search"
+    },
+    {
+      "tag": "Embedding Alignment",
+      "candidates": "Representation Geometry | Text Embedding",
+      "paper": "2606.30473",
+      "posts": "2026-06-30-cs.AI.md",
+      "title": "Field Order Should Not Matter: Permutation-Invariant Embedding Model Fine-Tuning for Structured Metadata Retrieval",
+      "summary": "结构化元数据检索中，标准微调使模型依赖字段位置顺序，导致索引重建时检索质量下降。提出置换不变微调（PI-FT），在训练时随机采样字段顺序和字段丢弃，使模型关注标签而非位置。实验表明，PI-FT将顺序变化导致的nDCG@10损失从7.4点降至0.2点，微调后的118M参数模型在DevDataBench上超越text-embedding-3-large（0.707 vs 0.556）。",
+      "other_tags": "Fine-Tuning"
+    },
+    {
+      "tag": "Embedding Alignment",
+      "candidates": "Representation Geometry | Text Embedding",
+      "paper": "2607.20556",
+      "posts": "2026-07-27-cs.AI.md",
+      "title": "KeySI: An Interaction Framework for Tuning Text Embeddings Based on Human Feedback",
+      "summary": "针对预训练文本嵌入模型难以捕捉领域语义且需大量标注数据的问题，本文提出KeySI交互框架，允许用户通过关键词分组指定概念，将特征级反馈转化为文档级监督来微调嵌入模型。用户研究和使用场景表明，KeySI能有效捕捉用户意图并改善嵌入对齐。",
+      "other_tags": "Text Embedding, Human-Computer Interaction"
+    },
+    {
+      "tag": "External Memory",
+      "candidates": "Heuristic Search | LLM Memory",
+      "paper": "2606.01840",
+      "posts": "2026-06-02-cs.AI.md",
+      "title": "Evaluation of Baseline Methods for IDD-based SSD External Memory Search",
+      "summary": "针对外部存储搜索算法中复杂IDD方法缺乏简单基线比较的问题，系统评估了基于IDD的A*简单基线方法，并分析了操作系统页面缓存的影响。实验为组合搜索领域提供了新的实践见解。",
+      "other_tags": "Heuristic Search, Combinatorial Search"
+    },
+    {
+      "tag": "External Memory",
+      "candidates": "Heuristic Search | LLM Memory",
+      "paper": "2608.17050",
+      "posts": "2026-08-19-cs.AI.md, 2026-08-20-cs.AI.md",
+      "title": "Cross-Model Memory Transfer via Target-Side Reader Adaptation",
+      "summary": "大模型知识使用要么依赖参数检索要么参数化记忆，存在延迟或难以迁移问题。本文研究跨模型冻结记忆的重用，发现目标侧阅读器对齐是关键，双层四分支阅读器使跨模型重用与同模型差距几乎消失，平均得分38.8。",
+      "other_tags": "Memory Architecture, Transfer Learning"
+    },
+    {
+      "tag": "Factual Consistency",
+      "candidates": "Faithfulness | LLM Hallucination",
+      "paper": "2607.19243",
+      "posts": "2026-07-22-cs.AI.md",
+      "title": "Inference-Time Steering for Cross-Lingual Factual Consistency in LLMs",
+      "summary": "LLM在多语言事实一致性上存在偏差，答案分布随提示语言变化。该论文比较了四种推理时干预策略：零样本上下文引导、对比激活添加、基于事实数据的DPO训练。结果表明，人格提示是最强的整体干预方法，而CAA效果显著但配置敏感，DPO增益有限且转移性差。",
+      "other_tags": "LLM Alignment, Multilingual Learning"
+    },
+    {
+      "tag": "Factual Consistency",
+      "candidates": "Faithfulness | LLM Hallucination",
+      "paper": "2608.03655",
+      "posts": "2026-08-05-cs.AI.md",
+      "title": "Decoupling Generation and Selection for Budget-Constrained Faithful Summarization",
+      "summary": "抽象摘要模型易出现事实不一致、冗余和长度控制弱的问题。提出模块化生成-选择框架：预训练生成器产生多个候选摘要并拆分为句子级候选，组合选择器在显式预算下权衡相关性、事实性和冗余度，支持MMR、ILP和DPP目标而无需重训生成器。在CNN/DailyMail、Multi-News、FaithBench、TofuEval上事实性和来源依据指标一致提升，尤其多文档摘要；人工评估显示一致性、相关性、清晰度和简洁性更高，连贯性略降。",
+      "other_tags": "Summarization"
+    },
+    {
+      "tag": "Factual Consistency",
+      "candidates": "Faithfulness | LLM Hallucination",
+      "paper": "2606.23989",
+      "posts": "2026-09-04-cs.AI.md",
+      "title": "Faithful by Construction: Claim-Anchored Attribution for Multi-Document Summarization",
+      "summary": "针对端到端多文档摘要易幻觉且归因粗糙的问题，提出CAMS，将中间表示重构为基于原子claim的归因单元：抽取带token级来源的claim、跨文档聚类并标记冲突、选择支持感知子集、约束重写为逐句锚定claim的摘要。CAMS在保持摘要质量的同时显著提升忠实度与引用精确率，将多源归因准确率提升约三分之二，并暴露可控制的忠实度-覆盖度权衡。",
+      "other_tags": "Summarization, Faithfulness"
+    },
+    {
+      "tag": "Flood Prediction",
+      "candidates": "Hydrological Modeling | Remote Sensing",
+      "paper": "2607.23237",
+      "posts": "2026-07-28-cs.AI.md",
+      "title": "Context-Aware Concept Distillation for Trustworthy Flood Prediction",
+      "summary": "该论文提出了上下文感知概念蒸馏(CACD)框架，将不透明的LSTM模型蒸馏为可解释的水文学替代模型，通过无监督流水线发现“水文语言”并利用残差超网络根据静态流域特征动态调整概念。在5203个流域上评估，中位数NSE为0.70，优于黑盒基线，实现了准确性与透明度的平衡。",
+      "other_tags": "Interpretability, Time Series Forecasting"
+    },
+    {
+      "tag": "Flood Prediction",
+      "candidates": "Hydrological Modeling | Remote Sensing",
+      "paper": "2604.26051",
+      "posts": "2026-08-03-cs.AI.md",
+      "title": "Evaluating the Alignment Between GeoAI Explanations and Domain Knowledge in Satellite-Based Flood Mapping",
+      "summary": "针对深度学习洪水测绘模型不透明、其解释与遥感领域知识是否一致缺乏系统评估的问题，提出ADAGE框架，采用Channel-Group SHAP估计分组输入通道对像素级预测的贡献，并与领域知识导出的参考解释比对。在两项卫星洪水测绘任务上，ADAGE能定量评估对齐程度并帮助领域专家识别不对齐的解释，弥合GeoAI可解释性与领域知识间的鸿沟。",
+      "other_tags": "Explainable AI, Remote Sensing"
+    },
+    {
+      "tag": "Flood Prediction",
+      "candidates": "Hydrological Modeling | Remote Sensing",
+      "paper": "2608.01775",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "Multi-Source Dynamic Graph Learning for Compound-Flood Forecasting in Managed Coastal Systems",
+      "summary": "复合洪水预报中，全局误差指标可能掩盖长时间高水位平台的差再现，且多站点信号融合会破坏局部稳定性。提出锚定预报框架，通过状态和滞后依赖的有界残差校正整合跨站信息，利用多源状态表示自适应校正站点间关系。实验表明该框架在保持常规高准确性的同时，提高持续高水位事件段的预测可靠性，支持洪水预警和水管理决策。",
+      "other_tags": "Time Series Forecasting, Graph Learning"
+    },
+    {
+      "tag": "Geospatial Representation",
+      "candidates": "Feature Engineering | Representation Learning",
+      "paper": "2606.07172",
+      "posts": "2026-06-08-cs.AI.md",
+      "title": "Textual Supervision Enhances Geospatial Representations in Vision-Language Models",
+      "summary": "当前视觉模型对地理空间理解仍有不足。本文分析了纯视觉、视觉-语言及多模态基础模型中的地理空间表征，发现文本监督能有效增强空间表示学习。实验表明语言作为互补模态对编码地理上下文具有关键作用。",
+      "other_tags": "Vision-Language Model"
+    },
+    {
+      "tag": "Geospatial Representation",
+      "candidates": "Feature Engineering | Representation Learning",
+      "paper": "2601.21149",
+      "posts": "2026-06-09-cs.AI.md",
+      "title": "Mobility-Embedded POIs: Learning What A Place Is and How It Is Used from Human Movement",
+      "summary": "该论文提出ME-POIs框架，利用大规模人类移动数据增强POI嵌入，学习基于真实使用模式的表示。通过对比学习对齐访问嵌入与POI表示，并引入长尾稀疏性传播机制。在五个地图丰富任务上，融合移动数据的嵌入显著优于纯文本或纯移动基线。",
+      "other_tags": "Representation Learning, Urban Mobility"
+    },
+    {
+      "tag": "Geospatial Representation",
+      "candidates": "Feature Engineering | Representation Learning",
+      "paper": "2608.20218",
+      "posts": "2026-09-02-cs.AI.md",
+      "title": "Electronic Navigational Chart Change Classification",
+      "summary": "电子海图变更的关键性分类依赖人工审查，效率低且主观差异大。本文提出一种编码方案，结合空间上下文编码器和ENT属性编码器，将矢量变更转为结构化表格，使用梯度提升树分类。在两个运营数据集上分别达到90%和94%的准确率，较默认模型提升5-7%，证明了地理空间流水线中自动分类的可行性。",
+      "other_tags": "GIS, Change Detection"
+    },
+    {
+      "tag": "GPU Kernel Optimization",
+      "candidates": "GPU Computing | Kernel Generation",
+      "paper": "2606.16497",
+      "posts": "2026-07-28-cs.AI.md",
+      "title": "daVinci-kernel: Co-Evolving Skill Selection, Summarization, and Utilization via RL for GPU Kernel Optimization",
+      "summary": "GPU内核优化中现有方法未能协同演化技能选择、总结和利用。该方法提出 daVinci-kernel 强化学习框架，共享一个LLM骨干的三个Agent分别负责技能选择、策略生成和技能总结，通过多轮REINFORCE联合优化。在KernelBench上，daVinci-kernel-14B在Level 1/2/3上Fast1阈值分别达到37.2%、70.6%、32.2%，优于先前最先进模型。",
+      "other_tags": "Code Generation, Reinforcement Learning"
+    },
+    {
+      "tag": "GPU Kernel Optimization",
+      "candidates": "GPU Computing | Kernel Generation",
+      "paper": "2608.17379",
+      "posts": "2026-08-21-cs.AI.md",
+      "title": "PTXBench: Benchmark and Adapt LLMs for GPU Kernel Optimization with Architecture-specific PTX",
+      "summary": "LLM使用架构特定PTX进行GPU内核优化的能力参差不齐，缺乏衡量目标指令是否执行及加速效果的基准。提出PTXBench，评估LLM在GEMM和attention workload上使用PTX的功能正确性、目标指令执行情况和相对前沿库的加速比（H100/B200）。复杂attention backward任务成功率大幅下降，执行目标指令不保证竞争力；基于修复条件训练可改善部分任务，但泛化仍不均匀。",
+      "other_tags": "Code Generation, Benchmark"
+    },
+    {
+      "tag": "GPU Kernel Optimization",
+      "candidates": "GPU Computing | Kernel Generation",
+      "paper": "2609.04244",
+      "posts": "2026-09-07-cs.AR.md",
+      "title": "MonoMoE: An Efficient Fused Mega-kernel for Quantized MoE Decoding",
+      "summary": "MoE层自回归解码中的稀疏专家计算难以高效执行，现有token主序分组GEMM存在填充、短生命周期grid和独立阶段开销。提出MonoMoE，一种权重视图主序的持久化megakernel，用于块级量化MoE解码，融合路由、top-k选择、量化、专家投影、激活与归约，并集成到vLLM。在H200上比vLLM Triton Grouped GEMM加速最高1.54倍，比FlashMoE-FP8快2.20-3.84倍，端到端每token时间最多降低18.7%，任务精度不变。",
+      "other_tags": "Mixture-of-Experts, LLM Inference"
+    },
+    {
+      "tag": "Literature Analysis",
+      "candidates": "Research Idea Generation | Systematic Review",
+      "paper": "2606.17588",
+      "posts": "2026-06-17-cs.AI.md",
+      "title": "Understanding LLMs in Title-Abstract Screening: From Disagreements to Recommendations",
+      "summary": "超越定量指标，定性分析了LLM在系统评价标题摘要筛选中与人类不一致的原因，如边界模糊、关键词过度强调和错误主题推断。提出了在部署前验证语义理解、运行多个LLM等建议。",
+      "other_tags": "LLM Evaluation"
+    },
+    {
+      "tag": "Literature Analysis",
+      "candidates": "Research Idea Generation | Systematic Review",
+      "paper": "2604.12243",
+      "posts": "2026-07-02-cs.AI.md",
+      "title": "Continuous Knowledge Metabolism: Generating Scientific Hypotheses from Evolving Literature",
+      "summary": "现有LLM驱动的假设生成系统局限于静态文献快照。本文提出持续知识代谢（CKM）工作流，通过滑动窗口维持演化知识状态，并利用未来文献进行预测性评估。在50个机器学习主题上，CKM-Lite在72%的主题上产生至少一个验证假设，性能翻倍，成本降低91%，验证假设平均比匹配论文早404天。",
+      "other_tags": "Scientific Discovery, Automated Research"
+    },
+    {
+      "tag": "Literature Analysis",
+      "candidates": "Research Idea Generation | Systematic Review",
+      "paper": "2609.05505",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "SciLitBench: Benchmark and Design Principles for LLM-Powered Systematic Literature Reviews",
+      "summary": "本文针对现有LLM系统综述评估将各步骤割裂的问题，提出多阶段基准SciLitBench，涵盖标题/摘要筛选、全文筛选和数据提取三个阶段，包含42,981条检索记录和888篇纳入文献的注释。在22个开放权重模型上，明确纳入/排除标准使标题与摘要筛选F2提升28.8%，研究者撰写的理由使全文筛选提升15%；数据提取性能则从0.97准确率（出版年）降至0.37 Jaccard（计算方法）。",
+      "other_tags": "LLM Evaluation"
+    },
+    {
+      "tag": "Lithium-Ion Battery",
+      "candidates": "Materials Science | Predictive Maintenance",
+      "paper": "2607.20577",
+      "posts": "2026-07-27-cs.AI.md",
+      "title": "AI-Driven Surrogate Models for Predicting Electrode-Scale Discharge Behavior in Lithium-Ion Batteries",
+      "summary": "针对锂电池电极尺度放电模拟计算成本高的问题，提出基于Swin3D Transformer的代理模型，结合高斯位置编码和时间编码。预测精度超越点云基线，计算开销降低数量级。",
+      "other_tags": "Surrogate Model, 3D Vision"
+    },
+    {
+      "tag": "Lithium-Ion Battery",
+      "candidates": "Materials Science | Predictive Maintenance",
+      "paper": "2607.25597",
+      "posts": "2026-07-29-cs.AI.md",
+      "title": "A Density-Matrix Framework for Electronic-Structure Analysis of Functional-Group and Salt Effects in Lithium-Metal Electrolytes",
+      "summary": "该论文提出了EMolStudio，一个基于密度矩阵的AI平台，用于预测锂金属电解质中的电子结构。它整合了分子功能化、Li+溶剂化壳组装和密度矩阵预测，应用于163,655个分子和22,500个簇。结果揭示了官能团和盐选择对前沿轨道、静电势和Li+键合的作用。",
+      "other_tags": "Materials Science"
+    },
+    {
+      "tag": "Lithium-Ion Battery",
+      "candidates": "Materials Science | Predictive Maintenance",
+      "paper": "2608.16612",
+      "posts": "2026-08-18-cs.AI.md",
+      "title": "Degradation-Aligned Self-Supervised Learning for State of Health Estimation of Lithium-Ion Batteries under Label Sparsity",
+      "summary": "针对锂离子电池健康状态估计中标注数据稀疏的问题，提出基于CNN-GRU的退化对齐自监督学习框架，以循环顺序排序作为预训练目标学习老化一致性表示。仅使用1%不均匀分布标注数据微调，测试集MAE为1.718%，RMSE为2.329%。",
+      "other_tags": "Self-Supervised Learning, Energy Management, State Estimation"
+    },
+    {
+      "tag": "Meta-Analysis",
+      "candidates": "Statistical Testing | Systematic Review",
+      "paper": "2607.03951",
+      "posts": "2026-07-07-cs.AI.md",
+      "title": "Why3-py: A Tool for Formal Verification of Hypothesis Testing and Meta-Analysis in Python",
+      "summary": "为解决统计方法假设隐含导致误用的问题，本文提出Why3-py，一个Python前端，将Python程序转换为验证导向的WhyML表示以进行形式验证，并扩展StatWhy支持元分析方法验证。该工具能帮助识别被忽视的假设和分析误用。",
+      "other_tags": "Formal Methods, Program Verification"
+    },
+    {
+      "tag": "Meta-Analysis",
+      "candidates": "Statistical Testing | Systematic Review",
+      "paper": "2607.15247",
+      "posts": "2026-07-17-cs.AI.md",
+      "title": "AutoSynthesis: An agentic system for automated meta-analysis",
+      "summary": "AutoSynthesis是一个用于自动化元分析的多智能体系统。从自然语言研究问题出发，完成文献检索、筛选、数据提取、效应量计算和随机效应元分析，生成透明报告。与专家元分析结果高度一致。",
+      "other_tags": "Multi-Agent System, AI for Science, Scientific Reasoning"
+    },
+    {
+      "tag": "Meta-Analysis",
+      "candidates": "Statistical Testing | Systematic Review",
+      "paper": "2608.01711",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "Constructing Executable Analytical Knowledge Representations for Meta-Analysis Synthesis Using an Agentic Harness",
+      "summary": "本文针对荟萃分析中结构化证据难以直接用于计算，需要显式表示证据分配、对比、效应量等决策的问题，提出可执行分析知识表示EAKR，并在MetaSynDev智能体框架中实现。在58个综合单元中，57个进入统计执行，67.9%达到完全对象保真度，75.0%证据集完全一致，优于直接LLM生成。",
+      "other_tags": "LLM Agent, Automated Research"
+    },
+    {
+      "tag": "ML System Deployment",
+      "candidates": "DNN Deployment | Software Engineering",
+      "paper": "2607.02731",
+      "posts": "2026-07-07-cs.AI.md",
+      "title": "SMOCS: A Streaming Framework for Simplified Deployment, Monitoring, and Optimization of ML Systems in Production",
+      "summary": "在科学设施中部署和维护ML模型面临工程挑战。提出SMOCS，基于Kafka的容器化框架，通过分层抽象、三线程代理架构和配置驱动模型实现持续在线学习。框架已开源。",
+      "other_tags": "Scientific Computing, Data Streaming"
+    },
+    {
+      "tag": "ML System Deployment",
+      "candidates": "DNN Deployment | Software Engineering",
+      "paper": "2607.10944",
+      "posts": "2026-07-14-cs.AR.md",
+      "title": "IRONSmith: A Visual Dataflow Design Environment for AMD Ryzen AI NPUs",
+      "summary": "针对AMD Ryzen AI NPU编程需专业知识的问题，提出IRONSmith，首个可视化数据流设计环境，通过交互式画布连接瓦片并自动生成可执行代码。成功演示了从单瓦片到多层感知器的设计并在NPU上执行。",
+      "other_tags": "NPU, Hardware Acceleration"
+    },
+    {
+      "tag": "ML System Deployment",
+      "candidates": "DNN Deployment | Software Engineering",
+      "paper": "2608.29615",
+      "posts": "2026-09-01-cs.AI.md",
+      "title": "Forward-Deployed Full-Stack Engineering for Autonomous Cloud MLOps",
+      "summary": "针对ML系统运维需要协调应用开发、模型管道、云基础设施等多方面的问题，提出一种证据门控的多智能体框架，将自然语言MLOps任务转化为经过验证的代码仓库和云部署。框架通过状态化图协调器管理仓库生成、审查、执行、验证、发布和监控等环节，仅当证据支持时才能推进生命周期转换。实验表明该框架能阻止未支持转换，并引导每次运行到达验证部署或可审计的终态失败。",
+      "other_tags": "LLM Agent, Multi-Agent System"
+    },
+    {
+      "tag": "Model Certification",
+      "candidates": "Neural Network Verification | Trustworthy AI",
+      "paper": "2607.20887",
+      "posts": "2026-07-24-cs.AI.md",
+      "title": "TwistedMerge: Certified Higher-Order Diagnostics and Abstention for Model Merging",
+      "summary": "本文针对模型合并中全局一致性难以保证的问题。提出TwistedMerge，一种保守的认证管线，通过上同调检验来诊断合并中的障碍，并在无法认证时选择弃权。理论分析和实验验证了该方法的有效性和可靠性。",
+      "other_tags": "Model Merging, Selective Prediction"
+    },
+    {
+      "tag": "Model Certification",
+      "candidates": "Neural Network Verification | Trustworthy AI",
+      "paper": "2608.20053",
+      "posts": "2026-08-21-cs.AI.md",
+      "title": "On the Applicability of Safety Nets: A Safety-By-Design Solution for Certifying Neural Networks",
+      "summary": "针对航空安全关键系统中AI认证需要Safety-by-Design且缺乏对Safety Nets性能特征和系统设计权衡的系统研究的问题，首次系统分析了Safety Nets中神经网络与查找表大小的权衡，并确定最优设计参数。结果表明3-5个隐藏层、每层50-100个节点且采用one-hot编码的结构最佳，此时神经网络准确表示至少97%数据，紧凑查找表处理剩余错误；Safety Nets将系统规模缩小近三个数量级，并保证在离散化输入空间上100%正确输出，满足EASA要求。",
+      "other_tags": "Neural Network Verification, AI Safety"
+    },
+    {
+      "tag": "Model Certification",
+      "candidates": "Neural Network Verification | Trustworthy AI",
+      "paper": "2608.20825",
+      "posts": "2026-08-24-cs.AI.md",
+      "title": "Prediction certification cannot replace explanation certification: a competence envelope for trustworthy AI under compound stress",
+      "summary": "仅依靠预测侧证书（精度、校准、覆盖）不足以证明AI系统可信。证明分离定理，表明可靠与受损模型可在这类证书下完全一致但解释保真度不同；提出“能力包络”操作框架，融合预测与解释认证。在多种数据集和模型上揭示了仅预测认证无法捕获的失效模式。",
+      "other_tags": "Explainable AI, AI Safety"
+    },
+    {
+      "tag": "Multi-Step Reasoning",
+      "candidates": "Multi-Hop Reasoning | Physical Reasoning | Spatial Reasoning",
+      "paper": "2606.26103",
+      "posts": "2026-06-26-cs.AI.md",
+      "title": "Investigating LLM's Problem Solving Capability -- a Study on Statics Questions",
+      "summary": "LLM在工程教育中的表现缺乏针对特定问题类型的系统研究。本文通过模型蒸馏从ChatGPT提取25道静力学文本题，并添加图表和数值变体。结果表明LLM在纯文本题上表现良好，但引入图表和多步推理后准确率下降，该下降主要源于多步推理困难而非图像识别限制。",
+      "other_tags": "LLM Reasoning, Education Technology"
+    },
+    {
+      "tag": "Multi-Step Reasoning",
+      "candidates": "Multi-Hop Reasoning | Physical Reasoning | Spatial Reasoning",
+      "paper": "2503.19990",
+      "posts": "2026-08-11-cs.AI.md",
+      "title": "LEGO-Puzzles: How Good Are MLLMs at Multi-Step Spatial Reasoning?",
+      "summary": "针对MLLM多步空间推理能力未系统评估的问题，提出包含基础VQA和规划任务的基准。评估29个MLLM发现最强模型落后人类至少20%，规划精度随步数增加迅速降至0%，而人类全对，暴露了当前MLLM空间推理严重不足。",
+      "other_tags": "Vision-Language Model, Spatial Reasoning"
+    },
+    {
+      "tag": "Multi-Step Reasoning",
+      "candidates": "Multi-Hop Reasoning | Physical Reasoning | Spatial Reasoning",
+      "paper": "2602.02028",
+      "posts": "2026-09-03-cs.AI.md",
+      "title": "Edit Knowledge, Not Just Facts via Multi-Step Reasoning over Background Stories",
+      "summary": "该论文针对现有知识编辑倾向于原子事实、难以在推理中灵活应用更新后知识的问题，主张知识更新本质上是推理问题而非记忆问题，并提出训练策略：将新知识作为连贯背景故事引入，用自生成的多跳问题训练多步推理，并通过知识蒸馏让学生模型内化教师推理行为。实验表明该策略能使模型在需要结合多个新事实的挑战性问题上出色地利用新知识进行推理。",
+      "other_tags": "Knowledge Editing, Knowledge Distillation"
+    },
+    {
+      "tag": "Multi-Token Prediction",
+      "candidates": "Generative Recommendation | Language Modeling",
+      "paper": "2604.11912",
+      "posts": "2026-07-28-cs.AI.md",
+      "title": "How Transformers Learn to Plan via Multi-Token Prediction",
+      "summary": "下一个词预测难以捕捉推理任务全局结构，多词预测更优但机制不明。通过实验和理论分析，证明多词预测诱导两阶段反向推理过程，提供更干净训练信号，带来鲁棒可解释推理电路。",
+      "other_tags": "LLM Reasoning, Automated Planning"
+    },
+    {
+      "tag": "Multi-Token Prediction",
+      "candidates": "Generative Recommendation | Language Modeling",
+      "paper": "2608.00434",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "AdaMTP: An Adaptive Training Paradigm for Multi-Token Prediction",
+      "summary": "多令牌预测（MTP）通常采用固定预测长度，忽视了自然语言和代码中信息密度的不均匀性，导致跨语义边界的噪声梯度。该文提出AdaMTP，利用基于熵的序列分割动态对齐预测深度，并通过动态掩码损失抑制跨边界预测的梯度。在Llama-3.1-8B等三个骨干模型上，AdaMTP在任务性能和推理加速上均优于标准MTP。",
+      "other_tags": "LLM Training, Mathematical Reasoning"
+    },
+    {
+      "tag": "Multi-Token Prediction",
+      "candidates": "Generative Recommendation | Language Modeling",
+      "paper": "2608.14011",
+      "posts": "2026-08-17-cs.AI.md",
+      "title": "EchoRec: Multi-Item Prediction-Empowered Generative Recommendation via Cycle-Consistent Preference Alignment",
+      "summary": "生成式推荐中的多令牌预测（MTP）仅被用于效率提升，其密集监督潜力未被挖掘。提出EchoRec，通过跨时域的循环一致整体偏好对齐来增强MTP，包括时域感知偏好生成和可验证整体偏好对齐。在三个数据集上优于基线，并自然获得多项目生成能力。",
+      "other_tags": "Recommender System, Preference Optimization"
+    },
+    {
+      "tag": "Network Control",
+      "candidates": "Network Automation | Network Protocol",
+      "paper": "2610.06425",
+      "posts": "2026-10-06-cs.AI.md",
+      "title": "SoK: Semantic Decision Engines in Network Control Loops",
+      "summary": "该SoK系统化梳理139个论文族，按决策接口、执行路径与检查归属分析网络控制回路中的语义决策引擎，指出引擎可返回有效答案却错过网络截止时间、选择不可行动作或使服务未经验证。统计显示仅四个论文族报告截止时间达成，72个无确定性计算步骤的族提出22项适配控制回路或时间预算的声明却无一有匹配测量支持。作者通过有界测试表明这些缺口可逆转准入判定，并提出最低报告记录、设计规则与研究议程。",
+      "other_tags": "Systematic Review"
+    },
+    {
+      "tag": "Network Control",
+      "candidates": "Network Automation | Network Protocol",
+      "paper": "2611.07827",
+      "posts": "2026-11-06-cs.AI.md",
+      "title": "Instantiating the Knowledge Plane",
+      "summary": "2003 年提出的“知识平面”设想让智能体跨管理域共享网络状态并协同管理互联网，但当时缺乏推理与非结构化通信能力，跨域问题仍靠人工电话协调。本文主张智能体化大语言模型终于能释放知识平面的潜力，并指出在去中心化、多智能体、竞合环境下需要解决的新研究问题。这是一篇立场/展望论文（HotNets），而非实验性工作。",
+      "other_tags": "Multi-Agent System"
+    },
+    {
+      "tag": "Network Control",
+      "candidates": "Network Automation | Network Protocol",
+      "paper": "2611.14211",
+      "posts": "2026-11-11-cs.AI.md",
+      "title": "Verifiable Agentic Traffic Class: A Policed Quality-of-Service Mechanism for Agentic AI Traffic, Evaluated from Simulation to Real-Kernel Adversarial Testing",
+      "summary": "论文针对LLM智能体产生的网络流量与人类流量差异显著、路由器既无专门类别也无法验证发送方智能体身份的问题，提出可验证智能体流量类（VATC），结合保留DSCP标记、路由器侧分类器降级不一致流以及限速优先队列。在两个模拟器和真实Linux内核上的测试显示，突发场景下智能体平均排队时延较DiffServ降低98%（人类时延增加12%），伪造洪泛下人类时延仅为DiffServ的1/11；但分类器漏检了6个模仿智能体模式的伪造者，且仿真规模有限。",
+      "other_tags": "LLM Agent"
+    },
+    {
+      "tag": "Oscillatory Network",
+      "candidates": "Neural Architecture | Reservoir Computing",
+      "paper": "2605.20922",
+      "posts": "2026-05-21-cs.AI.md",
+      "title": "Winfree Oscillatory Neural Network",
+      "summary": "本文提出Winfree振荡神经网络(WONN)，基于广义Winfree动力学在环面上演化表示。WONN在ImageNet-1K上取得竞争性性能，在Maze-hard上仅用先前SOTA模型1%的参数达到80.1%准确率，证明了振荡架构的可扩展性。",
+      "other_tags": "Neural Architecture, Image Classification"
+    },
+    {
+      "tag": "Oscillatory Network",
+      "candidates": "Neural Architecture | Reservoir Computing",
+      "paper": "2606.09929",
+      "posts": "2026-06-10-cs.AI.md",
+      "title": "Between Amnesia and Chaos: A Memory Stability Expressivity Trilemma for Trainable Dissipative Oscillator Networks",
+      "summary": "物理储备池计算通常冻结基底并仅训练线性读出层，忽视了基底的训练潜力。本文针对非线性振荡器网络，通过辛积分器端到端学习质量、阻尼和刚度，并揭示了记忆范围、梯度稳定性和动力学表达性三者不可同时最大化的三重困境。实验表明，在20个振荡器网络上，阻尼扫掠证实了李雅普诺夫指数过零；学习基底在短时延上占优，而在约11步时延处优势逆转，验证了能带闭合的理论预测。",
+      "other_tags": "Physical Reservoir Computing"
+    },
+    {
+      "tag": "Oscillatory Network",
+      "candidates": "Neural Architecture | Reservoir Computing",
+      "paper": "2609.08683",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "Neither Adversarial Training Nor Purification: Emergent Adversarial Robustness from Oscillatory Predictive Learning",
+      "summary": "针对对抗训练和测试时净化计算开销大的问题，提出振荡预测学习（OPL）两阶段框架，结合人工Kuramoto振荡神经元和预测性自监督预训练，使鲁棒性从归纳偏置中涌现。在CIFAR-10/100的AutoAttack-rand协议下（ℓ∞, ε=8/255）分别取得76.63%和50.44%的鲁棒准确率，并与随机化防御方法可比。",
+      "other_tags": "Adversarial Robustness, Self-Supervised Learning"
+    },
+    {
+      "tag": "P&ID Autocorrection",
+      "candidates": "CAD Generation | Document Understanding | Graph Repair",
+      "paper": "2502.18493",
+      "posts": "2026-06-09-cs.AI.md",
+      "title": "Rule-based autocorrection of Piping and Instrumentation Diagrams (P&IDs) on graphs",
+      "summary": "针对P&ID图纸人工审查工作量大、效率低的问题，提出一种基于图表示的规则自动校正方法。该方法利用pyDEXPI将P&ID转换为图，并通过33条化工知识与启发式规则实现错误检测与修正。案例研究表明方法可靠有效。",
+      "other_tags": "Document Understanding"
+    },
+    {
+      "tag": "P&ID Autocorrection",
+      "candidates": "CAD Generation | Document Understanding | Graph Repair",
+      "paper": "2608.11220",
+      "posts": "2026-08-13-cs.AI.md",
+      "title": "LLMs in Process Diagram Engineering: From Optimal PFDs to Validated P&IDs",
+      "summary": "工艺流程图（PFD）和管道仪表图（P&ID）的创建与转换主要依赖人工。本文提出P&ID Pilot，混合遗传算法（GA）和LLM生成最优有效PFD，再由LLM智能体通过受限工程SDK将PFD转换为经过验证的P&ID。混合方法损失值最低，P&ID转换执行成功率100%，符合领域规则。",
+      "other_tags": "CAD Generation, LLM Agent"
+    },
+    {
+      "tag": "P&ID Autocorrection",
+      "candidates": "CAD Generation | Document Understanding | Graph Repair",
+      "paper": "2609.05880",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "Grounded and Faithful P&ID Reasoning: Constraining Vision-Language Models with Recovered Evidence Graphs",
+      "summary": "该工作针对视觉语言模型在P&ID图上会虚构或遗漏工艺连接的问题，提出Graph-Grounded Harness：先恢复图的显式证据图（符号、连接和标签），再要求模型仅通过七个只读操作符查询该图来回答拓扑问题。在TopoPID-VQA数据上，该方法将三个不同模型的精确匹配准确率从36.7%–41.3%提升到74.3%–76.0%；在Digitize-PID上恢复图的连接级F1为0.742（池化符号与标签后为0.801）。",
+      "other_tags": "Visual Grounding"
+    },
+    {
+      "tag": "Pretraining Data Composition",
+      "candidates": "Data Mixing | Data Quality | Data Selection",
+      "paper": "2606.19781",
+      "posts": "2026-06-19-cs.AI.md",
+      "title": "Towards Engineering Scaling Laws with Pretraining Data Composition",
+      "summary": "研究在粒子物理任务中，预训练数据组成如何影响神经缩放定律。发现通过加入更多样化且与下游任务对齐的预训练数据，可以转向需要更多数据而非更大模型的缩放模式。",
+      "other_tags": "Scaling Laws"
+    },
+    {
+      "tag": "Pretraining Data Composition",
+      "candidates": "Data Mixing | Data Quality | Data Selection",
+      "paper": "2607.25063",
+      "posts": "2026-07-29-cs.AI.md",
+      "title": "Similar Models Learn Differently: Final-Window Pretraining Shapes Post-Training Beyond SFT",
+      "summary": "研究预训练最后阶段数据对后续对齐的影响。通过控制实验发现，在相同SFT后，预训练最后使用不同数据源的模型在偏好优化后行为差异显著，安全文本分支的拒绝能力下降更少。这表明评估检查点不应仅依据SFT后行为，应报告最后预训练数据。",
+      "other_tags": "LLM Alignment, Data Selection"
+    },
+    {
+      "tag": "Pretraining Data Composition",
+      "candidates": "Data Mixing | Data Quality | Data Selection",
+      "paper": "2608.09093",
+      "posts": "2026-08-11-cs.AI.md",
+      "title": "The Announcement Carries the Cue: Markup, Boundaries, and the Notation of Pre-Training Corpora",
+      "summary": "预训练语料中的标注/表示方式未被系统测量，是一个未记录的训练变量。定义clean-window survival，测量13个公开语料的标注，并通过预测实验检验结构声明与符号的影响。视觉转换PDF片段的survival为0.153 vs C4的0.889，删除结构声明使散文更难预测，而改变符号无影响；基础模型不会施加标记语域。",
+      "other_tags": "Pre-Training, Language Modeling"
+    },
+    {
+      "tag": "Renewable Energy",
+      "candidates": "AI Sustainability | Photovoltaic Forecasting | Reliability Engineering",
+      "paper": "2605.25717",
+      "posts": "2026-05-26-cs.AI.md",
+      "title": "FLOATBench: A Dataset and Benchmark for Floating Offshore Wind Turbine Tower Fatigue",
+      "summary": "本文提出了FLOATBench，首个用于浮动式海上风力涡轮机塔架疲劳预测的公共表格基准，包含来自三个22MW塔架的高保真模拟数据，共582,120个疲劳损伤标签，支持跨塔架迁移评估。",
+      "other_tags": "Benchmark, Surrogate Model"
+    },
+    {
+      "tag": "Renewable Energy",
+      "candidates": "AI Sustainability | Photovoltaic Forecasting | Reliability Engineering",
+      "paper": "2603.26678",
+      "posts": "2026-08-21-cs.AI.md",
+      "title": "Power Couple? AI Growth and Renewable Energy Investment",
+      "summary": "本文研究了AI增长与可再生能源投资之间的博弈，提出市场主导与资源主导两种扩展模式，并引入“适应陷阱”和“适应路径”概念。结论认为，去碳化AI需要可再生能源产能跟上计算需求的增长。",
+      "other_tags": "AI Sustainability, Game Theory"
+    },
+    {
+      "tag": "Renewable Energy",
+      "candidates": "AI Sustainability | Photovoltaic Forecasting | Reliability Engineering",
+      "paper": "2608.02088",
+      "posts": "2026-09-09-cs.AI.md",
+      "title": "An AI-Based Decision-Support Pipeline for Day-Ahead Photovoltaic Forecasting",
+      "summary": "针对 PV 场地数据短缺、物理和单一 ML 模型局限的问题，提出小时级日前 PV 预测流水线：检查时间戳对齐、构造太阳特征和短期天气上下文，并堆叠五模型（非负最小二乘）仅用验证观测拟合。在英国充电站数据上，与智能持久法相比，随机日折评估白天归一化 RMSE 降低 31.2%，滚动评估降低 2.9%（不稳健），用 24 小时间隔公共天气产品时性能下降但仍优于基线。",
+      "other_tags": "Time Series Forecasting"
+    },
+    {
+      "tag": "SAR Imaging",
+      "candidates": "Remote Sensing | Signal Processing",
+      "paper": "2605.28451",
+      "posts": "2026-05-28-cs.AR.md",
+      "title": "Range, Not Precision: Block-Floating-Point Half-Precision FFT and SAR Imaging on Apple Silicon",
+      "summary": "半精度FP16在雷达信号处理中被认为不适用，但实际制约因素是动态范围而非精度。提出固定移位块浮点(BFP)调度策略，解决了FP16 SAR流水线溢出问题。首次实现质量保持的FP16 SAR流水线，峰值与积分旁瓣比等指标与FP32参考相差0.1 dB以内，FFT速度提升2.2倍，达到306 GFLOPS。",
+      "other_tags": "Block-Floating-Point, Signal Processing"
+    },
+    {
+      "tag": "SAR Imaging",
+      "candidates": "Remote Sensing | Signal Processing",
+      "paper": "2607.19787",
+      "posts": "2026-07-23-cs.AI.md",
+      "title": "Physics-Aware Complex-Valued State Space Model with Scattering-Prior Feature Modulation for PolSAR Image Classification",
+      "summary": "PolSAR分类缺乏长程依赖和物理知识引导。提出CV-SSMNet：复数状态空间模型，散射先验特征调制（FiLM式）进行表示校准。在L波段和P波段数据集上达到竞争精度，区域一致性和边界保留更好。",
+      "other_tags": "Remote Sensing, Image Classification"
+    },
+    {
+      "tag": "SAR Imaging",
+      "candidates": "Remote Sensing | Signal Processing",
+      "paper": "2608.00037",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "Fast Generation of Representative Synthetic Dataset with Salsa to Train ATR Models with Electromagnetic Couplings Data-Augmentation",
+      "summary": "针对缺少真实SAR测量数据、模拟器难以兼顾速度与物理代表性以训练ATR模型的问题，展示了Salsa模拟器结合ADASCA深度学习方法。在单张RTX 4090上10分钟内生成21,600张图像，MSTAR上准确率86%；进一步研究发现电磁耦合变化可导致性能下降超过4%，而Salsa可在4小时内生成648,000张图像使模型鲁棒，准确率达87%。",
+      "other_tags": "Data Synthesis, Data Augmentation"
+    },
+    {
+      "tag": "Semiconductor",
+      "candidates": "Hardware Reliability | Manufacturing AI",
+      "paper": "2607.23082",
+      "posts": "2026-07-28-cs.AI.md",
+      "title": "Scoping Review of AI, Metrology, and ESG in the Semiconductor Sector: Implications for Safe and Sustainable by Design (SSbD)",
+      "summary": "半导体行业面临AI和可持续发展的双重转型，但AI优化与可持续治理之间存在结构洞。对1465篇文献进行范围综述，提出6层安全可持续设计架构。揭示了知识结构碎片化，提出集成路径。",
+      "other_tags": "Survey, AI Sustainability"
+    },
+    {
+      "tag": "Semiconductor",
+      "candidates": "Hardware Reliability | Manufacturing AI",
+      "paper": "2607.27251",
+      "posts": "2026-07-31-cs.AI.md",
+      "title": "Recursive transformers for semiconductor thermo-mechanical reliability",
+      "summary": "该论文针对工程设计中低维小数据场景下Transformer过参数化导致的过拟合问题，评估了三种递归Transformer范式（包括提出的深度递归Transformer）用于半导体封装热机械可靠性代理建模。系统比较了预测性能、参数量和计算复杂度，验证了递归权重共享在准确率、参数效率和计算成本间的有效权衡。",
+      "other_tags": "Transformer Architecture, Surrogate Model"
+    },
+    {
+      "tag": "Semiconductor",
+      "candidates": "Hardware Reliability | Manufacturing AI",
+      "paper": "2608.30520",
+      "posts": "2026-09-01-cs.AI.md",
+      "title": "Learning-Assisted Congestion-Aware Route Scheduling for Semiconductor Fab Material Control Systems",
+      "summary": "针对半导体晶圆厂物料控制系统在线中继路径调度中排队主导交付时间且设备部分可观测的问题，提出传输网络感知的动态拥塞表示TN-DCR，融合结构先验、多窗口拥塞、瓶颈暴露和图感知路径嵌入，并嵌入风险约束调度规则。闭环评估中平均交付时间降低16.4%，内部资源等待时间降低22.6%，吞吐量基本不变。",
+      "other_tags": "Scheduling, Manufacturing AI"
+    },
+    {
+      "tag": "Similarity Search",
+      "candidates": "Information Retrieval | Vector Search",
+      "paper": "2601.20844",
+      "posts": "2026-06-03-cs.AI.md",
+      "title": "$\\mathbb{R}^{2k}$ is Theoretically Large Enough for Embedding-based Top-$k$ Retrieval",
+      "summary": "嵌入向量维度对top-k检索性能的理论影响尚不明确。本文证明对于内积、欧氏距离和余弦相似度，最小可嵌入维度（MED）为Θ(k)，与对象数量m无关，并推导了鲁棒MED的上界。实验表明简单基线可超越LLM嵌入基线。",
+      "other_tags": "Information Retrieval, Theoretical Framework"
+    },
+    {
+      "tag": "Similarity Search",
+      "candidates": "Information Retrieval | Vector Search",
+      "paper": "2510.00566",
+      "posts": "2026-07-07-cs.AI.md",
+      "title": "Panorama: Fast-Track Nearest Neighbors",
+      "summary": "高维嵌入的近似最近邻搜索中候选验证是主要瓶颈。本文提出PANORAMA，利用PCA和增量距离计算加速验证，并解决与乘积量化的兼容性问题。在FAISS中实现，端到端加速比最高达28.9倍。",
+      "other_tags": "Vector Search, Product Quantization"
+    },
+    {
+      "tag": "Similarity Search",
+      "candidates": "Information Retrieval | Vector Search",
+      "paper": "2607.28879",
+      "posts": "2026-08-03-cs.AI.md",
+      "title": "RareSense: Rarity-Aware Similarity Search for Anomaly Retrieval in Transactional Data",
+      "summary": "稀疏集合数据的相似性搜索常被高频背景属性主导。提出RareSense，挖掘最小罕见项集并导出罕见关联规则，将对象映射为规则轮廓后加权Jaccard比较。在四个基准上取得最高宏平均查询条件下检索性能，优于原子基线。",
+      "other_tags": "Anomaly Detection, Information Retrieval"
+    },
+    {
+      "tag": "Spatial Audio",
+      "candidates": "Audio Generation | Audio Processing",
+      "paper": "2606.10738",
+      "posts": "2026-06-10-cs.AI.md",
+      "title": "Spatial-Omni: Spatial Audio Understanding Integration in Multimodal LLMs via FOA Encoding",
+      "summary": "多模态大语言模型将音频处理为单声道，丢失空间信息。提出Spatial-Omni，通过SO-Encoder将一阶Ambisonics空间音频作为独立模态注入，无需修改原音频编码器。在空间音频理解任务上超越现有模型，且保持通用音频能力。",
+      "other_tags": "Multimodal Learning, Audio-Language Model"
+    },
+    {
+      "tag": "Spatial Audio",
+      "candidates": "Audio Generation | Audio Processing",
+      "paper": "2606.14820",
+      "posts": "2026-06-16-cs.AI.md",
+      "title": "Spectro-Temporal Interference Confounds Phase Encoding in Spatial Audio Foundation Models",
+      "summary": "针对空间自监督音频模型是否编码微秒相位结构的问题，提出BMLD心理声学基准评估九个模型。发现通用双耳SSL模型依赖频谱-时间干扰而非跨通道相位，专用空间SSL模型表现好。",
+      "other_tags": "Self-Supervised Learning, Audio-Language Model"
+    },
+    {
+      "tag": "Spatial Audio",
+      "candidates": "Audio Generation | Audio Processing",
+      "paper": "2608.29549",
+      "posts": "2026-09-01-cs.AI.md",
+      "title": "PhysWave: Physics-Guided Latent Diffusion Models for Controllable Spatial Audio Generation",
+      "summary": "针对文本到空间音频生成中数据驱动方法可能违反声学关系且难以同时支持自然语言与轨迹控制的问题，提出了基于物理引导的潜扩散模型PhysWave。它通过共享的航点-字幕表示统一语言与轨迹控制，并用球谐方向一致性和反平方距离一致性两个可微声学先验增强扩散训练。实验表明该先验能在保持音频质量的同时提升空间一致性，并可作为推理时指导。",
+      "other_tags": "Text-to-Audio, Diffusion Model"
+    },
+    {
+      "tag": "Structure Learning",
+      "candidates": "Bayesian Network | Causal Discovery",
+      "paper": "2609.38618",
+      "posts": "2026-10-01-cs.AI.md",
+      "title": "Differentiable Structure Learning for Cyclic Linear Gaussian Models with Latent Confounders",
+      "summary": "本文研究存在有向环和未知数量外生潜在混杂因子（有上界）的线性高斯结构因果模型中的因果结构学习。作者推导了观测变量协方差，提出“边缘准等价”刻画不同因果模型共享满维观测分布子集的情形，并将结构学习表述为高斯负对数似然最小化加上对数缩放的复杂度惩罚。方法用 Bernoulli 门参数化有向边与候选潜在变量，对门取平均得到闭式可微复杂度惩罚，并证明期望目标与离散目标具有相同全局下确界；实验显示恢复误差低于此前方法。",
+      "other_tags": "Causal Discovery"
+    },
+    {
+      "tag": "Structure Learning",
+      "candidates": "Bayesian Network | Causal Discovery",
+      "paper": "2610.30838",
+      "posts": "2026-10-23-cs.AI.md",
+      "title": "Semi-Linear Gaussian Bayesian Networks: Enhancing Flexibility in Node Dependencies via penalized B-Splines",
+      "summary": "连续变量贝叶斯网络中，线性高斯模型难以刻画非线性依赖，非参数方法计算代价高，近似高斯但存在非线性关系的场景缺乏合适模型。本文提出半线性高斯贝叶斯网络SLGBN，保留高斯条件分布的同时以惩罚B样条GAM估计非线性条件均值，并给出参数估计与贪心爬山结构学习算法。实验表明在非线性高斯关系下SLGBN拟合与结构恢复优于SPBN和LGBN，尤其结合EBIC*评分时，且因保留高斯条件分布而比全半参数方法更具计算优势。",
+      "other_tags": "Bayesian Inference"
+    },
+    {
+      "tag": "Structure Learning",
+      "candidates": "Bayesian Network | Causal Discovery",
+      "paper": "2611.10860",
+      "posts": "2026-11-10-cs.AI.md",
+      "title": "Structurally Separated DAG Learning with Multi-Scale Normalized Closure",
+      "summary": "连续DAG学习中无环约束通常只依赖加权邻接矩阵的标量函数，难以显式表示多跳路径证据。本文提出SMNC，在log空间通过重复平方构造多尺度归一化闭包logits，作为与数据拟合、稀疏性和DAGMA式障碍项并列的监督层，并给出长度无关下界与多项式梯度衰减的理论分析。在无提示的线性与非线性ER基准上，该方法在更稠密图上优于默认超参的DAGMA，稀疏图上接近。",
+      "other_tags": "Causal Discovery"
+    },
+    {
+      "tag": "Syntactic Knowledge",
+      "candidates": "Interpretability | Language Modeling",
+      "paper": "2601.19926",
+      "posts": "2026-05-28-cs.AI.md, 2026-09-01-cs.AI.md",
+      "title": "The Grammar of Transformers: A Systematic Review of Interpretability Research on Syntactic Knowledge in Language Models",
+      "summary": "对Transformer语言模型的句法能力缺乏系统性认识。综述337篇文章、3000多个数据点，覆盖句法现象、语言、模型和方法。结果表明模型编码非平凡的句法知识，正式句法表现强，句法-语义界面较弱，低资源语言性能低，且研究集中于英语和BERT类模型。",
+      "other_tags": "Systematic Review, Interpretability"
+    },
+    {
+      "tag": "Syntactic Knowledge",
+      "candidates": "Interpretability | Language Modeling",
+      "paper": "2608.06111",
+      "posts": "2026-08-07-cs.AI.md",
+      "title": "Beyond Sequence Order: Syntax-Informed Positional Embeddings for Transformers",
+      "summary": "针对Transformer位置编码忽视句法结构的问题，提出了语法信息位置编码（SiPE），在预训练时从依存句法树学习轻量先验并注入绝对、相对、旋转三类位置编码。在SyntaxGym上最高提升10.3%，困惑度降低9.0%，GLUE得分最高提升8.2%，且推理成本与普通模型相当。",
+      "other_tags": "Position Encoding, Transformer Architecture"
+    },
+    {
+      "tag": "Traffic Prediction",
+      "candidates": "Risk Analysis | Traffic Forecasting",
+      "paper": "2606.21022",
+      "posts": "2026-06-23-cs.AI.md",
+      "title": "Structure-Aware Graph Multi-Task Learning for Dynamic Sparse OD Demand Prediction",
+      "summary": "论文针对动态稀疏OD需求预测中零流量模式异质的问题，提出结构感知图多任务学习框架SAGMTL。分解为结构状态和流量强度，通过节点-边协作表示和联合建模，在三个城市数据集上优于基线。",
+      "other_tags": "Graph Neural Network, Multi-Task Learning"
+    },
+    {
+      "tag": "Traffic Prediction",
+      "candidates": "Risk Analysis | Traffic Forecasting",
+      "paper": "2606.21072",
+      "posts": "2026-06-23-cs.AI.md",
+      "title": "An Efficient and Effective Architecture for Large-Scale Traffic Prediction via Geometry-Adaptive Square Partitioning",
+      "summary": "论文针对大规模交通预测中计算可扩展性问题，提出SqLinear架构，包含几何自适应Square Partition和层次线性交互模块。在四个数据集上MAE降低2.30%-5.81%，训练时间减少13%-31%。",
+      "other_tags": "Spatiotemporal Forecasting, Neural Architecture"
+    },
+    {
+      "tag": "Traffic Prediction",
+      "candidates": "Risk Analysis | Traffic Forecasting",
+      "paper": "2606.27577",
+      "posts": "2026-06-29-cs.AI.md",
+      "title": "hia-gat: A Heterogeneous Interaction-Aware Graph Attention Network For Frame-Level Traffic Conflict Risk Prediction On Freeways",
+      "summary": "该论文将高速公路帧级风险评估建模为多智能体场景图二元分类问题。提出HIA-GAT，双流异构图注意力网络，分别处理纵向和横向交互，通过冲突类型感知门控机制融合。在NGSIM数据集上取得最佳平均风险排名性能（AUC 0.835和0.867），并提供了可解释的每车冲突类型归因。",
+      "other_tags": "Graph Neural Network, Autonomous Driving, Safety Evaluation"
+    },
+    {
+      "tag": "Trust Management",
+      "candidates": "Agent Security | Trustworthy AI",
+      "paper": "2607.25914",
+      "posts": "2026-07-29-cs.AI.md",
+      "title": "Toward Standardized Cross-Vendor Agent Tool Trust Management in Autonomous Networks",
+      "summary": "针对自治网络中跨供应商工具调用缺乏标准化信任可见性的问题，提出AgentToolMO模型，包含信任状态机、阻尼级联传播和跨厂商通知机制。仿真表明标准化通知将影响范围从小时级降至近实时控制，级联收敛有界，通知量呈亚线性扩展。",
+      "other_tags": "Autonomous Networks"
+    },
+    {
+      "tag": "Trust Management",
+      "candidates": "Agent Security | Trustworthy AI",
+      "paper": "2603.24742",
+      "posts": "2026-08-04-cs.AI.md",
+      "title": "Trust or Check? Understanding the (Evolutionary) Dynamics of User Trust in AI Systems",
+      "summary": "本文将用户信任建模为重复交互中的动态选择，用进化博弈论分析用户信任与开发者安全行为的共同演化。研究识别出三种长期状态，安全且广泛采用的状态需要惩罚超过安全成本且用户能偶尔监控。",
+      "other_tags": "Evolutionary Game Theory, AI Governance"
+    },
+    {
+      "tag": "Trust Management",
+      "candidates": "Agent Security | Trustworthy AI",
+      "paper": "2608.08253",
+      "posts": "2026-08-26-cs.AI.md",
+      "title": "SuperLocalMemory 4.0: The Governed Memory Operating System for AI Agents",
+      "summary": "AI代理记忆系统需要治理、可靠性和可审计性，但现有方案缺乏统一机制。提出SuperLocalMemory 4.0，一个本地优先的记忆操作系统，集成多通道检索、双时态召回、角色访问、验证擦除和哈希链审计。11种故障注入场景中维持2,199/2,200个组件属性；治理写入耗时11.0 ms，主要成本在持久性而非治理。",
+      "other_tags": "Agent Memory, Data Governance"
+    },
+    {
+      "tag": "Cache Attack",
+      "candidates": "LLM Security | Side-Channel Analysis",
+      "paper": "2601.23088",
+      "posts": "2026-07-01-cs.AI.md",
+      "title": "From Similarity to Vulnerability: Key Collision Attack on LLM Semantic Caching",
+      "summary": "本文针对LLM语义缓存存在键碰撞攻击漏洞的问题，提出CacheAttack黑盒攻击框架。在安全关键任务和智能体工作流中达到86%命中率，展示了真实世界影响。",
+      "other_tags": "LLM Security, Adversarial Attack"
+    },
+    {
+      "tag": "Cache Attack",
+      "candidates": "LLM Security | Side-Channel Analysis",
+      "paper": "2607.17518",
+      "posts": "2026-07-21-cs.AR.md, 2026-07-23-cs.AR.md",
+      "title": "Isolation Failure From Shared Storage: Characterizing and Exploiting Page-Cache SCA Leakage Across Containers and VMs",
+      "summary": "针对共享存储导致隔离失效的问题，研究跨容器和虚拟机的页缓存时序侧信道泄露。实验表明，当I/O路径暴露共享文件对象时，时序信号存在；直接I/O和专用块设备可消除信号。通过WordPress案例展示了攻击可行性。",
+      "other_tags": "Side-Channel Analysis, Cloud Security"
+    },
+    {
+      "tag": "Cache Attack",
+      "candidates": "LLM Security | Side-Channel Analysis",
+      "paper": "2607.19957",
+      "posts": "2026-07-23-cs.AI.md",
+      "title": "HijackKV: New Threat in Position-Independent KV Cache Reuse",
+      "summary": "本文发现位置无关KV缓存重用中的新安全威胁，攻击者可通过注入恶意缓存劫持模型行为。提出HIJACKKV攻击框架，单次成功率达94%，在低命中率和多轮交互中仍有效。",
+      "other_tags": "LLM Security, Adversarial Robustness"
+    },
+    {
+      "tag": "Automated Repair",
+      "candidates": "Model Editing | Network Automation | Program Repair",
+      "paper": "2606.06212",
+      "posts": "2026-06-05-cs.AI.md",
+      "title": "Evaluating Agentic Configuration Repair for Computer Networks",
+      "summary": "网络配置错误是重大中断原因，本文评估开放和封闭LLM结合形式验证和上下文检索工具的智能体架构，显示智能体方法在修复效果和安全性上平均提升12%和17%。",
+      "other_tags": "LLM Agent, Network Configuration"
+    },
+    {
+      "tag": "Automated Repair",
+      "candidates": "Model Editing | Network Automation | Program Repair",
+      "paper": "2607.11193",
+      "posts": "2026-07-15-cs.AI.md",
+      "title": "RepTran: Search-Based Repair of Transformer Models",
+      "summary": "针对现有深度神经网络修复方法忽略Transformer特定结构的问题，提出RepTran，针对前馈网络，结合方差和双向分数定位敏感权重，使用差分进化优化。在18个故障基准上平均修复率74.7%，优于Arachne等方法。",
+      "other_tags": "Transformer Architecture, Evolutionary Computation"
+    },
+    {
+      "tag": "Automated Repair",
+      "candidates": "Model Editing | Network Automation | Program Repair",
+      "paper": "2609.01775",
+      "posts": "2026-09-03-cs.AR.md",
+      "title": "Dictionary-Guided Mutation Operators for Automated HDL Repair",
+      "summary": "针对HDL自动修复中搜索空间大且泛化/移植性受限，现有通用变异产生大量无效候选的问题，提出字典引导的HDL修复系统，结合ANTLR派生的DUT专用变异词表和基于模拟发散度的故障定位。该方法在CirFix基准上成功修复14个错误变体（包括一个超6编辑的多错误实例），并且相比CirFix达到18倍加速。",
+      "other_tags": "EDA, Fault Localization"
+    },
+    {
+      "tag": "Automotive",
+      "candidates": "Engineering Design | Physics Simulation",
+      "paper": "2610.29160",
+      "posts": "2026-10-22-cs.AI.md",
+      "title": "AI-Based End-to-End Automotive Design and Software Development for SDVs",
+      "summary": "面向软件定义汽车（SDV），论文探索用 AI 实现端到端汽车设计与软件开发。基于 CeCaS 及后续欧盟项目，作者提出将 LLM 与模型驱动工程（MDE）结合的工具链，把自然语言需求自动转化为系统架构、可执行软件与验证工件，并强调可追溯性、一致性与安全关键合规。在支持自适应巡航与紧急制动的集中式车载计算平台上通过 HiL 与 SiL 验证，并讨论了当前能力、实际局限与未来方向。",
+      "other_tags": "Software Engineering"
+    },
+    {
+      "tag": "Automotive",
+      "candidates": "Engineering Design | Physics Simulation",
+      "paper": "2610.26337",
+      "posts": "2026-11-03-cs.AI.md, 2026-11-24-cs.AI.md",
+      "title": "CIS-Transolver: A neural operator for fine-scale automotive aerodynamic flow prediction",
+      "summary": "该文针对神经算子存在谱偏差、难以拟合汽车气动流场中复杂几何附近高频细尺度变化的问题，提出CIS-Transolver，结合零至二阶几何矩编码的局部多尺度表示与跨层状态记忆，并通过Physics-Attention的值分支反馈。在ShapeNet-Car、AhmedML、DrivAerNet++五个预测任务上均取得最低平均相对L2误差与高频谱误差，相对最佳基线平均降低8.72%和16.06%。",
+      "other_tags": "Neural Operator"
+    },
+    {
+      "tag": "Dysarthric Speech Recognition",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2606.19793",
+      "posts": "2026-06-19-cs.AI.md",
+      "title": "Systematic Study of Dysarthric Speech Recognition: Spectral Features and Acoustic Models",
+      "summary": "系统研究构音障碍语音识别的谱特征和声学模型。发现结合音高特征和F-TDNN模型可提升识别性能，单词识别相对提升4.65%，句子识别相对提升4.63%。",
+      "other_tags": "Automatic Speech Recognition, Speech Recognition"
+    },
+    {
+      "tag": "Dysarthric Speech Recognition",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2606.19797",
+      "posts": "2026-06-19-cs.AI.md",
+      "title": "Improving End-to-End Speech Recognition for Dysarthric Speech through In-Domain Data Augmentation",
+      "summary": "研究针对构音障碍语音的数据增强方法，使用Wav2Vec2模型，针对不同严重程度进行微调。说话速率修改和音高修改分别在不同严重程度上取得最佳效果，词错误率相对降低30.02%、16.64%和15.47%。",
+      "other_tags": "Automatic Speech Recognition, Data Augmentation"
+    },
+    {
+      "tag": "Dysarthric Speech Recognition",
+      "candidates": "Automatic Speech Recognition | Speech Evaluation",
+      "paper": "2606.22178",
+      "posts": "2026-06-23-cs.AI.md",
+      "title": "DSSCNet: A Transfer Learning Framework for Cross-Corpus Dysarthric Speech Severity Classification",
+      "summary": "构音障碍语音严重程度分类面临说话人变异、类别不平衡和数据集有限的问题。本文提出DSSCNet，采用迁移学习和多语料库学习，在TORGO和UA-Speech上分别达到75.80%和68.25%准确率，显著优于现有模型。该方法有助于开发更好的辅助语音技术。",
+      "other_tags": "Transfer Learning, Medical AI"
+    },
+    {
+      "tag": "Floorplan Generation",
+      "candidates": "Layout Generation | VLSI Physical Design",
+      "paper": "2606.06390",
+      "posts": "2026-06-05-cs.AI.md",
+      "title": "HomeWorld: A Unified Floorplan-to-Furnished Framework for Generating Controllable, Densely Interactive Whole-Home Scenes",
+      "summary": "本文针对室内场景生成中缺乏全局连贯性和仿真就绪性的问题，提出了HomeWorld统一层次化框架。通过大规模真实住宅平面图数据集训练大语言模型生成整体平面图，再利用图像生成模型起草家具布局，并借助VLM提炼器迭代修正。实验表明，该管道在布局多样性和3D设计吸引力上优于先前方法。",
+      "other_tags": "3D Generation"
+    },
+    {
+      "tag": "Floorplan Generation",
+      "candidates": "Layout Generation | VLSI Physical Design",
+      "paper": "2603.16016",
+      "posts": "2026-06-30-cs.AI.md",
+      "title": "FlatLands: Generative Floormap Completion From a Single Egocentric View",
+      "summary": "该论文针对单视角俯视地图补全问题，提出了FlatLands数据集和基准，包含27万多个观察数据。方法比较了多种生成模型，并建立了端到端的单目RGB到地面图的管线。在生成式室内地图补全和具身导航方面提供了严格的测试平台。",
+      "other_tags": "Visual Navigation"
+    },
+    {
+      "tag": "Floorplan Generation",
+      "candidates": "Layout Generation | VLSI Physical Design",
+      "paper": "2607.15005",
+      "posts": "2026-07-17-cs.AR.md",
+      "title": "Differentiable Routability-Driven Package Floorplanning with Pin Assignment",
+      "summary": "先进封装中布线密集，现有均匀网格拥塞模型无法准确表征扇出区拥塞。提出可微的布线驱动布局和引脚分配算法，包括可微线长最小化、交叉感知的引脚分配和可微拥塞最大化。在所有基准上实现100%可布线性，相比基线线长减少最高23%。",
+      "other_tags": "EDA, Optimization"
+    },
+    {
+      "tag": "Humor Understanding",
+      "candidates": "Affective Computing | Natural Language Understanding",
+      "paper": "2604.15210",
+      "posts": "2026-09-11-cs.AI.md",
+      "title": "Learning to Think Like a Cartoon Captionist: Incongruity-Resolution Supervision for Multimodal Humor Understanding",
+      "summary": "现有多模态幽默理解工作多将其视为黑箱预测，忽略背后结构化推理过程。本文提出IRS框架，将幽默理解分解为不协调建模、消解建模与偏好对齐三部分，并以结构化推理轨迹监督中间过程。在NYCC上，IRS-72B在排序任务上达到76.10%，超过非专家人类及所有开源与闭源多模态基线，零样本迁移显示其学到可泛化的推理模式。",
+      "other_tags": "Multimodal Reasoning"
+    },
+    {
+      "tag": "Humor Understanding",
+      "candidates": "Affective Computing | Natural Language Understanding",
+      "paper": "2611.00492",
+      "posts": "2026-11-03-cs.AI.md",
+      "title": "Spotting the Artificial: Dialogic Humor Improvisation in Humans and LLMs",
+      "summary": "论文提出在幽默即兴对话这一高难度场景中区分自然语言与合成语言的方法，比较多智能体环境下LLM生成的对话与人类即兴喜剧。分析结合自动语言指标与基于系统功能语言学的人工标注。结果显示LLM虽能生成连贯且有创意的场景，但难以复现自发口语互动的关键特征，并明显偏向礼貌与正面评价，与人类幽默中更广泛的态度范围形成对比。",
+      "other_tags": "AI-Generated Text Detection"
+    },
+    {
+      "tag": "Humor Understanding",
+      "candidates": "Affective Computing | Natural Language Understanding",
+      "paper": "2611.12913",
+      "posts": "2026-11-11-cs.AI.md",
+      "title": "Möbius Interaction Filtering: Order-Selective Spectral Regularization for Multimodal Humor Detection",
+      "summary": "多模态幽默检测需联合理解语言、语音与视觉行为，并调控不同阶交互对最终判断的贡献。本文提出Möbius交互过滤（MoIF），通过聚合结构实现阶选择性的谱正则化，保留高阶表示同时约束其影响。在UR-FUNNY上取得70.6%准确率与加权F1，超过13种复现方法，扰动下信噪比提升1.62–2.79倍。",
+      "other_tags": "Multimodal Learning"
+    },
+    {
+      "tag": "Instruction Generation",
+      "candidates": "Prompt Engineering | Vision-Language Navigation",
+      "paper": "2508.09547",
+      "posts": "2026-04-30-cs.AI.md",
+      "title": "GoViG: Goal-Conditioned Visual Navigation Instruction Generation via Multimodal Reasoning",
+      "summary": "本文介绍了GoViG任务，旨在仅从初始和目标状态的自我中心视觉观察生成导航指令。方法将任务分解为导航可视化和指令生成两个子任务，使用自回归多模态LLM和两种推理策略，并提出了R2R-Goal数据集。",
+      "other_tags": "Vision-Language Model, Embodied AI"
+    },
+    {
+      "tag": "Instruction Generation",
+      "candidates": "Prompt Engineering | Vision-Language Navigation",
+      "paper": "2605.20924",
+      "posts": "2026-05-21-cs.AI.md",
+      "title": "Strategy-Induct: Task-Level Strategy Induction for Instruction Generation",
+      "summary": "本文提出Strategy-Induct框架，仅从少量示例问题推导任务级指令，无需标注答案。该方法首先生成推理策略形成(策略,问题)对，然后归纳任务指令，在仅问题设置下超越现有方法。",
+      "other_tags": "Prompt Engineering, LLM Reasoning"
+    },
+    {
+      "tag": "Instruction Generation",
+      "candidates": "Prompt Engineering | Vision-Language Navigation",
+      "paper": "2608.15284",
+      "posts": "2026-08-18-cs.AI.md",
+      "title": "VTInstructor: Visual Trajectory Prompting for Navigation Instruction Generation in Continuous Environments",
+      "summary": "连续环境中的导航指令生成因只有密集RGB流而难以恢复轨迹结构。本文提出VTInstructor框架，通过视觉轨迹提示将隐式轨迹几何转化为显式提示，包括EDTC、VTP、VTMod和VT-GRPO，无需导航图或场景重建。在R2R-CE和RxR-CE上刷新SOTA，CIDEr提升0.357和0.109。",
+      "other_tags": "Vision-Language Navigation, Prompt Engineering"
+    },
+    {
+      "tag": "Multi-Expert Learning",
+      "candidates": "Ensemble Learning | Mixture-of-Experts",
+      "paper": "2605.30135",
+      "posts": "2026-05-29-cs.AI.md",
+      "title": "DAMEL: Dual-Axis Multi-Expert Learning for Class-Imbalanced Learning",
+      "summary": "针对类别不平衡学习中再平衡技术引入高方差的问题，本文提出双轴多专家学习DAMEL，沿表示轴和时间轴聚合多个专家，降低预测偏差和方差。实验表明DAMEL有效降低偏差和方差。",
+      "other_tags": "Class Imbalance, Ensemble Learning"
+    },
+    {
+      "tag": "Multi-Expert Learning",
+      "candidates": "Ensemble Learning | Mixture-of-Experts",
+      "paper": "2606.03444",
+      "posts": "2026-06-03-cs.AI.md",
+      "title": "PRISM: Synergizing Vision Foundation Models via Self-organized Expert Specialization",
+      "summary": "针对多视觉基础模型(VFM)融合时的特征冲突问题，提出双流混合专家框架PRISM，通过教师条件路由实现模块专门化再动态组合。在PASCAL-Context和NYUD-v2上达到新SOTA。",
+      "other_tags": "Vision Foundation Model, Mixture-of-Experts"
+    },
+    {
+      "tag": "Multi-Expert Learning",
+      "candidates": "Ensemble Learning | Mixture-of-Experts",
+      "paper": "2608.08207",
+      "posts": "2026-08-11-cs.AI.md",
+      "title": "FreSH: Frequency-Segmented Hierarchical Multi-Expert Framework for Multivariate Time Series Classification",
+      "summary": "该论文针对多元时间序列分类（MTSC）中多尺度模式捕获和类别不平衡等挑战，提出了FreSH频率分段层次多专家框架，通过自适应融合和稳健优化目标增强表示能力。在30个UEA基准数据集和真实振动数据上，FreSH在分类精度上持续优于最先进方法，同时显著减小模型尺寸并提高效率。",
+      "other_tags": "Time Series Classification, Class Imbalance"
+    },
+    {
+      "tag": "Personality Perception",
+      "candidates": "Persona | Psychometrics",
+      "paper": "2605.22109",
+      "posts": "2026-05-22-cs.AI.md",
+      "title": "Perception or Prejudice: Can MLLMs Go Beyond First Impressions of Personality?",
+      "summary": "本文提出扎根人格推理任务和MM-OCEAN数据集，评估MLLM是否真正通过行为理解感知人格还是仅通过表面模式匹配进行预判。分析揭示了预判差距：51%的正确评分未扎根于检索线索，整体扎根率仅为0-33.5%。",
+      "other_tags": "Vision-Language Model, LLM Evaluation"
+    },
+    {
+      "tag": "Personality Perception",
+      "candidates": "Persona | Psychometrics",
+      "paper": "2606.11930",
+      "posts": "2026-06-11-cs.AI.md",
+      "title": "Frozen Multimodal Embeddings for Personality and Cognitive Ability Assessment in Asynchronous Video Interviews",
+      "summary": "该论文针对异步视频面试中从小样本预测心理特质的问题，提出使用冻结的多模态编码器（CLIP、Whisper等）加上低容量下游模型。对于人格特质，特质特定回归与后期融合将验证MSE从基线0.3334降至0.2696（降低19.1%）；认知能力分类准确率达0.5781，但可能存在主题属性捷径。",
+      "other_tags": "Multimodal Learning"
+    },
+    {
+      "tag": "Personality Perception",
+      "candidates": "Persona | Psychometrics",
+      "paper": "2607.26853",
+      "posts": "2026-07-30-cs.AI.md",
+      "title": "From Representations to Behaviors: Exploring the Person-Situation-Behavior Triad in LLMs",
+      "summary": "本文基于Funder人格三元框架，通过SAE分解发现LLM中存在可控的特质类表示，并验证其跨情境一致表达及行为影响。",
+      "other_tags": "LLM Personalization"
+    },
+    {
+      "tag": "Policy Simulation",
+      "candidates": "AI Policy | Social Simulation",
+      "paper": "2605.27395",
+      "posts": "2026-05-28-cs.AI.md",
+      "title": "Informing AI Policy Assessment using Large-Scale Simulation of Interventions",
+      "summary": "针对AI治理中政策方案选择困难，提出结合参与式评估、专家成本评估和LLM感知评估的方法，利用遗传算法模拟探索政策组合解空间。发现该方法可权衡参与式与专家成分，生成的多样化政策组合可作为讨论起点。",
+      "other_tags": "AI Governance, Participatory AI"
+    },
+    {
+      "tag": "Policy Simulation",
+      "candidates": "AI Policy | Social Simulation",
+      "paper": "2608.15101",
+      "posts": "2026-08-18-cs.AI.md",
+      "title": "Second-Order Policy Effects as State Transitions: A Source-Linked Benchmark for Policy Simulation",
+      "summary": "政策评估常假设制度环境固定，忽略政策引发的系统适应和二阶效应。论文形式化二阶政策效应预测，并建立包含96个真实公共政策案例的源链接基准。副作用模拟器的平均政策效应质量为0.945，高于风险登记基线0.838和因果回路基线0.879。",
+      "other_tags": "Social Simulation, Causal Inference"
+    },
+    {
+      "tag": "Policy Simulation",
+      "candidates": "AI Policy | Social Simulation",
+      "paper": "2608.15131",
+      "posts": "2026-08-18-cs.AI.md",
+      "title": "Platform Adaptation Under Governance Interventions: Actor Best-Response Modeling and an External Public-Case Benchmark",
+      "summary": "数字平台治理干预常被当作静态规则，忽视多方参与者自适应行为。论文提出平台适应模型，刻画参与者最佳响应、策略性博弈、调节负担等状态转移，并在72个真实平台治理案例上评估。完整模拟器的平均适应质量为0.8363，显著优于风险登记器等全部基线，配对比较胜率为1.00。",
+      "other_tags": "Social Simulation, Game Theory"
+    },
+    {
+      "tag": "Safety-Critical Generation",
+      "candidates": "Constrained Generation | Scenario Generation",
+      "paper": "2606.06423",
+      "posts": "2026-06-05-cs.AI.md",
+      "title": "RiskFlow: Fast and Faithful Safety-Critical Traffic Scenario Generation",
+      "summary": "本文针对安全关键交通场景生成中扩散模型计算昂贵和伪影问题，提出了RiskFlow，将未来轨迹生成建模为动作空间中的传输。通过学习平均速度场，单次前向传播生成动作，并应用输出空间引导实现安全交互。实验表明，RiskFlow在对抗性和真实性之间取得了强平衡，并大幅减少推理时间。",
+      "other_tags": "Autonomous Driving, Traffic Simulation"
+    },
+    {
+      "tag": "Safety-Critical Generation",
+      "candidates": "Constrained Generation | Scenario Generation",
+      "paper": "2606.13400",
+      "posts": "2026-06-12-cs.AI.md",
+      "title": "PolyFlow: Safe and Efficient Polytope-Constrained Flow Matching with Constraint Embedding and Projection-free Update",
+      "summary": "基于流的生成模型在安全关键系统中面临严格约束，现有后处理纠正方法计算开销大且可能扭曲分布。本文提出PolyFlow，将约束直接嵌入流动态中，采用无投影架构保证任意多面体约束的严格满足。实验显示零违反率，保持高分布保真度，并显著降低推理延迟。",
+      "other_tags": "Flow Matching, Constrained Generation"
+    },
+    {
+      "tag": "Safety-Critical Generation",
+      "candidates": "Constrained Generation | Scenario Generation",
+      "paper": "2608.04697",
+      "posts": "2026-08-06-cs.AI.md",
+      "title": "Traceable LLM-Generated Hazard Scenarios for Operational Safety Analysis of Aviation Systems Using ASRS Reports",
+      "summary": "该论文针对航空系统运行安全分析中需考虑天气、空管、空域、飞机运行和人为因素交互的问题，提出从NASA ASRS报告生成候选危险场景的AI辅助方法，输出结构化假设与叙述场景，并给出基于历史共现的可信度分数和可追溯性。作者还提出通过进化溯因条件化叙述生成的混合变体，并评估了多个大语言模型、零样本/少样本提示和微调的影响。",
+      "other_tags": "Abductive Reasoning, Risk Analysis"
+    },
+    {
+      "tag": "Structural Engineering",
+      "candidates": "Engineering Design | Industrial AI",
+      "paper": "2606.12040",
+      "posts": "2026-09-11-cs.AI.md",
+      "title": "A Lightweight Multi-Agent Framework for Automated Concrete Barrier Design",
+      "summary": "钢筋混凝土公路护栏设计需严格符合AASHTO LRFD规范，传统依赖人工迭代，而单LLM存在幻觉与数值推理错误。本文基于AutoGen提出\"生成-验证-修改\"多智能体闭环框架，集成参数生成、力学计算、区间评估、偏差诊断与规则修改等专门agent。在60个TL-3/4/5护栏设计上，MAF-DS-8B目标区间合规率达98.3%，而最佳单模型DS-32B仅11.7%。",
+      "other_tags": "Multi-Agent System"
+    },
+    {
+      "tag": "Structural Engineering",
+      "candidates": "Engineering Design | Industrial AI",
+      "paper": "2609.35478",
+      "posts": "2026-09-29-cs.AI.md, 2026-09-29-cs.AR.md",
+      "title": "Analog Computing revisited: A fully analog and minimalistic Damage Detector for Ultrasonic Testing enabling Material-Integrated Structural Health Monitoring",
+      "summary": "传统超声无损检测依赖数字化与数字信号处理，导致晶体管数量多、能耗高且对供电中断敏感。本文提出一种全模拟损伤检测系统，利用全通滤波器网络近似希尔伯特变换提取信号包络，结合模拟算术进行特征提取，并用模拟人工神经网络完成损伤分类与回归。该系统预期使用少于100个晶体管，并在带圆形缺陷的钢板PZT传感器信号上验证。",
+      "other_tags": "Analog Computing"
+    },
+    {
+      "tag": "Temporal Consistency",
+      "candidates": "Image Editing | Video Generation",
+      "paper": "2606.11751",
+      "posts": "2026-06-11-cs.AI.md, 2026-06-16-cs.AI.md",
+      "title": "AnchorEdit: Maintaining Temporal Consistency in Multi-turn Image Editing via Causal Memory",
+      "summary": "该论文针对多轮图像编辑中身份漂移和错误累积的问题，提出AnchorEdit，首个自回归扩散框架。通过三阶段训练课程（身份保持单轮预训练、因果AR强制微调、一致性蒸馏）和推理时的记忆机制，在10+轮交互中保持主体忠实度。实验取得了最优结果。",
+      "other_tags": "Image Editing, Diffusion Model"
+    },
+    {
+      "tag": "Temporal Consistency",
+      "candidates": "Image Editing | Video Generation",
+      "paper": "2606.20799",
+      "posts": "2026-06-23-cs.AI.md",
+      "title": "GroundShot: Visually Consistent Multi-Shot Long Video Generation via Entity-Grounded Shot Scheduling",
+      "summary": "针对多镜头长视频生成中实体一致性随时间退化的问题，提出了GroundShot框架，通过实体级视觉记忆和镜头调度顺序来保持一致性。在GroundBench基准上，无需训练即可显著提升多镜头一致性。",
+      "other_tags": "Video Generation"
+    }
+  ]
+}
