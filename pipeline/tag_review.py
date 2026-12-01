@@ -299,6 +299,13 @@ def parse_decision(value: str, listed_index: dict[str, str]) -> str:
     return f"{kind}:{sep.join(targets)}"
 
 
+def check_split_uses(decision: str, row: dict) -> str:
+    """A name on a single paper cannot split: its one paper's choice is the name's decision."""
+    if decision.startswith("split:") and row.get("uses") == "1":
+        raise ValueError("split needs two or more papers, and this name has one; decide it directly")
+    return decision
+
+
 def _tag_list(tags_path: Path) -> tuple[list[str], dict[str, str]]:
     """The tag list and its dedupe index; no listed tag may contain a decision separator."""
     tags = arxiv_daily.load_tags(tags_path)
@@ -399,6 +406,7 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str], required
     may repeat its whole answer.
     """
     names = {tag_dedupe_key(r["tag"]): r["tag"] for r in rows}
+    rows_by_name = {r["tag"]: r for r in rows}
     needed = [r["tag"] for r in (rows if required is None else required)]
 
     def check(result: object) -> dict:
@@ -417,7 +425,7 @@ def _decision_validator(rows: list[dict], listed_index: dict[str, str], required
             raw = clean_cell(item.get("decision", ""))
             entry = {"decision": raw, "reason": clean_cell(item.get("reason", ""))}
             try:
-                entry["decision"] = parse_decision(raw, listed_index)
+                entry["decision"] = check_split_uses(parse_decision(raw, listed_index), rows_by_name[name])
             except ValueError as e:
                 entry["invalid"] = str(e)
             out[name] = entry
@@ -718,7 +726,7 @@ def merge(batch: int, tags_path: Path, todos_dir: Path) -> tuple[Path, Counter]:
     errors, merged = [], []
     for row, inputs in zip(rows, state["rows"]):
         try:
-            agent = parse_decision(row.get("agent_decision", ""), listed_index)
+            agent = check_split_uses(parse_decision(row.get("agent_decision", ""), listed_index), inputs)
         except ValueError as e:
             errors.append(f"{inputs['tag']}: {e}")
             continue
@@ -791,9 +799,10 @@ def final_decisions(rows: list[dict], tags: list[str]) -> tuple[dict[str, str], 
     index = arxiv_daily.build_tag_index([*tags, *adds])
     batch_keys = {tag_dedupe_key(r["tag"]) for r in rows}
     decisions = {}
+    by_name = {r["tag"]: r for r in rows}
     for name, value in decided.items():
         try:
-            decisions[name] = parse_decision(value, index)
+            decisions[name] = check_split_uses(parse_decision(value, index), by_name[name])
         except ValueError as e:
             hint = ""
             m = _DECISION_RE.match(value.strip())

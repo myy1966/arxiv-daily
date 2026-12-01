@@ -202,17 +202,17 @@ def test_rounds_agree_whatever_the_order_of_targets(site, monkeypatch):
     tags.write_text(json.dumps({"tags": ["LLM Agent", "Image Generation", "Pruning", "Generative Model"]}),
                     encoding="utf-8")
     _, agent_path = _export(site)
-    _fill_agent(agent_path, {"Image Synthesis": "map:Image Generation + Generative Model",
-                             "Computer Vision": "drop", "LLM Pruning": "split:Pruning | LLM Agent"})
-    _propose(site, monkeypatch, {"Image Synthesis": "map:generative model+image generation",
-                                 "Computer Vision": "drop", "LLM Pruning": "split:LLM Agent | Pruning"})
+    _fill_agent(agent_path, {"Image Synthesis": "split:Image Generation | Generative Model",
+                             "Computer Vision": "drop", "LLM Pruning": "map:Pruning + LLM Agent"})
+    _propose(site, monkeypatch, {"Image Synthesis": "split:generative model|image generation",
+                                 "Computer Vision": "drop", "LLM Pruning": "map:LLM Agent+pruning"})
 
     review_path, counts = tag_review.merge(1, tags, todos)
 
     assert counts == {"agree": 3}
     suggestions = {r["tag"]: r["suggestion"] for r in _rows(review_path)}
-    assert suggestions["Image Synthesis"] == "map:Generative Model + Image Generation"
-    assert suggestions["LLM Pruning"] == "split:LLM Agent | Pruning"
+    assert suggestions["Image Synthesis"] == "split:Generative Model | Image Generation"
+    assert suggestions["LLM Pruning"] == "map:LLM Agent + Pruning"
 
 
 def test_merge_puts_conflicts_first(site, monkeypatch):
@@ -1093,4 +1093,21 @@ def test_a_codex_round_that_saw_the_review_files_is_not_used(site, monkeypatch):
 
     # Nothing of that round is saved.
     assert "model" not in json.loads(state_path.read_text(encoding="utf-8"))
+
+
+def test_a_name_on_one_paper_cannot_split(site, monkeypatch):
+    _, tags, todos = site
+    _, agent_path = _export(site)
+    # Computer Vision is used once in the fixture.
+    _fill_agent(agent_path, {**ALL_VALID, "Computer Vision": "split:LLM Agent | Pruning"})
+    _scripted_model(monkeypatch, lambda call, content: (
+        {**ALL_VALID, "Computer Vision": "split:LLM Agent | Pruning"} if call == 1 else {"Computer Vision": "drop"}))
+    tag_review.propose(1, tags, todos, todos, engine="pipeline")
+    decided = json.loads(next(todos.glob("*-01.json")).read_text(encoding="utf-8"))["model"]["decisions"]
+    assert decided["Computer Vision"]["decision"] == "drop"   # asked again
+    with pytest.raises(tag_review.ReviewError, match="Computer Vision: split needs two or more papers"):
+        tag_review.merge(1, tags, todos)
+    with pytest.raises(tag_review.ReviewError, match="Computer Vision: split needs two or more papers"):
+        tag_review.final_decisions([{"tag": "Computer Vision", "uses": "1", "decision": "split:LLM Agent | Pruning"}],
+                                   ["LLM Agent", "Pruning"])
 
