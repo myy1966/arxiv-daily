@@ -1,7 +1,7 @@
 {
   "kind": "fallback",
   "created": "2026-12-02",
-  "status": "exported",
+  "status": "merged",
   "rows": [
     {
       "paper": "2606.09928",
@@ -138,5 +138,71 @@
       "abstract": "The Logic Theorist (LT), created by Allen Newell, J. C. Shaw, and Herbert Simon in 1955--1956, is regarded by some as the first artificial intelligence program. It was originally simulated by hand and written in a pseudocode called the Logic Language (LL), which was later called Information Processing Language One (IPL-I). LT was revised many times. The first machine-executed version was written in IPL-II and ran on the JOHNNIAC, and a late version was published in 1963 by Einar Stefferud as a pedagogical document and written in IPL-V, the only version of IPL that was formally released to the public. We describe a reanimation of both the IPL-I (LL) version of LT and the 1963 IPL-V version. Comparing the two reanimations illuminates the process of the invention of early AI algorithms and computer languages.",
       "comments": "This paper builds upon a previous ArXiv paper of a similar name: https://arxiv.org/pdf/2603.13514. This paper is NOT a mere rehash of the previous paper; appropriate citations and comparison are provided in the discussion. This work has been submitted to the IEEE for possible publication. Copyright may be transferred without notice, after which this version may no longer be accessible"
     }
-  ]
+  ],
+  "model": {
+    "name": "codex (codex-cli 0.171.0)",
+    "decisions": {
+      "2608.19124": {
+        "decision": "Concept Learning",
+        "reason": "论文通过主动探测和生成—验证协议学习不兼容词汇体系中的词义、指称及概念规则，核心是从交互证据中识别概念，适合 Concept Learning。"
+      },
+      "2608.27011": {
+        "decision": "Acoustics",
+        "reason": "论文研究磁振子耦合如何调控 GHz 声子晶体中的传播并形成拓扑声学相，属于 Acoustics，无须因其交叉分类而套用 AI 标签。"
+      },
+      "2608.29356": {
+        "decision": "Theoretical Framework",
+        "reason": "论文从植物叶片拟态和根冠协调中提炼计算原则并提出新的 AI 问题框架与任务定义，主要贡献是理论框架构建，适合 Theoretical Framework。"
+      },
+      "2609.06050": {
+        "decision": "none",
+        "reason": "论文用势论与调和分析证明关于多项式双纽线面积的纯数学结论，没有使用 AI 做数学研究，列表中没有贴切的标签。"
+      },
+      "2611.19167": {
+        "decision": "Automated Theorem Proving",
+        "reason": "论文重建早期自动定理证明程序 Logic Theorist 的两个版本并比较其算法演变，研究对象直接属于 Automated Theorem Proving。"
+      },
+      "2606.09928": {
+        "decision": "Image Classification",
+        "reason": "论文通过可学习的通道与类别分配及层预测加权，改进仅前向学习的卷积网络图像分类性能，适合归入图像分类。"
+      },
+      "2508.17254": {
+        "decision": "Cognitive Science + Image Classification",
+        "reason": "论文以人类错觉轮廓知觉为研究目标，借鉴视觉皮层机制构建网络并检验其图像识别能力，同时涉及认知知觉建模与图像分类。"
+      },
+      "2502.06866": {
+        "decision": "Computational Social Science",
+        "reason": "论文利用机器学习补全社会经济数据并构建跨国长期生活质量指数，核心是通过计算方法量化和分析社会生活条件，属于计算社会科学。"
+      },
+      "2606.28444": {
+        "decision": "Representation Learning",
+        "reason": "论文从类别数据的谱几何结构构造具有判别能力的隐藏层表征，并通过冻结隐藏层实验验证其有效性，适合归入表征学习。"
+      },
+      "2607.22988": {
+        "decision": "none",
+        "reason": "论文通过构造微分偏序集反例否定组合数学猜想，摘要未涉及用 AI 进行数学研究，列表中没有贴切的纯组合数学标签。"
+      },
+      "2607.23004": {
+        "decision": "none",
+        "reason": "论文研究具有等差数列交集的整数集合族的极值及结构，穷举计算服务于组合数论结论，未涉及 AI 数学推理或通用组合搜索方法。"
+      },
+      "2608.05888": {
+        "decision": "Embedded Systems + Energy Efficiency",
+        "reason": "论文构建面向嵌入式设备的自动化功耗测量平台，支持固件能耗分析与系统测试，同时属于嵌入式系统和能效评估方向。"
+      },
+      "2608.00523": {
+        "decision": "none",
+        "reason": "论文核心是对跨语言形态句法中的状态机制提出统一语言学分析，符号模型与学习算法用于形式化该理论，列表中没有贴切的语言学标签。"
+      },
+      "2608.07275": {
+        "decision": "none",
+        "reason": "论文证明一个有限群具有 E 群性质，有限计算用于群论证明而未涉及 AI 方法，列表中没有贴切的群论标签。"
+      },
+      "2608.10427": {
+        "decision": "AI for Science",
+        "reason": "论文明确由 AI 科研系统自主探索散射矩阵因果性约束的初始理论路线，再由作者验证和发展，属于实际使用 AI 开展科学发现的研究。"
+      }
+    },
+    "at": "2026-12-02T16:53:21+08:00"
+  }
 }
