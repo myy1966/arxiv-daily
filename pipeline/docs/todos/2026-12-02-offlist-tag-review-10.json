@@ -1,7 +1,7 @@
 {
   "batch": 10,
   "created": "2026-12-02",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "tag": "Process Synthesis",
@@ -7677,5 +7677,10 @@
       }
     },
     "at": "2026-12-02T00:50:35+08:00"
+  },
+  "applied": {
+    "at": "2026-12-02T10:10:12+08:00",
+    "rewrites": 397,
+    "posts": 93
   }
 }

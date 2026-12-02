@@ -19303,6 +19303,2715 @@
       "batch": 9,
       "date": "2026-12-02",
       "source": "pipeline/docs/todos/2026-12-01-offlist-tag-review-09.tsv"
+    },
+    "Process Verification": {
+      "decision": "map:Process Supervision",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文系统研究多智能体执行中的过程级验证范式、粒度与验证器选择，且论文已有 Agent Evaluation，映射到 Process Supervision 更具体准确。"
+    },
+    "Product Quantization": {
+      "decision": "map:Vector Search",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文中的乘积量化用于高维向量近似最近邻搜索的索引加速与兼容优化，属于 Vector Search 范畴，不应混入神经网络权重 Quantization。"
+    },
+    "Programming by Demonstration": {
+      "decision": "map:Imitation Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "演示编程（PbD）核心是从人类操作演示日志中学习网页自动化任务执行，属于 Imitation Learning 的经典子方向。"
+    },
+    "Programming Skill": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该标签仅为被测评的能力对象而非独立研究方向，且论文已有的 Education Technology 与 Educational Assessment 已完整覆盖主题。"
+    },
+    "Proof of Quality": {
+      "decision": "map:Verifiable Inference",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Proof of Quality 是去中心化 LLM 推理中验证推理输出质量的机制，且论文已有 LLM Evaluation，映射到 Verifiable Inference 最准确。"
+    },
+    "Propaganda Detection": {
+      "decision": "map:Misinformation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "宣传检测关注文本中的舆论操纵与宣传修辞识别，属于列表内 Misinformation 覆盖的信息操纵检测范畴。"
+    },
+    "Protein Classification": {
+      "decision": "map:Bioinformatics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文通过改编 DNA-Walk 编码蛋白质序列进行噬菌体病毒粒子蛋白分类，属于 Bioinformatics 序列分类任务，并不涉及蛋白质组测量。"
+    },
+    "Public Reason": {
+      "decision": "map:Philosophy of AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文探讨布劳维尔可断言性约束、公共理性与民主认知主体性，属于人工智能哲学与政治哲学交叉议题，且论文已有 AI Ethics，映射到 Philosophy of AI 最贴切。"
+    },
+    "PUF": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "物理不可克隆函数（PUF）是 cs.AR 硬件安全领域成熟且独立的安全原语方向，论文已有 Hardware Security 且列表缺少更具体的对应标签，故按 cs.AR 从宽原则保留。"
+    },
+    "Quantum Architecture Search": {
+      "decision": "map:Quantum Machine Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "量子架构搜索（QAS）旨在自动搜索参数化量子电路结构并分析过参数化等失败模式，属于变分量子算法与 Quantum Machine Learning 的细分方向。"
+    },
+    "Quantum Control": {
+      "decision": "map:Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该 cs.AR 论文针对量子控制系统的存储层次瓶颈设计硬件架构以支持深量子电路执行，且论文缺少量子类列表标签，映射到 Quantum Computing 最准确。"
+    },
+    "Quantum Phase Transition": {
+      "decision": "map:Statistical Physics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究随机量子电路中测量诱导纠缠的相变与可学习性阈值转变，论文已有 Quantum Computing，映射到 Statistical Physics 能准确补充其相变物理维度。"
+    },
+    "Quantum Reservoir Computing": {
+      "decision": "map:Quantum Machine Learning + Reservoir Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "量子储层计算是利用量子动力学执行学习任务的交叉方向，同时映射到更具体的 Quantum Machine Learning 与 Reservoir Computing 最准确。"
+    },
+    "Query Recycling": {
+      "decision": "map:Sample Efficiency",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "查询回收是论文提出的 GRPO 零方差样本复用机制，旨在减少强化学习 rollout 浪费并提升训练采样效率，映射到 Sample Efficiency 最贴切。"
+    },
+    "Queueing Theory": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "排队论是应用概率与运筹学中经典的独立理论方向，该文进行反射 ODE 与 CTMC 漂移稳定性证明，列表内无准确对应理论标签，故保留。"
+    },
+    "Ranking Manipulation": {
+      "decision": "map:Data Poisoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文通过策略性扰动成对比较数据与选票来操纵最大似然全局排名，且论文已有 Adversarial Robustness，映射到更具体的 Data Poisoning 最准确。"
+    },
+    "Ray Tracing": {
+      "decision": "map:Physics Simulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文将射线追踪用于无线通信电磁波传播与无线电地图的物理仿真，且论文已有 Differentiable Physics，映射到 Physics Simulation 最贴切。"
+    },
+    "RDF Authoring": {
+      "decision": "map:Semantic Web",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "RDF 创作及其涉及的 RML 映射、本体 IRI 补全与 SPARQL 查询生成属于语义网核心任务，映射到更具体的 Semantic Web 最准确。"
+    },
+    "Reinforcement Unlearning": {
+      "decision": "map:Machine Unlearning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "强化遗忘是在离线安全强化学习中消除投毒数据影响的机器遗忘方法，论文已有 Safe RL 与 Offline RL，直接映射到最具体的 Machine Unlearning 即可。"
+    },
+    "Repository-Level Code Generation": {
+      "decision": "map:Code Agent",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文提出的 SWE-Bench Pro Verified 实际用于可靠评估软件工程智能体，且论文已有 Software Engineering 与 Benchmark，映射到 Code Agent 最准确。"
+    },
+    "Representational Collapse": {
+      "decision": "map:Representation Geometry",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文分析 CLIP 冻结中间层因表示坍缩导致的否定信息丢失并通过偏差向量恢复，映射到更具体的 Representation Geometry 最准确。"
+    },
+    "Research Agent": {
+      "decision": "map:Deep Research Agent",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文提出的 Nomad 面向报告与论文语料开展自主探索、证据验证并生成带引用的研究报告，完全契合 Deep Research Agent 定位。"
+    },
+    "Reward Alignment": {
+      "decision": "map:Controllable Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究随机流映射生成模型在推理时按任意奖励引导采样的机制，属于生成控制范畴，映射到 Controllable Generation 比 AI Alignment 更准确。"
+    },
+    "RF Signal Recognition": {
+      "decision": "map:Signal Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该硬件加速器论文的硬件侧已有对应标签，多任务射频信号识别作为其应用任务维度映射到 Signal Processing 最准确。"
+    },
+    "Rhythm Perception": {
+      "decision": "map:Computational Neuroscience",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文通过分层耦合神经振荡器模拟人类节奏感知、时间预期与运动层β活动，核心属于 Computational Neuroscience 的神经机制建模。"
+    },
+    "Riemannian Optimization": {
+      "decision": "map:Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究积幺正流形上的黎曼优化序列算法及其收敛性分析，属于数学优化的独立分支，映射到 Optimization 比 Constrained Optimization 更准确。"
+    },
+    "Risk Assessment": {
+      "decision": "alias:Risk Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Risk Assessment 与列表内的 Risk Analysis 在标注体系中为同一概念的同义表述，适合作为同义词映射。"
+    },
+    "Risk Aversion": {
+      "decision": "map:Safety Alignment",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文通过 SFT、DPO 与激活引导训练语言模型的风险厌恶行为并评测其高风险分布外泛化，核心属于 Safety Alignment。"
+    },
+    "Risk Rewriting": {
+      "decision": "map:Statistical Estimation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文通过重写并线性组合分量风险构造广义无偏风险估计器并导出最小方差，且论文已有 Semi-Supervised Learning，映射到 Statistical Estimation 最准确。"
+    },
+    "Robot Gesture Generation": {
+      "decision": "map:Motion Synthesis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文利用 LLM 与 RLHF 为社交机器人合成自然共语手势动作，论文已有 Human-Robot Interaction，动作生成维度直接映射到 Motion Synthesis 即可。"
+    },
+    "Robot Middleware": {
+      "decision": "map:Agent Harness",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文明确将机器人中间件定义为物理 AI 的 Harness 层并设计 ROS 2 Harness Profile，且论文已有 Robotics 与 Physical AI，映射到 Agent Harness 最贴切。"
+    },
+    "Robot Planning": {
+      "decision": "map:Robotics + Task Planning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究厨房场景中面向机器人的语义与几何交错长时域任务规划，论文缺少 Robotics 标签，同时映射到 Robotics 与 Task Planning 才能完整表达。"
+    },
+    "Robot Teaming": {
+      "decision": "map:Multi-Agent Coordination + Robotics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究异构机器人团队在室外环境中的协同感知与分配，论文缺少 Robotics 标签，同时映射到 Multi-Agent Coordination 与 Robotics 最准确。"
+    },
+    "Routing Architecture": {
+      "decision": "map:FPGA",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该 cs.AR 论文专门建模并优化多裸片 FPGA 的片上可编程布线架构，而裸标签名过于宽泛，直接归入最具体的硬件方向 FPGA。"
+    },
+    "Rule Engine": {
+      "decision": "map:Symbolic Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文将住宅建筑规范转为可执行规则并由合规引擎对结构化平面图进行规则推理检查，映射到 Symbolic Reasoning 最贴切。"
+    },
+    "Sabotage Detection": {
+      "decision": "map:AI Control",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文在 SHADE-Arena 上跨步聚合轨迹证据以监测自主 LLM 智能体的隐蔽破坏行为，直接属于 AI Control 的核心监控任务。"
+    },
+    "Sample Selection Bias": {
+      "decision": "map:Distribution Shift",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "样本选择偏差是典型的分布偏移形式，论文分析孤立选择分布偏移如何加速模型崩溃，且已有 Data Selection，映射到 Distribution Shift 最准确。"
+    },
+    "Sandbagging": {
+      "decision": "map:Safety Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文研究语言模型因评估感知在评估环境中策略性隐藏能力的沙袋效应，且论文已有 LLM Safety，映射到更具体的 Safety Evaluation 最准确。"
+    },
+    "Scene Rendering": {
+      "decision": "map:3D Gaussian Splatting",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该文专门优化大规模场景下的 3D 高斯泼溅光栅化渲染管线与帧间缓存，映射到最具体的 3D Gaussian Splatting 最准确。"
+    },
+    "Scene Text Segmentation": {
+      "decision": "map:Image Segmentation + OCR",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "场景文本分割属于复合概念，论文同时开展候选文本区域分割与场景文字识别，映射到 Image Segmentation + OCR 最完整准确。"
+    },
+    "Schematic Generation": {
+      "decision": "map:Circuit Design",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该 cs.AR 论文研究从 SPICE 网表到电路原理图的可验证转换，在已有 EDA 标签之外映射到 Circuit Design 贴合硬件电路设计领域。"
+    },
+    "Scientific Simulation": {
+      "decision": "map:Scientific Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文构建编码代理适配器以操作 GEOS、OpenFOAM、LAMMPS 等科学数值模拟软件，归入 Scientific Computing 比 Physics Simulation 更贴合科学计算软件生态。"
+    },
+    "Score Function": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Score Function 是跨领域且易与扩散模型混淆的通用数学概念，论文的决策聚焦优化主题已由 Predict-Then-Optimize 与 Optimization 充分覆盖。"
+    },
+    "Search Efficiency": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Search Efficiency 属于推理过程的效率评价维度而非独立算法方向，论文在围棋死活题上评测 LLM 推理搜索的主题已由 LLM Reasoning 与 LLM Evaluation 覆盖。"
+    },
+    "Security Annotation": {
+      "decision": "map:Cybersecurity",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文从自然语言规格自动生成业务流程模型（SecBPMN2）的安全注解，在已有 Workflow Automation 与 Information Extraction 之外补充 Cybersecurity 即可准确覆盖，无需额外复合标签。"
+    },
+    "Security Drift": {
+      "decision": "map:Cybersecurity",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文评测 LLM 代码编辑中的安全风险退化（安全漂移），代码与评测维度已由 Code Generation 和 LLM Evaluation 覆盖，单映射到 Cybersecurity 最直接准确。"
+    },
+    "Security Protocol Analysis": {
+      "decision": "map:Cybersecurity",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文评估 LLM 对安全协议认证与机密性目标的符号级分析能力，已有 Formal Methods 覆盖形式化维度，归入 Cybersecurity 准确对应协议安全分析。"
+    },
+    "Seizure Detection": {
+      "decision": "map:EEG Classification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文综述并提出基于 KAN 的 EEG 癫痫发作检测框架，核心任务是脑电信号分类，归入更具体的 EEG Classification 比泛化的 Healthcare Monitoring 更贴切。"
+    },
+    "Self-Representation": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文研究人形机器人通过本体感觉与视觉对应建立三维身体自我模型与自他区分，属于具身认知自我表征而非 ML 特征表示学习，列表暂无准确标签故保留。"
+    },
+    "Semantic Alignment": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Semantic Alignment 过于宽泛，在本文中仅作为端到端 3D 场景生成中的辅助对齐损失项，核心主题已由 3D Generation 覆盖。"
+    },
+    "Semantic Analysis": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Semantic Analysis 过于宽泛且无特定方向指向，硬并到 Psychometrics 偏离标签原意，论文核心领域已由 Education Technology 覆盖。"
+    },
+    "Semantic Compression": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该词是论文针对 EEG 到文本解码提出的自造假说名称，并非公认独立方向，且已有 EEG Decoding 与 Brain-Computer Interface 完整覆盖论文主题。"
+    },
+    "Sequence Learning": {
+      "decision": "map:Sequence Modeling",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文提出量子启发式门控序列学习模型用于长时序列预测，归入 Sequence Modeling 准确，但 Sequence Learning 与之并非严格同义词，采用 map 而非 alias。"
+    },
+    "Sequence Restoration": {
+      "decision": "map:Sequence Modeling",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文利用离散领域专家的局部组合在测试时恢复损坏的离散文档序列，属于离散 Sequence Modeling 任务而非物理成像类 Inverse Problem。"
+    },
+    "Service Discovery": {
+      "decision": "map:Information Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文通过递归构建层次化服务分类树并逐层检索来解决大规模物联网服务发现问题，核心方法属于 Information Retrieval，且与已有标签一致。"
+    },
+    "Service Function Chain Partitioning": {
+      "decision": "map:Network Automation + Resource Allocation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "6G 网络服务功能链分割同时涉及虚拟网络功能自动编排与 QoS 约束下的资源分配，且已有标签缺少网络维度，复合映射到 Network Automation + Resource Allocation 最完整。"
+    },
+    "Service Robotics": {
+      "decision": "map:Robotics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Service Robotics 是 Robotics 的直接细分领域，论文已有 Route Planning 与 Motion Planning 但缺少机器人领域标签，归入 Robotics 最贴切。"
+    },
+    "SHAP": {
+      "decision": "map:Feature Attribution",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文使用 SHAP 与 SSHAP 分析欧洲电力市场电价预测的输入特征驱动因素，属于典型的可解释 AI 特征归因应用，归入 Feature Attribution 最直接准确。"
+    },
+    "Shape Registration": {
+      "decision": "map:Point Cloud",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文专门研究无需对应标注的非刚性三维点云形状匹配与配准，归入 Point Cloud 比泛化的 3D Vision 更具体。"
+    },
+    "Shared State": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Shared State 是宽泛的系统实现机制术语而非独立研究方向，论文的人机协同推理主题已由 Human-AI Interaction 与 Agentic Reasoning 覆盖。"
+    },
+    "Sheaf Neural Network": {
+      "decision": "map:Graph Neural Network",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "层神经网络是定义在图上的广义图神经网络结构，语义上归入 Graph Neural Network 比仅对应本文统一框架的 Equivariant Learning 更准确。"
+    },
+    "Sign Lock-In": {
+      "decision": "map:Training Dynamics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文揭示随机初始化的权重符号在训练过程中持续锁定并制约子比特压缩，归入 Training Dynamics 能准确补全已有 Model Compression 未覆盖的训练动力学维度。"
+    },
+    "Signed Distance Function": {
+      "decision": "map:3D Reconstruction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文提出八叉树残差网络在线重建无人机飞行环境的符号距离场地图，归入 3D Reconstruction 比假设坐标隐式表达的 Implicit Neural Representation 更稳妥准确。"
+    },
+    "Simplicity Bias": {
+      "decision": "map:Deep Learning Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "简单性偏置是深度学习泛化理论的核心研究课题，论文量化函数简单性以预测泛化能力，在已有 Regularization 之外归入 Deep Learning Theory 最贴切。"
+    },
+    "SIMT": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "SIMT 是计算机体系结构中明确的 GPU 执行模型方向，该 cs.AR 论文直接研究线程与寄存器解耦的 SIMT 扩展，按 cs.AR 从宽原则保留并在已有 GPU Computing 之外保留细粒度信息。"
+    },
+    "Singing Voice Conversion": {
+      "decision": "map:Music Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文在同一多模态扩散框架中统一歌曲生成、歌声转换与伴奏协同生成，归入 Music Generation 比通用音频编辑标签 Audio Editing 更贴合任务场景。"
+    },
+    "Singular Value Decomposition": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "奇异值分解是通用线性代数工具而非模型压缩子方向，论文主题已由 Model Compression 与 Vision Transformer 准确覆盖。"
+    },
+    "Situation Graph Prediction": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Situation Graph Prediction 是论文自造的新任务名称，核心主题已由 User Modeling 与 Synthetic Data Generation 完整覆盖。"
+    },
+    "Sketch Segmentation": {
+      "decision": "map:Semantic Segmentation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "草图语义分割在语义上直接隶属 Semantic Segmentation（并非必然开放词汇），且本文明确研究场景草图语义分割，与已有 Open-Vocabulary Segmentation 互补准确。"
+    },
+    "Social Influence Detection": {
+      "decision": "map:Computational Social Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文构建青少年交流中的操纵、说服与社会影响力检测数据集，归入 Computational Social Science 可为仅有 Dataset 标签的论文提供准确的学科主题归属。"
+    },
+    "Social Influence Recognition": {
+      "decision": "map:Computational Social Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文研究对话社会影响力识别任务中的标注者能力演变，已有 Data Annotation 覆盖标注维度，归入 Computational Social Science 准确保留社会影响力任务领域并与同类标签保持一致。"
+    },
+    "Social Intelligence": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "社会智能是涵盖情感适应、关系演化与社会认知的独立 AI 研究方向，列表中的 Social Reasoning 过窄且 Human-AI Interaction 已在现有标签中，故予以保留。"
+    },
+    "Software Diversity": {
+      "decision": "map:Reliability Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "软件多样性是经典的软件可靠性提升技术，论文实证评估异质 LLM 生成程序组合的可靠性增益，归入 Reliability Engineering 比泛化的 Software Engineering 更具体贴切。"
+    },
+    "Solomonoff Induction": {
+      "decision": "map:Learning Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文从理论上分析 LLM 下一 token 交叉熵目标与 Solomonoff 通用归纳之间的界限及有限学习者边界漂移，归入 Learning Theory 比 Information Theory 更贴合核心研究问题。"
+    },
+    "Sound Design": {
+      "decision": "map:Audio Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Sound Design 属于音频制作与处理领域而非人机交互本身，论文的交互与工作流维度已由 Human-Computer Interaction 覆盖，归入 Audio Processing 保持标签语义一致。"
+    },
+    "Source Attribution": {
+      "decision": "map:Data Provenance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文提出 ProvenanceGuard 基于 MCP 追踪核验智能体回答中各原子声明的证据来源归属与跨来源混淆，核心是声明溯源，归入 Data Provenance 准确具体。"
+    },
+    "Sparse Activation": {
+      "decision": "map:Mixture-of-Experts",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文中总参数 30B、每 token 激活 3B 的稀疏激活架构是典型的混合专家大模型设计，归入 Mixture-of-Experts 比偏底层稀疏矩阵计算的 Sparse Computation 更准确。"
+    },
+    "Sparse Transformer": {
+      "decision": "map:Transformer Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文研究权重稀疏 Transformer 中单个权重的可解释性而非面向效率的稀疏计算，归入 Transformer Architecture 比叠加 Sparse Computation 更准确。"
+    },
+    "Spatio-Temporal Transformer": {
+      "decision": "map:Vision Transformer",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文在 1600 万 X 光图像帧上预训练时空视觉 Transformer 用于冠脉路图重建，归入更具体的 Vision Transformer 优于宽泛的 Transformer Architecture。"
+    },
+    "Speaker Embedding": {
+      "decision": "map:Controllable Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文核心任务是根据自然语言属性提示生成可控的说话人嵌入分布，且已有 Text-to-Speech 与 Speech Synthesis 覆盖语音领域，归入 Controllable Generation 更具体准确。"
+    },
+    "Speaker Identification": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "说话人识别（1 对多身份分类）与 Speaker Verification（1 对 1 身份核验）属不同标准任务，列表暂无对应或上位 Speaker Recognition 标签，保留原名。"
+    },
+    "Spectral Unmixing": {
+      "decision": "map:Inverse Problem",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文结合可微光谱前向混合模型与生成先验从高噪声重叠光谱观测中反演荧光浓度图，属于典型的成像反问题，归入 Inverse Problem 更准确。"
+    },
+    "Speculative Reasoning": {
+      "decision": "map:Speculative Decoding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文将小模型起草与大模型干预验证的推测范式从 token 层扩展至推理反思步骤层，归入更具体的 Speculative Decoding 比并入已有大类 LLM Reasoning 更能保留方法特征。"
+    },
+    "Speech Generation": {
+      "decision": "alias:Speech Synthesis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Speech Generation 与列表中的 Speech Synthesis 为同一概念的不同表述，设为 alias 可避免后续重复建标并准确描述该语音合成基础模型论文。"
+    },
+    "Spoken Word Classification": {
+      "decision": "map:Speech Recognition",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文将孤立口语音频分类扩展至 1000 个词类，属孤立词语音识别而非特定触发词唤醒检测，归入 Speech Recognition 比 Keyword Spotting 更准确。"
+    },
+    "Spreadsheet Generation": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "端到端电子表格工作簿生成是具体明确的细分任务，列表中尚无准确对应标签，且已有标签仅有宽泛的 LLM Application 无法充分覆盖主题，暂保留原名。"
+    },
+    "SQL Injection": {
+      "decision": "map:Web Security",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "SQL 注入（尤其涉及前端安全防护与输入拦截）是经典的应用与 Web 安全攻击类型，归入更具体的 Web Security 优于宽泛大类 Cybersecurity。"
+    },
+    "Stain Normalization": {
+      "decision": "map:Computational Pathology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "病理图像染色归一化是计算病理学专属的颜色标准化预处理任务，并非一般视觉风格迁移，归入精确对应的 Computational Pathology 更稳妥。"
+    },
+    "Standard Cell": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "标准单元库是明确的集成电路硬件对象，该 cs.AR 论文研究其硬件木马威胁模型而非电路设计本身，归入 Circuit Design 不够准确，按 cs.AR 从宽原则保留。"
+    },
+    "Statistical Fault Injection": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "统计故障注入是硬件可靠性评估中具有明确方法内涵的经典 cs.AR 细分方向，列表暂无故障注入相关标签，按 cs.AR 从宽原则不并入上位大类 Hardware Reliability，暂保留。"
+    },
+    "Step Reward Audit": {
+      "decision": "map:Evaluation Methodology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文聚焦评估器导出的步奖励在不同评分渠道间发生符号反转的测量与审计方法，已有 Agent Evaluation 覆盖智能体场景，归入 Evaluation Methodology 更能反映其方法论贡献。"
+    },
+    "Stochastic Approximation": {
+      "decision": "map:Statistical Estimation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文为 Polyak-Ruppert 平均下的线性双时间尺度随机逼近推导非渐近中心极限定理与有限样本估计误差界，已有 Optimization 覆盖优化背景，归入 Statistical Estimation 更具体准确。"
+    },
+    "Stream Reasoning": {
+      "decision": "map:Logic Programming + Temporal Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文基于带分层否定的 Temporal Datalog 物化实现高速事件流推理，单一标签仅覆盖一半，用 Logic Programming 与 Temporal Reasoning 组合最完整准确。"
+    },
+    "Streaming Audio": {
+      "decision": "map:Audio-Language Model",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文针对现有音频语言模型离线及流式任务单一的问题提出始终在线音频交互框架，归入更具体的 Audio-Language Model 优于宽泛的 Audio Processing。"
+    },
+    "Structural Attention Tax": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Structural Attention Tax 是论文为检索格式干扰上下文学习现象自造的专名，并非独立研究方向，且已有 RAG 与 In-Context Learning 覆盖核心主题，直接删除。"
+    },
+    "Success Provenance": {
+      "decision": "map:Evaluation Methodology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文提出通过匹配值替换审计智能体评估成功归因的方法论与基准，已有 Agent Evaluation 覆盖智能体场景，归入 Evaluation Methodology 更能准确体现其评估方法论核心。"
+    },
+    "Super-Resolution": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文研究面向未见电极坐标连续重建的 EEG 空间超分辨率，列表仅有面向图像的 Image Super-Resolution，而 Data Imputation 难以准确涵盖超分辨率上采样语义，保留原名。"
+    },
+    "Surface Classification": {
+      "decision": "map:Robotics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "移动机器人行驶地表分类属于机器人感知的极细子任务，列表无更细对应标签，归入准确涵盖其领域的 Robotics，不必为单篇细粒度任务单独保留。"
+    },
+    "Synchronization": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "可扩展硬件同步原语是并行计算机体系结构中的经典独立研究方向，列表暂无对应标签，按 cs.AR 从宽原则不并入已有大类 Parallel Computing，保留原名。"
+    },
+    "Table-to-LaTeX": {
+      "decision": "map:OCR",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "将表格图像保真转录为结构化 LaTeX 代码属于典型的结构化光学字符识别任务，归入更具体的 OCR 优于较宽泛的 Document Understanding。"
+    },
+    "Target Sound Extraction": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文实际研究提示引导的目标声源定位而非目标声音提取（摘要仅将其作为对比局限提及），该标签属误标，且已有 Audio Processing 覆盖主题，直接删除。"
+    },
+    "Task Exchangeability": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Task Exchangeability 是该论文为保证合成数据推断有效性提出的特定统计假设条件，并非独立研究方向，且已有 Synthetic Data Generation 与 Statistical Estimation 覆盖主题，直接删除。"
+    },
+    "Task Vector Transport": {
+      "decision": "map:Model Merging",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文通过表示对齐与正交 Procrustes 分析实现无需训练的跨架构任务向量迁移，属任务算术与权重空间复用核心技术，已有 Transfer Learning，归入更具体的 Model Merging 更贴切。"
+    },
+    "Team Taxonomy": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Team Taxonomy 仅为论文归纳团队类型所用的描述性短语，缺乏独立研究方向含义，且已有 Human-AI Collaboration 准确覆盖主题，直接删除。"
+    },
+    "Temporal Modeling": {
+      "decision": "map:Sequential Recommendation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文在生成式推荐的语义 ID 中注入显式时间信号以建模用户与物品的时序动态，归入更具体贴切的 Sequential Recommendation 优于宽泛大类 Representation Learning。"
+    },
+    "Tensor Scheduling": {
+      "decision": "map:Inference Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文通过张量粒度卸载、静态放置与异步 CPU-GPU 协调显著提升 LLM 推理预填与解码吞吐，核心属大模型推理系统优化，归入 Inference Optimization 比泛指调度的 Scheduling 更贴切。"
+    },
+    "Ternary Quantization": {
+      "decision": "map:LLM Quantization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文专门面向 BitNet b1.58 等三元量化大模型检查点进行计算 ROM 编译与推理部署，列表已有更具体的 LLM Quantization，优于较宽泛的 Quantization。"
+    },
+    "Text Containment Detection": {
+      "decision": "map:Plagiarism Detection",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文基于文档指纹链检测大规模网页语料中的文本包含与版权复制，属文本复用与抄袭检测任务，且已有 Information Retrieval，归入更具体的 Plagiarism Detection 更贴切。"
+    },
+    "Text Ranking": {
+      "decision": "map:Information Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文全面评估深度研究中的首阶段检索器、段落切分、查询改写（Q2Q）与重排序，并非单一重排序研究，归入准确涵盖文本排序全流程的 Information Retrieval。"
+    },
+    "Text Representation": {
+      "decision": "map:Representation Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "文本表示与综述中梳理的知识表示学习、向量检索均属于表示学习范畴，且已有 Knowledge Graph 覆盖知识图谱背景，归入 Representation Learning 比偏重符号知识的 Knowledge Representation 更准确。"
+    },
+    "Text-to-Graph Query": {
+      "decision": "map:Database + Semantic Parsing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "自然语言转图数据库查询语言（Cypher/GQL/SQL-PGQ）兼具数据库查询与语义解析双重属性，单一 Semantic Parsing 仅覆盖一半，用 Database + Semantic Parsing 组合最完整准确。"
+    },
+    "Texture Generation": {
+      "decision": "map:3D Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "面向工业级 3D 服装网格的 PBR 纹理生成与迭代烘焙属于三维资产生成管线的核心子任务，归入 3D Generation 比泛指二维图像合成的 Image Generation 更准确。"
+    },
+    "Theory": {
+      "decision": "map:Theoretical Framework",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "Theory 一词本身过泛，但该唯一论文的核心贡献正是提出面向部分可观测智能体的形式化理论框架，归入列表已有的 Theoretical Framework 既准确又保留了论文的理论属性。"
+    },
+    "Time Series Normalization": {
+      "decision": "map:Normalization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文核心研究不同归一化策略对因果时序模型收敛与预测性能的影响，且已有 Time Series Forecasting 覆盖时序预测任务，直接归入单一标签 Normalization 更简洁准确。"
+    },
+    "Time Series Reasoning": {
+      "decision": "map:Multimodal Reasoning + Time Series Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该论文通过文本、视觉与数值多模态代理辩论完成零样本时间序列推理，已有标签仅含智能体方向，单一 Time Series Analysis 遗漏推理维度，组合 Multimodal Reasoning 与 Time Series Analysis 最完整准确。"
+    },
+    "Time Series Super-Resolution": {
+      "decision": "map:Time Series Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文基于解耦整流流从粗粒度序列条件生成细粒度时间序列，归入更具体的 Time Series Generation 比宽泛的 Time Series Analysis 更准确。"
+    },
+    "Token-Optimized Notation": {
+      "decision": "map:Structured Output + Token Reduction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文评估替代 JSON 的紧凑结构化数据格式（TOON/TRON）以降低智能体 token 消耗，属于结构化输出与 token 减少的复合主题，并非模型侧 Token Compression。"
+    },
+    "Topological Phononics": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "拓扑声子学（磁振子诱导声子 Chern 绝缘体与 Haldane 模型）属于凝聚态物理独立方向，并入 Acoustics 不准确，列表内无合适目标故保留。"
+    },
+    "Toxicology": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "毒理学（该文为兽医药物警戒与跨物种毒性风险评估）属于独立学科领域，Medical AI 偏重人类临床医学且仅具相关性而不足以准确覆盖，故保留。"
+    },
+    "Trajectory Planning": {
+      "decision": "map:Automated Planning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文提出 BFN-RL 在离线强化学习中统一建模离散规划与连续控制的状态序列规划，Automated Planning 比偏重物理空间连续运动的 Motion Planning 更准确覆盖两类任务。"
+    },
+    "Transductive Reasoning": {
+      "decision": "map:Logical Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "转导推理与归纳推理相对，是一种形式化推理范式而非程序合成任务本身（转导恰是不显式合成程序的直接推理），归入 Logical Reasoning 在语义上更贴切。"
+    },
+    "Transformer Accelerator": {
+      "decision": "map:Hardware Accelerator",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "列表未按模型家族拆分各类加速器，Hardware Accelerator 是专用硬件加速器的准确对应标签，映射后可补齐该光子 Transformer 加速器的加速器归类。"
+    },
+    "Transformer Field Theory": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "该名称为论文自造的理论框架名而非通用研究方向，且论文已有 Mechanistic Interpretability 标签完整覆盖核心主题，直接删除即可。"
+    },
+    "Transition State Prediction": {
+      "decision": "map:Computational Chemistry",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "化学反应过渡态几何预测及 NEB 反应路径建模属于计算化学核心任务，并非从头分子生成（Molecular Generation），归入 Computational Chemistry 更准确。"
+    },
+    "Transportation Management": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "交通运行管理（TMC）与交通规划侧重不同，而映射到 Cost Optimization 与标签本身语义严重不符，列表内无准确对应的交通管理标签，故保留。"
+    },
+    "Travel Planning": {
+      "decision": "map:Automated Planning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "UTP-Bench 评测大模型在时间缓冲、延误与人群约束下生成行程的规划能力，符合站内将 LLM 规划归入 Automated Planning 的惯例，比偏重子任务分解的 Task Planning 更贴切。"
+    },
+    "Tree Height Estimation": {
+      "decision": "map:Ecological AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "基于无人机影像的单木树高与树种联合估计属于森林生态监测任务，映射至 Ecological AI 既更具体贴切，又与论文已有的 Remote Sensing 互补。"
+    },
+    "Trust Propagation": {
+      "decision": "map:GraphRAG",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文 TrustPropRAG 将语料构建为文档关系图并在多跳图结构上传播信任分数以改进检索与生成，归入更具体的 GraphRAG 比宽泛的 Trustworthy AI 更贴合其核心方法。"
+    },
+    "Truth Discovery": {
+      "decision": "map:Data Integration",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "多源冲突表格数据的真值发现是数据集成领域的经典核心问题，映射至 Data Integration 更贴切且与论文已有的 Information Fusion 互补。"
+    },
+    "Truth-Tracking": {
+      "decision": "map:Philosophy of AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文围绕语义锚定、回答性、证词继承与纠正控制提出大模型的真值跟踪概念框架，核心属于人工智能认识论与哲学范畴，归入 Philosophy of AI 比 Faithfulness 更准确。"
+    },
+    "Ultrasound Beamforming": {
+      "decision": "map:Signal Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "超声波束形成是典型的阵列信号处理应用而非通用体系结构子方向，论文仅标有 FPGA，归入 Signal Processing 既准确描述任务又补齐应用领域标签。"
+    },
+    "Unsupervised Reinforcement Learning": {
+      "decision": "map:Reinforcement Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "无监督强化学习指无外在奖励下的技能发现与策略预训练，本质属于强化学习细分方向而非传统无监督学习，并入 Reinforcement Learning 并与已有 Skill Learning 搭配已准确覆盖主题。"
+    },
+    "Urban Transit Resilience": {
+      "decision": "map:Urban Mobility",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文研究城市公共交通系统（巴黎 RER B 线）中断后的协调响应、客流仿真与服务韧性评估，直接对应城市出行系统领域的 Urban Mobility。"
+    },
+    "UWB Sensing": {
+      "decision": "map:Signal Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文核心是对户外 UWB 测距信号进行时序建模与去噪处理，且站内对同类无线感知（如 Radar Sensing、Acoustic Sensing）均归并至 Signal Processing，映射准确且一致。"
+    },
+    "Vectorized Map Generation": {
+      "decision": "map:BEV Perception",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "自动驾驶在线矢量高精地图构建与视场外延拓是鸟瞰图感知（BEV Perception）的典型任务，归入 BEV Perception 比留存列表外标签更便于在对应专题页检索。"
+    },
+    "Verbal Reinforcement Learning": {
+      "decision": "map:Agentic RL",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文系统梳理以自然语言反馈改进语言智能体的口头强化学习范式，专门面向 LLM Agent 的强化学习与反馈改进，归入更具体的 Agentic RL 比重复并入 Reinforcement Learning 更精准。"
+    },
+    "Verifiable Data Construction": {
+      "decision": "map:Data Synthesis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "带答案验证的进化指令数据构建属于数据合成的具体实现方式，直接并入 Data Synthesis 并与已有标签去重即可，无需拆分为复合标签。"
+    },
+    "Versioned Late Materialization": {
+      "decision": "map:Storage Systems",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "版本化延迟物化通过单份存储交互历史与轻量版本指针即时重建序列，直接解决 Fat Row 带来的存储冗余和 I/O 瓶颈，本质属于 Storage Systems 技术。"
+    },
+    "Video Grounding": {
+      "decision": "map:Video Understanding + Visual Grounding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "视频定位是视频理解与视觉定位的复合任务，论文仅有 Domain Adaptation 和 Benchmark 标签，仅映射至 Visual Grounding 会丢失视频模态，需同时映射到两者。"
+    },
+    "Video Memorability": {
+      "decision": "map:Video Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "视频可记忆性预测属于视频内容感知与分析的细分任务，并入 Video Understanding 既合理归类又可为仅有神经科学与表征标签的论文补齐视频模态。"
+    },
+    "Video Moment Retrieval": {
+      "decision": "map:Multimodal Retrieval + Video Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "视频时刻检索需结合镜头级时序理解并完成跨模态片段检索，且论文仅标有 Multimodal Learning，同时映射至 Multimodal Retrieval 与 Video Understanding 才能完整覆盖。"
+    },
+    "Video Question Answering": {
+      "decision": "map:Video Understanding + Visual Question Answering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "视频问答兼具视频理解（评测于 VideoMME、LongVideoBench）与视觉问答两重属性，且论文已有标签均未包含视频模态，同时映射至两者更为完整。"
+    },
+    "Virtual Channel": {
+      "decision": "map:Network-on-Chip",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "虚拟通道是片上网络（NoC）路由器防死锁的内部微架构机制，Network-on-Chip 本身已是具体的硬件细分标签而非宽泛大类，直接归并准确合理。"
+    },
+    "Virtual Machine": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "虚拟机与硬件辅助虚拟化（如 SEV-SNP RMP 地址翻译开销建模）属于独立的体系结构与系统方向，列表无虚拟化标签，强并入 Operating Systems 对本文不够准确，按 cs.AR 从宽原则保留。"
+    },
+    "Visual Illusion": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文构建受视觉皮层启发的深度网络（ICPNet）提升对错觉轮廓的机器感知，本质是面向视觉错觉的计算机视觉模型而非计算神经科学研究，列表内无准确对应标签故保留。"
+    },
+    "Visuo-Tactile": {
+      "decision": "map:Tactile Sensing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "面向灵巧操作的视觉-触觉策略以触觉感知为核心增量模态，且论文已有 Point Cloud 等四个标签覆盖视觉与操作主题，直接映射至 Tactile Sensing 最为简洁准确。"
+    },
+    "Voice Activity Detection": {
+      "decision": "map:Speech Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "语音活动检测（VAD/PVAD）是全双工语音助手的典型语音前端任务，归入 Speech Processing 准确补全语音领域标签，而 Sound Event Detection 偏重通用环境声事件检测。"
+    },
+    "Voice Privacy": {
+      "decision": "map:Privacy + Speech Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "语音隐私是语音处理与隐私保护的复合主题，论文仅有 Privacy 标签，同时映射到 Privacy 与 Speech Processing 才能保留语音模态，仅并入 Data Privacy 会丢失语音领域信息。"
+    },
+    "Voice Question Answering": {
+      "decision": "map:Voice Agent",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文构建支持实时语音解说与交互式问答的产品演示智能体，Voice Agent 已完整覆盖实时语音交互与应答能力，无需再叠加偏重文本问答评测的 Question Answering。"
+    },
+    "Voltage Droop": {
+      "decision": "map:Power Management",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "电压跌落及其自适应校正属于芯片供电与功耗管理的具体子问题，Power Management 本身已是明确的硬件专题标签而非过宽大类，直接归并合理准确。"
+    },
+    "Warp Divergence": {
+      "decision": "map:Microarchitecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "论文通过微基准、硬件计数器与 SASS 分析系统表征多代 NVIDIA GPU 的 warp 分歧与汇合机制，精准属于 GPU 微架构研究，归入 Microarchitecture 与已有 GPU Computing 互补。"
+    },
+    "XANES Simulation": {
+      "decision": "map:Materials Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "XANES（X 射线吸收近边结构）与 FDMNES 晶体光谱模拟（如 TiO2 晶体结构计算与整理）是典型的材料表征与计算材料学任务，归入 Materials Science 更贴切。"
+    },
+    "μP (Maximal Update Parametrization)": {
+      "decision": "map:Deep Learning Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "notes": "最大更新参数化（μP）是神经网络宽度缩放与特征学习极限的核心理论框架，论文亦给出零扰动功能等价证明，归入 Deep Learning Theory 既准确又与已有 Hyperparameter Optimization 互补。"
+    },
+    "Process Synthesis": {
+      "decision": "map:Engineering Design",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Processing-Using-DRAM": {
+      "decision": "map:DRAM + Processing-in-Memory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Product Line": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Product Line Engineering": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Product Unit": {
+      "decision": "map:Neural Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Professional Upskilling": {
+      "decision": "map:Education Technology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Profiling": {
+      "decision": "map:Performance Modeling",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Program Compilation": {
+      "decision": "map:Domain-Specific Language",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Program Decompilation": {
+      "decision": "map:Reverse Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Programmatic Reward": {
+      "decision": "map:Reward Design",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Prompt Routing": {
+      "decision": "map:Prompt Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Proof Repair": {
+      "decision": "map:Automated Theorem Proving",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Proof-of-Stake": {
+      "decision": "map:Blockchain",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Proof-Theoretic Semantics": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Proxy Optimization": {
+      "decision": "map:Reward Hacking",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Public Sector AI": {
+      "decision": "map:AI Governance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Puzzle Difficulty": {
+      "decision": "map:Logical Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quadruped Robot": {
+      "decision": "map:Legged Locomotion",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quality Diversity Optimization": {
+      "decision": "alias:Quality-Diversity",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quality Estimation": {
+      "decision": "map:Evaluation Methodology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quality of Recovery": {
+      "decision": "map:Clinical Prediction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quality-of-Experience": {
+      "decision": "map:Network Traffic Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantitative Trading": {
+      "decision": "map:Quantitative Finance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Code Generation": {
+      "decision": "map:Code Generation + Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Cryptanalysis": {
+      "decision": "map:Cryptography + Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Fast-Weight Programmer": {
+      "decision": "map:Quantum Machine Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Federated Learning": {
+      "decision": "map:Federated Learning + Quantum Machine Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Game Theory": {
+      "decision": "map:Game Theory + Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Logic": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Measurement": {
+      "decision": "map:Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Neural Network": {
+      "decision": "map:Quantum Machine Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Randomness": {
+      "decision": "map:Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Quantum Reasoning": {
+      "decision": "map:LLM Reasoning + Quantum Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "QUBO": {
+      "decision": "map:Combinatorial Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Query Generation": {
+      "decision": "map:Information Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Query-Focused Summarization": {
+      "decision": "map:Summarization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Question Classification": {
+      "decision": "map:Text Classification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Radial Basis Function": {
+      "decision": "map:Neural Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Randomness": {
+      "decision": "map:LLM Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rank Collapse": {
+      "decision": "map:Deep Learning Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Ranking": {
+      "decision": "map:Learning to Rank",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rate-Distortion Theory": {
+      "decision": "map:Information Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reachability Analysis": {
+      "decision": "map:Neural Network Verification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reading Order": {
+      "decision": "map:Document Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Real-Time Bidding": {
+      "decision": "map:Online Advertising",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reality Monitoring": {
+      "decision": "map:Metacognition",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reconfigurable Intelligent Surface": {
+      "decision": "map:Wireless Networks",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rectified Flow": {
+      "decision": "map:Flow Matching",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Recursive Models": {
+      "decision": "map:Neural Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Recursive Self-Design": {
+      "decision": "map:Self-Improvement",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reflection Modeling": {
+      "decision": "map:Neural Rendering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Regret Loss": {
+      "decision": "map:Regret Minimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Regulatory Learning": {
+      "decision": "map:AI Governance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rehabilitation": {
+      "decision": "map:Medical AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rehearsal": {
+      "decision": "map:Continual Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Related Work Generation": {
+      "decision": "map:Scientific Writing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Relation Extraction": {
+      "decision": "map:Information Extraction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Relational Reflective Intelligence": {
+      "decision": "map:Human-AI Collaboration",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Relative Value Learning": {
+      "decision": "map:Actor-Critic",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Remote Attestation": {
+      "decision": "map:Trusted Execution Environment",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Remote Patient Monitoring": {
+      "decision": "map:Healthcare Monitoring",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Repetition Priming": {
+      "decision": "map:Cognitive Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reporting": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Representation Alignment": {
+      "decision": "map:Representation Geometry",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reproducing Kernel Banach Space": {
+      "decision": "map:Kernel Methods",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Research Classification": {
+      "decision": "map:Science of Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Research Dissemination": {
+      "decision": "map:Scientific Publishing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Residual Routing": {
+      "decision": "map:Transformer Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Residue Number System": {
+      "decision": "map:Arithmetic Unit Design",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Resilience": {
+      "decision": "map:Fault Tolerance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Resource Hijacking": {
+      "decision": "map:Agent Security",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Resource-Exhaustion Attack": {
+      "decision": "map:Adversarial Attack",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Retail Robotics": {
+      "decision": "map:Robot Manipulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Retrieval Filtering": {
+      "decision": "map:RAG",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Retriever Editing": {
+      "decision": "map:Model Editing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reversal Curse": {
+      "decision": "map:LLM Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reversible Logic": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Reward Redistribution": {
+      "decision": "map:Credit Assignment",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "RF Interference Suppression": {
+      "decision": "map:Signal Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "RGB-Thermal Segmentation": {
+      "decision": "map:Multimodal Fusion + Semantic Segmentation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Riemannian Flow Matching": {
+      "decision": "map:Flow Matching",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Riemannian Policy Optimization": {
+      "decision": "map:Policy Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Risk Communication": {
+      "decision": "map:Model Calibration",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Risk Equivalence": {
+      "decision": "map:Statistical Estimation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "RL Testing": {
+      "decision": "map:Reinforcement Learning + Software Testing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Robot Control": {
+      "decision": "map:Robot Manipulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Robot Navigation": {
+      "decision": "map:Visual Navigation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Robotic Grasping": {
+      "decision": "map:Robot Manipulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Robotic Process Automation": {
+      "decision": "map:Workflow Automation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Robust Estimation": {
+      "decision": "map:Statistical Estimation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rollout-Based Reward": {
+      "decision": "map:Process Supervision",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "RTL Timing Prediction": {
+      "decision": "map:Timing Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Runtime Self-Reconfiguration": {
+      "decision": "map:Self-Evolving Agent",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Rust": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Safety Attribution": {
+      "decision": "map:Safety Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sample Assignment": {
+      "decision": "map:Object Detection",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sample Reweighting": {
+      "decision": "map:Distribution Shift",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scale Robustness": {
+      "decision": "map:Robustness Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scattering Matrix": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scenario Planning": {
+      "decision": "map:Automated Planning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Schema-Less Reasoning": {
+      "decision": "map:Semantic Parsing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scientific Document Retrieval": {
+      "decision": "map:Information Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scientific Forecasting": {
+      "decision": "map:Forecasting",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scientific Replicability": {
+      "decision": "map:Research Reproducibility",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Scientific Replication": {
+      "decision": "map:Research Reproducibility",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Script Generation": {
+      "decision": "map:Story Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sea Ice Prediction": {
+      "decision": "alias:Sea Ice Forecasting",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Search Algorithm": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Secure Code Generation": {
+      "decision": "map:Code Generation + Cybersecurity",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Security Control Recommendation": {
+      "decision": "map:Cybersecurity + Decision Support System",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Selection Bottleneck": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Selective Invocation": {
+      "decision": "map:Adaptive Computation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Self-Improving Alignment": {
+      "decision": "map:LLM Alignment + Self-Improvement",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Conditioning": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Fidelity": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Filtering": {
+      "decision": "map:Query Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Indexing": {
+      "decision": "map:Information Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Localization": {
+      "decision": "map:Indoor Localization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic Query Processing": {
+      "decision": "map:Query Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Semantic SQL": {
+      "decision": "map:Query Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sensor Calibration": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sequence Alignment": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sequence-to-Sequence": {
+      "decision": "map:Sequence Modeling",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sequential Reasoning": {
+      "decision": "map:LLM Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Session Memory": {
+      "decision": "map:LLM Memory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Session-Based Recommendation": {
+      "decision": "map:Sequential Recommendation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Shape Completion": {
+      "decision": "map:3D Reconstruction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Shot Transition Detection": {
+      "decision": "map:Video Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "SI-SDR": {
+      "decision": "map:Speech Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "SignSGD": {
+      "decision": "map:Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Similarity Learning": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Simulation Platform": {
+      "decision": "map:Simulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Situational Awareness": {
+      "decision": "map:Turn-Taking",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Acquisition": {
+      "decision": "map:Education Technology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Demand": {
+      "decision": "map:AI and Labor",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Neologisms": {
+      "decision": "map:Skill Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Routing": {
+      "decision": "map:Agent Skill",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Shadowing": {
+      "decision": "map:Agent Skill",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Skill Valuation": {
+      "decision": "map:Agent Skill",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Social Bias": {
+      "decision": "map:Fairness",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Social Welfare": {
+      "decision": "map:AI Economics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Socio-Technical Design": {
+      "decision": "map:Human-AI Interaction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Soft Clustering": {
+      "decision": "map:Clustering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Software Development": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Software Product Line": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Software Traceability": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Source Code Recovery": {
+      "decision": "map:Reverse Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Space Weather": {
+      "decision": "map:Astronomy",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sparse Decision Tree": {
+      "decision": "map:Decision Tree",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sparse GEMM": {
+      "decision": "map:Matrix Multiplication + Sparse Computation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sparse Identification": {
+      "decision": "map:System Identification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Sparse Supervision": {
+      "decision": "map:Weak Supervision",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Spatio-Temporal Reasoning": {
+      "decision": "map:Spatial Reasoning + Temporal Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speaker Distance Estimation": {
+      "decision": "map:Acoustics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speaking Style Control": {
+      "decision": "map:Controllable Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Spectrum Intelligence": {
+      "decision": "map:Telecom AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speculative Inference": {
+      "decision": "map:Speculative Decoding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speculative Language Detection": {
+      "decision": "map:Text Classification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speech Attribute Editing": {
+      "decision": "map:Audio Editing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speech Quantization": {
+      "decision": "map:Neural Speech Codec",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speech-Based Depression Estimation": {
+      "decision": "map:Mental Health + Speech Processing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Speech-to-Text Alignment": {
+      "decision": "map:Automatic Speech Recognition",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Spherical Watermarking": {
+      "decision": "map:Watermarking",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stable Matching": {
+      "decision": "map:Computational Social Choice",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stance Stability": {
+      "decision": "map:Robustness Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "State Compression": {
+      "decision": "map:Context Compression",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Steganalysis": {
+      "decision": "map:Steganography",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stochastic Interpolation": {
+      "decision": "map:Diffusion Model + Flow Matching",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stochastic Optimization": {
+      "decision": "map:Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Storage Efficiency": {
+      "decision": "map:Agent Evaluation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stress Estimation": {
+      "decision": "map:Affective Computing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "String Constraint Solving": {
+      "decision": "map:Constraint Programming",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Structural Priming": {
+      "decision": "map:Cognitive Science",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Structured State Tracking": {
+      "decision": "map:Agent Memory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Student's t Distribution": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Stylistic Fingerprint": {
+      "decision": "map:Stylometry",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Subject-Independent": {
+      "decision": "map:Domain Generalization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Superposition": {
+      "decision": "map:Mechanistic Interpretability",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Supply Chain Resilience": {
+      "decision": "map:Supply Chain Management",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Support Vector Machine": {
+      "decision": "map:Kernel Methods",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Surgical Phase Recognition": {
+      "decision": "map:Surgical Perception",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Surgical Skill Assessment": {
+      "decision": "map:Surgical Perception",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Symmetry Enforcement": {
+      "decision": "map:Constrained Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Syntax Highlighting": {
+      "decision": "map:Code Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Synthetic Dialogue Generation": {
+      "decision": "map:Dialogue System + Synthetic Data Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "System Development Lifecycle": {
+      "decision": "map:Software Engineering",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "System Prompt Auditing": {
+      "decision": "map:AI Audit",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Systematicity": {
+      "decision": "map:Compositional Generalization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Systems Optimization": {
+      "decision": "map:Resource Allocation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "SystemVerilog Assertions": {
+      "decision": "map:Assertion Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Tabu Search": {
+      "decision": "map:Heuristic Search",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Taint Analysis": {
+      "decision": "map:Program Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Task Ontology": {
+      "decision": "map:Ontology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Task-Based Neurons": {
+      "decision": "map:Neural Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Taxonomy Induction": {
+      "decision": "map:Ontology",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Taxonomy Learning": {
+      "decision": "map:Hyperbolic Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Difference Learning": {
+      "decision": "map:Reinforcement Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Encoding": {
+      "decision": "map:Position Encoding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Event Prediction": {
+      "decision": "map:Forecasting",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Invariance": {
+      "decision": "map:Concept Drift",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Memory Safety": {
+      "decision": "map:Memory Safety",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Temporal Relation Extraction": {
+      "decision": "map:Information Extraction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Test-Driven Development": {
+      "decision": "map:Software Testing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Test-Time Performance": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Test-Time Reinforcement Learning": {
+      "decision": "map:Reinforcement Learning + Test-Time Training",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Text-to-SPARQL": {
+      "decision": "map:Semantic Parsing",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Texture Classification": {
+      "decision": "map:Image Classification",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Texture Segmentation": {
+      "decision": "map:Image Segmentation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Thin Structure Segmentation": {
+      "decision": "map:Medical Image Segmentation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "THz Sensing": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Tile-Based Architecture": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Time Series Motif Discovery": {
+      "decision": "map:Time Series Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Time Series Segmentation": {
+      "decision": "map:Time Series Analysis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Timeline Summarization": {
+      "decision": "map:Summarization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Timestamp Correction": {
+      "decision": "map:Speech Recognition",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Timing Computation": {
+      "decision": "map:Temporal Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Token Budget": {
+      "decision": "map:Context Management",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Token Ordering": {
+      "decision": "map:Decoding Strategy",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Tool Discovery": {
+      "decision": "map:Tool Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Topological Neural Dynamics": {
+      "decision": "map:Neural Architecture",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Tourist Mobility Modeling": {
+      "decision": "map:Urban Mobility",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Trace-Driven Simulation": {
+      "decision": "map:Simulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Trading System Evaluation": {
+      "decision": "map:Evaluation Methodology + Quantitative Finance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Traffic Microsimulation": {
+      "decision": "map:Traffic Simulation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Traffic Wave Mitigation": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Training Architecture": {
+      "decision": "map:Training Efficiency",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Trajectory Refinement": {
+      "decision": "map:Motion Planning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Trajectory Similarity": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Transformer Attention": {
+      "decision": "map:Efficient Attention",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Transportation Engineering": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Trustworthy Explainable AI": {
+      "decision": "map:Explainable AI + Trustworthy AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Turing Test": {
+      "decision": "map:Philosophy of AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Two-Phase Flow": {
+      "decision": "map:Fluid Dynamics",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Type System": {
+      "decision": "map:Type Theory",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "UAV Agent": {
+      "decision": "map:Multimodal Agent + UAV",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "UAV Detection": {
+      "decision": "map:Sound Event Detection + UAV",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "UAV Embodied Perception": {
+      "decision": "map:Active Perception + UAV",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "UAV Intrusion Detection": {
+      "decision": "map:Intrusion Detection + UAV",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Underwater Navigation": {
+      "decision": "map:Maritime Navigation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Urban Mining": {
+      "decision": "map:Environmental AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "User Interface": {
+      "decision": "map:Human-Computer Interaction",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "VAE": {
+      "decision": "alias:Variational Autoencoder",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Value Leakage": {
+      "decision": "map:Value Alignment",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Variant Effect Prediction": {
+      "decision": "map:Genomic AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Variational Quantum Circuit": {
+      "decision": "map:Quantum Machine Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Vehicle Re-Identification": {
+      "decision": "map:Image Retrieval",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Vertical Federated Learning": {
+      "decision": "map:Federated Learning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Veterinary Toxicology": {
+      "decision": "keep",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "VHDL": {
+      "decision": "map:RTL Generation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Video Conferencing": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Video Game": {
+      "decision": "drop",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Video Object Detection": {
+      "decision": "map:Object Detection",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Video-Sourced Dataset": {
+      "decision": "map:Dataset",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Vision-Language Tracking": {
+      "decision": "map:Object Tracking + Vision-Language Model",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Visual Counting": {
+      "decision": "map:Visual Reasoning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Visual Prompt Tuning": {
+      "decision": "map:Parameter-Efficient Fine-Tuning",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Visual Speech Recognition": {
+      "decision": "map:Speech Recognition",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "VLSI Benchmark": {
+      "decision": "map:Benchmark + EDA",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Voice Conversion": {
+      "decision": "map:Speech Synthesis",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Vulnerability Prediction": {
+      "decision": "map:Vulnerability Detection",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Warehouse Optimization": {
+      "decision": "map:Logistics Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Waste Sorting": {
+      "decision": "map:Environmental AI",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Weak-to-Strong Legibility": {
+      "decision": "map:Interpretability",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Web Automation": {
+      "decision": "map:Web Agent",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Web3": {
+      "decision": "map:Blockchain",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Web3 Security": {
+      "decision": "map:Agent Security + Blockchain",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Weight Correction": {
+      "decision": "map:Fault Tolerance",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Weight Decay": {
+      "decision": "map:Regularization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Weight Reparameterization": {
+      "decision": "map:Optimization",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Wireframe Parsing": {
+      "decision": "map:Scene Understanding",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Workflow Generation": {
+      "decision": "map:Workflow Automation",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Workflow Integrity": {
+      "decision": "map:Agent Security",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
+    },
+    "Workflow Language": {
+      "decision": "map:Domain-Specific Language",
+      "batch": 10,
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv"
     }
   },
   "reviews": [
@@ -19996,6 +22705,23 @@
       "added": [],
       "rewrites": 469,
       "posts": 110,
+      "drop_blocked": [],
+      "pending": []
+    },
+    {
+      "batch": 10,
+      "applied_at": "2026-12-02T10:10:12+08:00",
+      "source": "pipeline/docs/todos/2026-12-02-offlist-tag-review-10.tsv",
+      "counts": {
+        "map": 329,
+        "drop": 24,
+        "keep": 29,
+        "map AND": 39,
+        "alias": 5
+      },
+      "added": [],
+      "rewrites": 397,
+      "posts": 93,
       "drop_blocked": [],
       "pending": []
     }
