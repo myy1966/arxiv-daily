@@ -348,6 +348,9 @@
     "acm ieee symposium on edge computing": {
       "abbr": "SEC"
     },
+    "acm ifip middleware": {
+      "abbr": "Middleware"
+    },
     "acm intelligent virtual agents": {
       "abbr": "IVA",
       "review": true
@@ -469,6 +472,9 @@
     },
     "acm recsys": {
       "abbr": "RecSys"
+    },
+    "acm sensys": {
+      "abbr": "SenSys"
     },
     "acm sigapp symposium on applied computing": {
       "abbr": "SAC"
@@ -676,6 +682,9 @@
     "arcc eaae international conference": {
       "abbr": "ARCC-EAAE"
     },
+    "artificial intelligence and cloud computing conference": {
+      "abbr": "AICCC"
+    },
     "artificial intelligence and interactive digital entertainment conference": {
       "abbr": "AIIDE",
       "review": true
@@ -749,6 +758,9 @@
     "automated knowledge base construction": {
       "abbr": "AKBC"
     },
+    "automated reasoning in quantified non classical logics": {
+      "abbr": "ARQNL"
+    },
     "autonomous agents and multi agent systems": {
       "abbr": "JAAMAS",
       "review": true
@@ -777,6 +789,9 @@
     },
     "brazilian symposium on software quality": {
       "abbr": "SBQS"
+    },
+    "brazilian technology symposium": {
+      "abbr": "BTSym"
     },
     "british machine vision conference": {
       "abbr": "BMVC"
@@ -1587,6 +1602,9 @@
     },
     "ieee international conference on computer information and telecommunication systems": {
       "abbr": "IEEE CITS"
+    },
+    "ieee international conference on consumer electronics": {
+      "abbr": "ICCE"
     },
     "ieee international conference on content based multimedia indexing": {
       "abbr": "IEEE CBMI"
@@ -3799,6 +3817,9 @@
     },
     "sustainable earth resources communications": {
       "abbr": "SERC"
+    },
+    "symmetry and geometry in neural representations": {
+      "abbr": "NeurReps"
     },
     "symposium on machine learning and applications in healthcare": {
       "abbr": "SMASH"
