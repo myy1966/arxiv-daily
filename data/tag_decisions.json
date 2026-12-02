@@ -22898,6 +22898,100 @@
           "batch": 8
         }
       ]
+    },
+    {
+      "kind": "fallback",
+      "applied_at": "2026-12-02T18:54:12+08:00",
+      "date": "2026-12-02",
+      "source": "pipeline/docs/todos/2026-12-02-fallback-review.tsv",
+      "counts": {
+        "two": 3,
+        "one": 2,
+        "none": 10
+      },
+      "rewrites": 5,
+      "posts": 5,
+      "added": {
+        "2606.09928": [
+          "Image Classification",
+          "Neural Architecture"
+        ],
+        "2508.17254": [
+          "Image Classification",
+          "Neural Architecture"
+        ],
+        "2502.06866": [
+          "Computational Social Science",
+          "Economic Modeling"
+        ],
+        "2608.05888": [
+          "Embedded Systems"
+        ],
+        "2608.10427": [
+          "Scientific Discovery"
+        ]
+      },
+      "none": [
+        "2606.28444",
+        "2608.19124",
+        "2608.27011",
+        "2608.29356",
+        "2611.19167",
+        "2607.22988",
+        "2607.23004",
+        "2608.00523",
+        "2608.07275",
+        "2609.06050"
+      ],
+      "pending": []
+    },
+    {
+      "kind": "drop-retry",
+      "applied_at": "2026-12-02T18:54:12+08:00",
+      "date": "2026-12-02",
+      "rewrites": 5,
+      "posts": 3,
+      "done": [
+        {
+          "post": "2026-06-10-cs.AI.md",
+          "paper": "2606.09928",
+          "tag": "Channel Assignment",
+          "batch": 8
+        },
+        {
+          "post": "2026-06-16-cs.AI.md",
+          "paper": "2508.17254",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Machine Learning",
+          "batch": 3
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Data Analysis",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Social Science",
+          "batch": 1
+        }
+      ],
+      "gone": [],
+      "still_blocked": [
+        {
+          "post": "2026-07-29-cs.AI.md",
+          "paper": "2607.22988",
+          "tag": "Combinatorial Structures",
+          "batch": 8
+        }
+      ]
     }
   ],
   "earlier_reviews": {

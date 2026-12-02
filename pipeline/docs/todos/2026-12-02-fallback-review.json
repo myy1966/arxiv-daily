@@ -1,7 +1,7 @@
 {
   "kind": "fallback",
   "created": "2026-12-02",
-  "status": "merged",
+  "status": "applied",
   "rows": [
     {
       "paper": "2606.09928",
@@ -204,5 +204,10 @@
       }
     },
     "at": "2026-12-02T16:53:21+08:00"
+  },
+  "applied": {
+    "at": "2026-12-02T18:54:12+08:00",
+    "rewrites": 5,
+    "posts": 5
   }
 }
