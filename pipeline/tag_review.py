@@ -1353,6 +1353,127 @@ def split_apply(
 
 
 # ---------------------------------------------------------------------------
+# Drops left undone because the paper would have kept no listed tag
+# ---------------------------------------------------------------------------
+
+RETRY_KIND = "drop-retry"
+
+
+def blocked_drops(record: dict) -> list[dict]:
+    """The drops apply and split-apply left undone that no retry has settled since.
+
+    Each is the blocked {"post", "paper", "tag"} plus the "batch" and "kind" ("split"
+    for a per-paper drop) of the review that left it.
+    """
+    retries = [r for r in record.get("reviews", []) if r.get("kind") == RETRY_KIND]
+    settled = {(d["post"], d["paper"], d["tag"]) for r in retries for d in [*r.get("done", []), *r.get("gone", [])]}
+    out, seen = [], set()
+    for review in record.get("reviews", []):
+        if review.get("kind") == RETRY_KIND:
+            continue
+        for b in review.get("drop_blocked") or []:
+            key = (b["post"], b["paper"], b["tag"])
+            if key not in settled and key not in seen:
+                seen.add(key)
+                out.append({**b, "batch": review.get("batch"), "kind": review.get("kind", "name")})
+    return out
+
+
+@dataclass
+class Retried:
+    """What retry_drops did, or would do with dry_run."""
+    events: list[dict]
+    posts: dict[str, str]
+    done: list[dict]
+    still: list[dict]
+    gone: list[dict]
+
+
+def plan_retry_drops(posts_dir: Path, tags_path: Path, date: str) -> Retried:
+    """Work out which undone drops can be done now, without writing anything.
+
+    A drop is done once the paper keeps another listed tag, which a later batch may have
+    given it; it stays blocked otherwise. One whose name is no longer on the paper is gone.
+    """
+    record = json.loads(tags_path.with_name(DECISIONS_NAME).read_text(encoding="utf-8"))
+    pending = blocked_drops(record)
+    decided = {tag_dedupe_key(name): d["decision"] for name, d in record.get("decisions", {}).items()}
+    changed = [
+        f"{b['paper']} ({b['tag']}): now {decided.get(tag_dedupe_key(b['tag']), 'undecided')!r}"
+        for b in pending
+        if not decided.get(tag_dedupe_key(b["tag"]), "").startswith("split:" if b["kind"] == "split" else "drop")
+    ]
+    if changed:
+        raise ReviewError(f"{len(changed)} undone drop(s) whose name is no longer decided so:\n"
+                          + "\n".join(f"  {c}" for c in changed))
+    listed = {tag_dedupe_key(t) for t in arxiv_daily.load_tags(tags_path)}
+    by_post: dict[str, dict[tuple[str, str], dict]] = {}
+    for b in pending:
+        by_post.setdefault(b["post"], {})[(b["paper"], tag_dedupe_key(b["tag"]))] = b
+    events, posts, done, still, gone = [], {}, [], [], []
+    for post, wanted in sorted(by_post.items()):
+        path = posts_dir / post
+        old = path.read_text(encoding="utf-8") if path.exists() else ""
+        lines, paper, seen = old.split("\n"), "", set()
+        for i, line in enumerate(lines):
+            if a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX):
+                tags_before = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+                plan = {key: ("drop", []) for (p, key) in wanted if p == paper}
+                if not plan:
+                    continue
+                after, steps, blocked = _rewrite_tags(tags_before, plan, listed)
+                for tag, _, _, before, after_step in steps:
+                    b = wanted[(paper, tag_dedupe_key(tag))]
+                    events.append({
+                        "event": "rewrite", "date": date, "batch": b["batch"], "post": post, "paper": paper,
+                        "from": tag, "decision": "split" if b["kind"] == "split" else "drop", "to": [],
+                        "before": before, "after": after_step,
+                    })
+                    done.append(b)
+                    seen.add((paper, tag_dedupe_key(tag)))
+                for tag in blocked:
+                    still.append(wanted[(paper, tag_dedupe_key(tag))])
+                    seen.add((paper, tag_dedupe_key(tag)))
+                if after != tags_before:
+                    lines[i] = _TAGS_PREFIX + ", ".join(after)
+        gone += [b for key, b in wanted.items() if key not in seen]
+        new = "\n".join(lines)
+        if new != old:
+            new = arxiv_daily.rebuild_tag_overview(new)
+            _check_changed_lines(post, old, new)
+            posts[post] = new
+    def strip(found: list[dict]) -> list[dict]:
+        return [{k: b[k] for k in ("post", "paper", "tag", "batch")} for b in found]
+
+    return Retried(events, posts, strip(done), strip(still), strip(gone))
+
+
+def retry_drops(posts_dir: Path, tags_path: Path, date: str, dry_run: bool = False) -> Retried:
+    """Do the undone drops whose paper now keeps a listed tag, and record it.
+
+    The rewrites keep the batch of the review that left them undone. A retry that does
+    nothing writes nothing; the drops still blocked wait for the next one.
+    """
+    result = plan_retry_drops(posts_dir, tags_path, date)
+    if dry_run or not (result.done or result.gone):
+        return result
+    for name, text in result.posts.items():
+        (posts_dir / name).write_text(text, encoding="utf-8")
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    record = json.loads(decisions_path.read_text(encoding="utf-8"))
+    record.setdefault("reviews", []).append({
+        "kind": RETRY_KIND, "applied_at": datetime.now(OUTPUT_TZ).isoformat(timespec="seconds"), "date": date,
+        "rewrites": len(result.events), "posts": len(result.posts),
+        "done": result.done, "gone": result.gone, "still_blocked": result.still,
+    })
+    decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    arxiv_daily.append_tag_log(tags_path, result.events)
+    return result
+
+
+# ---------------------------------------------------------------------------
 # Mapping tidy-up: which semantic merges stay runtime aliases
 # ---------------------------------------------------------------------------
 
@@ -1755,6 +1876,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("batch", type=int)
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
     p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
+    p = sub.add_parser("retry-drops", help="Do the drops left undone, where the paper now keeps a listed tag")
+    p.add_argument("--date", help="Date of the rewrite events (default: today)")
+    p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stderr)
     tags_path, todos_dir = Path(args.tags), Path(args.todos)
@@ -1811,6 +1935,12 @@ def main(argv: list[str] | None = None) -> int:
             print(("Would tidy" if args.dry_run else "Tidied") + f" tag_mapping.json up: {len(r.mapping)} entries left")
             print(f"  {len(r.aliases)} merge(s) stay aliases, {len(r.maps)} stop renaming at runtime")
             print(f"  removed: {r.removed['identity']} identity, {r.removed['spelling']} spelling covered by tag_dedupe_key")
+        elif args.command == "retry-drops":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            r = retry_drops(Path(args.posts), tags_path, date, args.dry_run)
+            print(("Would do" if args.dry_run else "Did") + f" {len(r.done)} undone drop(s) in {len(r.posts)} post(s)")
+            print(f"  {len(r.still)} still blocked, the paper would keep no listed tag")
+            print(f"  {len(r.gone)} no longer on the paper")
         elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")

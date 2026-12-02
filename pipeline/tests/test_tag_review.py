@@ -811,6 +811,107 @@ def test_papers_decided_later_are_applied_on_their_own(split_reviewed):
 
 
 # ---------------------------------------------------------------------------
+# drops left undone
+# ---------------------------------------------------------------------------
+
+BLOCKED_POST = "2026-05-01-cs.AI.md"
+
+
+@pytest.fixture
+def blocked(tmp_path):
+    """Drops apply and split-apply left undone; since then, some papers got a listed tag."""
+    posts = tmp_path / "_posts"
+    posts.mkdir()
+    tags = tmp_path / "tags.json"
+    tags.write_text(json.dumps({"tags": ["LLM Agent", "Image Generation", "Data Attribution"]}), encoding="utf-8")
+    _real_post(posts, BLOCKED_POST, [
+        ("2605.00001", "A", "Computer Vision, Image Generation"),   # got a listed tag
+        ("2605.00002", "B", "Computer Vision, Visual Illusion"),    # still has none
+        ("2605.00003", "C", "Attribution, LLM Agent"),              # a per-paper drop, now doable
+        ("2605.00004", "D", "LLM Agent"),                           # Deep Learning is gone
+    ])
+
+    def blocked_on(paper, tag):
+        return {"post": BLOCKED_POST, "paper": paper, "tag": tag}
+
+    tags.with_name(tag_review.DECISIONS_NAME).write_text(json.dumps({
+        "decisions": {
+            "Computer Vision": {"decision": "drop", "batch": 1},
+            "Attribution": {"decision": "split:Data Attribution | Feature Attribution", "batch": 1},
+            "Deep Learning": {"decision": "drop", "batch": 2},
+        },
+        "reviews": [
+            {"batch": 1, "drop_blocked": [blocked_on("2605.00001", "Computer Vision"),
+                                          blocked_on("2605.00002", "Computer Vision")]},
+            {"batch": 1, "kind": "split", "drop_blocked": [blocked_on("2605.00003", "Attribution")]},
+            {"batch": 2, "drop_blocked": [blocked_on("2605.00004", "Deep Learning")]},
+        ],
+    }), encoding="utf-8")
+    return posts, tags
+
+
+def test_a_dry_retry_of_undone_drops_writes_nothing(blocked):
+    posts, tags = blocked
+    before = (posts / BLOCKED_POST).read_text(encoding="utf-8")
+    decided = tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8")
+
+    result = tag_review.retry_drops(posts, tags, "2026-12-02", dry_run=True)
+
+    assert [(d["paper"], d["tag"], d["batch"]) for d in result.done] == [
+        ("2605.00001", "Computer Vision", 1), ("2605.00003", "Attribution", 1)]
+    assert [d["paper"] for d in result.still] == ["2605.00002"]
+    assert [d["paper"] for d in result.gone] == ["2605.00004"]
+    assert (posts / BLOCKED_POST).read_text(encoding="utf-8") == before
+    assert tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8") == decided
+    assert not tags.with_name("tag_log.jsonl").exists()
+
+
+def test_undone_drops_are_done_once_the_paper_keeps_a_listed_tag(blocked):
+    posts, tags = blocked
+
+    tag_review.retry_drops(posts, tags, "2026-12-02")
+
+    assert _tag_lines(posts / BLOCKED_POST) == [
+        "- **Tags**: Image Generation",
+        "- **Tags**: Computer Vision, Visual Illusion",
+        "- **Tags**: LLM Agent",
+        "- **Tags**: LLM Agent",
+    ]
+    log = [json.loads(line) for line in tags.with_name("tag_log.jsonl").read_text(encoding="utf-8").splitlines()]
+    # The rewrites keep the batch and kind of the review that left them undone.
+    assert log == [
+        {"event": "rewrite", "date": "2026-12-02", "batch": 1, "post": BLOCKED_POST, "paper": "2605.00001",
+         "from": "Computer Vision", "decision": "drop", "to": [],
+         "before": ["Computer Vision", "Image Generation"], "after": ["Image Generation"]},
+        {"event": "rewrite", "date": "2026-12-02", "batch": 1, "post": BLOCKED_POST, "paper": "2605.00003",
+         "from": "Attribution", "decision": "split", "to": [],
+         "before": ["Attribution", "LLM Agent"], "after": ["LLM Agent"]},
+    ]
+    record = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
+    retry = record["reviews"][-1]
+    assert retry["kind"] == "drop-retry" and (retry["rewrites"], retry["posts"]) == (2, 1)
+    assert [d["paper"] for d in retry["done"]] == ["2605.00001", "2605.00003"]
+    assert [d["paper"] for d in retry["gone"]] == ["2605.00004"]
+    assert [d["paper"] for d in retry["still_blocked"]] == ["2605.00002"]
+    # Only the drop still blocked is left for the next retry, which then writes nothing.
+    assert [b["paper"] for b in tag_review.blocked_drops(record)] == ["2605.00002"]
+    again = tag_review.retry_drops(posts, tags, "2026-12-03")
+    assert (again.done, again.gone, [d["paper"] for d in again.still]) == ([], [], ["2605.00002"])
+    assert len(json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))["reviews"]) == 4
+
+
+def test_an_undone_drop_whose_name_was_decided_again_is_refused(blocked):
+    posts, tags = blocked
+    path = tags.with_name(tag_review.DECISIONS_NAME)
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["decisions"]["Computer Vision"]["decision"] = "keep"
+    path.write_text(json.dumps(record), encoding="utf-8")
+
+    with pytest.raises(tag_review.ReviewError, match="2605.00001 \\(Computer Vision\\): now 'keep'"):
+        tag_review.retry_drops(posts, tags, "2026-12-02", dry_run=True)
+
+
+# ---------------------------------------------------------------------------
 # mapping tidy-up
 # ---------------------------------------------------------------------------
 
