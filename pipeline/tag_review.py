@@ -492,7 +492,7 @@ def pipeline_engine(debug_dir: Path) -> Engine:
 CODEX_WORKERS = 4
 CODEX_ATTEMPTS = 2
 CODEX_TIMEOUT = 3600
-CODEX_CHUNK = {"names": 20, "split": 20, "mapping": 30}
+CODEX_CHUNK = {"names": 20, "split": 20, "mapping": 30, "fallback": 10}
 CODEX_SCHEMAS = {
     "names": ("decisions", {"tag": {"type": "string"}, "decision": {"type": "string"}, "reason": {"type": "string"}}),
     "split": ("choices", {"row": {"type": "integer"}, "choice": {"type": "string"}, "reason": {"type": "string"}}),
@@ -1112,9 +1112,16 @@ Return strict JSON with exactly one object per paper, "row" being its number abo
     ]
 
 
-def _choice_validator(rows: list[dict], required: list[dict] | None = None):
-    """Like _decision_validator, for per-paper choices numbered by their row in the call."""
-    needed = [split_key(r) for r in (rows if required is None else required)]
+def _split_parse(raw: str, row: dict) -> str:
+    return parse_choice(raw, row["candidates"].split(f" {OR_SEP} "))
+
+
+def _choice_validator(rows: list[dict], required: list[dict] | None = None, key=split_key, parse=_split_parse):
+    """Like _decision_validator, for per-paper choices numbered by their row in the call.
+
+    parse(raw choice, row) normalizes a choice or raises ValueError.
+    """
+    needed = [key(r) for r in (rows if required is None else required)]
 
     def check(result: object) -> dict:
         items = result.get("choices") if isinstance(result, dict) else None
@@ -1128,16 +1135,16 @@ def _choice_validator(rows: list[dict], required: list[dict] | None = None):
                 row = rows[int(item.get("row")) - 1]
             except (TypeError, ValueError, IndexError):
                 raise ValueError(f"unknown row {item.get('row')!r}") from None
-            key = split_key(row)
-            if key in out:
+            row_key = key(row)
+            if row_key in out:
                 raise ValueError(f"row {item.get('row')} answered twice")
             raw = clean_cell(item.get("choice", ""))
             entry = {"decision": raw, "reason": clean_cell(item.get("reason", ""))}
             try:
-                entry["decision"] = parse_choice(raw, row["candidates"].split(f" {OR_SEP} "))
+                entry["decision"] = parse(raw, row)
             except ValueError as e:
                 entry["invalid"] = str(e)
-            out[key] = entry
+            out[row_key] = entry
         missing = [k for k in needed if k not in out]
         if missing:
             raise ValueError(f"no choice for {missing}")
@@ -1470,6 +1477,333 @@ def retry_drops(posts_dir: Path, tags_path: Path, date: str, dry_run: bool = Fal
     })
     decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     arxiv_daily.append_tag_log(tags_path, result.events)
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Step 8: papers left without a listed tag get one added
+# ---------------------------------------------------------------------------
+
+FALLBACK_GLOB = "*-fallback-review.json"
+FALLBACK_KIND = "fallback"
+# Papers per model call with --engine pipeline; each comes with its abstract.
+FALLBACK_CHUNK = 10
+# As the daily prompt: a paper gets at most this many tags from one decision.
+FALLBACK_MAX_TAGS = 2
+NONE_CHOICE = "none"
+DEFAULT_PAGES_DIR = Path.home() / ".cache" / "arxiv-update" / "pages"
+FALLBACK_INPUT_COLUMNS = ["paper", "posts", "title", "subjects", "tags", "abstract", "comments"]
+FALLBACK_AGENT_COLUMNS = [*FALLBACK_INPUT_COLUMNS, "agent_choice", "agent_reason"]
+FALLBACK_REVIEW_COLUMNS = [
+    "paper", "status", "model_choice", "agent_choice", "suggestion", "decision", "notes",
+    "model_reason", "agent_reason", "title", "subjects", "tags", "posts", "abstract", "comments",
+]
+
+
+def fallback_key(row: dict) -> str:
+    return row["paper"]
+
+
+def parse_fallback_choice(value: str, listed_index: dict[str, str]) -> str:
+    """Normalize a fallback choice: "none", or one or two listed tags joined by " + ", sorted."""
+    v = value.strip()
+    if v.lower() == NONE_CHOICE:
+        return NONE_CHOICE
+    if OR_SEP in v:
+        raise ValueError(f"{value!r}: join tags with {AND_SEP}, or choose none")
+    chosen: list[str] = []
+    for part in v.split(AND_SEP):
+        if not part.strip():
+            raise ValueError(f"{value!r} has an empty choice")
+        tag = listed_index.get(tag_dedupe_key(part))
+        if tag is None:
+            raise ValueError(f"{part.strip()!r} is not in data/tags.json")
+        if tag not in chosen:
+            chosen.append(tag)
+    if len(chosen) > FALLBACK_MAX_TAGS:
+        raise ValueError(f"{value!r}: at most {FALLBACK_MAX_TAGS} tags")
+    return f" {AND_SEP} ".join(sorted(chosen, key=str.casefold))
+
+
+def fallback_paths(todos_dir: Path) -> tuple[Path, Path, Path]:
+    """The latest fallback review: the one export, propose, merge and apply work on."""
+    found = sorted(todos_dir.glob(FALLBACK_GLOB))
+    if not found:
+        raise ReviewError(f"no fallback review in {todos_dir}; run fallback-export first")
+    state = found[-1]
+    stem = state.name[: -len(".json")]
+    return state, state.with_name(stem + ".agent.tsv"), state.with_name(stem + ".tsv")
+
+
+def fallback_nones(record: dict) -> set[str]:
+    """Papers an applied fallback review decided to leave without a listed tag."""
+    return {p for r in record.get("reviews", []) if r.get("kind") == FALLBACK_KIND for p in r.get("none", [])}
+
+
+def _listing_papers(pages_dir: Path, post: str, cache: dict) -> dict[str, dict]:
+    """The papers of the saved listing page a post was made from, by arXiv id."""
+    m = arxiv_daily._POST_NAME_RE.match(post)
+    path = pages_dir / m.group(2) / f"{m.group(1)}.html"
+    if path not in cache:
+        cache[path] = {}
+        if path.exists():
+            data = arxiv_daily.parse_html(path.read_text(encoding="utf-8"), m.group(2))
+            cache[path] = {p["id"]: p for s in data["sections"] for p in s["papers"]}
+    return cache[path]
+
+
+def fallback_export(posts_dir: Path, tags_path: Path, todos_dir: Path, pages_dir: Path, date: str) -> tuple[Path, Path]:
+    """One row per paper without a listed tag, except those a fallback review left as none."""
+    found_states = sorted(todos_dir.glob(FALLBACK_GLOB))
+    if found_states and json.loads(found_states[-1].read_text(encoding="utf-8")).get("status") != "applied":
+        raise ReviewError(f"{found_states[-1].name} is not applied yet")
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    record = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
+    decided = {tag_dedupe_key(n): d["decision"] for n, d in record.get("decisions", {}).items()}
+    blocked = {(b["post"], b["paper"], tag_dedupe_key(b["tag"])) for b in blocked_drops(record)}
+    skip = fallback_nones(record)
+    listed = {tag_dedupe_key(t) for t in arxiv_daily.load_tags(tags_path)}
+
+    def status(post: str, paper: str, tag: str) -> str:
+        key = tag_dedupe_key(tag)
+        if (post, paper, key) in blocked:
+            return "drop 未执行"
+        d = decided.get(key)
+        return "未决定" if d is None else d.split(":", 1)[0]
+
+    found: dict[str, dict] = {}
+    for post, paper, title, tags, summary in _scan_papers(posts_dir):
+        if paper in skip or any(tag_dedupe_key(t) in listed for t in tags):
+            continue
+        row = found.setdefault(paper, {"paper": paper, "posts": [], "by_post": {}})
+        row["posts"].append(post)
+        row["by_post"][post] = ", ".join(f"{t} ({status(post, paper, t)})" for t in tags)
+        row.update(title=title, summary=summary)     # the latest post's
+    if not found:
+        raise ReviewError("every paper has a listed tag, or a fallback review left it without one")
+    pages: dict = {}
+    rows = []
+    for row in sorted(found.values(), key=lambda r: (r["posts"][0], r["paper"])):
+        by_post, summary = row.pop("by_post"), row.pop("summary")
+        tags_text = set(by_post.values())
+        row["tags"] = by_post[row["posts"][0]] if len(tags_text) == 1 else "; ".join(
+            f"{post}: {text}" for post, text in by_post.items())
+        listing = next((p for post in reversed(row["posts"])
+                        if (p := _listing_papers(pages_dir, post, pages).get(row["paper"]))), None)
+        if listing:
+            row.update(subjects=listing.get("subjects", ""), abstract=listing.get("abstract", ""),
+                       comments=listing.get("comments", ""))
+        else:
+            row.update(subjects="", comments="", abstract=f"（没有保存的列表页，post 里的摘要：{summary}）")
+        row["posts"] = ", ".join(row["posts"])
+        rows.append({c: clean_cell(row.get(c, "")) for c in FALLBACK_INPUT_COLUMNS})
+    stem = f"{date}-fallback-review"
+    state_path, agent_path = todos_dir / f"{stem}.json", todos_dir / f"{stem}.agent.tsv"
+    if state_path.exists():
+        raise ReviewError(f"{state_path.name} already exists")
+    state = {"kind": FALLBACK_KIND, "created": date, "status": "exported", "rows": rows}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _write_tsv(agent_path, FALLBACK_AGENT_COLUMNS, rows)
+    return state_path, agent_path
+
+
+def guide_fallback_rules(guide_path: Path) -> str:
+    """Section 12 of the reviewer guide: what to add to a paper without a listed tag."""
+    text = guide_path.read_text(encoding="utf-8")
+    m = re.search(r"^## 12\. .*?(?=^## 13\. )", text, re.MULTILINE | re.DOTALL)
+    if not m:
+        raise ReviewError(f"{guide_path} has no section 12 followed by a section 13")
+    return m.group(0).strip()
+
+
+def _fallback_messages(rows: list[dict], tags: list[str], rules: str) -> list[dict]:
+    blocks = []
+    for i, r in enumerate(rows, start=1):
+        lines = [f"[{i}] paper: {r['paper']} (posts: {r['posts']})", f"title: {r['title']}",
+                 f"subjects: {r['subjects']}", f"current tags: {r['tags']}", f"abstract: {r['abstract']}"]
+        if r.get("comments"):
+            lines.append(f"comments: {r['comments']}")
+        blocks.append("\n".join(lines))
+    content = f"""A daily arXiv digest gives each paper 1-3 tags so readers can skip or keep papers and browse tag pages across all dates. Tag pages only cover the tags in the tag list below. The papers below have no tag from that list. For each paper, choose listed tags to add, or none.
+
+Decide with the rules of the reviewer guide below (section 12, in Chinese). Another reviewer decides the same papers independently with the same rules.
+
+{rules}
+
+Tag list: {", ".join(tags)}
+
+Papers:
+
+{chr(10).join(blocks)}
+
+Return strict JSON with exactly one object per paper, "row" being its number above, "choice" one listed tag, two joined by " + ", or "none":
+{{"choices": [{{"row": 1, "choice": "<choice>", "reason": "<one sentence in Chinese: what the paper is about and why this choice>"}}]}}"""
+    return [
+        {"role": "system", "content": "You review the tags of a research paper digest. Output valid JSON only, no markdown fences."},
+        {"role": "user", "content": content},
+    ]
+
+
+def fallback_propose(
+    todos_dir: Path, cache_dir: Path, guide_path: Path = DEFAULT_GUIDE, engine: str = "codex", again: bool = False,
+    posts_dir: Path = DEFAULT_POSTS_DIR, tags_path: Path = DEFAULT_TAGS_PATH,
+) -> Path:
+    """The model round's choices for the papers without a listed tag, once the reviewer agent is done."""
+    state_path, agent_path, review_path = fallback_paths(todos_dir)
+    if again:
+        _restart_model_round(state_path, json.loads(state_path.read_text(encoding="utf-8")), review_path)
+    state = _load_state(state_path, "exported")
+    if not agent_path.exists():
+        raise ReviewError(f"{agent_path.name} is missing")
+    rows = _check_agent_tsv(state, agent_path, FALLBACK_INPUT_COLUMNS, fallback_key)
+    _reviewer_done(rows, "agent_choice", fallback_key)
+    rules = guide_fallback_rules(guide_path)
+    tags, index = _tag_list(tags_path)
+    _model_round(
+        state_path, state, key=fallback_key, label=f"tag_review_fallback_{state['created']}",
+        chunk_size=CODEX_CHUNK["fallback"] if engine == "codex" else FALLBACK_CHUNK,
+        build_messages=lambda chunk: _fallback_messages(chunk, tags, rules),
+        make_validator=lambda chunk, required=None: _choice_validator(
+            chunk, required, key=fallback_key, parse=lambda raw, row: parse_fallback_choice(raw, index)),
+        describe=lambda key: f"paper {key}",
+        hint=f"Every choice must be one listed tag, two joined by \" {AND_SEP} \", or none.",
+        engine=make_engine(engine, cache_dir, f"fallback-{state['created']}", "split", "fallback-review",
+                           posts_dir, tags_path),
+    )
+    return state_path
+
+
+def fallback_merge(tags_path: Path, todos_dir: Path) -> tuple[Path, Counter]:
+    """Compare both rounds' choices and write the review table, conflicts first."""
+    state_path, agent_path, review_path = fallback_paths(todos_dir)
+    state = _load_state(state_path, "proposed")
+    rows = _check_agent_tsv(state, agent_path, FALLBACK_INPUT_COLUMNS, fallback_key)
+    index = _listed_index(tags_path)
+    errors, merged = [], []
+    for row, inputs in zip(rows, state["rows"]):
+        try:
+            agent = parse_fallback_choice(row.get("agent_choice", ""), index)
+        except ValueError as e:
+            errors.append(f"{inputs['paper']}: {e}")
+            continue
+        model = state["model"]["decisions"][fallback_key(inputs)]
+        agree = "invalid" not in model and agent == model["decision"]
+        model_choice, model_reason = model["decision"], model["reason"]
+        if "invalid" in model:
+            model_choice, model_reason = f"(invalid) {model_choice}", f"{model_reason}（无效：{model['invalid']}）"
+        merged.append({
+            **inputs, "status": "agree" if agree else "conflict",
+            "model_choice": model_choice, "model_reason": model_reason,
+            "agent_choice": agent, "agent_reason": row.get("agent_reason", ""),
+            "suggestion": agent if agree else "",
+        })
+    if errors:
+        raise ReviewError(
+            f"{agent_path.name} has {len(errors)} invalid choice(s); send them back to the reviewer agent:\n"
+            + "\n".join(f"  {e}" for e in errors)
+        )
+    merged.sort(key=lambda r: r["status"] != "conflict")
+    _write_tsv(review_path, FALLBACK_REVIEW_COLUMNS, merged)
+    state["status"] = "merged"
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return review_path, Counter(r["status"] for r in merged)
+
+
+@dataclass
+class FallbackApplied:
+    """What fallback_apply did, or would do with dry_run."""
+    events: list[dict]
+    posts: dict[str, str]
+    added: dict[str, list[str]]
+    none: list[str]
+    pending: list[str]
+    counts: Counter
+
+
+def plan_fallback_apply(posts_dir: Path, tags_path: Path, todos_dir: Path, date: str) -> FallbackApplied:
+    """Work out which tags the reviewed fallback table adds where, without writing anything."""
+    state_path, _, review_path = fallback_paths(todos_dir)
+    state = _load_state(state_path, "merged")
+    rows = _read_tsv(review_path)
+    if sorted(map(fallback_key, rows)) != sorted(map(fallback_key, state["rows"])):
+        raise ReviewError(f"{review_path.name} does not have the review's papers")
+    index = _listed_index(tags_path)
+    errors, added, none, pending = [], {}, [], []
+    for row in rows:
+        value = row.get("decision", "").strip()
+        if value.lower() == "ok":
+            value = row.get("suggestion", "")
+            if not value:
+                errors.append(f"{row['paper']}: ok, but the two rounds disagree")
+                continue
+        if not value:
+            pending.append(row["paper"])
+            continue
+        try:
+            choice = parse_fallback_choice(value, index)
+        except ValueError as e:
+            errors.append(f"{row['paper']}: {e}")
+            continue
+        if choice == NONE_CHOICE:
+            none.append(row["paper"])
+        else:
+            added[row["paper"]] = choice.split(f" {AND_SEP} ")
+    if errors:
+        raise ReviewError(f"{len(errors)} invalid choice(s):\n" + "\n".join(f"  {e}" for e in errors))
+    where = {r["paper"]: set(r["posts"].split(", ")) for r in state["rows"]}
+    listed = set(index)
+    events, posts = [], {}
+    for post in sorted({p for paper in added for p in where[paper]}):
+        old = (posts_dir / post).read_text(encoding="utf-8")
+        lines, paper = old.split("\n"), ""
+        for i, line in enumerate(lines):
+            if a := _ARXIV_RE.match(line):
+                paper = a.group(1)
+            elif line.startswith(_TAGS_PREFIX) and paper in added and post in where[paper]:
+                before = [t.strip() for t in line[len(_TAGS_PREFIX):].split(",") if t.strip()]
+                if any(tag_dedupe_key(t) in listed for t in before):
+                    continue        # it got a listed tag since the export
+                after = before + added[paper]
+                lines[i] = _TAGS_PREFIX + ", ".join(after)
+                events.append({
+                    "event": "rewrite", "date": date, "batch": FALLBACK_KIND, "post": post, "paper": paper,
+                    "from": None, "decision": FALLBACK_KIND, "to": added[paper], "before": before, "after": after,
+                })
+        new = "\n".join(lines)
+        if new != old:
+            new = arxiv_daily.rebuild_tag_overview(new)
+            _check_changed_lines(post, old, new)
+            posts[post] = new
+    counts = Counter({1: "one", 2: "two"}[len(t)] for t in added.values())
+    counts.update({"none": len(none)} if none else {})
+    return FallbackApplied(events, posts, added, none, pending, counts)
+
+
+def fallback_apply(posts_dir: Path, tags_path: Path, todos_dir: Path, date: str, dry_run: bool = False) -> FallbackApplied:
+    """Add the chosen listed tags, and record the review; run retry-drops afterwards.
+
+    Papers left blank stay as they are and come up again in the next export; papers
+    decided none do not.
+    """
+    result = plan_fallback_apply(posts_dir, tags_path, todos_dir, date)
+    if dry_run:
+        return result
+    state_path, _, review_path = fallback_paths(todos_dir)
+    state = _load_state(state_path, "merged")
+    now = datetime.now(OUTPUT_TZ).isoformat(timespec="seconds")
+    for name, text in result.posts.items():
+        (posts_dir / name).write_text(text, encoding="utf-8")
+    decisions_path = tags_path.with_name(DECISIONS_NAME)
+    record = json.loads(decisions_path.read_text(encoding="utf-8"))
+    record.setdefault("reviews", []).append({
+        "kind": FALLBACK_KIND, "applied_at": now, "date": date, "source": _site_path(review_path),
+        "counts": dict(result.counts), "rewrites": len(result.events), "posts": len(result.posts),
+        "added": result.added, "none": result.none, "pending": result.pending,
+    })
+    decisions_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    arxiv_daily.append_tag_log(tags_path, result.events)
+    state["status"], state["applied"] = "applied", {"at": now, "rewrites": len(result.events), "posts": len(result.posts)}
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
 
 
@@ -1879,6 +2213,20 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("retry-drops", help="Do the drops left undone, where the paper now keeps a listed tag")
     p.add_argument("--date", help="Date of the rewrite events (default: today)")
     p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
+    p = sub.add_parser("fallback-export", help="Write the review of the papers without a listed tag")
+    p.add_argument("--date", help="Date in the file names (default: today)")
+    p.add_argument("--pages", default=str(DEFAULT_PAGES_DIR),
+                   help="Saved listing pages, for the abstracts (default: %(default)s)")
+    p = sub.add_parser("fallback-propose", help="Run the model round on those papers, after the reviewer agent")
+    p.add_argument("--engine", choices=["codex", "pipeline"], default="codex",
+                   help="Who answers: Codex in a read-only sandbox (default), or the pipeline's model API")
+    p.add_argument("--again", action="store_true", help="Ask anew, keeping the earlier model round in the .json")
+    p.add_argument("--cache-dir", help="Cache directory for debug output (default: ~/.cache/arxiv-update)")
+    p.add_argument("--guide", default=str(DEFAULT_GUIDE), help="Reviewer guide (default: %(default)s)")
+    sub.add_parser("fallback-merge", help="Compare both rounds on those papers and write the review table")
+    p = sub.add_parser("fallback-apply", help="Add the listed tags the fallback review chose")
+    p.add_argument("--date", help="Date of the rewrite events (default: today)")
+    p.add_argument("--dry-run", action="store_true", help="Show what would change, write nothing")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stderr)
     tags_path, todos_dir = Path(args.tags), Path(args.todos)
@@ -1941,6 +2289,26 @@ def main(argv: list[str] | None = None) -> int:
             print(("Would do" if args.dry_run else "Did") + f" {len(r.done)} undone drop(s) in {len(r.posts)} post(s)")
             print(f"  {len(r.still)} still blocked, the paper would keep no listed tag")
             print(f"  {len(r.gone)} no longer on the paper")
+        elif args.command == "fallback-export":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            state_path, agent_path = fallback_export(Path(args.posts), tags_path, todos_dir, Path(args.pages), date)
+            rows = json.loads(state_path.read_text(encoding="utf-8"))["rows"]
+            print(f"{len(rows)} paper(s) without a listed tag")
+            print(f"For the reviewer agent: {agent_path}")
+        elif args.command == "fallback-propose":
+            cache_dir = Path(args.cache_dir) if args.cache_dir else Path.home() / ".cache" / "arxiv-update"
+            print(f"Model choices saved in {fallback_propose(todos_dir, cache_dir, Path(args.guide), args.engine,
+                                                           args.again, Path(args.posts), tags_path)}")
+        elif args.command == "fallback-merge":
+            review_path, counts = fallback_merge(tags_path, todos_dir)
+            print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")
+        elif args.command == "fallback-apply":
+            date = args.date or datetime.now(OUTPUT_TZ).date().isoformat()
+            r = fallback_apply(Path(args.posts), tags_path, todos_dir, date, args.dry_run)
+            print(("Would add" if args.dry_run else "Added") + f" listed tags: {dict(r.counts)}")
+            print(f"  {len(r.events)} rewrite(s) in {len(r.posts)} post(s); {len(r.pending)} paper(s) left undecided")
+            if not args.dry_run and r.events:
+                print("  Next: retry-drops, for the drops these papers blocked")
         elif args.command == "merge":
             review_path, counts = merge(args.batch, tags_path, todos_dir)
             print(f"{counts['conflict']} conflict(s), {counts['agree']} agreed: {review_path}")

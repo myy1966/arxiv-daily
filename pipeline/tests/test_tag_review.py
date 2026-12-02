@@ -912,6 +912,196 @@ def test_an_undone_drop_whose_name_was_decided_again_is_refused(blocked):
 
 
 # ---------------------------------------------------------------------------
+# step 8: papers without a listed tag get one added
+# ---------------------------------------------------------------------------
+
+def _page(pages, post, papers):
+    """The saved listing page of a post; papers are (arXiv id, title, subjects, abstract, comments)."""
+    date, field = post[:10], post[11:-3]
+    items = "".join(
+        f'<dt><a name="item{i}">[{i}]</a> <a>arXiv:{pid}</a></dt>\n<dd><div class="meta">\n'
+        f'<div class="list-title mathjax"><span class="descriptor">Title:</span> {title}</div>\n'
+        + (f'<div class="list-comments mathjax"><span class="descriptor">Comments:</span> {comments}</div>\n'
+           if comments else "")
+        + f'<div class="list-subjects"><span class="descriptor">Subjects:</span> {subjects}</div>\n'
+        f'<p class="mathjax">{abstract}</p>\n</div></dd>\n'
+        for i, (pid, title, subjects, abstract, comments) in enumerate(papers, start=1)
+    )
+    (pages / field).mkdir(parents=True, exist_ok=True)
+    (pages / field / f"{date}.html").write_text(
+        f"<p>Showing new listings for Friday, 1 May 2026</p>\n"
+        f"<h3>New submissions (showing {len(papers)} of {len(papers)} entries)</h3>\n{items}", encoding="utf-8")
+
+
+@pytest.fixture
+def untagged(blocked, tmp_path):
+    """Papers without a listed tag: kept names, an undone drop, an undecided name; one in two posts."""
+    posts, tags = blocked
+    todos, pages = tmp_path / "todos", tmp_path / "pages"
+    todos.mkdir()
+    _real_post(posts, "2026-06-01-cs.AI.md", [
+        ("2606.00001", "Groups", "Group Theory"),                   # kept
+        ("2605.00002", "B", "Visual Illusion"),                      # B again, its tags differ
+        ("2606.00003", "Logic", "History of Computing"),            # undecided
+        ("2606.00004", "Tagged", "LLM Agent, Group Theory"),         # has a listed tag
+    ])
+    _real_post(posts, "2026-06-02-cs.AR.md", [("2606.00005", "Power", "Power Measurement")])   # no saved page
+    path = tags.with_name(tag_review.DECISIONS_NAME)
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["decisions"].update({name: {"decision": "keep"} for name in ("Group Theory", "Visual Illusion",
+                                                                        "Power Measurement")})
+    path.write_text(json.dumps(record), encoding="utf-8")
+    _page(pages, "2026-06-01-cs.AI.md", [
+        ("2606.00001", "Groups", '<span class="primary-subject">Group Theory (math.GR)</span>; '
+                                 'Artificial Intelligence (cs.AI)', "We prove a group is abelian.", "9 pages"),
+        ("2605.00002", "B", '<span class="primary-subject">Artificial Intelligence (cs.AI)</span>',
+         "Visual illusions in vision models.", ""),
+    ])
+    return posts, tags, todos, pages
+
+
+def _fallback_export(untagged, date="2026-12-02"):
+    posts, tags, todos, pages = untagged
+    return tag_review.fallback_export(posts, tags, todos, pages, date)
+
+
+def test_fallback_export_lists_papers_without_a_listed_tag(untagged):
+    state_path, agent_path = _fallback_export(untagged)
+
+    rows = {r["paper"]: r for r in _rows(agent_path)}
+    assert list(_rows(agent_path)[0]) == tag_review.FALLBACK_AGENT_COLUMNS
+    # The other papers of the first post have a listed tag, as has 2606.00004.
+    assert list(rows) == ["2605.00002", "2606.00001", "2606.00003", "2606.00005"]
+    groups = rows["2606.00001"]
+    assert (groups["subjects"], groups["abstract"], groups["comments"]) == (
+        "math.GR; cs.AI", "We prove a group is abelian.", "9 pages")
+    assert groups["tags"] == "Group Theory (keep)"
+    assert rows["2606.00003"]["tags"] == "History of Computing (未决定)"
+    # Several posts with different tags are listed post by post; the abstract comes from the latest page.
+    b = rows["2605.00002"]
+    assert b["posts"] == "2026-05-01-cs.AI.md, 2026-06-01-cs.AI.md"
+    assert b["tags"] == ("2026-05-01-cs.AI.md: Computer Vision (drop 未执行), Visual Illusion (keep); "
+                         "2026-06-01-cs.AI.md: Visual Illusion (keep)")
+    assert b["abstract"] == "Visual illusions in vision models."
+    # Without a saved page, the post's summary stands in.
+    assert (rows["2606.00005"]["abstract"], rows["2606.00005"]["subjects"]) == ("（没有保存的列表页，post 里的摘要：s）", "")
+    assert json.loads(state_path.read_text(encoding="utf-8"))["status"] == "exported"
+    with pytest.raises(tag_review.ReviewError, match="is not applied yet"):
+        _fallback_export(untagged, "2026-12-03")
+
+
+@pytest.mark.parametrize("raw,normalized", [
+    ("llm agent", "LLM Agent"),
+    ("Image Generation + LLM Agent", "Image Generation + LLM Agent"),
+    ("LLM Agent + image generation + LLM Agent", "Image Generation + LLM Agent"),
+    ("NONE", "none"),
+])
+def test_fallback_choices_are_normalized(raw, normalized):
+    index = arxiv_daily.build_tag_index(["LLM Agent", "Image Generation", "Data Attribution"])
+    assert tag_review.parse_fallback_choice(raw, index) == normalized
+
+
+@pytest.mark.parametrize("raw,error", [
+    ("Group Theory", "'Group Theory' is not in data/tags.json"),
+    ("LLM Agent + Image Generation + Data Attribution", "at most 2 tags"),
+    ("LLM Agent | Image Generation", "join tags with \\+"),
+])
+def test_invalid_fallback_choices_are_rejected(raw, error):
+    index = arxiv_daily.build_tag_index(["LLM Agent", "Image Generation", "Data Attribution"])
+    with pytest.raises(ValueError, match=error):
+        tag_review.parse_fallback_choice(raw, index)
+
+
+def _fill_fallback(agent_path, choices):
+    lines = agent_path.read_text(encoding="utf-8").splitlines()
+    out = [lines[0]]
+    for line in lines[1:]:
+        cells = line.split("\t")
+        cells[-2], cells[-1] = choices[cells[0]], "理由"
+        out.append("\t".join(cells))
+    agent_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+AGENT_FALLBACK = {"2605.00002": "image generation", "2606.00001": "none",
+                  "2606.00003": "LLM Agent + Data Attribution", "2606.00005": "LLM Agent"}
+
+
+def _reviewed_fallback(untagged, monkeypatch, final):
+    """Both rounds and the site owner's decisions; final: {paper: decision}."""
+    posts, tags, todos, pages = untagged
+    _, agent_path = _fallback_export(untagged)
+    _fill_fallback(agent_path, AGENT_FALLBACK)
+    # Rows are in export order: 2605.00002, 2606.00001, 2606.00003, 2606.00005.
+    calls = _split_model(monkeypatch, lambda call, prompt: (
+        {1: "Image Generation", 2: "none", 3: "LLM Agent", 4: "Power Measurement"} if call == 1 else {4: "LLM Agent"}))
+    tag_review.fallback_propose(todos, todos, engine="pipeline", posts_dir=posts, tags_path=tags)
+    review_path, counts = tag_review.fallback_merge(tags, todos)
+    rows = _rows(review_path)
+    for row in rows:
+        row["decision"] = final.get(row["paper"], "")
+    tag_review._write_tsv(review_path, tag_review.FALLBACK_REVIEW_COLUMNS, rows)
+    return calls, review_path, counts
+
+
+def test_fallback_rounds_are_compared(untagged, monkeypatch):
+    calls, review_path, counts = _reviewed_fallback(untagged, monkeypatch, {})
+
+    prompt = calls[0][1]
+    assert tag_review.guide_fallback_rules(tag_review.DEFAULT_GUIDE) in prompt
+    assert "Tag list: LLM Agent, Image Generation, Data Attribution" in prompt
+    assert "subjects: math.GR; cs.AI" in prompt and "comments: 9 pages" in prompt
+    assert "paper 2606.00005: you answered 'Power Measurement'" in calls[1][1]
+    assert counts == {"agree": 3, "conflict": 1}
+    rows = _rows(review_path)
+    assert list(rows[0]) == tag_review.FALLBACK_REVIEW_COLUMNS
+    assert [(r["paper"], r["status"], r["suggestion"]) for r in rows] == [
+        ("2606.00003", "conflict", ""),
+        ("2605.00002", "agree", "Image Generation"),
+        ("2606.00001", "agree", "none"),
+        ("2606.00005", "agree", "LLM Agent"),
+    ]
+
+
+def test_fallback_apply_adds_the_chosen_tags(untagged, monkeypatch):
+    posts, tags, todos, pages = untagged
+    _reviewed_fallback(untagged, monkeypatch, {"2605.00002": "ok", "2606.00001": "ok", "2606.00005": "ok"})
+    before = (posts / "2026-06-01-cs.AI.md").read_text(encoding="utf-8")
+
+    dry = tag_review.fallback_apply(posts, tags, todos, "2026-12-02", dry_run=True)
+    assert (posts / "2026-06-01-cs.AI.md").read_text(encoding="utf-8") == before
+    result = tag_review.fallback_apply(posts, tags, todos, "2026-12-02")
+
+    assert dry.counts == result.counts == {"one": 2, "none": 1}
+    assert (result.added, result.none, result.pending) == (
+        {"2605.00002": ["Image Generation"], "2606.00005": ["LLM Agent"]}, ["2606.00001"], ["2606.00003"])
+    # Added after the current tags, in every post of the paper.
+    assert _tag_lines(posts / BLOCKED_POST)[1] == "- **Tags**: Computer Vision, Visual Illusion, Image Generation"
+    assert _tag_lines(posts / "2026-06-01-cs.AI.md") == [
+        "- **Tags**: Group Theory",
+        "- **Tags**: Visual Illusion, Image Generation",
+        "- **Tags**: History of Computing",
+        "- **Tags**: LLM Agent, Group Theory",
+    ]
+    assert _tag_lines(posts / "2026-06-02-cs.AR.md") == ["- **Tags**: Power Measurement, LLM Agent"]
+    log = [json.loads(line) for line in tags.with_name("tag_log.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert log[0] == {
+        "event": "rewrite", "date": "2026-12-02", "batch": "fallback", "post": BLOCKED_POST, "paper": "2605.00002",
+        "from": None, "decision": "fallback", "to": ["Image Generation"],
+        "before": ["Computer Vision", "Visual Illusion"], "after": ["Computer Vision", "Visual Illusion", "Image Generation"],
+    }
+    assert len(log) == 3
+    record = json.loads(tags.with_name(tag_review.DECISIONS_NAME).read_text(encoding="utf-8"))
+    review = record["reviews"][-1]
+    assert review["kind"] == "fallback" and (review["none"], review["pending"]) == (["2606.00001"], ["2606.00003"])
+    # The drop it blocked can be done now.
+    retried = tag_review.retry_drops(posts, tags, "2026-12-02")
+    assert "2605.00002" in [d["paper"] for d in retried.done] and not retried.still
+    # The next export skips the paper decided none and brings back the one left blank.
+    state_path, agent_path = _fallback_export(untagged, "2026-12-09")
+    assert [r["paper"] for r in _rows(agent_path)] == ["2606.00003"]
+
+
+# ---------------------------------------------------------------------------
 # mapping tidy-up
 # ---------------------------------------------------------------------------
 

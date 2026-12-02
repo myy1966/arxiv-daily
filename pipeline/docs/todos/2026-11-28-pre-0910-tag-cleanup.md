@@ -121,7 +121,12 @@ status: "BACKLOG"
    - `drop`：哪个候选都不合适，只删掉这个旧名。论文因此没有列表内 tag 时，进第 8 步。
 
    只能在候选里选，不能选候选以外的 tag：候选已经过三轮复核，逐篇随意选别的 tag 等于绕过了复核。某个名字逐篇看下来很多篇都不合适时，在逐篇表里标出来，回到名字这一级重新决定。执行（`tag_review.py split-apply NN`）后每篇论文记一条 `rewrite` 事件（`decision` 为 `split`），`tag_decisions.json` 里这个名字的状态改为执行完。选择按 `tag_decisions.json` 里这个名字当前的候选检查，所以回到名字一级加了候选后，逐篇表可以选它。留空的论文不改，这个名字保持待逐篇执行，并记下这些论文（`pending_papers`）；之后在逐篇表里补上决定，用 `split-apply NN --pending` 只执行这些论文。第 1 批的 Attribution 就是这样：7 篇讲生成答案出处归因的论文原候选都不合适，补了候选 Data Provenance（记在它的 `history` 里）后，6 篇改成 Data Provenance，1 篇 `drop`。
-8. **兜底**：全部批次执行完后，仍然没有列表内 tag 的论文（原来只有长尾 tag 且没被映射的、`drop` 后没有列表 tag 的、09-10 之后的 6 篇）用现在的 prompt 只重新打 tag，不改摘要。结果也出表复核。
+8. **兜底**：全部批次执行完后，仍然没有列表内 tag 的论文（原来只有长尾 tag 且没被映射的、`drop` 后没有列表 tag 的、09-10 之后的 6 篇）补上列表内 tag，不改摘要。2026-12-02 定的做法（最初写的是用现在的 prompt 重新打 tag）：
+   - **只加列表内 tag，现有 tag 都保留**：`keep` 的名字是复核定下要留的；没执行的 `drop` 等论文有了列表内 tag 后用 `retry-drops` 补删（见下）。个别论文因此会有 4 个 tag。
+   - **每篇的取值**：一个列表内 tag，或用 ` + ` 连接的两个（和每天的 prompt 一样最多两个）；或 `none`：列表里没有贴切的 tag，不硬套，记为例外。不造新 tag：只用在旧论文上的新 tag 在试用期里攒不到使用次数，21 个更新日后又会被删掉。这时剩下的多是交叉投到 cs.AI 的纯数学、物理、语言学论文（如 Group Theory、Potential Theory、Topological Phononics）。
+   - **三轮复核**，和逐篇分流一样（`tag_review.py fallback-export`、`fallback-propose`、`fallback-merge`、`fallback-apply`，文件 `YYYY-MM-DD-fallback-review.*`，复核说明第 12、13 节）：每篇论文一行，同一篇出现在几个 post 里只占一行；带标题、arXiv 分类、原文摘要和 comments（从保存的列表页取），以及现有 tag 和各自的状态（`keep`、`drop` 未执行、未决定）。模型那一轮的 prompt 带复核说明第 12 节原文，其中包括每天的 prompt 打 tag 的规则，和完整的 tag 列表。
+   - **执行**：选中的 tag 加到这篇论文没有列表内 tag 的每个 post 上，每处记一条 `rewrite` 事件（`decision` 为 `fallback`，`from` 为空，批次为 `fallback`）；`tag_decisions.json` 记一条 `fallback` 复核，列出每篇加了什么、哪些是 `none`、哪些留空待定。然后运行 `retry-drops`。
+   - **以后**：记为 `none` 的论文，之后导出时跳过；留空的下次再导出。试用期没通过的 tag 以后还会让个别论文没有列表内 tag，定期复核（第 7 节）时再导出一次。试用期没通过的名字本身怎么处理归第 7 节，不在这一步。
    因为会让论文没有列表内 tag 而没执行的 `drop`（第 6、7 步记在 `tag_decisions.json` 这批复核的 `drop_blocked` 里），论文后来经别的名字改写有了列表内 tag 时，用 `tag_review.py retry-drops` 补删：改写事件沿用原来那批的批次，这次补删作为一条 `drop-retry` 复核记下删了哪些、哪些仍删不掉。名字的决定后来改过的，脚本拒绝补删。
 
 **批次**：按使用次数从多到少切，每批约 200 个名字，约 17 批。第 1 批是约 100 个的试点，包含全部 20 次以上的名字：对比两轮建议和你的决定差在哪，修改模型的 prompt 和复核说明后再继续。前 4–5 批就覆盖约 70% 的使用。
@@ -184,7 +189,7 @@ status: "BACKLOG"
 
 ## 9. 完成标准
 
-- 每篇论文至少有一个列表内 tag。
+- 每篇论文至少有一个列表内 tag，或在第 8 步记为例外（`none`）。
 - post 里每个列表外 tag 都在 `data/tag_decisions.json` 里有决定，`split` 的名字逐篇都执行完；`keep` 的单独列出名字和数量。
 - 每批的 `validate_md` 结果和改写前一致。
 - `tag_mapping.json` 只剩 `alias` 和 BIM，并且和 `tag_decisions.json` 一致；`data/` 下的 tag 文件是第 4 节的 4 个（`tags_full.json` 的去留另定）。
