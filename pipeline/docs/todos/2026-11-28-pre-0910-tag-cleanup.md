@@ -163,6 +163,13 @@ status: "BACKLOG"
 - post 里还有 208 个列表外名字（559 次使用）：202 个是 `keep`（203 个 `keep` 里的 Normalization 后来由每天的更新加进了列表），6 个是上面仍删不掉的 `drop`。
 - 没有列表内 tag 的论文从 377 篇（09-10 之前 371 篇、之后 6 篇）降到 14 篇（15 处）：4 处是上面没执行的 `drop`，11 处只有 `keep` 的名字。它们留给第 8 步。
 
+**兜底完成**（2026-12-02，`2026-12-02-fallback-review.tsv`）：12-01 的更新里有两个 tag 没通过试用期，2611.19167 只剩其中的 History of Computing，所以兜底时是 15 篇论文（16 处）。三轮复核的结果：
+
+- 5 篇加了列表内 tag，其中 3 篇各加两个（如 2502.06866 加 Computational Social Science 和 Economic Modeling）。两轮在这 5 篇上都主张加 tag，只是选的不同，最终 3 篇合并了两边的 tag，2 篇取复核 agent 的。
+- 10 篇记为 `none`：两轮都选 `none` 的 5 篇是交叉投到 cs.AI 的纯数学和理论语言学论文；另外 5 篇（网络初始化、实验天体语言学、声子陈绝缘体、植物启发 AI 的立场论文、Logic Theorist 的复原）模型那一轮套了 Representation Learning、Acoustics、Automated Theorem Proving 等 tag，最终按复核 agent 选 `none`。模型那一轮明显更倾向于加 tag。
+- 加了 tag 之后，`retry-drops` 补删了这些论文上没执行的 5 处 `drop`；剩下 1 处在 `none` 的 2607.22988 上（Combinatorial Structures），删不掉。
+- 之后没有列表内 tag 的论文只剩这 10 篇（11 处），都记为例外，满足第 9 节的完成标准。post 里还有 205 个列表外名字：202 个 `keep`、1 个删不掉的 `drop`，以及试用期没通过的 History of Computing 和 Cosmology Simulation（归第 7 节的定期复核）。
+
 每批在 `pipeline/docs/todos/` 下有三个文件，都以 `YYYY-MM-DD-offlist-tag-review-NN` 开头：`.json` 是这批的输入，之后加上模型的决定，记录进度；`.agent.tsv` 给复核 agent；`.tsv` 是人工复核表。
 
 ## 6. 执行时的注意事项
