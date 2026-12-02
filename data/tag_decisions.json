@@ -22724,6 +22724,180 @@
       "posts": 93,
       "drop_blocked": [],
       "pending": []
+    },
+    {
+      "kind": "drop-retry",
+      "applied_at": "2026-12-02T10:28:49+08:00",
+      "date": "2026-12-02",
+      "rewrites": 21,
+      "posts": 20,
+      "done": [
+        {
+          "post": "2026-04-14-cs.AI.md",
+          "paper": "2505.04864",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-05-15-cs.AI.md",
+          "paper": "2605.14645",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-05-22-cs.AI.md",
+          "paper": "2505.22749",
+          "tag": "Neural Network",
+          "batch": 5
+        },
+        {
+          "post": "2026-05-28-cs.AI.md",
+          "paper": "2505.09861",
+          "tag": "Attribution",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-08-cs.AI.md",
+          "paper": "2606.07030",
+          "tag": "Error Analysis",
+          "batch": 4
+        },
+        {
+          "post": "2026-06-09-cs.AI.md",
+          "paper": "2606.04409",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-16-cs.AI.md",
+          "paper": "2505.04397",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-18-cs.AI.md",
+          "paper": "2307.05623",
+          "tag": "Deep Learning",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-23-cs.AI.md",
+          "paper": "2407.15901",
+          "tag": "Deep Learning",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-23-cs.AI.md",
+          "paper": "2408.16011",
+          "tag": "Statistical Analysis",
+          "batch": 3
+        },
+        {
+          "post": "2026-06-29-cs.AI.md",
+          "paper": "2604.08591",
+          "tag": "Spectral Analysis",
+          "batch": 3
+        },
+        {
+          "post": "2026-06-30-cs.AI.md",
+          "paper": "2606.28404",
+          "tag": "AI Infrastructure",
+          "batch": 3
+        },
+        {
+          "post": "2026-07-15-cs.AI.md",
+          "paper": "2607.12208",
+          "tag": "Statistical Analysis",
+          "batch": 3
+        },
+        {
+          "post": "2026-07-21-cs.AI.md",
+          "paper": "2607.18026",
+          "tag": "LLM",
+          "batch": 2
+        },
+        {
+          "post": "2026-07-22-cs.AI.md",
+          "paper": "2604.21744",
+          "tag": "Domain-Specific AI",
+          "batch": 6
+        },
+        {
+          "post": "2026-07-23-cs.AI.md",
+          "paper": "2607.16760",
+          "tag": "Autoencoder",
+          "batch": 3
+        },
+        {
+          "post": "2026-07-27-cs.AI.md",
+          "paper": "2607.21633",
+          "tag": "Deep Learning",
+          "batch": 1
+        },
+        {
+          "post": "2026-08-11-cs.AI.md",
+          "paper": "2608.09532",
+          "tag": "Data Analysis",
+          "batch": 1
+        },
+        {
+          "post": "2026-08-18-cs.AI.md",
+          "paper": "2608.16192",
+          "tag": "Token Selection",
+          "batch": 3
+        },
+        {
+          "post": "2026-08-24-cs.AI.md",
+          "paper": "2608.20425",
+          "tag": "Data Analysis",
+          "batch": 1
+        },
+        {
+          "post": "2026-09-09-cs.AI.md",
+          "paper": "2609.06189",
+          "tag": "Statistical Analysis",
+          "batch": 3
+        }
+      ],
+      "gone": [],
+      "still_blocked": [
+        {
+          "post": "2026-06-10-cs.AI.md",
+          "paper": "2606.09928",
+          "tag": "Channel Assignment",
+          "batch": 8
+        },
+        {
+          "post": "2026-06-16-cs.AI.md",
+          "paper": "2508.17254",
+          "tag": "Computer Vision",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Machine Learning",
+          "batch": 3
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Data Analysis",
+          "batch": 1
+        },
+        {
+          "post": "2026-06-19-cs.AI.md",
+          "paper": "2502.06866",
+          "tag": "Social Science",
+          "batch": 1
+        },
+        {
+          "post": "2026-07-29-cs.AI.md",
+          "paper": "2607.22988",
+          "tag": "Combinatorial Structures",
+          "batch": 8
+        }
+      ]
     }
   ],
   "earlier_reviews": {
