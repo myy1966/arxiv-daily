@@ -46,13 +46,10 @@ try:
 except ImportError:
     json_repair_loads = None
 
-from consolidate_tags import (
-    DEFAULT_POSTS_DIR,
-    DEFAULT_TAGS_PATH,
-    canonicalize_tag,
-    canonicalize_tag_list,
-    load_tag_mapping,
-)
+# pipeline/ sits at the root of the arxiv-daily site repo; default to that site's data.
+SITE_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_TAGS_PATH = SITE_ROOT / "data" / "tags.json"
+DEFAULT_POSTS_DIR = SITE_ROOT / "_posts"
 
 
 class ArxivDailyError(Exception):
@@ -1623,6 +1620,36 @@ def _process_batch(
             file=sys.stderr,
         )
         return BatchProcessResult({}, batch, True)
+
+
+def load_tag_mapping(tags_path: Path) -> dict[str, str]:
+    """The synonyms in tag_mapping.json next to `tags_path`: old name -> listed tag."""
+    mapping_path = tags_path.with_name("tag_mapping.json")
+    if not mapping_path.exists():
+        return {}
+    with open(mapping_path, encoding="utf-8") as f:
+        data = json.load(f)
+    mapping = data.get("mapping") or {}
+    return {str(k): str(v) for k, v in mapping.items()}
+
+
+def canonicalize_tag(tag: str, mapping: dict[str, str]) -> str:
+    tag = tag.strip()
+    if not tag:
+        return tag
+    return mapping.get(tag, tag)
+
+
+def canonicalize_tag_list(tags: list, mapping: dict[str, str]) -> list[str]:
+    """Tags through the mapping, without empty or repeated ones; non-strings are skipped."""
+    out: list[str] = []
+    for tag in tags or []:
+        if not isinstance(tag, str):
+            continue
+        mapped = canonicalize_tag(tag, mapping)
+        if mapped and mapped not in out:
+            out.append(mapped)
+    return out
 
 
 def load_tags(tags_path: Path) -> list[str]:

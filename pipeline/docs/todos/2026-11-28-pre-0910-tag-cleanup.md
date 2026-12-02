@@ -100,7 +100,7 @@ status: "BACKLOG"
   - `mapped`：`mapping` 改写模型输出时记一行：日期、领域、论文 id、原名、目标。只在模型新输出时记，缓存回放和摘要复用不记，免得重跑时重复。改写前的原名只在模型的原始输出里有，post 里已经是目标，所以要明确记下来，不靠 debug 记录：它在缓存目录里，格式是流式响应的分片，混着重试和重跑，也没有保留的约定。
 
   `daily.py` 把 `tag_log.jsonl` 加进每天提交的文件；提交信息在已有的 `New tags`、`Tags dropped after probation` 之外，再加 `Tags kept after probation`、`Tags mapped` 两行。
-- `tags_full.json`（09-10 整理前的 3,903 个 tag）：每天的运行不用它。清理完成后删除，`consolidate_tags.py` 和它的测试一起退役，这一步可以晚点再定。
+- `tags_full.json`（09-10 整理前的 3,903 个 tag）：每天的运行不用它。清理完成后删除，`consolidate_tags.py` 和它的测试一起退役。2026-12-02 已删除：每天的运行要用的 `load_tag_mapping`、`canonicalize_tag`、`canonicalize_tag_list` 和默认路径搬进了 `arxiv_daily.py`，`tags.json` 里指向它的 `consolidated_from` 和整理时的 `min_frequency` 也删掉了。要看 09-10 整理前的列表，到 git 历史里找（dc35f6d 加入）。
 
 ## 5. 一次性清理的流程
 
@@ -176,7 +176,7 @@ status: "BACKLOG"
 
 1. 改写历史 post 时，用和 11-27 ~ 28 相同的流程：按 `tag_dedupe_key` 匹配，新名字过一遍 `style_tag`，改完用 `rebuild_tag_overview` 重建每个改动 post 的开头汇总；验证 diff 里只有 Tags 行、分段汇总行和「整体趋势」行，`validate_md` 结果和改写前一致。
 2. 同一篇论文映射后出现重复 tag 要合并；任何一步都不能让论文没有 tag。
-3. **不要重新运行 `consolidate_tags.py`**：它会按自己的规则重算 `tag_mapping.json`，覆盖复核的结果。
+3. **`tag_mapping.json` 只由复核生成**：它来自 `tag_decisions.json` 里的 `alias` 决定，不要手改。原来生成它的 `consolidate_tags.py` 会按自己的规则重算、覆盖复核的结果，已在 2026-12-02 删除。
 4. 摘要复用读的是旧 post 的 tag，而且只复用 tag 都在列表里的论文：改写后，复用到新 post 的 tag 也会是新名字，原来因为带列表外 tag 不能复用的旧论文也能复用了。
 5. `add` 会改 tag 列表，影响 prompt 缓存；其余决定只改 post 和记录，`alias` 还改 `tag_mapping.json`。
 
@@ -199,5 +199,5 @@ status: "BACKLOG"
 - 每篇论文至少有一个列表内 tag，或在第 8 步记为例外（`none`）。
 - post 里每个列表外 tag 都在 `data/tag_decisions.json` 里有决定，`split` 的名字逐篇都执行完；`keep` 的单独列出名字和数量。
 - 每批的 `validate_md` 结果和改写前一致。
-- `tag_mapping.json` 只剩 `alias` 和 BIM，并且和 `tag_decisions.json` 一致；`data/` 下的 tag 文件是第 4 节的 4 个（`tags_full.json` 的去留另定）。
+- `tag_mapping.json` 只剩 `alias` 和 BIM，并且和 `tag_decisions.json` 一致；`data/` 下的 tag 文件是第 4 节的 4 个（`tags_full.json` 已于 2026-12-02 删除）。
 - `tag_log.jsonl` 里有 `probation` 和 `mapped` 记录，并随每天的提交进仓库。

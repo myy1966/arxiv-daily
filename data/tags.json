@@ -1,6 +1,4 @@
 {
-  "consolidated_from": "tags_full.json",
-  "min_frequency": 20,
   "updated_at": "2026-12-02T19:08:47.548452+08:00",
   "tags": [
     "LLM Agent",

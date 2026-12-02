@@ -39,8 +39,7 @@ from datetime import datetime
 from pathlib import Path
 
 import arxiv_daily
-from arxiv_daily import OUTPUT_TZ, tag_dedupe_key
-from consolidate_tags import DEFAULT_POSTS_DIR, DEFAULT_TAGS_PATH, SITE_ROOT
+from arxiv_daily import DEFAULT_POSTS_DIR, DEFAULT_TAGS_PATH, OUTPUT_TZ, SITE_ROOT, tag_dedupe_key
 
 DEFAULT_TODOS_DIR = SITE_ROOT / "pipeline" / "docs" / "todos"
 # Sections 4 and 5 of the guide (decisions and criteria) go into the model's prompt

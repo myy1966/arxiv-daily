@@ -56,7 +56,7 @@ status: "APPLIED"
 
 117 条全部处理完：两次合计 keep 37 条、revert 27 条、retarget 53 条；mapping 里还剩 98 条改名（含 8 条写法统一）。
 
-**注意**：重新运行 `consolidate_tags.py` 会按它自己的规则重算 `tag_mapping.json`，覆盖这次复核的结果。以后要重跑整理，先把这张表的决定合并进它的规则。
+**注意**：重新运行 `consolidate_tags.py` 会按它自己的规则重算 `tag_mapping.json`，覆盖这次复核的结果。以后要重跑整理，先把这张表的决定合并进它的规则。（2026-12-02：`consolidate_tags.py` 已删除，`tag_mapping.json` 改由 `tag_review.py` 按复核决定生成。）
 
 ## 4. 执行步骤（以后复核新条目时参照）
 

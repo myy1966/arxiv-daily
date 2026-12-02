@@ -1239,13 +1239,13 @@ class TestPhase2Helpers:
         assert "updated_at" in tags_data
         assert tags_data["updated_at"].endswith("+08:00")
 
-    def test_save_tags_preserves_consolidation_metadata(self, tmp_path):
+    def test_save_tags_preserves_the_other_fields(self, tmp_path):
         tags_path = tmp_path / "tags.json"
         tags_path.write_text(
             json.dumps({
                 "updated_at": "old",
-                "consolidated_from": "tags_full.json",
-                "min_frequency": 20,
+                "note": "kept",
+                "threshold": 20,
                 "tags": ["old"],
             }),
             encoding="utf-8",
@@ -1253,9 +1253,19 @@ class TestPhase2Helpers:
         arxiv_daily.save_tags(tags_path, ["new"])
         tags_data = json.loads(tags_path.read_text(encoding="utf-8"))
         assert tags_data["tags"] == ["new"]
-        assert tags_data["consolidated_from"] == "tags_full.json"
-        assert tags_data["min_frequency"] == 20
+        assert (tags_data["note"], tags_data["threshold"]) == ("kept", 20)
         assert tags_data["updated_at"] != "old"
+
+    def test_load_tag_mapping_reads_the_synonyms(self, tmp_path):
+        tags_path = tmp_path / "tags.json"
+        assert arxiv_daily.load_tag_mapping(tags_path) == {}
+        (tmp_path / "tag_mapping.json").write_text(
+            json.dumps({"notes": "n", "mapping": {"BIM": "Building Information Modeling"}}), encoding="utf-8")
+        assert arxiv_daily.load_tag_mapping(tags_path) == {"BIM": "Building Information Modeling"}
+
+    def test_canonicalize_tag_list_maps_and_dedupes(self):
+        mapping = {"A": "B", "B": "B"}
+        assert arxiv_daily.canonicalize_tag_list([" A", "B", "A", "", None, "C"], mapping) == ["B", "C"]
 
     def test_save_tags_preserves_existing_file_on_write_failure(self, monkeypatch, tmp_path):
         tags_path = tmp_path / "tags.json"
