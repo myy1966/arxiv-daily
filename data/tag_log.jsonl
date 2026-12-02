@@ -9732,3 +9732,6 @@
 {"event": "rewrite", "date": "2026-12-02", "batch": 3, "post": "2026-08-18-cs.AI.md", "paper": "2608.16192", "from": "Token Selection", "decision": "drop", "to": [], "before": ["Token Selection", "Semantic Communication"], "after": ["Semantic Communication"]}
 {"event": "rewrite", "date": "2026-12-02", "batch": 1, "post": "2026-08-24-cs.AI.md", "paper": "2608.20425", "from": "Data Analysis", "decision": "drop", "to": [], "before": ["AI and Labor", "Data Analysis"], "after": ["AI and Labor"]}
 {"event": "rewrite", "date": "2026-12-02", "batch": 3, "post": "2026-09-09-cs.AI.md", "paper": "2609.06189", "from": "Statistical Analysis", "decision": "drop", "to": [], "before": ["Enterprise AI", "Statistical Analysis"], "after": ["Enterprise AI"]}
+{"event": "probation", "date": "2026-12-01", "tag": "History of Computing", "start": "2026-10-28", "window_end": "2026-11-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-01", "tag": "Cosmology Simulation", "start": "2026-10-28", "window_end": "2026-11-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-01", "tag": "Experimental Design", "start": "2026-10-28", "window_end": "2026-11-30", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}

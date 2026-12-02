@@ -820,6 +820,10 @@
       "abbr": "CIRP ICME",
       "review": true
     },
+    "cognitive computational neuroscience": {
+      "abbr": "CCN",
+      "review": true
+    },
     "cognitive science society": {
       "abbr": "CogSci"
     },
@@ -1406,6 +1410,9 @@
     "ieee engineering in medicine and biology society international conference": {
       "abbr": "EMBC",
       "review": true
+    },
+    "ieee engineering technology & innovation conference": {
+      "abbr": "ETIC"
     },
     "ieee european symposium on security and privacy": {
       "abbr": "EuroS&P"
@@ -2645,6 +2652,9 @@
     "international conference on electrical and computer engineering researches": {
       "abbr": "ICECER"
     },
+    "international conference on electrical computer and communication technologies": {
+      "abbr": "ECCT"
+    },
     "international conference on electrical computer and energy technologies": {
       "abbr": "ICECET"
     },
@@ -2760,6 +2770,9 @@
     },
     "international conference on innovations in computational intelligence and computer vision": {
       "abbr": "ICICV"
+    },
+    "international conference on innovative computing": {
+      "abbr": "ICIC"
     },
     "international conference on intelligent computing": {
       "abbr": "ICIC",
@@ -2894,6 +2907,9 @@
     },
     "international conference on multi disciplinary trends in artificial intelligence": {
       "abbr": "MIWAI"
+    },
+    "international conference on multidisciplinary perspectives in advanced computing and technology": {
+      "abbr": "IMPACT"
     },
     "international conference on multidisciplinary research": {
       "abbr": "ICMR"
@@ -3584,6 +3600,9 @@
     "meeting of special interest group on discourse and dialogue": {
       "abbr": "SIGDIAL"
     },
+    "metascientia journal of history and philosophy of science": {
+      "abbr": "MetaScientia"
+    },
     "microarchitecture security conference": {
       "abbr": "uASC"
     },
@@ -3639,6 +3658,9 @@
     },
     "north american fuzzy information processing society": {
       "abbr": "NAFIPS"
+    },
+    "northern lights deep learning conference": {
+      "abbr": "NLDL"
     },
     "ntcir conference": {
       "abbr": "NTCIR"

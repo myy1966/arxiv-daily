@@ -1,7 +1,7 @@
 {
   "consolidated_from": "tags_full.json",
   "min_frequency": 20,
-  "updated_at": "2026-12-02T10:10:12+08:00",
+  "updated_at": "2026-12-02T12:52:16.833038+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -761,8 +761,6 @@
     "Network-on-Chip",
     "Tensor Recovery",
     "Image-to-3D",
-    "History of Computing",
-    "Cosmology Simulation",
     "Experimental Design",
     "Analog Design Automation",
     "Arithmetic Unit Design",
@@ -1079,12 +1077,22 @@
     "Vector Processor",
     "In-Network Computing",
     "Timing Analysis",
-    "SRAM"
+    "SRAM",
+    "Consent Management",
+    "AI Supply Chain Security",
+    "Robot Perception",
+    "Facial Expression",
+    "Spreadsheet Reasoning",
+    "Statistical Guarantees",
+    "Streaming Video",
+    "Stochastic Programming",
+    "Action Space Learning",
+    "Programming Language",
+    "Quantum Architecture Search",
+    "Feedback Intervention",
+    "Infrastructure-as-Code"
   ],
   "probation": {
-    "History of Computing": "2026-10-28",
-    "Cosmology Simulation": "2026-10-28",
-    "Experimental Design": "2026-10-28",
     "Analog Design Automation": "2026-10-30",
     "Arithmetic Unit Design": "2026-10-30",
     "Commonsense Reasoning": "2026-10-30",
@@ -1181,6 +1189,19 @@
     "Scenario-Based Programming": "2026-11-30",
     "Air Traffic Management": "2026-11-30",
     "Occupational Coding": "2026-11-30",
-    "Normalization": "2026-11-30"
+    "Normalization": "2026-11-30",
+    "Consent Management": "2026-12-01",
+    "AI Supply Chain Security": "2026-12-01",
+    "Robot Perception": "2026-12-01",
+    "Facial Expression": "2026-12-01",
+    "Spreadsheet Reasoning": "2026-12-01",
+    "Statistical Guarantees": "2026-12-01",
+    "Streaming Video": "2026-12-01",
+    "Stochastic Programming": "2026-12-01",
+    "Action Space Learning": "2026-12-01",
+    "Programming Language": "2026-12-01",
+    "Quantum Architecture Search": "2026-12-01",
+    "Feedback Intervention": "2026-12-01",
+    "Infrastructure-as-Code": "2026-12-01"
   }
 }
