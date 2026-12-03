@@ -8,7 +8,8 @@
 # added at build time instead of being written into the posts. Off-list tags
 # stay plain text; without the index the posts are left unchanged.
 
-require "cgi"
+# Only cgi/escape: the rest of the cgi library leaves the default gems in Ruby 3.5.
+require "cgi/escape"
 
 module TagLinks
   TAGS_LINE = %r{(<li><strong>Tags</strong>: )(.*?)(</li>)}.freeze
