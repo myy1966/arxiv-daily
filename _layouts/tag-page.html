@@ -1,0 +1,16 @@
+---
+layout: page
+# One page of a tag's papers, written by pipeline/tag_pages.py (see pipeline/docs/tag-pages.md).
+---
+
+<div id="tag-papers-page">
+  <h1 class="ps-lg-2">
+    <i class="fa fa-tag fa-fw text-muted"></i>
+    {{ page.title }}
+    <span class="lead text-muted ps-2">{{ page.tag_papers }}</span>
+  </h1>
+  {% if page.tag_pages > 1 %}
+    <p class="text-muted small ps-lg-2">第 {{ page.tag_page }} / {{ page.tag_pages }} 页</p>
+  {% endif %}
+  {{ content }}
+</div>

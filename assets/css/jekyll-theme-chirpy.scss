@@ -25,3 +25,40 @@
 #toc-wrapper .is-collapsible {
   max-height: none !important;
 }
+
+/* Tag pages (pipeline/tag_pages.py, _layouts/tag-page.html). Not Chirpy's
+   `#page-tag`, whose `ul > li` rules (a dot, fixed line height) are meant for
+   one-line lists and would also hit the pager. */
+#tag-papers-page h1 > i {
+  font-size: 1.2rem;
+}
+
+.tag-papers {
+  list-style: none;
+}
+
+.tag-paper {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--main-border-color);
+
+  .tag-paper-title {
+    font-weight: 600;
+  }
+
+  .tag-paper-meta,
+  .tag-paper-also {
+    margin-top: 0.25rem;
+  }
+
+  .tag-paper-tags {
+    margin-top: 0.4rem;
+
+    .post-tag {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  .tag-paper-summary {
+    margin: 0.5rem 0 0;
+  }
+}

@@ -46,6 +46,10 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
+      # The tag pages are generated here, not committed (pipeline/docs/tag-pages.md).
+      - name: Generate tag pages
+        run: python3 pipeline/tag_pages.py
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:

@@ -56,6 +56,9 @@ main() {
 
   read_baseurl
 
+  # The tag pages are generated before every build, not committed (pipeline/docs/tag-pages.md).
+  python3 pipeline/tag_pages.py
+
   # build
   JEKYLL_ENV=production bundle exec jekyll b \
     -d "$SITE_DIR$_baseurl" -c "$_config"

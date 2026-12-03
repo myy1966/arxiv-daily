@@ -212,17 +212,17 @@ exclude:
   - docs
   - tools
   - pipeline
+  - data
   - README.md
   - LICENSE
   - purgecss.js
   - "*.config.js"
   - "package*.json"
 
+# The tag pages under /tags/ come from pipeline/tag_pages.py (see pipeline/docs/tag-pages.md).
 jekyll-archives:
-  enabled: [categories, tags]
+  enabled: [categories]
   layouts:
     category: category
-    tag: tag
   permalinks:
-    tag: /tags/:name/
     category: /categories/:name/

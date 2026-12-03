@@ -1,0 +1,41 @@
+---
+layout: page
+# Every listed tag with its paper count, from _data/tag_index.json (written by pipeline/tag_pages.py).
+---
+
+{% assign tags = site.data.tag_index.tags %}
+{% if tags %}
+  <p class="text-muted">共 {{ tags | size }} 个 tag，按论文数排列。</p>
+  <input
+    id="tag-filter"
+    class="form-control mb-3"
+    type="search"
+    placeholder="筛选 tag"
+    aria-label="筛选 tag"
+    autocomplete="off"
+  >
+  <div id="tags" class="d-flex flex-wrap mx-xl-2">
+    {% for t in tags %}
+      <div data-name="{{ t.name | downcase | escape }}">
+        <a class="tag" href="{{ '/tags/' | append: t.slug | append: '/' | relative_url }}">
+          {{- t.name | escape -}}
+          <span class="text-muted">{{ t.papers }}</span>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+  <script>
+    (() => {
+      const input = document.getElementById('tag-filter');
+      const items = document.querySelectorAll('#tags > div');
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        items.forEach((el) => {
+          el.style.display = !q || el.dataset.name.includes(q) ? '' : 'none';
+        });
+      });
+    })();
+  </script>
+{% else %}
+  <p class="text-muted">还没有生成 tag 页：先运行 <code>python3 pipeline/tag_pages.py</code>。</p>
+{% endif %}

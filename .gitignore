@@ -32,6 +32,10 @@ __pycache__/
 _sass/vendors
 assets/js/dist
 
+# Tag pages, written before every build by pipeline/tag_pages.py
+/tag-pages/
+/_data/tag_index.json
+
 # post
 _posts/draft/
 _drafts/

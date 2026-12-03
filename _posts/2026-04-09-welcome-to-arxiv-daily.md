@@ -2,7 +2,6 @@
 title: "Welcome to arXiv Daily"
 date: 2026-04-09 14:00:00 +0800
 categories: [Announcements]
-tags: [welcome, about]
 pin: true
 ---
 

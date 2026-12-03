@@ -50,5 +50,8 @@ if [ -e /proc/1/cgroup ] && grep -q docker /proc/1/cgroup; then
   command="$command --force_polling"
 fi
 
+# The tag pages are generated before every build, not committed (pipeline/docs/tag-pages.md).
+python3 pipeline/tag_pages.py
+
 echo -e "\n> $command\n"
 eval "$command"
