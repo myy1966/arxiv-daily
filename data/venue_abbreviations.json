@@ -560,6 +560,9 @@
     "acm symposium on user interface software and technology": {
       "abbr": "UIST"
     },
+    "acm technical symposium on computer science education": {
+      "abbr": "SIGCSE TS"
+    },
     "acm transactions on architecture and code optimization": {
       "abbr": "ACM TACO"
     },
@@ -652,6 +655,9 @@
     "aiaa aviation forum": {
       "abbr": "AIAA AVIATION"
     },
+    "aiaa scitech forum": {
+      "abbr": "AIAA SciTech"
+    },
     "aim machine learning developers summit": {
       "abbr": "MLDS"
     },
@@ -727,6 +733,9 @@
     "asian conference on machine learning": {
       "abbr": "ACML"
     },
+    "asilomar conference on signals systems and computers": {
+      "abbr": "Asilomar"
+    },
     "association for advancement of artificial intelligence": {
       "abbr": "AAAI",
       "review": true
@@ -786,6 +795,9 @@
     },
     "brazilian symposium on software components architectures and reuse": {
       "abbr": "SBCARS"
+    },
+    "brazilian symposium on software engineering": {
+      "abbr": "SBES"
     },
     "brazilian symposium on software quality": {
       "abbr": "SBQS"
@@ -1024,6 +1036,9 @@
     },
     "cyber awareness and research symposium": {
       "abbr": "CARS"
+    },
+    "data mining and knowledge discovery": {
+      "abbr": "DMKD"
     },
     "design automation & test in europe": {
       "abbr": "DATE"
@@ -1587,6 +1602,10 @@
     },
     "ieee international conference on cloud engineering": {
       "abbr": "IC2E"
+    },
+    "ieee international conference on cloud networking": {
+      "abbr": "IEEE CloudNet",
+      "review": true
     },
     "ieee international conference on communication computing networking and control in cyber physical systems": {
       "abbr": "CCNCPS"
@@ -2752,6 +2771,9 @@
     "international conference on image processing theory tools and applications": {
       "abbr": "IPTA",
       "review": true
+    },
+    "international conference on industrial artificial intelligence": {
+      "abbr": "IAI"
     },
     "international conference on industrial informatics": {
       "abbr": "IEEE INDIN",

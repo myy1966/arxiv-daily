@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T19:08:47.548452+08:00",
+  "updated_at": "2026-12-03T22:34:50.568613+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1091,15 +1091,19 @@
     "Social Engineering",
     "Human Mobility Prediction",
     "Normative Reasoning",
-    "Neural Turing Machine"
+    "Neural Turing Machine",
+    "SmartNIC",
+    "Clock Synchronization",
+    "CMOS Image Sensor",
+    "In-Pixel Computing",
+    "Hardware-Aware Efficiency",
+    "Confidential Computing",
+    "Instruction Authentication",
+    "Integrated Sensing and Communication",
+    "Cross-Modal Transfer"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Learning Analytics": "2026-11-02",
-    "Gaze Estimation": "2026-11-02",
-    "Biomedical Knowledge Graph": "2026-11-02",
-    "Associative Memory": "2026-11-02",
-    "Statistical Physics": "2026-11-02",
     "Computational Aesthetics": "2026-11-03",
     "Earth Foundation Model": "2026-11-03",
     "Plagiarism Detection": "2026-11-03",
@@ -1203,6 +1207,15 @@
     "Social Engineering": "2026-12-02",
     "Human Mobility Prediction": "2026-12-02",
     "Normative Reasoning": "2026-12-02",
-    "Neural Turing Machine": "2026-12-02"
+    "Neural Turing Machine": "2026-12-02",
+    "SmartNIC": "2026-12-03",
+    "Clock Synchronization": "2026-12-03",
+    "CMOS Image Sensor": "2026-12-03",
+    "In-Pixel Computing": "2026-12-03",
+    "Hardware-Aware Efficiency": "2026-12-03",
+    "Confidential Computing": "2026-12-03",
+    "Instruction Authentication": "2026-12-03",
+    "Integrated Sensing and Communication": "2026-12-03",
+    "Cross-Modal Transfer": "2026-12-03"
   }
 }
