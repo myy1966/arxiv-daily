@@ -836,6 +836,9 @@
     "chi conference on human factors in computing systems": {
       "abbr": "CHI"
     },
+    "china automation congress": {
+      "abbr": "CAC"
+    },
     "chinese conference on pattern recognition and computer vision": {
       "abbr": "PRCV",
       "review": true
@@ -1676,6 +1679,9 @@
     "ieee international conference on emerging technologies and factory automation": {
       "abbr": "ETFA"
     },
+    "ieee international conference on emerging trends in engineering and computing": {
+      "abbr": "ETECOM"
+    },
     "ieee international conference on escience": {
       "abbr": "IEEE eScience",
       "review": true
@@ -2161,6 +2167,10 @@
     "ieee transactions on information forensics and security": {
       "abbr": "IEEE TIFS"
     },
+    "ieee transactions on information theory": {
+      "abbr": "IEEE T-IT",
+      "review": true
+    },
     "ieee transactions on intelligent transportation systems": {
       "abbr": "IEEE TITS"
     },
@@ -2376,6 +2386,9 @@
     },
     "international conference on advanced video and signal based surveillance": {
       "abbr": "AVSS"
+    },
+    "international conference on advancements in computing": {
+      "abbr": "ICAC"
     },
     "international conference on advances in information technology": {
       "abbr": "IAIT",
@@ -2998,6 +3011,9 @@
     },
     "international conference on next generation electronics": {
       "abbr": "NEleX"
+    },
+    "international conference on optimization and decision science": {
+      "abbr": "ODS"
     },
     "international conference on optimization learning algorithms and applications": {
       "abbr": "OL2A"
@@ -3795,6 +3811,9 @@
     "siam international conference on data mining": {
       "abbr": "SDM"
     },
+    "siam journal on mathematics of data science": {
+      "abbr": "SIMODS"
+    },
     "sigcse technical symposium": {
       "abbr": "SIGCSE"
     },
@@ -3885,6 +3904,9 @@
     },
     "uk ai conference": {
       "abbr": "UK-AI"
+    },
+    "uk ai research symposium": {
+      "abbr": "UKAIRS"
     },
     "ukrainian natural language processing conference": {
       "abbr": "UNLP"

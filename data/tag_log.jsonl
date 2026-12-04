@@ -9756,3 +9756,9 @@
 {"event": "probation", "date": "2026-12-03", "tag": "Biomedical Knowledge Graph", "start": "2026-11-02", "window_end": "2026-12-02", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-03", "tag": "Associative Memory", "start": "2026-11-02", "window_end": "2026-12-02", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-03", "tag": "Statistical Physics", "start": "2026-11-02", "window_end": "2026-12-02", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-04", "tag": "Computational Aesthetics", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-04", "tag": "Earth Foundation Model", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 8, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-04", "tag": "Plagiarism Detection", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-04", "tag": "Graph Repair", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-04", "tag": "Avatar Reconstruction", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-04", "tag": "Speech Emotion Recognition", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}

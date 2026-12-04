@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:34:50.568613+08:00",
+  "updated_at": "2026-12-04T22:37:42.141862+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -769,11 +769,8 @@
     "Biomedical Knowledge Graph",
     "Associative Memory",
     "Statistical Physics",
-    "Computational Aesthetics",
     "Earth Foundation Model",
     "Plagiarism Detection",
-    "Graph Repair",
-    "Avatar Reconstruction",
     "Speech Emotion Recognition",
     "Hydrological Modeling",
     "Wi-Fi Sensing",
@@ -1100,16 +1097,17 @@
     "Confidential Computing",
     "Instruction Authentication",
     "Integrated Sensing and Communication",
-    "Cross-Modal Transfer"
+    "Cross-Modal Transfer",
+    "Motion Understanding",
+    "Mixed-Integer Programming",
+    "Link Prediction",
+    "Autonomous Cyber Defense",
+    "Incident Response",
+    "Algorithmic Amplification",
+    "Multi-Token Prediction"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Computational Aesthetics": "2026-11-03",
-    "Earth Foundation Model": "2026-11-03",
-    "Plagiarism Detection": "2026-11-03",
-    "Graph Repair": "2026-11-03",
-    "Avatar Reconstruction": "2026-11-03",
-    "Speech Emotion Recognition": "2026-11-03",
     "Hydrological Modeling": "2026-11-04",
     "Wi-Fi Sensing": "2026-11-04",
     "Eye Tracking": "2026-11-04",
@@ -1216,6 +1214,13 @@
     "Confidential Computing": "2026-12-03",
     "Instruction Authentication": "2026-12-03",
     "Integrated Sensing and Communication": "2026-12-03",
-    "Cross-Modal Transfer": "2026-12-03"
+    "Cross-Modal Transfer": "2026-12-03",
+    "Motion Understanding": "2026-12-04",
+    "Mixed-Integer Programming": "2026-12-04",
+    "Link Prediction": "2026-12-04",
+    "Autonomous Cyber Defense": "2026-12-04",
+    "Incident Response": "2026-12-04",
+    "Algorithmic Amplification": "2026-12-04",
+    "Multi-Token Prediction": "2026-12-04"
   }
 }
