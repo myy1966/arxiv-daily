@@ -1290,6 +1290,9 @@
     "ict and electronics convention mipro": {
       "abbr": "MIPRO"
     },
+    "ict systems security and privacy protection": {
+      "abbr": "IFIP SEC"
+    },
     "ieee acis international conference on software engineering research management and applications": {
       "abbr": "SERA"
     },
@@ -1513,6 +1516,9 @@
     "ieee ifip international conference on dependable systems and networks workshops": {
       "abbr": "DSN-W"
     },
+    "ieee ifip noms": {
+      "abbr": "NOMS"
+    },
     "ieee ifip wiopt": {
       "abbr": "WiOpt"
     },
@@ -1666,6 +1672,9 @@
     },
     "ieee international conference on distributed computing systems": {
       "abbr": "ICDCS"
+    },
+    "ieee international conference on distributed ledger technologies": {
+      "abbr": "ICDLT"
     },
     "ieee international conference on e science": {
       "abbr": "e-Science"

@@ -9762,3 +9762,6 @@
 {"event": "probation", "date": "2026-12-04", "tag": "Graph Repair", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-04", "tag": "Avatar Reconstruction", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-04", "tag": "Speech Emotion Recognition", "start": "2026-11-03", "window_end": "2026-12-03", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-07", "tag": "Hydrological Modeling", "start": "2026-11-04", "window_end": "2026-12-04", "days": 21, "uses": 8, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-07", "tag": "Wi-Fi Sensing", "start": "2026-11-04", "window_end": "2026-12-04", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-07", "tag": "Eye Tracking", "start": "2026-11-04", "window_end": "2026-12-04", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}

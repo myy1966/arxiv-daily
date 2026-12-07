@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T22:37:42.141862+08:00",
+  "updated_at": "2026-12-07T21:43:33.732332+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1104,13 +1104,16 @@
     "Autonomous Cyber Defense",
     "Incident Response",
     "Algorithmic Amplification",
-    "Multi-Token Prediction"
+    "Multi-Token Prediction",
+    "Hardware Testing",
+    "Design-for-Test",
+    "Initialization",
+    "Random Features",
+    "Randomized Smoothing",
+    "Critical Infrastructure Security"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Hydrological Modeling": "2026-11-04",
-    "Wi-Fi Sensing": "2026-11-04",
-    "Eye Tracking": "2026-11-04",
     "Qualitative Analysis": "2026-11-05",
     "Olfactory Navigation": "2026-11-05",
     "Reliability Engineering": "2026-11-05",
@@ -1221,6 +1224,12 @@
     "Autonomous Cyber Defense": "2026-12-04",
     "Incident Response": "2026-12-04",
     "Algorithmic Amplification": "2026-12-04",
-    "Multi-Token Prediction": "2026-12-04"
+    "Multi-Token Prediction": "2026-12-04",
+    "Hardware Testing": "2026-12-07",
+    "Design-for-Test": "2026-12-07",
+    "Initialization": "2026-12-07",
+    "Random Features": "2026-12-07",
+    "Randomized Smoothing": "2026-12-07",
+    "Critical Infrastructure Security": "2026-12-07"
   }
 }
