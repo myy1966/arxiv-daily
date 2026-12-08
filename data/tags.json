@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T21:54:37.963951+08:00",
+  "updated_at": "2026-12-08T22:39:16.126628+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1120,7 +1120,8 @@
     "Intrinsic Motivation",
     "Regression",
     "Panorama Layout Reconstruction",
-    "Logits Steering"
+    "Logits Steering",
+    "Collaborative Filtering"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
@@ -1249,6 +1250,7 @@
     "Intrinsic Motivation": "2026-12-08",
     "Regression": "2026-12-08",
     "Panorama Layout Reconstruction": "2026-12-08",
-    "Logits Steering": "2026-12-08"
+    "Logits Steering": "2026-12-08",
+    "Collaborative Filtering": "2026-12-08"
   }
 }
