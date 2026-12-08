@@ -6,9 +6,14 @@ Requires: Python >= 3.10
 
 Usage:
     python3 pipeline/arxiv_daily.py cs.AI
+    # Redo the tags, summary and venue of papers already in a post:
+    python3 pipeline/arxiv_daily.py cs.AI --date 2026-12-08 --patch 2612.01234
+    # Add papers of the saved listing that a post is missing; the post is rebuilt:
+    python3 pipeline/arxiv_daily.py cs.AI --date 2026-12-08 --add cs/0702144
 
     --output and --tags default to this site repo's _posts/ and
-    data/tags.json; pass them explicitly to write elsewhere.
+    data/tags.json; pass them explicitly to write elsewhere. --date reads the
+    listing saved under ~/.cache/arxiv-update/pages/ instead of fetching it.
 
 Environment variables (all required):
     ARXIV_UPDATE_KEY   - LLM API key
@@ -21,6 +26,7 @@ Optional:
 """
 
 import argparse
+import difflib
 import hashlib
 import json
 import logging
@@ -2756,6 +2762,15 @@ def rebuild_tag_overview(text: str) -> str:
 
 def generate_markdown(data: dict, results_by_id: dict, output_dir: Path, date_str: str) -> Path:
     """Phase 3: Generate markdown file. Pure deterministic logic, no LLM."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / f"{date_str}-{data['field']}.md"
+    with open(output_file, "w", encoding="utf-8") as f:
+        f.write(render_markdown(data, results_by_id, date_str))
+    return output_file
+
+
+def render_markdown(data: dict, results_by_id: dict, date_str: str) -> str:
+    """The text of a post. Only the front matter's time depends on when it runs."""
     field = data["field"]
 
     try:
@@ -2886,13 +2901,7 @@ def generate_markdown(data: dict, results_by_id: dict, output_dir: Path, date_st
             lines.append(f"- **Summary**: {_escape_md_inline(summary)}")
             lines.append("")
 
-    # Write file
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / f"{date_str}-{field}.md"
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-    return output_file
+    return "\n".join(lines)
 
 
 def patch_markdown(md_path: Path, results_by_id: dict[str, dict], logger: logging.Logger) -> int:
@@ -2999,6 +3008,27 @@ def read_post_results(md_path: Path) -> dict[str, dict]:
                 tags = [t.strip() for t in line[len("- **Tags**: "):].split(",") if t.strip()]
         if summary is not None:
             results[m.group("id")] = {"summary": summary, "tags": tags}
+    return results
+
+
+def read_post_paper_results(md_path: Path) -> dict[str, dict]:
+    """What render_markdown takes from the results for each paper of a post, keyed by arXiv id.
+
+    Summary, tags, venue and presentation; the rest of a paper block comes from the listing.
+    """
+    results: dict[str, dict] = {}
+    for m in _POST_PAPER_RE.finditer(md_path.read_text(encoding="utf-8")):
+        r: dict = {"summary": "", "tags": [], "venue": None}
+        for line in m.group("meta").splitlines():
+            if line.startswith("- **Summary**: "):
+                r["summary"] = _unescape_md_inline(line[len("- **Summary**: "):])
+            elif line.startswith("- **Tags**: "):
+                r["tags"] = [t.strip() for t in line[len("- **Tags**: "):].split(",") if t.strip()]
+            elif line.startswith("- **Venue**: "):
+                r["venue"] = line[len("- **Venue**: "):]
+            elif line.startswith("- **Presentation**: "):
+                r["presentation"] = line[len("- **Presentation**: "):]
+        results[m.group("id")] = r
     return results
 
 
@@ -3222,6 +3252,116 @@ def run_patch_mode(args, logger: logging.Logger, cache_base: Path, llm_config: L
         "failed": total_failed,
     }
     return RunResult(summary, exit_code=0 if total_failed == 0 else 1)
+
+
+_FRONT_MATTER_RE = re.compile(r"---\n.*?\n---\n", re.DOTALL)
+
+
+def _split_front_matter(text: str) -> tuple[str, str]:
+    """(front matter with its fences, the rest) of a post."""
+    m = _FRONT_MATTER_RE.match(text)
+    return (m.group(0), text[m.end():]) if m else ("", text)
+
+
+def _keep_papers(data: dict, ids: set[str]) -> dict:
+    """Listing data with only the papers in ids; the sections keep the counts arXiv declared."""
+    return {
+        **data,
+        "sections": [
+            {**section, "papers": [dict(p) for p in section["papers"] if p["id"] in ids]}
+            for section in data["sections"]
+        ],
+    }
+
+
+def run_add_mode(args, logger: logging.Logger, cache_base: Path, llm_config: LlmConfig) -> RunResult:
+    """Add papers of the saved listing that a written post is missing.
+
+    The new papers are summarized like a patch, then the whole post is rebuilt from
+    the listing and the results already in it, so numbering, section counts and the
+    header follow. Before that, the post must rebuild unchanged without the new
+    papers; otherwise the rebuild would also change other papers, and nothing is
+    written. The post keeps its front matter.
+    """
+    if not args.date:
+        raise ConfigError("--add requires --date")
+    saved_path = cache_base / "pages" / args.field / f"{args.date}.html"
+    if not saved_path.exists():
+        raise ParseError(f"No saved HTML for date {args.date} at {saved_path}")
+    md_path = Path(args.output) / f"{args.date}-{args.field}.md"
+    if not md_path.exists():
+        raise ConfigError(f"Markdown file not found: {md_path}")
+
+    logger.info(f"[Add] Starting add for field={args.field} date={args.date} ids={args.add}")
+    full_data = parse_html(saved_path.read_text(encoding="utf-8"), args.field)
+    listed = [paper for section in full_data["sections"] for paper in section["papers"]]
+    listed_ids = {paper["id"] for paper in listed}
+    existing = read_post_paper_results(md_path)
+    add_ids = list(dict.fromkeys(args.add))
+    unknown = [pid for pid in add_ids if pid not in listed_ids]
+    if unknown:
+        raise ConfigError(f"Not in the saved {args.date} listing: {', '.join(unknown)}")
+    present = [pid for pid in add_ids if pid in existing]
+    if present:
+        raise ConfigError(f"Already in {md_path.name}: {', '.join(present)}")
+
+    front, body = _split_front_matter(md_path.read_text(encoding="utf-8"))
+    _, rebuilt = _split_front_matter(render_markdown(_keep_papers(full_data, set(existing)), existing, args.date))
+    if rebuilt != body:
+        diff = [
+            line for line in difflib.unified_diff(
+                body.splitlines(), rebuilt.splitlines(), md_path.name, "rebuilt", lineterm="", n=0,
+            )
+        ]
+        raise PipelineError(
+            f"{md_path.name} does not rebuild unchanged from the listing and its results, so adding "
+            "papers would also change others; nothing was written. First differences:\n" + "\n".join(diff[:12])
+        )
+
+    add_set = set(add_ids)
+    add_papers = [paper for paper in listed if paper["id"] in add_set]
+    print(f"Adding {len(add_papers)} paper(s): {', '.join(p['id'] for p in add_papers)}", file=sys.stderr)
+    add_data = {
+        "field": args.field,
+        "listing_date": args.date,
+        "page_type": "add",
+        "sections": [{"name": "Add", "count": len(add_papers), "papers": add_papers}],
+    }
+    results_by_id, failed_papers = run_phase2(
+        add_data, Path(args.tags), cache_base, no_cache=True,
+        api_endpoint=llm_config.api_endpoint,
+        api_key=llm_config.api_key,
+        model=llm_config.model,
+        logger=logger,
+        batch_prefix="add_batch", save_cache=False,
+        content_source=full_data,
+    )
+    no_result = [pid for pid in add_ids if pid not in results_by_id]
+    if no_result:
+        raise PipelineError(f"No result for {', '.join(no_result)}; nothing was written")
+    apply_venue_extraction(
+        add_papers, results_by_id, llm_config, logger, _venue_abbrevs_path(args),
+        debug_dir=debug_output_dir(cache_base, args.field, args.date),
+    )
+
+    results = {**existing, **{pid: results_by_id[pid] for pid in add_ids}}
+    _, new_body = _split_front_matter(
+        render_markdown(_keep_papers(full_data, set(existing) | add_set), results, args.date)
+    )
+    md_path.write_text(front + new_body, encoding="utf-8")
+    save_abstract_index(cache_base / ABSTRACT_INDEX_NAME, add_data, md_path.name)
+    print(f"Added {len(add_ids)} paper(s) to {md_path}", file=sys.stderr)
+    logger.info(f"[Add] Completed: added {len(add_ids)} paper(s), {failed_papers} with a failure placeholder")
+
+    summary = {
+        "mode": "add",
+        "listing_date": args.date,
+        "field": args.field,
+        "output_file": str(md_path),
+        "added": len(add_ids),
+        "failed": failed_papers,
+    }
+    return RunResult(summary, exit_code=0 if failed_papers == 0 else 1)
 
 
 def run_normal_mode(args, logger: logging.Logger, cache_base: Path, llm_config: LlmConfig) -> RunResult:
@@ -3459,7 +3599,12 @@ def main() -> int:
         help="Summarize every paper, even when an earlier post has its unchanged abstract",
     )
     parser.add_argument("--date", help="Use saved HTML for this date (YYYY-MM-DD) instead of fetching")
-    parser.add_argument("--patch", nargs="+", metavar="ID", help="Re-generate specific paper IDs and patch into existing md (requires --date)")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--patch", nargs="+", metavar="ID", help="Re-generate specific paper IDs and patch into existing md (requires --date)")
+    modes.add_argument(
+        "--add", nargs="+", metavar="ID",
+        help="Add papers of the saved listing that the existing md is missing, and rebuild the md (requires --date)",
+    )
     parser.add_argument("--cache-dir", help="Cache directory (default: ~/.cache/arxiv-update)")
     args = parser.parse_args()
 
@@ -3471,6 +3616,8 @@ def main() -> int:
         logger = setup_logging(cache_base)
         if args.patch:
             result = run_patch_mode(args, logger, cache_base, llm_config)
+        elif args.add:
+            result = run_add_mode(args, logger, cache_base, llm_config)
         else:
             result = run_normal_mode(args, logger, cache_base, llm_config)
         print(json.dumps(result.summary, ensure_ascii=False))

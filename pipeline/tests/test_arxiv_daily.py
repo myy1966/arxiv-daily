@@ -2,6 +2,7 @@
 import copy
 import datetime
 import json
+import logging
 import os
 import sys
 from pathlib import Path
@@ -846,6 +847,145 @@ class TestContentCheck:
         )
         assert captured["data_ids"] == ["2604.00001"]
         assert captured["content_source"] is full
+
+
+# ===========================================================================
+# TestAddMode
+# ===========================================================================
+
+ADD_DATE = "2026-12-08"
+
+
+def _add_listing():
+    """A listing whose middle paper (an old-style id) the post is missing."""
+    def paper(pid, title, abstract, **extra):
+        return {"id": pid, "title": title, "authors": "A. Author", "subjects": "Artificial Intelligence (cs.AI)",
+                "abstract": abstract, "code_urls": [], **extra}
+
+    return {
+        "field": "cs.AI",
+        "listing_date": ADD_DATE,
+        "page_type": "new",
+        "sections": [
+            {"name": "New submissions", "count": 1, "papers": [
+                paper("2612.00001", "FRACTAL: Fractional Recurrent Architecture", CONTENT_PAPERS[0]["abstract"],
+                      code_urls=["https://github.com/a/fractal"]),
+            ]},
+            {"name": "Replacement submissions", "count": 2, "papers": [
+                paper("cs/0702144", "SlopeOne: Predictors for Collaborative Filtering",
+                      "SlopeOne predictors give collaborative filtering ratings from pairwise rating differences."),
+                paper("2611.00003", "TriageBench", CONTENT_PAPERS[2]["abstract"]),
+            ]},
+        ],
+    }
+
+
+ADD_EXISTING = {
+    "2612.00001": {"summary": CONTENT_SUMMARIES["2604.00001"], "tags": ["T"], "venue": None},
+    "2611.00003": {"summary": CONTENT_SUMMARIES["2604.00003"], "tags": ["LLM Agent", "T"],
+                   "venue": "ICML 2026", "presentation": "Oral"},
+}
+ADD_NEW = {"summary": "本文提出SlopeOne预测器，用评分差值做协同过滤，方法简单且效果稳定。", "tags": ["Brand New Tag"],
+           "venue": None}
+
+
+class TestAddMode:
+    @pytest.fixture
+    def site(self, tmp_path, monkeypatch):
+        output_dir, cache_base = tmp_path / "posts", tmp_path / "cache"
+        (cache_base / "pages" / "cs.AI").mkdir(parents=True)
+        (cache_base / "pages" / "cs.AI" / f"{ADD_DATE}.html").write_text("<html>saved</html>", encoding="utf-8")
+        listing = _add_listing()
+        without = arxiv_daily._keep_papers(listing, set(ADD_EXISTING))
+        md_path = arxiv_daily.generate_markdown(without, ADD_EXISTING, output_dir, ADD_DATE)
+        tags_path = tmp_path / "tags.json"
+        tags_path.write_text('{"tags": ["T", "LLM Agent"]}', encoding="utf-8")
+        monkeypatch.setattr(arxiv_daily, "parse_html", lambda html, field: _add_listing())
+        monkeypatch.setattr(arxiv_daily, "extract_venue_info_batch", lambda *a, **k: {})
+        llm_batches: list[list[str]] = []
+
+        def fake_build_prompt(batch, current_tags):
+            llm_batches.append([p["id"] for p in batch])
+            return [{"role": "user", "content": "fake prompt"}]
+
+        def fake_call_llm(messages, *a, **k):
+            return {"papers": [{"id": "cs/0702144", **ADD_NEW}], "new_tags": ["Brand New Tag"]}, {}
+
+        monkeypatch.setattr(arxiv_daily, "build_prompt", fake_build_prompt)
+        monkeypatch.setattr(arxiv_daily, "call_llm", fake_call_llm)
+        args = type("Args", (), {})()
+        args.date, args.field, args.add = ADD_DATE, "cs.AI", ["cs/0702144"]
+        args.tags, args.output = str(tags_path), str(output_dir)
+        return {"args": args, "md": md_path, "cache": cache_base, "tags": tags_path, "llm_batches": llm_batches,
+                "listing": listing}
+
+    @staticmethod
+    def _run(site):
+        return arxiv_daily.run_add_mode(
+            site["args"], logging.getLogger("test-add"), site["cache"],
+            arxiv_daily.LlmConfig(api_key="k", api_endpoint="http://unused", model="m"),
+        )
+
+    def test_adds_the_paper_and_rebuilds_the_post(self, site):
+        before = site["md"].read_text(encoding="utf-8")
+        assert "共有 2 篇" in before and 'id="2">[2] TriageBench' in before
+
+        result = self._run(site)
+
+        assert result.exit_code == 0 and result.summary["added"] == 1
+        assert site["llm_batches"] == [["cs/0702144"]]
+        after = site["md"].read_text(encoding="utf-8")
+        front = before.split("---\n")[1]
+        assert after.split("---\n")[1] == front, "the post keeps its front matter"
+        expected = arxiv_daily.render_markdown(
+            _add_listing(), {**ADD_EXISTING, "cs/0702144": ADD_NEW}, ADD_DATE,
+        )
+        assert after.split("---\n", 2)[2] == expected.split("---\n", 2)[2]
+        # The new paper takes number 2; the later paper and the header references follow.
+        assert '<h3 id="2">[2] SlopeOne: Predictors for Collaborative Filtering</h3>' in after
+        assert "- **arXiv**: [cs/0702144](https://arxiv.org/abs/cs/0702144) (replaced)" in after
+        assert '<h3 id="3">[3] TriageBench</h3>' in after
+        assert "共有 3 篇" in after
+        assert "**已录用论文**：[[3]](#3)(ICML 2026)" in after
+        assert "Brand New Tag" in after.split("## ")[0], "the header's tag overview includes the new paper"
+
+    def test_new_tags_start_probation_and_the_abstract_is_indexed(self, site):
+        self._run(site)
+        tags = json.loads(site["tags"].read_text(encoding="utf-8"))
+        assert "Brand New Tag" in tags["tags"]
+        assert tags["probation"]["Brand New Tag"] == ADD_DATE
+        index = json.loads((site["cache"] / arxiv_daily.ABSTRACT_INDEX_NAME).read_text(encoding="utf-8"))
+        assert index["papers"]["cs/0702144"][1] == site["md"].name
+        assert set(index["papers"]) == {"cs/0702144"}
+
+    def test_a_post_that_does_not_rebuild_unchanged_is_left_alone(self, site):
+        edited = site["md"].read_text(encoding="utf-8").replace("TriageBench</h3>", "TriageBench (edited)</h3>")
+        site["md"].write_text(edited, encoding="utf-8")
+        with pytest.raises(arxiv_daily.PipelineError, match="does not rebuild unchanged"):
+            self._run(site)
+        assert site["md"].read_text(encoding="utf-8") == edited
+        assert site["llm_batches"] == []
+        assert "Brand New Tag" not in site["tags"].read_text(encoding="utf-8")
+
+    @pytest.mark.parametrize("pid, message", [
+        ("2612.99999", "Not in the saved 2026-12-08 listing"),
+        ("2611.00003", "Already in"),
+    ])
+    def test_rejects_ids_not_missing_from_the_post(self, site, pid, message):
+        site["args"].add = [pid]
+        before = site["md"].read_text(encoding="utf-8")
+        with pytest.raises(arxiv_daily.ConfigError, match=message):
+            self._run(site)
+        assert site["md"].read_text(encoding="utf-8") == before
+        assert site["llm_batches"] == []
+
+    def test_requires_date(self, site):
+        site["args"].date = None
+        with pytest.raises(arxiv_daily.ConfigError, match="--add requires --date"):
+            self._run(site)
+
+    def test_read_post_paper_results_round_trips(self, site):
+        assert arxiv_daily.read_post_paper_results(site["md"]) == ADD_EXISTING
 
 
 # ===========================================================================
