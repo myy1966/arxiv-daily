@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import arxiv_daily
 import validate_md
 
 
@@ -49,6 +50,18 @@ def write_paper_post(tmp_path: Path, meta_lines: str) -> Path:
         encoding="utf-8",
     )
     return path
+
+
+def test_old_style_arxiv_id_is_valid(tmp_path):
+    path = write_paper_post(tmp_path, "")
+    text = path.read_text(encoding="utf-8").replace("2611.00001", "cs/0702144")
+    path.write_text(text, encoding="utf-8")
+    result = validate_md.validate_file(path)
+    assert not [e for e in result.errors if "arXiv" in e.message]
+
+
+def test_arxiv_id_pattern_matches_the_pipeline():
+    assert validate_md.ARXIV_ID_PATTERN == arxiv_daily.ARXIV_ID_PATTERN
 
 
 def venue_warnings(path: Path) -> list[str]:

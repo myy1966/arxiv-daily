@@ -193,6 +193,14 @@ class TestExtractPaper:
         assert paper is not None
         assert paper["id"] == "2604.99999"
 
+    @pytest.mark.parametrize("pid", ["cs/0702144", "math.GT/0309136", "hep-th/9901001"])
+    def test_old_style_id(self, pid):
+        # A replacement can list a pre-2007 paper; 2026-12-08 cs.AI had cs/0702144.
+        chunk = f'<dt><a href ="/abs/{pid}" title="Abstract" id="{pid}">\n        arXiv:{pid}\n      </a>\n (replaced)</dt>'
+        paper = arxiv_daily.extract_paper(chunk)
+        assert paper is not None
+        assert paper["id"] == pid
+
     def test_code_url_in_abstract(self):
         chunk = '''\
 <dt><a>arXiv:2604.11111</a></dt>

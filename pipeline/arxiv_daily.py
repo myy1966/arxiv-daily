@@ -376,11 +376,16 @@ def extract_code_urls(html_fragment: str) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
+# New-style ids (2604.06189) and the pre-2007 ones a replacement can still list
+# (cs/0702144, math.GT/0309136).
+ARXIV_ID_PATTERN = r"\d+\.\d+|[a-z-]+(?:\.[A-Z]{2})?/\d{7}"
+
+
 def extract_paper(chunk: str) -> dict | None:
     """Extract a single paper's data from an HTML chunk."""
     paper = {}
 
-    id_match = re.search(r"arXiv:(\d+\.\d+)", chunk)
+    id_match = re.search(rf"arXiv:({ARXIV_ID_PATTERN})", chunk)
     if not id_match:
         return None
     paper["id"] = id_match.group(1)

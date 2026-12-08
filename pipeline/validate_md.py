@@ -21,6 +21,8 @@ import sys
 from pathlib import Path
 
 PRESENTATION_TYPES = ("Oral", "Spotlight", "Poster")
+# Same as arxiv_daily.ARXIV_ID_PATTERN: new-style ids and pre-2007 ones (cs/0702144).
+ARXIV_ID_PATTERN = r"\d+\.\d+|[a-z-]+(?:\.[A-Z]{2})?/\d{7}"
 # Wording that only appears in spelled-out venue names, not in abbreviations.
 FULL_VENUE_NAME_RE = re.compile(
     r"\b(?:International|Conference on|Symposium on|Workshop on|Proceedings|Journal of|Transactions on|Annual)\b"
@@ -267,7 +269,7 @@ def validate_body(lines: list[str], start: int, result: ValidationResult):
 
         # arXiv ID
         arxiv_match = re.search(
-            r"- \*\*arXiv\*\*:\s*\[(\d+\.\d+)\]\(https://arxiv\.org/abs/(\d+\.\d+)\)",
+            rf"- \*\*arXiv\*\*:\s*\[({ARXIV_ID_PATTERN})\]\(https://arxiv\.org/abs/({ARXIV_ID_PATTERN})\)",
             paper_block,
         )
         if not arxiv_match:
