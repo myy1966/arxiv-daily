@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T21:43:33.732332+08:00",
+  "updated_at": "2026-12-08T21:54:37.963951+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -775,9 +775,7 @@
     "Hydrological Modeling",
     "Wi-Fi Sensing",
     "Eye Tracking",
-    "Qualitative Analysis",
     "Olfactory Navigation",
-    "Reliability Engineering",
     "Working Memory",
     "Type Theory",
     "Backdoor Defense",
@@ -1110,13 +1108,22 @@
     "Initialization",
     "Random Features",
     "Randomized Smoothing",
-    "Critical Infrastructure Security"
+    "Critical Infrastructure Security",
+    "Logic Synthesis",
+    "Human Behavior Analysis",
+    "Pharmacovigilance",
+    "Underwater Acoustic Communication",
+    "Model-Driven Engineering",
+    "Abstention Attribution",
+    "Qualitative Reasoning",
+    "Verifier-Guided RL",
+    "Intrinsic Motivation",
+    "Regression",
+    "Panorama Layout Reconstruction",
+    "Logits Steering"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Qualitative Analysis": "2026-11-05",
-    "Olfactory Navigation": "2026-11-05",
-    "Reliability Engineering": "2026-11-05",
     "Working Memory": "2026-11-06",
     "Type Theory": "2026-11-06",
     "Weight-Space Programming": "2026-11-09",
@@ -1230,6 +1237,18 @@
     "Initialization": "2026-12-07",
     "Random Features": "2026-12-07",
     "Randomized Smoothing": "2026-12-07",
-    "Critical Infrastructure Security": "2026-12-07"
+    "Critical Infrastructure Security": "2026-12-07",
+    "Logic Synthesis": "2026-12-08",
+    "Human Behavior Analysis": "2026-12-08",
+    "Pharmacovigilance": "2026-12-08",
+    "Underwater Acoustic Communication": "2026-12-08",
+    "Model-Driven Engineering": "2026-12-08",
+    "Abstention Attribution": "2026-12-08",
+    "Qualitative Reasoning": "2026-12-08",
+    "Verifier-Guided RL": "2026-12-08",
+    "Intrinsic Motivation": "2026-12-08",
+    "Regression": "2026-12-08",
+    "Panorama Layout Reconstruction": "2026-12-08",
+    "Logits Steering": "2026-12-08"
   }
 }

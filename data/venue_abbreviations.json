@@ -582,6 +582,10 @@
     "acm transactions on graphics": {
       "abbr": "ACM TOG"
     },
+    "acm transactions on human robot interaction": {
+      "abbr": "ACM THRI",
+      "review": true
+    },
     "acm transactions on information systems": {
       "abbr": "ACM TOIS"
     },
@@ -942,6 +946,9 @@
     "conference on artificial life": {
       "abbr": "ALIFE"
     },
+    "conference on causal learning and reasoning": {
+      "abbr": "CLeaR"
+    },
     "conference on cognitive computational neuroscience": {
       "abbr": "CCN",
       "review": true
@@ -1120,6 +1127,9 @@
     "ergo an open access journal of philosophy": {
       "abbr": "Ergo"
     },
+    "esoft international conference": {
+      "abbr": "EICON"
+    },
     "euralex international congress": {
       "abbr": "EURALEX"
     },
@@ -1234,6 +1244,9 @@
     "formal methods in computer aided design": {
       "abbr": "FMCAD",
       "review": true
+    },
+    "formal techniques for judicious programming": {
+      "abbr": "FTfJP"
     },
     "fourth arabic natural language processing conference": {
       "abbr": "ArabicNLP",
@@ -1640,6 +1653,9 @@
     "ieee international conference on cyber humanities": {
       "abbr": "IEEE-CH"
     },
+    "ieee international conference on cyber management and engineering": {
+      "abbr": "CyMaEn"
+    },
     "ieee international conference on cyber security and resilience": {
       "abbr": "CSR"
     },
@@ -1814,6 +1830,9 @@
     },
     "ieee international conference on smart multimedia": {
       "abbr": "ICSM"
+    },
+    "ieee international conference on software analysis evolution and reengineering": {
+      "abbr": "SANER"
     },
     "ieee international conference on software maintenance and evolution": {
       "abbr": "ICSME"
@@ -2496,6 +2515,9 @@
     "international conference on artificial intelligence circuits and systems": {
       "abbr": "AICAS"
     },
+    "international conference on artificial intelligence computer data sciences and applications": {
+      "abbr": "ACDSA"
+    },
     "international conference on artificial intelligence in education": {
       "abbr": "AIED"
     },
@@ -3041,6 +3063,9 @@
     },
     "international conference on pattern recognition and artificial intelligence": {
       "abbr": "PRAI"
+    },
+    "international conference on pattern recognition applications and methods": {
+      "abbr": "ICPRAM"
     },
     "international conference on pervasive patterns and applications": {
       "abbr": "PATTERNS"
@@ -3640,6 +3665,9 @@
     "machine learning science and technology": {
       "abbr": "MLST"
     },
+    "mathematical methods of operations research": {
+      "abbr": "Math. Methods Oper. Res."
+    },
     "mdpi applied sciences": {
       "abbr": "Applied Sciences"
     },
@@ -3682,6 +3710,9 @@
     },
     "modern fiction studies": {
       "abbr": "MFS"
+    },
+    "moratuwa engineering research conference": {
+      "abbr": "MERCon"
     },
     "multimedia modeling": {
       "abbr": "MMM"
@@ -4021,6 +4052,9 @@
     },
     "workshop on optimization and learning in multiagent systems": {
       "abbr": "OptLearnMAS"
+    },
+    "workshop on unifying representations in neural models": {
+      "abbr": "UniReps"
     },
     "world aiiot congress": {
       "abbr": "AIIoT"
