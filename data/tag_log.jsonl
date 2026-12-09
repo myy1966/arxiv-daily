@@ -9768,3 +9768,5 @@
 {"event": "probation", "date": "2026-12-08", "tag": "Qualitative Analysis", "start": "2026-11-05", "window_end": "2026-12-07", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-08", "tag": "Olfactory Navigation", "start": "2026-11-05", "window_end": "2026-12-07", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-08", "tag": "Reliability Engineering", "start": "2026-11-05", "window_end": "2026-12-07", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-09", "tag": "Working Memory", "start": "2026-11-06", "window_end": "2026-12-08", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-09", "tag": "Type Theory", "start": "2026-11-06", "window_end": "2026-12-08", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}

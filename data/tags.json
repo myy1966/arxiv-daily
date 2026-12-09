@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T22:39:16.126628+08:00",
+  "updated_at": "2026-12-09T21:48:16.089043+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -776,8 +776,6 @@
     "Wi-Fi Sensing",
     "Eye Tracking",
     "Olfactory Navigation",
-    "Working Memory",
-    "Type Theory",
     "Backdoor Defense",
     "Weight-Space Programming",
     "Crowdsourcing",
@@ -1121,12 +1119,16 @@
     "Regression",
     "Panorama Layout Reconstruction",
     "Logits Steering",
-    "Collaborative Filtering"
+    "Collaborative Filtering",
+    "Process Design Automation",
+    "Dataset Characterization",
+    "Mean-Field Analysis",
+    "Soft Robotics",
+    "Multi-Agent Cooperation",
+    "Self-Healing Systems"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Working Memory": "2026-11-06",
-    "Type Theory": "2026-11-06",
     "Weight-Space Programming": "2026-11-09",
     "Crowdsourcing": "2026-11-09",
     "Machine Learning Force Field": "2026-11-09",
@@ -1251,6 +1253,12 @@
     "Regression": "2026-12-08",
     "Panorama Layout Reconstruction": "2026-12-08",
     "Logits Steering": "2026-12-08",
-    "Collaborative Filtering": "2026-12-08"
+    "Collaborative Filtering": "2026-12-08",
+    "Process Design Automation": "2026-12-09",
+    "Dataset Characterization": "2026-12-09",
+    "Mean-Field Analysis": "2026-12-09",
+    "Soft Robotics": "2026-12-09",
+    "Multi-Agent Cooperation": "2026-12-09",
+    "Self-Healing Systems": "2026-12-09"
   }
 }

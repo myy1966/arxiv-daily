@@ -2915,6 +2915,9 @@
     "international conference on language technologies for low resource languages": {
       "abbr": "LaTeLL"
     },
+    "international conference on large language models": {
+      "abbr": "LLM"
+    },
     "international conference on learning representations": {
       "abbr": "ICLR"
     },
@@ -3440,6 +3443,9 @@
     "international workshop on active inference": {
       "abbr": "IWAI"
     },
+    "international workshop on ai music generation and competition": {
+      "abbr": "AIMG"
+    },
     "international workshop on artificial intelligence for science of science": {
       "abbr": "AI4SciSci"
     },
@@ -3524,6 +3530,9 @@
     "joint european conference on machine learning and principles and practice of knowledge discovery in databases": {
       "abbr": "ECML PKDD",
       "review": true
+    },
+    "joint sighum workshop on computational linguistics for cultural heritage social sciences humanities and literature": {
+      "abbr": "SIGHUM"
     },
     "journal of acoustical society of america": {
       "abbr": "JASA"
@@ -3720,6 +3729,9 @@
     "national academy of sciences": {
       "abbr": "PNAS"
     },
+    "national academy of sciences journal pnas nexus": {
+      "abbr": "PNAS Nexus"
+    },
     "national council on measurement in education": {
       "abbr": "NCME"
     },
@@ -3875,6 +3887,9 @@
     "simp sio de aplica es operacionais em reas de defesa": {
       "abbr": "SIGE"
     },
+    "southern african conference for artificial intelligence research": {
+      "abbr": "SACAIR"
+    },
     "southwest data science conference": {
       "abbr": "SDSC"
     },
@@ -3944,6 +3959,9 @@
     },
     "transactions on machine learning research": {
       "abbr": "TMLR"
+    },
+    "transportation research record journal of transportation research board": {
+      "abbr": "Transportation Research Record"
     },
     "uk ai conference": {
       "abbr": "UK-AI"
