@@ -9770,3 +9770,8 @@
 {"event": "probation", "date": "2026-12-08", "tag": "Reliability Engineering", "start": "2026-11-05", "window_end": "2026-12-07", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-09", "tag": "Working Memory", "start": "2026-11-06", "window_end": "2026-12-08", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-09", "tag": "Type Theory", "start": "2026-11-06", "window_end": "2026-12-08", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-10", "tag": "Weight-Space Programming", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 45, "cs_ar": 1, "result": "kept"}
+{"event": "probation", "date": "2026-12-10", "tag": "Crowdsourcing", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-10", "tag": "Machine Learning Force Field", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 8, "cs_ar": 1, "result": "kept"}
+{"event": "probation", "date": "2026-12-10", "tag": "Automatic Differentiation", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-10", "tag": "Gaussian Process", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}

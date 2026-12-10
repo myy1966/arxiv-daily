@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T21:48:16.089043+08:00",
+  "updated_at": "2026-12-10T21:49:31.527520+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -778,7 +778,6 @@
     "Olfactory Navigation",
     "Backdoor Defense",
     "Weight-Space Programming",
-    "Crowdsourcing",
     "Machine Learning Force Field",
     "Automatic Differentiation",
     "Gaussian Process",
@@ -1125,15 +1124,17 @@
     "Mean-Field Analysis",
     "Soft Robotics",
     "Multi-Agent Cooperation",
-    "Self-Healing Systems"
+    "Self-Healing Systems",
+    "Activation Sparsity",
+    "Instruction Distillation",
+    "General Relativity",
+    "Mathematical Physics",
+    "Evolutionary Robotics",
+    "Visual Attention",
+    "Feature Learning"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
-    "Weight-Space Programming": "2026-11-09",
-    "Crowdsourcing": "2026-11-09",
-    "Machine Learning Force Field": "2026-11-09",
-    "Automatic Differentiation": "2026-11-09",
-    "Gaussian Process": "2026-11-09",
     "Branch Prediction": "2026-11-10",
     "Keyword Spotting": "2026-11-10",
     "Swarm Intelligence": "2026-11-10",
@@ -1259,6 +1260,13 @@
     "Mean-Field Analysis": "2026-12-09",
     "Soft Robotics": "2026-12-09",
     "Multi-Agent Cooperation": "2026-12-09",
-    "Self-Healing Systems": "2026-12-09"
+    "Self-Healing Systems": "2026-12-09",
+    "Activation Sparsity": "2026-12-10",
+    "Instruction Distillation": "2026-12-10",
+    "General Relativity": "2026-12-10",
+    "Mathematical Physics": "2026-12-10",
+    "Evolutionary Robotics": "2026-12-10",
+    "Visual Attention": "2026-12-10",
+    "Feature Learning": "2026-12-10"
   }
 }

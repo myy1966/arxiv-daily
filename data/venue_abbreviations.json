@@ -722,6 +722,9 @@
       "abbr": "AACL-IJCNLP",
       "review": true
     },
+    "asia pacific signal and information processing association summit and conference": {
+      "abbr": "APSIPA ASC"
+    },
     "asia pacific software engineering conference": {
       "abbr": "APSEC"
     },
@@ -1701,6 +1704,9 @@
     "ieee international conference on electronics circuits and systems": {
       "abbr": "ICECS"
     },
+    "ieee international conference on electronics computing and communication technologies": {
+      "abbr": "CONECCT"
+    },
     "ieee international conference on emerging technologies and factory automation": {
       "abbr": "ETFA"
     },
@@ -2669,6 +2675,9 @@
     "international conference on contemporary computing": {
       "abbr": "IC3"
     },
+    "international conference on control decision and information technologies": {
+      "abbr": "CoDIT"
+    },
     "international conference on control mechatronics and automation": {
       "abbr": "ICCMA"
     },
@@ -2917,6 +2926,10 @@
     },
     "international conference on large language models": {
       "abbr": "LLM"
+    },
+    "international conference on learning analytics and knowledge": {
+      "abbr": "LAK",
+      "review": true
     },
     "international conference on learning representations": {
       "abbr": "ICLR"
@@ -3613,6 +3626,9 @@
     },
     "language resources and evaluation conference": {
       "abbr": "LREC"
+    },
+    "latin american congress on free software and open technologies": {
+      "abbr": "Latinoware"
     },
     "latin american music information retrieval": {
       "abbr": "LAMIR"
