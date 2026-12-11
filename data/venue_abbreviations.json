@@ -351,6 +351,9 @@
     "acm ifip middleware": {
       "abbr": "Middleware"
     },
+    "acm ikdd conference on data science": {
+      "abbr": "CODS"
+    },
     "acm intelligent virtual agents": {
       "abbr": "IVA",
       "review": true
@@ -1314,6 +1317,9 @@
     },
     "ieee acm chase": {
       "abbr": "CHASE"
+    },
+    "ieee acm design automation and test in europe conference": {
+      "abbr": "DATE"
     },
     "ieee acm embedded systems week": {
       "abbr": "ESWEEK"
@@ -3464,6 +3470,9 @@
     },
     "international workshop on artificial intelligence safety engineering": {
       "abbr": "WAISE"
+    },
+    "international workshop on artificial intelligence with and for learning sciences": {
+      "abbr": "WAILS"
     },
     "international workshop on automated reasoning in quantified non classical logics": {
       "abbr": "ARQNL"

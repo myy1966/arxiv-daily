@@ -9775,3 +9775,16 @@
 {"event": "probation", "date": "2026-12-10", "tag": "Machine Learning Force Field", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 8, "cs_ar": 1, "result": "kept"}
 {"event": "probation", "date": "2026-12-10", "tag": "Automatic Differentiation", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-10", "tag": "Gaussian Process", "start": "2026-11-09", "window_end": "2026-12-09", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Keyword Spotting", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 4, "cs_ar": 3, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Swarm Intelligence", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Expert Iteration", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Learning to Rank", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Laboratory Automation", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 10, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Alzheimer's Disease Modeling", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Simultaneous Translation", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Length Generalization", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Rare-Event Estimation", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Open-Set Recognition", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-11", "tag": "Amortized Inference", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Predictive Coding", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-11", "tag": "Neural Quantum States", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
