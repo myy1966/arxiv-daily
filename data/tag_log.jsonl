@@ -9788,3 +9788,4 @@
 {"event": "probation", "date": "2026-12-11", "tag": "Amortized Inference", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-11", "tag": "Predictive Coding", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-11", "tag": "Neural Quantum States", "start": "2026-11-10", "window_end": "2026-12-10", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-14", "tag": "Hyper-Heuristic", "start": "2026-11-11", "window_end": "2026-12-11", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T20:55:44.121283+08:00",
+  "updated_at": "2026-12-14T22:07:54.219824+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -790,7 +790,6 @@
     "Length Generalization",
     "Open-Set Recognition",
     "Neural Quantum States",
-    "Hyper-Heuristic",
     "Computer Architecture",
     "Leaderboard Hacking",
     "Consciousness Emergence",
@@ -1133,13 +1132,16 @@
     "Zero-Shot Coordination",
     "Prediction Markets",
     "Biodiversity Monitoring",
-    "Continuous Optimization"
+    "Continuous Optimization",
+    "Fault Detection",
+    "Latent Variable Model",
+    "AI Deployment",
+    "Norm Internalization"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
     "Smart Grid Security": "2026-11-16",
-    "Hyper-Heuristic": "2026-11-11",
     "Leaderboard Hacking": "2026-11-13",
     "Consciousness Emergence": "2026-11-13",
     "Network Security": "2026-11-13",
@@ -1264,6 +1266,10 @@
     "Zero-Shot Coordination": "2026-12-11",
     "Prediction Markets": "2026-12-11",
     "Biodiversity Monitoring": "2026-12-11",
-    "Continuous Optimization": "2026-12-11"
+    "Continuous Optimization": "2026-12-11",
+    "Fault Detection": "2026-12-14",
+    "Latent Variable Model": "2026-12-14",
+    "AI Deployment": "2026-12-14",
+    "Norm Internalization": "2026-12-14"
   }
 }
