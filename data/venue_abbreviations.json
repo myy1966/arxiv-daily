@@ -442,6 +442,10 @@
     "acm journal on computing and cultural heritage": {
       "abbr": "JOCCH"
     },
+    "acm journal on emerging technologies in computing systems": {
+      "abbr": "ACM JETC",
+      "review": true
+    },
     "acm kdd": {
       "abbr": "KDD"
     },
@@ -1335,6 +1339,9 @@
     },
     "ieee acm international conference on software engineering": {
       "abbr": "ICSE"
+    },
+    "ieee acm international conference on software engineering software engineering in practice": {
+      "abbr": "ICSE-SEIP"
     },
     "ieee acm international conference on utility and cloud computing": {
       "abbr": "UCC"
@@ -3772,6 +3779,10 @@
     },
     "national meeting on artificial and computational intelligence": {
       "abbr": "ENIAC"
+    },
+    "nato big data and artificial intelligence for military decision making specialists meeting": {
+      "abbr": "NATO IST-160",
+      "review": true
     },
     "natural legal language processing workshop": {
       "abbr": "NLLP"

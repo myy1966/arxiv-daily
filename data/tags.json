@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:07:54.219824+08:00",
+  "updated_at": "2026-12-15T22:12:28.828681+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -791,8 +791,6 @@
     "Open-Set Recognition",
     "Neural Quantum States",
     "Computer Architecture",
-    "Leaderboard Hacking",
-    "Consciousness Emergence",
     "Network Security",
     "Adaptive Bitrate Streaming",
     "Operating Systems",
@@ -1136,15 +1134,24 @@
     "Fault Detection",
     "Latent Variable Model",
     "AI Deployment",
-    "Norm Internalization"
+    "Norm Internalization",
+    "Information Flow Tracking",
+    "Animal Behavior Analysis",
+    "Vector Quantization",
+    "Proactive Agent",
+    "Differentiable Simulation",
+    "Cloud-Edge Collaboration",
+    "Entity Alignment",
+    "Seismology",
+    "Fair Division",
+    "Space Situational Awareness",
+    "Solar Filament Segmentation",
+    "Molecular Discovery"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
     "Smart Grid Security": "2026-11-16",
-    "Leaderboard Hacking": "2026-11-13",
-    "Consciousness Emergence": "2026-11-13",
-    "Network Security": "2026-11-13",
     "Adaptive Bitrate Streaming": "2026-11-16",
     "Operating Systems": "2026-11-16",
     "Surgical Perception": "2026-11-16",
@@ -1270,6 +1277,18 @@
     "Fault Detection": "2026-12-14",
     "Latent Variable Model": "2026-12-14",
     "AI Deployment": "2026-12-14",
-    "Norm Internalization": "2026-12-14"
+    "Norm Internalization": "2026-12-14",
+    "Information Flow Tracking": "2026-12-15",
+    "Animal Behavior Analysis": "2026-12-15",
+    "Vector Quantization": "2026-12-15",
+    "Proactive Agent": "2026-12-15",
+    "Differentiable Simulation": "2026-12-15",
+    "Cloud-Edge Collaboration": "2026-12-15",
+    "Entity Alignment": "2026-12-15",
+    "Seismology": "2026-12-15",
+    "Fair Division": "2026-12-15",
+    "Space Situational Awareness": "2026-12-15",
+    "Solar Filament Segmentation": "2026-12-15",
+    "Molecular Discovery": "2026-12-15"
   }
 }
