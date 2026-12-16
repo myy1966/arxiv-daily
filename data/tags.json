@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:12:28.828681+08:00",
+  "updated_at": "2026-12-16T21:52:10.919540+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -792,7 +792,6 @@
     "Neural Quantum States",
     "Computer Architecture",
     "Network Security",
-    "Adaptive Bitrate Streaming",
     "Operating Systems",
     "Surgical Perception",
     "Authorship Attribution",
@@ -1146,15 +1145,17 @@
     "Fair Division",
     "Space Situational Awareness",
     "Solar Filament Segmentation",
-    "Molecular Discovery"
+    "Molecular Discovery",
+    "Hard-Logic Conversion",
+    "Dataflow Accelerator",
+    "SIMD",
+    "Knowledge Engineering",
+    "Relational Learning",
+    "Extended Reality"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
-    "Smart Grid Security": "2026-11-16",
-    "Adaptive Bitrate Streaming": "2026-11-16",
-    "Operating Systems": "2026-11-16",
-    "Surgical Perception": "2026-11-16",
     "Authorship Attribution": "2026-11-17",
     "Ecological AI": "2026-11-17",
     "End-to-End Driving": "2026-11-18",
@@ -1289,6 +1290,12 @@
     "Fair Division": "2026-12-15",
     "Space Situational Awareness": "2026-12-15",
     "Solar Filament Segmentation": "2026-12-15",
-    "Molecular Discovery": "2026-12-15"
+    "Molecular Discovery": "2026-12-15",
+    "Hard-Logic Conversion": "2026-12-16",
+    "Dataflow Accelerator": "2026-12-16",
+    "SIMD": "2026-12-16",
+    "Knowledge Engineering": "2026-12-16",
+    "Relational Learning": "2026-12-16",
+    "Extended Reality": "2026-12-16"
   }
 }

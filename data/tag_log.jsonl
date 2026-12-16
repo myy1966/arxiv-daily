@@ -9792,3 +9792,7 @@
 {"event": "probation", "date": "2026-12-15", "tag": "Leaderboard Hacking", "start": "2026-11-13", "window_end": "2026-12-14", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-15", "tag": "Consciousness Emergence", "start": "2026-11-13", "window_end": "2026-12-14", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-15", "tag": "Network Security", "start": "2026-11-13", "window_end": "2026-12-14", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-16", "tag": "Smart Grid Security", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-16", "tag": "Adaptive Bitrate Streaming", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-16", "tag": "Operating Systems", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 6, "cs_ar": 3, "result": "kept"}
+{"event": "probation", "date": "2026-12-16", "tag": "Surgical Perception", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}

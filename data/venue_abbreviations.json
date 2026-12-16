@@ -919,6 +919,9 @@
     "conference of cognitive science society": {
       "abbr": "CogSci"
     },
+    "conference of decision sciences institute": {
+      "abbr": "DSI"
+    },
     "conference of european association for machine translation": {
       "abbr": "EAMT",
       "review": true
@@ -2903,6 +2906,10 @@
     "international conference on intelligent robots and systems": {
       "abbr": "IROS"
     },
+    "international conference on intelligent systems": {
+      "abbr": "IEEE IS",
+      "review": true
+    },
     "international conference on intelligent systems blockchain and communication technologies": {
       "abbr": "ISBCT",
       "review": true
@@ -2946,6 +2953,10 @@
     },
     "international conference on large language models": {
       "abbr": "LLM"
+    },
+    "international conference on learning analytics & knowledge": {
+      "abbr": "LAK",
+      "review": true
     },
     "international conference on learning analytics and knowledge": {
       "abbr": "LAK",
