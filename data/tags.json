@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T21:52:10.919540+08:00",
+  "updated_at": "2026-12-17T22:08:39.922134+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -795,7 +795,6 @@
     "Operating Systems",
     "Surgical Perception",
     "Authorship Attribution",
-    "Ecological AI",
     "End-to-End Driving",
     "Probabilistic Model Checking",
     "String Theory",
@@ -1151,13 +1150,19 @@
     "SIMD",
     "Knowledge Engineering",
     "Relational Learning",
-    "Extended Reality"
+    "Extended Reality",
+    "Semantic Caching",
+    "Interpretable Machine Learning",
+    "Statistical Reasoning",
+    "Shortcut Learning",
+    "Neuromorphic AI",
+    "Swarm Robotics",
+    "Active Matter",
+    "RF Sensing"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
-    "Authorship Attribution": "2026-11-17",
-    "Ecological AI": "2026-11-17",
     "End-to-End Driving": "2026-11-18",
     "Probabilistic Model Checking": "2026-11-18",
     "String Theory": "2026-11-18",
@@ -1296,6 +1301,14 @@
     "SIMD": "2026-12-16",
     "Knowledge Engineering": "2026-12-16",
     "Relational Learning": "2026-12-16",
-    "Extended Reality": "2026-12-16"
+    "Extended Reality": "2026-12-16",
+    "Semantic Caching": "2026-12-17",
+    "Interpretable Machine Learning": "2026-12-17",
+    "Statistical Reasoning": "2026-12-17",
+    "Shortcut Learning": "2026-12-17",
+    "Neuromorphic AI": "2026-12-17",
+    "Swarm Robotics": "2026-12-17",
+    "Active Matter": "2026-12-17",
+    "RF Sensing": "2026-12-17"
   }
 }

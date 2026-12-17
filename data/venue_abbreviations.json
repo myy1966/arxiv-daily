@@ -1066,6 +1066,9 @@
     "data mining and knowledge discovery": {
       "abbr": "DMKD"
     },
+    "design and verification conference in europe": {
+      "abbr": "DVCon Europe"
+    },
     "design automation & test in europe": {
       "abbr": "DATE"
     },
@@ -3232,6 +3235,9 @@
     "international conference on speech and computer": {
       "abbr": "SPECOM"
     },
+    "international conference on statistical analysis of textual data": {
+      "abbr": "JADT"
+    },
     "international conference on sustainable technologies for industry 5 0": {
       "abbr": "STI"
     },
@@ -3913,6 +3919,9 @@
     },
     "scandinavian conference on image analysis": {
       "abbr": "SCIA"
+    },
+    "second international workshop on ai in agriculture": {
+      "abbr": "Agri AI"
     },
     "semantic web iswc": {
       "abbr": "ISWC"

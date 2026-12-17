@@ -9796,3 +9796,5 @@
 {"event": "probation", "date": "2026-12-16", "tag": "Adaptive Bitrate Streaming", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-16", "tag": "Operating Systems", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 6, "cs_ar": 3, "result": "kept"}
 {"event": "probation", "date": "2026-12-16", "tag": "Surgical Perception", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-17", "tag": "Authorship Attribution", "start": "2026-11-17", "window_end": "2026-12-16", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-17", "tag": "Ecological AI", "start": "2026-11-17", "window_end": "2026-12-16", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
