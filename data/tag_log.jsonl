@@ -9798,3 +9798,7 @@
 {"event": "probation", "date": "2026-12-16", "tag": "Surgical Perception", "start": "2026-11-16", "window_end": "2026-12-15", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-17", "tag": "Authorship Attribution", "start": "2026-11-17", "window_end": "2026-12-16", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-17", "tag": "Ecological AI", "start": "2026-11-17", "window_end": "2026-12-16", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-18", "tag": "End-to-End Driving", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-18", "tag": "Probabilistic Model Checking", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-18", "tag": "String Theory", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-18", "tag": "Biomechanics", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}

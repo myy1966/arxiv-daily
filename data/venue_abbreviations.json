@@ -1253,12 +1253,18 @@
     "fifth international workshop on quantum classical cooperative computing": {
       "abbr": "QCCC"
     },
+    "findings of association for computational linguistics eacl": {
+      "abbr": "EACL"
+    },
     "fisu joint conference on artificial intelligence": {
       "abbr": "FJCAI"
     },
     "formal methods for computer aided design": {
       "abbr": "FMCAD",
       "review": true
+    },
+    "formal methods in architecture": {
+      "abbr": "7FMA"
     },
     "formal methods in computer aided design": {
       "abbr": "FMCAD",
@@ -3093,6 +3099,9 @@
     "international conference on next generation electronics": {
       "abbr": "NEleX"
     },
+    "international conference on novel & intelligent digital systems": {
+      "abbr": "NiDS"
+    },
     "international conference on optimization and decision science": {
       "abbr": "ODS"
     },
@@ -3384,6 +3393,10 @@
     },
     "international online conference on nondestructive testing": {
       "abbr": "NDTonline"
+    },
+    "international parallel and distributed processing symposium": {
+      "abbr": "IPDPS",
+      "review": true
     },
     "international requirements engineering conference": {
       "abbr": "RE",
@@ -4139,6 +4152,9 @@
     },
     "workshop on optimization and learning in multiagent systems": {
       "abbr": "OptLearnMAS"
+    },
+    "workshop on robotics in education": {
+      "abbr": "WRE"
     },
     "workshop on unifying representations in neural models": {
       "abbr": "UniReps"
