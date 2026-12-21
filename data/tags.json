@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T22:13:00.739288+08:00",
+  "updated_at": "2026-12-21T21:44:32.252409+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -798,7 +798,6 @@
     "End-to-End Driving",
     "Black-Box Optimization",
     "Optical Computing",
-    "Acoustics",
     "Legged Locomotion",
     "Infrared Small Target Detection",
     "Statistical Relational AI",
@@ -1159,14 +1158,18 @@
     "Automated Design",
     "Policy Evaluation",
     "Optical Networking",
-    "Voice Conversion"
+    "Voice Conversion",
+    "Irregular Time Series",
+    "Robot Safety",
+    "Natural Language Inference",
+    "Covert Communication",
+    "Evidence Synthesis",
+    "Prompt Compression",
+    "Swarm Intelligence"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
-    "Black-Box Optimization": "2026-11-19",
-    "Optical Computing": "2026-11-19",
-    "Acoustics": "2026-11-19",
     "Legged Locomotion": "2026-11-20",
     "Infrared Small Target Detection": "2026-11-20",
     "Statistical Relational AI": "2026-11-20",
@@ -1310,6 +1313,13 @@
     "Automated Design": "2026-12-18",
     "Policy Evaluation": "2026-12-18",
     "Optical Networking": "2026-12-18",
-    "Voice Conversion": "2026-12-18"
+    "Voice Conversion": "2026-12-18",
+    "Irregular Time Series": "2026-12-21",
+    "Robot Safety": "2026-12-21",
+    "Natural Language Inference": "2026-12-21",
+    "Covert Communication": "2026-12-21",
+    "Evidence Synthesis": "2026-12-21",
+    "Prompt Compression": "2026-12-21",
+    "Swarm Intelligence": "2026-12-21"
   }
 }

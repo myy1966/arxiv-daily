@@ -9802,3 +9802,6 @@
 {"event": "probation", "date": "2026-12-18", "tag": "Probabilistic Model Checking", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-18", "tag": "String Theory", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-18", "tag": "Biomechanics", "start": "2026-11-18", "window_end": "2026-12-17", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-21", "tag": "Black-Box Optimization", "start": "2026-11-19", "window_end": "2026-12-18", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-21", "tag": "Optical Computing", "start": "2026-11-19", "window_end": "2026-12-18", "days": 21, "uses": 3, "cs_ar": 2, "result": "kept"}
+{"event": "probation", "date": "2026-12-21", "tag": "Acoustics", "start": "2026-11-19", "window_end": "2026-12-18", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}

@@ -978,6 +978,9 @@
     "conference on computer vision and pattern recognition": {
       "abbr": "CVPR"
     },
+    "conference on computing in high energy and nuclear physics": {
+      "abbr": "CHEP"
+    },
     "conference on digital experimentation at mit": {
       "abbr": "CODE@MIT"
     },
@@ -1464,6 +1467,9 @@
     },
     "ieee cvf international conference on computer vision": {
       "abbr": "ICCV"
+    },
+    "ieee cvf wacv": {
+      "abbr": "WACV"
     },
     "ieee cvf winter conference on applications of computer vision": {
       "abbr": "WACV"
@@ -2450,6 +2456,9 @@
     "international conference on advanced data mining and applications": {
       "abbr": "ADMA"
     },
+    "international conference on advanced informatics concepts theory and applications": {
+      "abbr": "ICAICTA"
+    },
     "international conference on advanced video and signal based surveillance": {
       "abbr": "AVSS"
     },
@@ -2530,6 +2539,9 @@
     },
     "international conference on artificial intelligence and law": {
       "abbr": "ICAIL"
+    },
+    "international conference on artificial intelligence and robotics": {
+      "abbr": "MIRG-ICAIR"
     },
     "international conference on artificial intelligence and statistics": {
       "abbr": "AISTATS"
@@ -3583,6 +3595,9 @@
     },
     "italian conference on big data and data science": {
       "abbr": "ITADATA"
+    },
+    "italian conference on computational linguistics": {
+      "abbr": "CLiC-it"
     },
     "italian workshop on artificial intelligence and robotics": {
       "abbr": "AIRO"
