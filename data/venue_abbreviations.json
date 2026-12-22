@@ -910,6 +910,9 @@
     "computers and games conference": {
       "abbr": "CG"
     },
+    "computing conference": {
+      "abbr": "Computing"
+    },
     "conference and labs of evaluation forum": {
       "abbr": "CLEF"
     },
@@ -1120,6 +1123,9 @@
     },
     "eie international conference on computing networking robotics and telecommunication": {
       "abbr": "EIECon"
+    },
+    "elsevier pattern recognition letters": {
+      "abbr": "Pattern Recognition Letters"
     },
     "elsevier robotics and autonomous systems journal": {
       "abbr": "Robotics and Autonomous Systems"
@@ -1354,6 +1360,9 @@
     },
     "ieee acm international conference on software engineering": {
       "abbr": "ICSE"
+    },
+    "ieee acm international conference on software engineering software engineering education and training": {
+      "abbr": "ICSE SEET"
     },
     "ieee acm international conference on software engineering software engineering in practice": {
       "abbr": "ICSE-SEIP"
@@ -2402,6 +2411,9 @@
     },
     "international artificial intelligence and data processing symposium": {
       "abbr": "IDAP"
+    },
+    "international association for safe and ethical ai conference": {
+      "abbr": "IASEAI"
     },
     "international association for shell and spatial structures": {
       "abbr": "IASS Annual Symposium",
@@ -3942,6 +3954,9 @@
     "robotics science and systems": {
       "abbr": "RSS"
     },
+    "royal society interface focus": {
+      "abbr": "Interface Focus"
+    },
     "rsi international conference on robotics and mechatronics": {
       "abbr": "ICRoM"
     },
@@ -4053,6 +4068,9 @@
     },
     "transactions on machine learning research": {
       "abbr": "TMLR"
+    },
+    "transportation research board meeting": {
+      "abbr": "TRB Annual Meeting"
     },
     "transportation research record journal of transportation research board": {
       "abbr": "Transportation Research Record"

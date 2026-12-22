@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T21:44:32.252409+08:00",
+  "updated_at": "2026-12-22T22:01:36.219649+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -801,7 +801,6 @@
     "Legged Locomotion",
     "Infrared Small Target Detection",
     "Statistical Relational AI",
-    "Holography",
     "Device Modeling",
     "Gait Analysis",
     "Stochastic Computing",
@@ -1165,15 +1164,15 @@
     "Covert Communication",
     "Evidence Synthesis",
     "Prompt Compression",
-    "Swarm Intelligence"
+    "Swarm Intelligence",
+    "Inertial Odometry",
+    "Floorplan Reconstruction",
+    "Neural Probabilistic Circuits",
+    "LLM Calibration"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
-    "Legged Locomotion": "2026-11-20",
-    "Infrared Small Target Detection": "2026-11-20",
-    "Statistical Relational AI": "2026-11-20",
-    "Holography": "2026-11-20",
     "Device Modeling": "2026-11-23",
     "Gait Analysis": "2026-11-23",
     "Stochastic Computing": "2026-11-24",
@@ -1320,6 +1319,10 @@
     "Covert Communication": "2026-12-21",
     "Evidence Synthesis": "2026-12-21",
     "Prompt Compression": "2026-12-21",
-    "Swarm Intelligence": "2026-12-21"
+    "Swarm Intelligence": "2026-12-21",
+    "Inertial Odometry": "2026-12-22",
+    "Floorplan Reconstruction": "2026-12-22",
+    "Neural Probabilistic Circuits": "2026-12-22",
+    "LLM Calibration": "2026-12-22"
   }
 }
