@@ -312,6 +312,9 @@
     "acm conference on innovation and technology in computer science education": {
       "abbr": "ITiCSE"
     },
+    "acm conference on intelligent user interfaces": {
+      "abbr": "IUI"
+    },
     "acm conference on learning scale": {
       "abbr": "L@S"
     },
@@ -997,11 +1000,17 @@
     "conference on health inference and learning": {
       "abbr": "CHIL"
     },
+    "conference on human factors in computing systems": {
+      "abbr": "CHI"
+    },
     "conference on information and knowledge management": {
       "abbr": "CIKM"
     },
     "conference on information technology and its applications": {
       "abbr": "CITA"
+    },
+    "conference on innovative data systems research": {
+      "abbr": "CIDR"
     },
     "conference on intelligent computer mathematics": {
       "abbr": "CICM"
@@ -2731,6 +2740,9 @@
     "international conference on contemporary computing": {
       "abbr": "IC3"
     },
+    "international conference on control and robotics engineering": {
+      "abbr": "ICCRE"
+    },
     "international conference on control decision and information technologies": {
       "abbr": "CoDIT"
     },
@@ -3846,6 +3858,10 @@
     },
     "nature conference": {
       "abbr": "NaturePitor",
+      "review": true
+    },
+    "nature digital public health": {
+      "abbr": "npj Digital Public Health",
       "review": true
     },
     "network and distributed system security symposium": {

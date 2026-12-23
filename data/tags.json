@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:01:36.219649+08:00",
+  "updated_at": "2026-12-23T21:43:41.187617+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1168,13 +1168,18 @@
     "Inertial Odometry",
     "Floorplan Reconstruction",
     "Neural Probabilistic Circuits",
-    "LLM Calibration"
+    "LLM Calibration",
+    "Goal Recognition",
+    "Distributed Systems",
+    "Ecological Modeling",
+    "Neural Cellular Automata",
+    "Network Science",
+    "Map Generation"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
     "Device Modeling": "2026-11-23",
-    "Gait Analysis": "2026-11-23",
     "Stochastic Computing": "2026-11-24",
     "Physiological Sensing": "2026-11-24",
     "Maritime Navigation": "2026-11-24",
@@ -1323,6 +1328,12 @@
     "Inertial Odometry": "2026-12-22",
     "Floorplan Reconstruction": "2026-12-22",
     "Neural Probabilistic Circuits": "2026-12-22",
-    "LLM Calibration": "2026-12-22"
+    "LLM Calibration": "2026-12-22",
+    "Goal Recognition": "2026-12-23",
+    "Distributed Systems": "2026-12-23",
+    "Ecological Modeling": "2026-12-23",
+    "Neural Cellular Automata": "2026-12-23",
+    "Network Science": "2026-12-23",
+    "Map Generation": "2026-12-23"
   }
 }
