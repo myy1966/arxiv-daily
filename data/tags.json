@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T21:43:41.187617+08:00",
+  "updated_at": "2026-12-24T21:52:23.494344+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -806,10 +806,7 @@
     "Stochastic Computing",
     "Physiological Sensing",
     "Maritime Navigation",
-    "CAPTCHA",
-    "Building Information Modeling",
     "Implicit Neural Representation",
-    "Computational Proteomics",
     "Thermal Analysis",
     "Rough Sets",
     "AI Monitoring",
@@ -1174,19 +1171,21 @@
     "Ecological Modeling",
     "Neural Cellular Automata",
     "Network Science",
-    "Map Generation"
+    "Map Generation",
+    "Intermittent Computing",
+    "Virtual Memory",
+    "Analog EDA",
+    "Construction Informatics",
+    "Predictive Coding",
+    "Visual Token Memory",
+    "Self-Training",
+    "Static Analysis",
+    "Computability Theory"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
     "Device Modeling": "2026-11-23",
-    "Stochastic Computing": "2026-11-24",
-    "Physiological Sensing": "2026-11-24",
-    "Maritime Navigation": "2026-11-24",
-    "CAPTCHA": "2026-11-24",
-    "Building Information Modeling": "2026-11-24",
-    "Implicit Neural Representation": "2026-11-24",
-    "Computational Proteomics": "2026-11-24",
     "Thermal Analysis": "2026-11-25",
     "Rough Sets": "2026-11-25",
     "AI Monitoring": "2026-11-25",
@@ -1334,6 +1333,15 @@
     "Ecological Modeling": "2026-12-23",
     "Neural Cellular Automata": "2026-12-23",
     "Network Science": "2026-12-23",
-    "Map Generation": "2026-12-23"
+    "Map Generation": "2026-12-23",
+    "Intermittent Computing": "2026-12-24",
+    "Virtual Memory": "2026-12-24",
+    "Analog EDA": "2026-12-24",
+    "Construction Informatics": "2026-12-24",
+    "Predictive Coding": "2026-12-24",
+    "Visual Token Memory": "2026-12-24",
+    "Self-Training": "2026-12-24",
+    "Static Analysis": "2026-12-24",
+    "Computability Theory": "2026-12-24"
   }
 }

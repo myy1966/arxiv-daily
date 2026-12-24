@@ -9810,3 +9810,11 @@
 {"event": "probation", "date": "2026-12-22", "tag": "Statistical Relational AI", "start": "2026-11-20", "window_end": "2026-12-21", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-22", "tag": "Holography", "start": "2026-11-20", "window_end": "2026-12-21", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-23", "tag": "Gait Analysis", "start": "2026-11-23", "window_end": "2026-12-22", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-24", "tag": "Stochastic Computing", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 5, "cs_ar": 4, "result": "kept"}
+{"event": "probation", "date": "2026-12-24", "tag": "Physiological Sensing", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-24", "tag": "Maritime Navigation", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-24", "tag": "CAPTCHA", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-24", "tag": "Building Information Modeling", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-24", "tag": "Implicit Neural Representation", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-24", "tag": "Computational Proteomics", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "mapped", "date": "2026-12-24", "field": "cs.AI", "paper": "2612.39655", "from": "Vector Symbolic Architectures", "to": "Hyperdimensional Computing"}

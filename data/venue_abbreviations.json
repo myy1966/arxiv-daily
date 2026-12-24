@@ -1274,6 +1274,9 @@
     "findings of association for computational linguistics eacl": {
       "abbr": "EACL"
     },
+    "findings of association for computational linguistics emnlp": {
+      "abbr": "EMNLP"
+    },
     "fisu joint conference on artificial intelligence": {
       "abbr": "FJCAI"
     },
@@ -1463,6 +1466,9 @@
     },
     "ieee conference on multimodal interaction": {
       "abbr": "ICMI"
+    },
+    "ieee conference on secure and trustworthy machine learning": {
+      "abbr": "SaTML"
     },
     "ieee congress on artificial intelligence of things": {
       "abbr": "IEEE AIoT"
@@ -3765,6 +3771,9 @@
     },
     "machine learning for architecture and systems workshop": {
       "abbr": "MLArchSys"
+    },
+    "machine learning for astrophysics conference": {
+      "abbr": "ML4Astro3"
     },
     "machine learning for health": {
       "abbr": "ML4H"
