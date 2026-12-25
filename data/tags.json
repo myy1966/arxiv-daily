@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T21:52:23.494344+08:00",
+  "updated_at": "2026-12-25T21:36:06.732569+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -810,7 +810,6 @@
     "Thermal Analysis",
     "Rough Sets",
     "AI Monitoring",
-    "Gravitational Waves",
     "Boolean Function Analysis",
     "Optical Wireless Communication",
     "Sequential Testing",
@@ -1180,16 +1179,16 @@
     "Visual Token Memory",
     "Self-Training",
     "Static Analysis",
-    "Computability Theory"
+    "Computability Theory",
+    "Spacecraft Trajectory Design",
+    "Self-Programming Agent",
+    "Safe Abstention"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
     "Branch Prediction": "2026-11-10",
     "Device Modeling": "2026-11-23",
     "Thermal Analysis": "2026-11-25",
-    "Rough Sets": "2026-11-25",
-    "AI Monitoring": "2026-11-25",
-    "Gravitational Waves": "2026-11-25",
     "Boolean Function Analysis": "2026-11-26",
     "Optical Wireless Communication": "2026-11-26",
     "Sequential Testing": "2026-11-26",
@@ -1342,6 +1341,9 @@
     "Visual Token Memory": "2026-12-24",
     "Self-Training": "2026-12-24",
     "Static Analysis": "2026-12-24",
-    "Computability Theory": "2026-12-24"
+    "Computability Theory": "2026-12-24",
+    "Spacecraft Trajectory Design": "2026-12-25",
+    "Self-Programming Agent": "2026-12-25",
+    "Safe Abstention": "2026-12-25"
   }
 }

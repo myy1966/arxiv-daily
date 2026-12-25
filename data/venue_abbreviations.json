@@ -486,6 +486,9 @@
     "acm sensys": {
       "abbr": "SenSys"
     },
+    "acm sigapp sac": {
+      "abbr": "SAC"
+    },
     "acm sigapp symposium on applied computing": {
       "abbr": "SAC"
     },
@@ -3235,6 +3238,9 @@
     },
     "international conference on simulation of adaptive behavior": {
       "abbr": "SAB"
+    },
+    "international conference on smart generation computing communication and networking": {
+      "abbr": "SMARTGENCON"
     },
     "international conference on social impact of ai": {
       "abbr": "SIAI"

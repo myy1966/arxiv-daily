@@ -9818,3 +9818,6 @@
 {"event": "probation", "date": "2026-12-24", "tag": "Implicit Neural Representation", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-24", "tag": "Computational Proteomics", "start": "2026-11-24", "window_end": "2026-12-23", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "mapped", "date": "2026-12-24", "field": "cs.AI", "paper": "2612.39655", "from": "Vector Symbolic Architectures", "to": "Hyperdimensional Computing"}
+{"event": "probation", "date": "2026-12-25", "tag": "Rough Sets", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-25", "tag": "AI Monitoring", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-25", "tag": "Gravitational Waves", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
