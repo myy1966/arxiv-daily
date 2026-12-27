@@ -1,5 +1,7 @@
 """Tests for daily.py: run every field, validate, commit the day in one commit."""
 import subprocess
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -174,4 +176,71 @@ def test_nothing_is_committed_when_the_posts_are_already_committed(site):
     assert _run(site) == 0
 
     assert daily.commit_day(repo, _skipped_summaries(repo), []) is None
+    assert _commit_count(repo) == 2
+
+
+def _local(text):
+    return datetime.strptime(text, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo(daily.COMMIT_TZ))
+
+
+# 2026-12-21 is a Monday, 2026-12-26 a Saturday.
+@pytest.mark.parametrize("now, resume", [
+    ("2026-12-21 07:50", None),
+    ("2026-12-21 08:25", None),                # exactly the margin before the first peak
+    ("2026-12-21 08:26", "2026-12-21 12:00"),
+    ("2026-12-21 11:59", "2026-12-21 12:00"),
+    ("2026-12-21 12:00", None),
+    ("2026-12-21 13:25", None),
+    ("2026-12-21 13:26", "2026-12-21 18:00"),
+    ("2026-12-21 17:59", "2026-12-21 18:00"),
+    ("2026-12-21 18:00", None),
+    ("2026-12-25 10:00", "2026-12-25 12:00"),  # Friday
+    ("2026-12-26 10:00", None),
+])
+def test_off_peak_from(now, resume):
+    expected = _local(resume) if resume else None
+
+    assert daily.off_peak_from(_local(now)) == expected
+    assert daily.off_peak_from(_local(now).astimezone(timezone.utc)) == expected
+
+
+def test_every_scheduled_check_is_off_peak():
+    """Monday to Friday, every 15 minutes from 12:05 to 13:20 and from 18:05 to 23:50."""
+    checks = [
+        _local(f"2026-12-{day} {start}") + timedelta(minutes=15 * i)
+        for day in range(21, 26) for start, count in (("12:05", 6), ("18:05", 24)) for i in range(count)
+    ]
+    assert {f"{c:%H:%M}" for c in checks} >= {"12:05", "13:20", "18:05", "23:50"}
+    assert max(f"{c:%H:%M}" for c in checks) == "23:50"
+
+    # A scheduler may start a check a little late.
+    assert [c for c in checks if daily.off_peak_from(c + timedelta(minutes=2))] == []
+
+
+def test_off_peak_option_runs_nothing_in_peak_hours(site, monkeypatch, capsys):
+    repo, _ = site
+    monkeypatch.setattr(daily, "off_peak_from", lambda now: _local("2026-12-21 12:00"))
+
+    assert _run(site, "--off-peak") == 0
+
+    assert _commit_count(repo) == 1
+    assert not list((repo / "_posts").glob("*.md"))
+    assert "Off-peak from 2026-12-21 12:00." in capsys.readouterr().out
+
+
+def test_off_peak_option_runs_in_off_peak_hours(site, monkeypatch):
+    repo, _ = site
+    monkeypatch.setattr(daily, "off_peak_from", lambda now: None)
+
+    assert _run(site, "--off-peak") == 0
+
+    assert _commit_count(repo) == 2
+
+
+def test_peak_hours_do_not_matter_without_the_option(site, monkeypatch):
+    repo, _ = site
+    monkeypatch.setattr(daily, "off_peak_from", lambda now: _local("2026-12-21 12:00"))
+
+    assert _run(site) == 0
+
     assert _commit_count(repo) == 2

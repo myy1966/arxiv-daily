@@ -8,6 +8,7 @@ deploys the site.
 
     .venv/bin/python pipeline/daily.py              # today's listings, then commit
     .venv/bin/python pipeline/daily.py --no-commit  # leave the result uncommitted
+    .venv/bin/python pipeline/daily.py --off-peak   # for schedulers: do nothing in peak hours
 """
 
 from __future__ import annotations
@@ -18,7 +19,9 @@ import os
 import subprocess
 import sys
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 PIPELINE_DIR = Path(__file__).resolve().parent
 SITE_ROOT = PIPELINE_DIR.parent
@@ -28,10 +31,32 @@ TAG_LOG_FILE = "data/tag_log.jsonl"
 VENUES_FILE = "data/venue_abbreviations.json"
 # The repository's commit hook requires +0800 commit dates.
 COMMIT_TZ = "Asia/Singapore"
+# DeepSeek charges twice the off-peak price in these hours (start, end), on the
+# COMMIT_TZ clock, Monday to Friday:
+# https://api-docs.deepseek.com/zh-cn/quick_start/pricing
+# Chinese public holidays are off-peak all day but are not known here: a run on
+# such a day only waits for the next off-peak hours.
+PEAK_HOURS = [(9, 12), (14, 18)]
+# A run takes 5 to 15 minutes, 30 on a bad day; it must end before peak hours start.
+# Below 40 minutes, so that the scheduled check at 13:20 still runs.
+OFF_PEAK_MARGIN = timedelta(minutes=35)
 
 
 class DailyError(Exception):
     pass
+
+
+def off_peak_from(now: datetime) -> datetime | None:
+    """When the next off-peak hours start if a run at `now` could reach peak hours, else None."""
+    now = now.astimezone(ZoneInfo(COMMIT_TZ))
+    day = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    while day <= now + OFF_PEAK_MARGIN:
+        if day.weekday() < 5:
+            for start, end in PEAK_HOURS:
+                if day + timedelta(hours=start) - OFF_PEAK_MARGIN < now < day + timedelta(hours=end):
+                    return day + timedelta(hours=end)
+        day += timedelta(days=1)
+    return None
 
 
 def git(repo: Path, *args: str, input: str | None = None, env: dict | None = None) -> subprocess.CompletedProcess:
@@ -183,9 +208,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--date", help="Use saved HTML for this date (YYYY-MM-DD) instead of fetching")
     parser.add_argument("--cache-dir", help="Cache directory passed to arxiv_daily.py")
     parser.add_argument("--no-commit", action="store_true", help="Run and validate, but do not commit")
+    parser.add_argument(
+        "--off-peak", action="store_true",
+        help="Do nothing and exit 0 when the run could reach the LLM API's peak hours",
+    )
     parser.add_argument("--repo", default=str(SITE_ROOT), help="Site repository (default: %(default)s)")
     args = parser.parse_args(argv)
     repo = Path(args.repo).resolve()
+
+    if args.off_peak and (resume := off_peak_from(datetime.now().astimezone())):
+        print(f"In or close to peak hours, nothing run. Off-peak from {resume:%Y-%m-%d %H:%M}.")
+        return 0
 
     try:
         if not args.no_commit:
