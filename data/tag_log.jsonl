@@ -9821,3 +9821,10 @@
 {"event": "probation", "date": "2026-12-25", "tag": "Rough Sets", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-25", "tag": "AI Monitoring", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 7, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-25", "tag": "Gravitational Waves", "start": "2026-11-25", "window_end": "2026-12-24", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Optical Wireless Communication", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Sequential Testing", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Item Response Theory", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Differentiable Physics", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Bilevel Optimization", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 6, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-29", "tag": "Numerical Reasoning", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-29", "tag": "Submodular Optimization", "start": "2026-11-26", "window_end": "2026-12-25", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}

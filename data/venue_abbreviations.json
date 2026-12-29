@@ -608,6 +608,10 @@
     "acm transactions on knowledge discovery from data": {
       "abbr": "ACM TKDD"
     },
+    "acm transactions on parallel computing": {
+      "abbr": "ACM TOPC",
+      "review": true
+    },
     "acm transactions on social computing": {
       "abbr": "ACM TSC",
       "review": true
@@ -752,6 +756,9 @@
     },
     "asian conference on machine learning": {
       "abbr": "ACML"
+    },
+    "asian workshop on philosophical logic": {
+      "abbr": "AWPL"
     },
     "asilomar conference on signals systems and computers": {
       "abbr": "Asilomar"
@@ -924,6 +931,9 @@
     },
     "conference for ai scientists": {
       "abbr": "CAISc"
+    },
+    "conference iaseai": {
+      "abbr": "IASEAI"
     },
     "conference of cognitive science society": {
       "abbr": "CogSci"
@@ -1135,6 +1145,9 @@
     },
     "eie international conference on computing networking robotics and telecommunication": {
       "abbr": "EIECon"
+    },
+    "elsevier artificial intelligence in medicine": {
+      "abbr": "Artificial Intelligence in Medicine"
     },
     "elsevier pattern recognition letters": {
       "abbr": "Pattern Recognition Letters"
@@ -1517,6 +1530,9 @@
       "abbr": "EMBC",
       "review": true
     },
+    "ieee embs bhi conference on biomedical and health informatics": {
+      "abbr": "IEEE EMBS-BHI"
+    },
     "ieee engineering in medicine and biology conference": {
       "abbr": "EMBC"
     },
@@ -1637,6 +1653,9 @@
     "ieee international conference on advanced visual and signal based systems": {
       "abbr": "AVSS"
     },
+    "ieee international conference on agentic ai": {
+      "abbr": "ICA"
+    },
     "ieee international conference on agentic generative and cognitive ai systems": {
       "abbr": "AGCS"
     },
@@ -1698,6 +1717,9 @@
     },
     "ieee international conference on computational intelligence and communication networks": {
       "abbr": "CICN"
+    },
+    "ieee international conference on computer and applications": {
+      "abbr": "ICCA"
     },
     "ieee international conference on computer communications": {
       "abbr": "INFOCOM"
@@ -2476,6 +2498,9 @@
     },
     "international conference on acoustics speech and signal processing": {
       "abbr": "ICASSP"
+    },
+    "international conference on activity and behavior computing": {
+      "abbr": "ABC"
     },
     "international conference on advanced computer information technologies": {
       "abbr": "ACIT"
@@ -3548,6 +3573,9 @@
     "international web for all conference": {
       "abbr": "W4A"
     },
+    "international winter conference on brain computer interface": {
+      "abbr": "BCI"
+    },
     "international workshop on acoustic signal enhancement": {
       "abbr": "IWAENC"
     },
@@ -4191,6 +4219,9 @@
     },
     "workshop on graphs and more complex structures for learning and reasoning": {
       "abbr": "GCLR"
+    },
+    "workshop on information technologies and systems": {
+      "abbr": "WITS"
     },
     "workshop on information technology and systems": {
       "abbr": "WITS",
