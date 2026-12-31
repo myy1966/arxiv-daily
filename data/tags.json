@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T18:09:21.356971+08:00",
+  "updated_at": "2026-12-31T18:08:47.490671+08:00",
   "tags": [
     "LLM Agent",
     "LLM Evaluation",
@@ -1033,19 +1033,11 @@
     "In-Network Computing",
     "Timing Analysis",
     "SRAM",
-    "Consent Management",
     "AI Supply Chain Security",
-    "Robot Perception",
-    "Facial Expression",
     "Spreadsheet Reasoning",
     "Statistical Guarantees",
-    "Streaming Video",
     "Stochastic Programming",
-    "Action Space Learning",
     "Programming Language",
-    "Quantum Architecture Search",
-    "Feedback Intervention",
-    "Infrastructure-as-Code",
     "Battery Aging Modeling",
     "Trajectory Recovery",
     "Social Engineering",
@@ -1195,7 +1187,11 @@
     "Power Modeling",
     "Terahertz Photonics",
     "Model Imitation",
-    "Crowd Simulation"
+    "Crowd Simulation",
+    "Tourism Intelligence",
+    "Video Super-Resolution",
+    "Career Recommendation",
+    "Loss Function"
   ],
   "probation": {
     "Arithmetic Unit Design": "2026-10-30",
@@ -1204,19 +1200,7 @@
     "Thermal Analysis": "2026-11-25",
     "Boolean Function Analysis": "2026-11-26",
     "Signal Integrity": "2026-11-30",
-    "Consent Management": "2026-12-01",
-    "AI Supply Chain Security": "2026-12-01",
-    "Robot Perception": "2026-12-01",
-    "Facial Expression": "2026-12-01",
-    "Spreadsheet Reasoning": "2026-12-01",
-    "Statistical Guarantees": "2026-12-01",
-    "Streaming Video": "2026-12-01",
-    "Stochastic Programming": "2026-12-01",
-    "Action Space Learning": "2026-12-01",
     "Programming Language": "2026-12-01",
-    "Quantum Architecture Search": "2026-12-01",
-    "Feedback Intervention": "2026-12-01",
-    "Infrastructure-as-Code": "2026-12-01",
     "Battery Aging Modeling": "2026-12-02",
     "Trajectory Recovery": "2026-12-02",
     "Social Engineering": "2026-12-02",
@@ -1366,6 +1350,10 @@
     "Power Modeling": "2026-12-30",
     "Terahertz Photonics": "2026-12-30",
     "Model Imitation": "2026-12-30",
-    "Crowd Simulation": "2026-12-30"
+    "Crowd Simulation": "2026-12-30",
+    "Tourism Intelligence": "2026-12-31",
+    "Video Super-Resolution": "2026-12-31",
+    "Career Recommendation": "2026-12-31",
+    "Loss Function": "2026-12-31"
   }
 }

@@ -9837,3 +9837,15 @@
 {"event": "probation", "date": "2026-12-30", "tag": "Air Traffic Management", "start": "2026-11-30", "window_end": "2026-12-29", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
 {"event": "probation", "date": "2026-12-30", "tag": "Occupational Coding", "start": "2026-11-30", "window_end": "2026-12-29", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-30", "tag": "Normalization", "start": "2026-11-30", "window_end": "2026-12-29", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Consent Management", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "AI Supply Chain Security", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-31", "tag": "Robot Perception", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Facial Expression", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Spreadsheet Reasoning", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-31", "tag": "Statistical Guarantees", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 5, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-31", "tag": "Streaming Video", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Stochastic Programming", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2026-12-31", "tag": "Action Space Learning", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Quantum Architecture Search", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Feedback Intervention", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2026-12-31", "tag": "Infrastructure-as-Code", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}

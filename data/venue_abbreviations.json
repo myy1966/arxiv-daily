@@ -342,6 +342,9 @@
     "acm ieee international conference on human robot interaction": {
       "abbr": "HRI"
     },
+    "acm ieee international symposium on code generation and optimization": {
+      "abbr": "CGO"
+    },
     "acm ieee international symposium on low power electronics and design": {
       "abbr": "ISLPED"
     },
@@ -518,6 +521,9 @@
     },
     "acm sigkdd conference on knowledge discovery and data mining": {
       "abbr": "KDD"
+    },
+    "acm sigmetrics": {
+      "abbr": "SIGMETRICS"
     },
     "acm sigmod": {
       "abbr": "SIGMOD"
@@ -3726,6 +3732,9 @@
     },
     "journal of machine learning research": {
       "abbr": "JMLR"
+    },
+    "journal of medical internet research": {
+      "abbr": "JMIR"
     },
     "journal of nonlinear and variational analysis": {
       "abbr": "J. Nonlinear Var. Anal."
