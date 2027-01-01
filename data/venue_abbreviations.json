@@ -850,6 +850,9 @@
     "bulletin of electrical engineering and informatics": {
       "abbr": "BEEI"
     },
+    "business implications of generative ai mit conference": {
+      "abbr": "BIG AI @ MIT"
+    },
     "business process management conference": {
       "abbr": "BPM",
       "review": true
@@ -1505,6 +1508,9 @@
       "abbr": "IEEE L-CSS",
       "review": true
     },
+    "ieee cscwd": {
+      "abbr": "CSCWD"
+    },
     "ieee cvf conference on computer vision and pattern recognition": {
       "abbr": "CVPR"
     },
@@ -1595,6 +1601,9 @@
     },
     "ieee iapr international joint conference on biometrics": {
       "abbr": "IJCB"
+    },
+    "ieee icassp": {
+      "abbr": "ICASSP"
     },
     "ieee icdm": {
       "abbr": "ICDM"

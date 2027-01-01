@@ -9849,3 +9849,10 @@
 {"event": "probation", "date": "2026-12-31", "tag": "Quantum Architecture Search", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-31", "tag": "Feedback Intervention", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
 {"event": "probation", "date": "2026-12-31", "tag": "Infrastructure-as-Code", "start": "2026-12-01", "window_end": "2026-12-30", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2027-01-01", "tag": "Arithmetic Unit Design", "start": "2026-10-30", "window_end": "2026-12-31", "days": 42, "uses": 4, "cs_ar": 3, "result": "kept"}
+{"event": "probation", "date": "2027-01-01", "tag": "Battery Aging Modeling", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 4, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2027-01-01", "tag": "Trajectory Recovery", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 3, "cs_ar": 0, "result": "kept"}
+{"event": "probation", "date": "2027-01-01", "tag": "Social Engineering", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2027-01-01", "tag": "Human Mobility Prediction", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2027-01-01", "tag": "Normative Reasoning", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 2, "cs_ar": 0, "result": "dropped"}
+{"event": "probation", "date": "2027-01-01", "tag": "Neural Turing Machine", "start": "2026-12-02", "window_end": "2026-12-31", "days": 21, "uses": 1, "cs_ar": 0, "result": "dropped"}
